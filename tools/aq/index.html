@@ -73,6 +73,9 @@ textarea{min-height:120px;resize:vertical}
 /* PDF */
 #stage{position:fixed;left:-10000px;top:0;width:794px}
 .pg{width:794px;height:1123px;background:#fff;color:#16201c;position:relative;overflow:hidden;font-family:'Readex Pro',sans-serif;font-size:13.5px;line-height:1.55;direction:rtl}
+.pg .wm{position:absolute;inset:-200px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:95px 70px;transform:rotate(-28deg);pointer-events:none;z-index:0}
+.pg .wm span{font:700 22px 'Readex Pro',sans-serif;color:rgba(14,143,110,.06);white-space:nowrap;direction:ltr}
+.pg>*:not(.wm){position:relative;z-index:1}
 .pg .hd{background:#070F0D;color:#fff;padding:34px 46px 28px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
 .pg .hd:before{content:"";position:absolute;left:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(rgba(34,199,155,.35),transparent 68%)}
 .pg .hd>*{position:relative}
@@ -136,16 +139,18 @@ textarea{min-height:120px;resize:vertical}
     <div class="card">
       <label for="tn">اسم الزبون</label><input id="tn" maxlength="60" placeholder="مثلاً: جوليا مشترك">
       <label for="tp">رقمو (اختياري)</label><input id="tp" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
-      <label for="tj">الشغل (اختياري)</label><input id="tj" maxlength="60" placeholder="مثلاً: تحكم خزان المي وإنارة">
+      <label>نوع الشغل</label>
+      <div class="chips" id="pj"></div>
+      <input id="tj" maxlength="60" placeholder="أو اكتب شي تاني (اختياري)" style="margin-top:8px">
     </div>
   </section>
 
   <!-- 2: الأصناف -->
   <section data-s="2" hidden>
     <h1>شو الأصناف؟</h1>
-    <p class="lede">اكتب أو سجّل فويس متل ما بتحكي: الصنف، العدد، والسعر. والـAI بيرتّبهن.</p>
+    <p class="lede">اكتب أو سجّل فويس متل ما بتحكي، مثلاً «5 ألواح لونجي $500». والـAI بيفهم العدد والسعر لحالو وبيرتّبهن.</p>
     <div class="card">
-      <textarea id="tx" placeholder="مثلاً:&#10;ريليه حراري بـ13&#10;كونتاكتور 25A بـ12&#10;12 لمبة ليد كل وحدة بـ2.5&#10;تركيب 60"></textarea>
+      <textarea id="tx" placeholder="مثلاً:&#10;5 ألواح لونجي $500&#10;انفرتر Deye 6kW 950$&#10;12 لمبة ليد 2.5$&#10;تركيب 150"></textarea>
       <div class="in"><button class="mic" id="mic" aria-label="سجّل فويس">🎙️</button>
         <button class="btn w100" id="go">✨ رتّب الأصناف</button></div>
       <div class="rec-t" id="rect"></div>
@@ -220,7 +225,13 @@ textarea{min-height:120px;resize:vertical}
   lgUi();
 
   // ---------- step 1 ----------
-  bind('tn', D.to, 'n'); bind('tp', D.to, 'p'); bind('tj', D.to, 'j');
+  bind('tn', D.to, 'n'); bind('tp', D.to, 'p');
+  const PJ = ['☀️ Solar System', '⚡ Electrical Works', '🔒 Security Systems', '🎛️ Control & Automation', '🔥 Fire Alarm', '📹 CCTV', '🔧 Maintenance'];
+  if (!Array.isArray(D.to.pj)) D.to.pj = [];
+  const pjUi = () => { $('pj').innerHTML = PJ.map((x) => `<button type="button" class="chip ${D.to.pj.includes(x) ? 'on' : ''}" data-v="${x}">${x}</button>`).join(''); };
+  $('pj').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; const v = b.dataset.v; D.to.pj = D.to.pj.includes(v) ? D.to.pj.filter((y) => y !== v) : [...D.to.pj, v]; save(); pjUi(); };
+  pjUi(); bind('tj', D.to, 'j');
+  const subject = () => [...D.to.pj.map((x) => x.replace(/^\S+\s/, '')), D.to.j].filter((x) => x && x.trim()).join(' · ');
 
   // ---------- step 2: items ----------
   let editing = null;
@@ -347,11 +358,11 @@ textarea{min-height:120px;resize:vertical}
     let html = '';
     for (let pi = 0; pi < pages; pi++) {
       const part = rows.slice(pi * per, pi * per + per), last = pi === pages - 1;
-      html += `<div class="pg">
+      html += `<div class="pg"><div class="wm">${Array.from({ length: 44 }, () => '<span>MrElectroAI · +961 79 434 479</span>').join('')}</div>
         <div class="hd"><div class="co">${logo}<div><div class="cn">${esc(C.n)}</div><div class="cs">${[C.s ? esc(C.s) : '', C.p ? `<bdi dir="ltr">${esc(C.p)}</bdi>` : ''].filter(Boolean).join(' · ')}</div></div></div>
           <div class="qt"><div class="k">عرض سعر · QUOTATION</div><div class="no">${esc(qno())}</div></div></div>
         ${pi === 0 ? `<div class="st"><div><span>إلى</span><b>${esc(D.to.n)}</b>${D.to.p ? `<br><bdi dir="ltr">${esc(D.to.p)}</bdi>` : ''}</div>
-          ${D.to.j ? `<div><span>الموضوع</span>${esc(D.to.j)}</div>` : ''}
+          ${subject() ? `<div><span>الموضوع</span>${esc(subject())}</div>` : ''}
           <div><span>التاريخ / صالح لغاية</span>${esc(fmtD(t))}<br>${esc(fmtD(u))}</div></div>` : ''}
         <div class="bd"><table><thead><tr><th>#</th><th>البيان</th><th class="num">العدد</th><th class="num">سعر الوحدة</th><th class="num">المجموع</th></tr></thead><tbody>
         ${part.map((x, i) => `<tr><td>${String(pi * per + i + 1).padStart(2, '0')}</td><td><b>${esc(x.title)}</b>${x.spec ? `<span class="sp2"><bdi>${esc(x.spec)}</bdi></span>` : ''}</td>

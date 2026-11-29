@@ -1,6 +1,6 @@
 // MrElectroAI: عرض سعر بالـAI — نص أو فويس ← أصناف (اسم، تفاصيل، عدد، سعر)
 const KEY = Deno.env.get("GEMINI_API_KEY") || "";
-const MODELS = (Deno.env.get("GEMINI_MODEL") || "gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-flash-latest").split(",").map((s) => s.trim()).filter(Boolean);
+const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
 const SB = Deno.env.get("SUPABASE_URL")!;
 const SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const CORS = {
@@ -18,7 +18,8 @@ Rules:
 - title: short item name as an electrician writes it. Keep technical/brand words in English letters (Contactor, MCB, RCD, Schuko, LED, Schneider...) and the rest in Arabic as said. Fix obvious typos.
 - spec: rating/size/brand/model details if said (e.g. "25A · Schneider", "2×1 mm² مبروم", "8 module"), else "". Never repeat the same word in both title and spec (brand goes in spec only).
 - qty: number of units, default 1. Words like "دزينة"=12, "تنعش"=12, "عشرين"=20.
-- price: UNIT price in USD. Numbers can be words ("دولارين ونص"=2.5, "ميّة"=100). If the user gives a total for several units ("12 لمبة بـ30 دولار كلهن", "المجموع/بالجملة"), divide by qty. If only one price and no total wording, treat it as unit price. If no price is said, null. Never invent prices or items.
+- price: UNIT price in USD. Numbers can be words ("دولارين ونص"=2.5, "ميّة"=100). If the user gives a total for several units ("12 لمبة بـ30 دولار كلهن", "المجموع/بالجملة"), divide by qty. A number written with "$", "دولار", "USD" or "بـ" is MONEY: it is never a quantity and never a spec (never turn "$500" into "500W"). When qty > 1 and one money amount is given without words like "كل وحدة/الوحدة/each" or "كلهن/المجموع/total", decide if it is the unit price or the total by checking which unit price is realistic in Lebanon: solar panel $60–150 each, hybrid inverter $400–2000, lithium battery $400–2000, LED lamp $1–10, breaker $3–40.
+Examples: "5 ألواح لونجي $500" → qty 5, price 100 (500 is the total; $500 per panel is unrealistic). "6 ألواح جينكو 125$" → qty 6, price 125 (125 is a realistic panel price; 20.8 is not). "12 لمبة $30" → qty 12, price 2.5. "انفرتر Deye 6kW 950$" → qty 1, price 950, spec "Deye 6kW". If no price is said, null. Never invent prices or items.
 - Labor/installation/transport/service are items too (e.g. "تركيب ويد عاملة").
 - One item per distinct product. Keep the order the user said them.
 - If nothing usable, return {"items":[],"heard":"..."}.`;
