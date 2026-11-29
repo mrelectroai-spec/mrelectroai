@@ -183,8 +183,8 @@ textarea{min-height:120px;resize:vertical}
   <section data-s="3" hidden>
     <h1>آخر شي ✔</h1>
     <div class="card">
-      <label style="margin-top:0">العرض صالح لمدّة</label>
-      <div class="chips" id="days"></div>
+      <div id="daysw"><label style="margin-top:0">العرض صالح لمدّة</label>
+      <div class="chips" id="days"></div></div>
       <label for="disc">حسم ($) — اختياري</label><input id="disc" inputmode="decimal" dir="ltr" placeholder="0">
       <label>شروط الدفع</label>
       <div class="chips" id="pay"></div>
@@ -195,9 +195,12 @@ textarea{min-height:120px;resize:vertical}
       <div class="lede" style="margin:6px 0 0;font-size:12.5px">بكبسة «ارسال للزبون» بتختار الواتساب وبعدين الزبون، وبيروحلو الـPDF نفسو.</div>
     </div>
     <div class="card">
-      <label style="margin-top:0">لغة عرض السعر</label>
+      <label style="margin-top:0">اللغة</label>
       <div class="chips" id="lang"><button type="button" class="chip" data-v="en">🇬🇧 English</button><button type="button" class="chip" data-v="ar">🇱🇧 عربي</button></div>
       <div class="lede" id="langh" style="margin:6px 0 0;font-size:12.5px"></div>
+      <label>نوع الورقة</label>
+      <div class="chips" id="kind"><button type="button" class="chip" data-v="q">📝 عرض سعر · Quotation</button><button type="button" class="chip" data-v="inv">🧾 فاتورة · Invoice</button></div>
+      <div class="lede" id="kindh" style="margin:6px 0 0;font-size:12.5px"></div>
     </div>
     <div class="card">
       <div class="sum"><span>المجموع</span><b id="s1"></b></div>
@@ -375,11 +378,15 @@ textarea{min-height:120px;resize:vertical}
   ];
   if (D.pay === undefined) D.pay = '50/50';
   if (!D.lang) D.lang = 'en';
+  if (!D.kind) D.kind = 'q';
+  const INV = () => D.kind === 'inv';
   const payUi = () => { $('pay').innerHTML = PAY.map((p) => `<button type="button" class="chip ${D.pay === p[0] ? 'on' : ''}" data-v="${p[0]}">${p[1]}</button>`).join('') + `<button type="button" class="chip ${!D.pay ? 'on' : ''}" data-v="">بلا</button>`; };
   $('pay').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; D.pay = b.dataset.v; save(); payUi(); };
   const langUi = () => { document.querySelectorAll('#lang .chip').forEach((b) => b.classList.toggle('on', b.dataset.v === D.lang)); $('langh').textContent = D.lang === 'en' ? 'كل شي بتكتبو بالعربي بيترجم لحالو للإنجليزي.' : 'العرض بيطلع بالعربي متل ما كتبت.'; };
   $('lang').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; D.lang = b.dataset.v; save(); langUi(); };
-  payUi(); langUi();
+  const kindUi = () => { document.querySelectorAll('#kind .chip').forEach((b) => b.classList.toggle('on', b.dataset.v === D.kind)); $('kindh').textContent = INV() ? 'فاتورة: للشغل اللي خلص، بلا مدّة صلاحية.' : 'عرض سعر: قبل الشغل، مع مدّة صلاحية.'; $('daysw').hidden = INV(); };
+  $('kind').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; D.kind = b.dataset.v; save(); kindUi(); };
+  payUi(); langUi(); kindUi();
   const subT = () => D.items.reduce((a, x) => a + (x.price == null ? 0 : x.qty * x.price), 0);
   function sums() { const s = subT(), d = Math.min(num(D.disc), s); $('s1').textContent = money(s); $('s2r').hidden = !d; $('s2').textContent = '-' + money(d); $('s3').textContent = money(s - d); }
   $('new').onclick = () => { if (!confirm('بدّك تبلّش عرض جديد؟')) return; D = fresh(); save(); location.reload(); };
@@ -407,7 +414,7 @@ textarea{min-height:120px;resize:vertical}
 
   // ---------- PDF ----------
   const fmtD = (d) => d.toLocaleDateString('ar-LB-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
-  function qno() { const td = new Date(), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, '0') + String(td.getDate()).padStart(2, '0'); if (D.no && !D.no.startsWith('Q-' + ds)) D.no = null; if (!D.no) { const d = new Date(); D.no = 'Q-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); save(); } return D.no; }
+  function qno() { const td = new Date(), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, '0') + String(td.getDate()).padStart(2, '0'), pre = INV() ? 'INV-' : 'Q-'; if (D.no && !D.no.startsWith(pre + ds)) D.no = null; if (!D.no) { const d = new Date(); D.no = pre + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); save(); } return D.no; }
   const hasAr = (t) => /[\u0600-\u06FF]/.test(String(t || ''));
   let TR = ls.get('aq_tr') || {};
   async function translateAll() {
@@ -423,8 +430,8 @@ textarea{min-height:120px;resize:vertical}
   }
   function pagesHtml() {
     const EN = D.lang === 'en', T = (t) => (EN && t && TR[t]) || t || '';
-    const L = EN ? { q: 'QUOTATION', to: 'To', sub: 'Subject', dt: 'Date / Valid until', d: 'Description', qty: 'Qty', up: 'Unit Price', am: 'Amount', pay: 'Payment terms', nt: 'Notes', sg: 'Signature', st: 'Subtotal', ds: 'Discount', tt: 'TOTAL' }
-      : { q: 'عرض سعر', to: 'إلى', sub: 'الموضوع', dt: 'التاريخ / صالح لغاية', d: 'البيان', qty: 'العدد', up: 'سعر الوحدة', am: 'المجموع', pay: 'شروط الدفع', nt: 'ملاحظات', sg: 'التوقيع', st: 'المجموع', ds: 'الحسم', tt: 'الإجمالي' };
+    const L = EN ? { q: INV() ? 'INVOICE' : 'QUOTATION', to: INV() ? 'Bill to' : 'To', sub: 'Subject', dt: INV() ? 'Date' : 'Date / Valid until', d: 'Description', qty: 'Qty', up: 'Unit Price', am: 'Amount', pay: 'Payment terms', nt: 'Notes', sg: 'Signature', st: 'Subtotal', ds: 'Discount', tt: 'TOTAL' }
+      : { q: INV() ? 'فاتورة' : 'عرض سعر', to: 'إلى', sub: 'الموضوع', dt: INV() ? 'التاريخ' : 'التاريخ / صالح لغاية', d: 'البيان', qty: 'العدد', up: 'سعر الوحدة', am: 'المجموع', pay: 'شروط الدفع', nt: 'ملاحظات', sg: 'التوقيع', st: 'المجموع', ds: 'الحسم', tt: 'الإجمالي' };
     const mny = (n) => EN ? '$' + (Math.round(n * 100) / 100).toLocaleString('en-US') : money(n);
     const fd = (d) => EN ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : fmtD(d);
     const rows = D.items, per = 10, pages = Math.max(1, Math.ceil(rows.length / per));
@@ -433,7 +440,7 @@ textarea{min-height:120px;resize:vertical}
     const sub = subT(), disc = Math.min(num(D.disc), sub);
     const pay = PAY.find((p) => p[0] === D.pay);
     const subj = [...(D.to.pj || []).map((x) => x.replace(/^\S+\s/, '')), T(D.to.j)].filter((x) => x && x.trim()).join(' · ');
-    const valid = EN ? `This quotation is valid for ${D.days} day${D.days > 1 ? 's' : ''}, until ${fd(u)}.` : `هالعرض صالح لمدة ${D.days} ${dd(D.days)}، لغاية ${fmtD(u)}.`;
+    const valid = INV() ? (EN ? 'Thank you for your business.' : 'شكراً لثقتكم.') : EN ? `This quotation is valid for ${D.days} day${D.days > 1 ? 's' : ''}, until ${fd(u)}.` : `هالعرض صالح لمدة ${D.days} ${dd(D.days)}، لغاية ${fmtD(u)}.`;
     let html = '';
     for (let pi = 0; pi < pages; pi++) {
       const part = rows.slice(pi * per, pi * per + per), last = pi === pages - 1;
@@ -442,7 +449,7 @@ textarea{min-height:120px;resize:vertical}
           <div class="qt"><div class="k">${L.q}</div><div class="no">${esc(qno())}</div></div></div>
         ${pi === 0 ? `<div class="st"><div><span>${L.to}</span><b>${esc(T(D.to.n))}</b>${D.to.p ? `<br><bdi dir="ltr">${esc(D.to.p)}</bdi>` : ''}</div>
           ${subj ? `<div><span>${L.sub}</span>${esc(subj)}</div>` : ''}
-          <div><span>${L.dt}</span>${esc(fd(t))}<br>${esc(fd(u))}</div></div>` : ''}
+          <div><span>${L.dt}</span>${esc(fd(t))}${INV() ? '' : `<br>${esc(fd(u))}`}</div></div>` : ''}
         <div class="bd"><table><thead><tr><th>#</th><th>${L.d}</th><th class="num">${L.qty}</th><th class="num">${L.up}</th><th class="num">${L.am}</th></tr></thead><tbody>
         ${part.map((x, i) => `<tr><td>${String(pi * per + i + 1).padStart(2, '0')}</td><td><b>${esc(T(x.title))}</b>${x.spec ? `<span class="sp2"><bdi>${esc(T(x.spec))}</bdi></span>` : ''}</td>
           <td class="num">${esc(x.qty)}</td><td class="num">${x.price == null ? '—' : mny(x.price)}</td><td class="num b">${x.price == null ? '—' : mny(x.qty * x.price)}</td></tr>`).join('')}
@@ -467,7 +474,7 @@ textarea{min-height:120px;resize:vertical}
   }
   const clean = (x) => String(x || '').replace(/[\\/:*?"<>|]/g, '').trim();
   const fname = () => { const d = new Date(), ds = String(d.getDate()).padStart(2, '0') + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
-    return D.lang === 'en' ? `Quotation - ${clean(TR[D.to.n] || D.to.n) || 'Client'} - by ${clean(C.n)} - ${ds}.pdf` : `عرض سعر - ${clean(D.to.n) || 'زبون'} - من ${clean(C.n)} - ${ds}.pdf`; };
+    return D.lang === 'en' ? `${INV() ? 'Invoice' : 'Quotation'} - ${clean(TR[D.to.n] || D.to.n) || 'Client'} - by ${clean(C.n)} - ${ds}.pdf` : `${INV() ? 'فاتورة' : 'عرض سعر'} - ${clean(D.to.n) || 'زبون'} - من ${clean(C.n)} - ${ds}.pdf`; };
   function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
   function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d && d.length <= 8) d = '961' + d.replace(/^0/, ''); return d; }
   const unlock = () => ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
@@ -512,8 +519,8 @@ textarea{min-height:120px;resize:vertical}
   }
   function shareText() {
     const who = D.lang === 'en' ? (TR[D.to.n] || D.to.n) : D.to.n, tot = subT() - Math.min(num(D.disc), subT());
-    return D.lang === 'en' ? `Hello ${who} 👋\nPlease find attached your quotation from ${C.n}.\nTotal: $${(Math.round(tot * 100) / 100).toLocaleString('en-US')}`
-      : `مرحبا ${who} 👋\nمرفق عرض السعر من ${C.n}.\nالإجمالي: ${money(tot)}`;
+    return D.lang === 'en' ? `Hello ${who} 👋\nPlease find attached your ${INV() ? 'invoice' : 'quotation'} from ${C.n}.\nTotal: $${(Math.round(tot * 100) / 100).toLocaleString('en-US')}`
+      : `مرحبا ${who} 👋\nمرفق ${INV() ? 'الفاتورة' : 'عرض السعر'} من ${C.n}.\nالإجمالي: ${money(tot)}`;
   }
   async function doShare(file) {
     await navigator.share({ files: [file], text: shareText(), title: file.name.replace(/\.pdf$/, '') });

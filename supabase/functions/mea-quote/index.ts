@@ -22,15 +22,18 @@ Rules:
 Examples: "5 ألواح لونجي $500" → qty 5, price 100 (500 is the total; $500 per panel is unrealistic). "6 ألواح جينكو 125$" → qty 6, price 125 (125 is a realistic panel price; 20.8 is not). "12 لمبة $30" → qty 12, price 2.5. "انفرتر Deye 6kW 950$" → qty 1, price 950, spec "Deye 6kW". If no price is said, null. Never invent prices or items.
 - Labor/installation/transport/service are items too (e.g. "تركيب ويد عاملة").
 - One item per distinct product. Keep the order the user said them.
+- Understand the MEANING like a human assistant, not word by word: spoken notes are messy. Ignore filler ("يعني", "شو اسمو", "أوكي", "خلينا نشوف"), greetings and side talk. Apply self-corrections: the last thing said wins ("10 لمبات… لا لا خليهن 12" → qty 12; "بـ5… لأ بـ6 دولار" → 6; "شيل الكونتاكتور" → remove it). Merge repeats of the same item. Fix mis-heard technical words to the real term (e.g. "ديجنتير/دجنتير" → MCB breaker, "كونتكتر" → Contactor, "انفرتور" → Inverter, "بطارية ليثيوم" → Lithium battery).
 - If nothing usable, return {"items":[],"heard":"..."}.`;
 
 const TR_SYS = `You translate short texts from an electrician's price quotation (Lebanese/Syrian Arabic, sometimes mixed with English) into clear, professional English for a client quotation.
 Keep brand names, model numbers, units, numbers and English words as they are. Personal names: transliterate to Latin letters (e.g. "جوليا مشترك" → "Julia Moushtarak"). Item names: use the standard English technical term (e.g. "كونتاكتور" → "Contactor", "ريليه حراري" → "Thermal overload relay", "كابل مبروم" → "Twisted cable", "تركيب ويد عاملة" → "Installation & labor", "لوح شمسي" → "Solar panel").
 Input: JSON array of strings. Output ONLY a JSON array of English strings, same length and order.`;
 
-async function gemini(parts: unknown[], sys = SYS) {
+// للفويس منبلّش بالموديل الأقوى ليفهم الحكي منيح
+const AUDIO_MODELS = ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
+async function gemini(parts: unknown[], sys = SYS, models = MODELS) {
   let last = "";
-  for (const m of MODELS) {
+  for (const m of models) {
     for (let att = 0; att < 2; att++) {
       let r: Response;
       try {
@@ -96,11 +99,11 @@ Deno.serve(async (req) => {
     if (audio) {
       if (audio.length > 8_000_000) return json({ error: "big" }, 400);
       parts.push({ inline_data: { mime_type: String(b.mime || "audio/webm").split(";")[0], data: audio } });
-      parts.push({ text: "Extract the quotation items from this voice note." });
+      parts.push({ text: "This is an electrician's voice note (Lebanese/Syrian Arabic, maybe mixed with English). Listen to all of it carefully, understand what he means, apply his corrections, then extract the final quotation items. Put a clean short Arabic summary of what he said in \"heard\"." });
     } else if (text) {
       parts.push({ text });
     } else return json({ error: "empty" }, 400);
-    const out = await gemini(parts);
+    const out = await gemini(parts, SYS, audio ? AUDIO_MODELS : MODELS);
     let p: any; try { p = JSON.parse(out); } catch { p = null; }
     if (!p || !Array.isArray(p.items)) return json({ error: "ai" }, 502);
     const items = p.items.slice(0, 60).map((x: any) => ({
