@@ -47,15 +47,19 @@ let cur=null;try{cur=localStorage.getItem('solarCur')||null;}catch(e){}
 
 function card(){let el=document.getElementById('spj');if(el)return el;
  el=document.createElement('div');el.className='card';el.id='spj';const ks=document.getElementById('keyset');ks.parentNode.insertBefore(el,ks);return el;}
-function render(){const el=card();
- const M=window.MEAPATH;if(M&&!M.status('solar').unlocked){el.innerHTML=`<h2>🎓 مشاريع كورس الطاقة الشمسية</h2><style>.lockc{text-align:center;padding:10px}.lockc b{display:block;font-size:17px;margin:6px 0}.lockc p{color:var(--muted);line-height:1.8}.lockc a{display:inline-block;margin-top:10px;padding:11px 16px;border-radius:12px;background:var(--volt);color:#04231a;font-weight:700;text-decoration:none}</style>`+M.lockHTML('solar');return;}
+/* 🔒 المشاريع: كلّن بيبيّنو. مشروع 1 مفتوح للكل يجرّب فيه. الباقي بينفتحو بعد كورس الطاقة الشمسية، وواحد ورا التاني */
+const TEA=()=>{try{return localStorage.getItem('meaTeacher')==='1';}catch(e){return false;}};
+const UNL=()=>{const M=window.MEAPATH;return !M||M.status('solar').unlocked;};
+function lockOf(p){if(TEA()||p.n===1)return null;if(!UNL())return {t:'course'};const q=SP.find(x=>x.n===p.n-1);return q&&!done(q.id)?{t:'seq',q}:null;}
+function render(){const el=card();const M=window.MEAPATH;
+ if(cur&&lockOf(SP.find(p=>p.id===cur)||{n:1}))cur=null;
  const P=SP.find(p=>p.id===cur);
- let h=`<h2>🎓 مشاريع كورس الطاقة الشمسية · ${SP.filter(p=>done(p.id)).length}/${SP.length} ✓</h2>`;
- h+=`<div class="spl">${SP.map(p=>`<button type="button" class="spb${p.id===cur?' on':''}${done(p.id)?' ok':''}" data-sp="${p.id}"><span>${p.icon}</span><b>${p.n}. ${p.title}</b>${done(p.id)?'<i>✓</i>':''}</button>`).join('')}</div>`;
+ let h=`<h2>🎓 مشاريع الطاقة الشمسية · ${SP.filter(p=>done(p.id)).length}/${SP.length} ✓</h2>`;
+ h+=`<div class="spl">${SP.map(p=>{const L=lockOf(p);return `<button type="button" class="spb${p.id===cur?' on':''}${done(p.id)?' ok':''}${L?' lk':''}" data-sp="${p.id}"><span>${L?'🔒':p.icon}</span><b>${p.n}. ${p.title}</b>${done(p.id)?'<i>✓</i>':p.n===1&&!UNL()&&!TEA()?'<i style="font-size:11px">ببلاش</i>':''}</button>`;}).join('')}</div>`;
  if(P){h+=`<div class="spd"><p>${P.brief}</p><ul>${P.goals.map(g=>`<li>${g}</li>`).join('')}</ul>`;
   if(P.calc)h+=calcHTML();
   h+=`<div class="spr"><button type="button" class="btn" id="spCheck">✓ افحص مشروعي</button><button type="button" class="btn alt" id="spHint">💡 تلميح</button>${P.calc?'':'<button type="button" class="btn alt" id="spReset">↺ من الأوّل</button>'}</div><div id="spRes"></div></div>`;}
- else h+=`<p class="muted" style="margin-top:8px">نقّي مشروع لتبلّش. كل مشروع بيحضّرلك الإنفرتر والبطارية واللوحة، وإنت بتوصّل وبتظبّط، وأنا بفحص.</p>`;
+ else h+=`<p class="muted" style="margin-top:8px">${UNL()||TEA()?'نقّي مشروع لتبلّش.':'مشروع 1 مفتوح إلك ببلاش، جرّب فيه براحتك 🛠️ الباقي بينفتحو لما تخلّص كورس الطاقة الشمسية.'}</p>`;
  el.innerHTML=h;}
 function calcHTML(){const row=r=>`<tr><td>${r[0]} ${r[1]}</td><td dir="ltr">${r[2]}W</td><td dir="ltr">${r[3]}h</td></tr>`;
  return `<div class="spt"><b>أحمال النهار والليل (24 ساعة):</b><table>${LOADS.map(row).join('')}</table><b>منها بالليل (عالبطارية):</b><table>${NIGHT.map(row).join('')}</table></div>
@@ -109,14 +113,17 @@ function showRes(r){const n=r.filter(x=>x.pass).length,all=n===r.length;if(all){
  document.getElementById('spRes').innerHTML=`<div class="res ${all?'pass':'fail'}">${all?'🎉 مشروعك زابط! ':''}${n} / ${r.length}</div><ul class="spres">${r.map(x=>`<li><i>${x.pass?'✅':'❌'}</i><div>${x.txt}${x.pass?'':`<small>${x.hint}</small>`}</div></li>`).join('')}</ul>`;
  if(all)render(),document.getElementById('spRes').innerHTML=`<div class="res pass">🎉 مشروعك زابط! ${n} / ${r.length}</div>`;}
 let hi=0;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){hi=0;start(b.dataset.sp);return;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b){const P=SP.find(p=>p.id===b.dataset.sp),L=lockOf(P);
+  if(L){const el=card();let m=el.querySelector('.spd');if(!m){m=document.createElement('div');m.className='spd';el.appendChild(m);}
+   m.innerHTML=L.t==='seq'?`<div class="res" style="border:1px solid var(--warn)">🔒 مشروع ${P.n} بينفتح بس تخلّص <b>مشروع ${L.q.n}: ${L.q.title}</b> ويطلع صح.</div>`:`<div class="res" style="border:1px solid var(--warn)">🔒 هالمشروع بينفتح بس تخلّص <b>كورس أسئلة الطاقة الشمسية</b>. مشروع 1 مفتوح إلك هلّق، جرّب فيه 💪</div>`;return;}
+  hi=0;start(b.dataset.sp);return;}
  if(e.target.id==='spCheck'){if(typeof UI!=='undefined'&&UI.draft){document.getElementById('spRes').innerHTML='<div class="res fail">في إعدادات غيّرتها عالشاشة وما حفظتها. اكبس ✓ الخضرا عالشاشة أوّل.</div>';return;}showRes(check());}
  if(e.target.id==='spHint'){const P=SP.find(p=>p.id===cur);if(!P)return;document.getElementById('spRes').innerHTML=`<div class="res" style="border:1px solid var(--warn)">💡 ${P.hints[hi%P.hints.length]}</div>`;hi++;}
  if(e.target.id==='spReset'){start(cur);}});
 const st=document.createElement('style');st.textContent=`
 #spj h2{margin-bottom:10px}.spl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .spb{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2,#14241F);color:var(--text);font:inherit;font-size:13.5px;text-align:start;cursor:pointer;transition:transform .14s}
-.spb:active{transform:scale(.96)}.spb span{font-size:20px}.spb.on{border-color:var(--volt);box-shadow:inset 0 0 0 1px var(--volt)}.spb.ok i{margin-inline-start:auto;color:var(--volt);font-style:normal}
+.spb:active{transform:scale(.96)}.spb.lk{opacity:.55}.spb span{font-size:20px}.spb.on{border-color:var(--volt);box-shadow:inset 0 0 0 1px var(--volt)}.spb.ok i{margin-inline-start:auto;color:var(--volt);font-style:normal}
 .spd{margin-top:12px}.spd p{line-height:1.8}.spd ul{margin:6px 20px 8px 0;line-height:1.8;color:var(--muted);font-size:14px}
 .spr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.spr .btn.alt{background:transparent;border:1px solid var(--line);color:var(--text)}.spr .btn{flex:1;min-width:120px}
 .spres{list-style:none;margin-top:8px}.spres li{display:flex;gap:8px;padding:8px 2px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}.spres small{display:block;color:var(--muted);font-size:12.5px}.spres i{font-style:normal}

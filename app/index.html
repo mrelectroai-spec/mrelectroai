@@ -131,6 +131,9 @@ html,body{background:transparent}
 .comp{background:transparent}
 body.kb .nav{display:none}body.kb .comp{bottom:0}
 /* دائرة الجديد على جنب الشاشة */
+#fQuiz,#fHb{position:fixed;z-index:20;left:14px;width:58px;height:58px;border-radius:50%;display:none;place-items:center;font-size:26px;border:1px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;color:inherit;cursor:pointer}
+#fQuiz{bottom:calc(166px + env(safe-area-inset-bottom))}#fHb{bottom:calc(236px + env(safe-area-inset-bottom))}#fQuiz small,#fHb small{position:absolute;left:64px;white-space:nowrap;font:700 11.5px 'Readex Pro',sans-serif;padding:3px 8px;border-radius:9px;background:var(--g-chip);border:1px solid var(--g-edge2);opacity:.9}
+body.onc:not(.tmode) #fQuiz,body.onc:not(.tmode) #fHb{display:grid}
 #nb{position:fixed;z-index:20;left:14px;bottom:calc(96px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:25px;cursor:pointer;
  background:linear-gradient(160deg,var(--g-top),var(--g-bot));border:1px solid var(--g-edge);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
  box-shadow:inset 0 1px 0 var(--g-hi),0 10px 30px rgba(0,0,0,.3),0 0 0 0 rgba(34,199,155,.5);transition:transform .2s cubic-bezier(.2,.9,.2,1)}
@@ -354,6 +357,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
   <button type="button" id="wlBtn"><i>💰</i>المحفظة</button>
  </div>
 </div>
+<a id="fQuiz" href="../quiz.html" aria-label="مش عارف من وين تبلّش؟">🎯</a><button type="button" id="fHb" aria-label="لوحة الشرف">🏆</button>
 <button type="button" id="nb" aria-label="الجديد" hidden><i>🔔</i><b id="nbN" hidden></b></button>
 <div id="nbl" hidden><div class="lst" id="nbList"></div></div>
 
@@ -367,16 +371,15 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </section>
 
 <section class="tab" id="t-books">
-  <label class="qrc mea-glass" for="qrIn"><span>📷</span><div><b>معك الكتاب؟ امسح الـQR من هون</b><small>صوّر الـQR يلي بالكتاب، وبينفتحلك جوّا التطبيق مع مفتاحك</small></div></label>
-<h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">الكتب <button type="button" id="bnBtn" class="bn" hidden><i></i><span>جديد: تحديث الكتب</span></button></h2><p class="sub">سلسلة «بالمختصر المفيد». اكبس عالكتاب لتشوف شو معو.</p>
-  <div id="promo"></div>
+<h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">الكتب <button type="button" id="bnBtn" class="bn" hidden><i></i><span>جديد: تحديث الكتب</span></button></h2>
+  <div id="promo" hidden></div>
   <div class="grid" id="bookList"></div>
 </section>
 
 <section class="tab" id="t-courses">
   <h2>مساري 🎓</h2><p class="sub">الكتاب ← كورس الأسئلة ← التقرير ← المشاريع. خطوة خطوة.</p>
-  <a class="card hero" href="../quiz.html" style="margin-bottom:14px"><div class="ic">🎯</div><div><b>مش عارف من وين تبلّش؟</b><span>جاوب 6 أسئلة بدقيقة، وبقلّك شو بيناسب مستواك.</span></div><div class="go">←</div></a>
-  <button type="button" class="card" id="hbOpen" style="width:100%;margin-bottom:14px;text-align:start;font:inherit;color:inherit;background:linear-gradient(135deg,rgba(255,196,0,.22),rgba(34,199,155,.14));border-color:rgba(255,196,0,.5)"><div class="ic">🏆</div><div><b>لوحة الشرف</b><span id="hbSub">يلي خلّصوا كورس الأسئلة، بالترتيب حسب الفهم</span></div><div class="go">←</div></button>
+  <a class="card hero" href="../quiz.html" style="margin-bottom:14px;display:none"><div class="ic">🎯</div><div><b>مش عارف من وين تبلّش؟</b><span>جاوب 6 أسئلة بدقيقة، وبقلّك شو بيناسب مستواك.</span></div><div class="go">←</div></a>
+  <button type="button" class="card" id="hbOpen" style="display:none;width:100%;margin-bottom:14px;text-align:start;font:inherit;color:inherit;background:linear-gradient(135deg,rgba(255,196,0,.22),rgba(34,199,155,.14));border-color:rgba(255,196,0,.5)"><div class="ic">🏆</div><div><b>لوحة الشرف</b><span id="hbSub">يلي خلّصوا كورس الأسئلة، بالترتيب حسب الفهم</span></div><div class="go">←</div></button>
   <div id="paths"></div>
 </section>
 
@@ -471,7 +474,8 @@ window.addEventListener('resize',navInd);setTimeout(navInd,60);setTimeout(navInd
 var TT=['tp','tc','tk','tm'];function TM(){return ls('meaTeacher')==='1';}
 function show(t){if(t==='tw'){$('wlBtn').click();return;}if(TM()&&TT.indexOf(t)<0&&t!=='settings')t='tp';if(!TM()&&TT.indexOf(t)>=0)t='lab';if(!$('t-'+t))t='lab';if(t==='tp')tpLoad();if(t==='tc')tcLoad();document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t);});
  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});navInd();if(t!=='settings')ls(K,t);$('nb').hidden=!NEWS.length||t==='ai'||t==='settings';$('nbl').hidden=true;scrollTo(0,0);
- if(t==='ai')openAI();if(t==='settings')loadSet();}
+ document.body.classList.toggle('onc',t==='courses');if(t==='ai')openAI();if(t==='settings')loadSet();}
+$('fHb').onclick=function(){$('hbOpen').click();};
 document.querySelector('.nav').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)show(b.dataset.t);});
 $('gear').onclick=function(){show('settings');};
 function fromHash(){var h=location.hash.slice(1);if(h==='news'){h='lab';OPENNEWS=1;}if(h==='path')h='courses';if(h&&$('t-'+h)){show(h);return true;}return false;}
@@ -838,7 +842,8 @@ function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vi
   if(vids.length)h='<button type="button" class="btn" id="p1T" style="width:100%;margin:0 0 8px;padding:10px">🔔 ابعتلو إشعار لإلو بس</button>'+h;
   if(vids.length)h='<button type="button" class="btn alt" id="vbT" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;padding:10px">'+(VER[vids[0]]?'❌ شيل الشارة الزرقاء':VB+' اعطيه الشارة الزرقاء')+'</button>'+h;
   if(vids.length)h+='<button type="button" class="btn alt" id="labRs" style="display:block;width:100%;margin:0 0 10px;padding:10px">🔒 قفّل المشاريع ورجّعو لمشروع 1</button>';
-  $('stB').innerHTML=h;
+  if(vids.length)h+='<div class="pli" id="paBox" style="flex-direction:column;align-items:stretch;gap:8px;margin-bottom:10px"><b style="font-size:16px">🧭 المسار (موافقتك)</b><small>⏳</small></div>';
+  $('stB').innerHTML=h;paDraw(vids,p);
   var p1=$('p1T');if(p1)p1.onclick=function(){pushOne({vid:vids[0],name:p.name});};
   var vb=$('vbT');if(vb)vb.onclick=function(){var on=!VER[vids[0]];vb.disabled=true;prRpc('set_verified',{p_vid:vids[0],p_name:p.name||'',p_phone:p.phone||'',p_on:on}).then(function(){if(on)VER[vids[0]]=1;else delete VER[vids[0]];vb.disabled=false;vb.innerHTML=on?'❌ شيل الشارة الزرقاء':VB+' اعطيه الشارة الزرقاء';$('stT').innerHTML='📊 '+esc(p.name||'')+(on?' '+VB:'');toast(on?'✅ صار عندو الشارة الزرقاء':'شلنا الشارة');try{tpDraw();tcDraw();}catch(e){}}).catch(function(){vb.disabled=false;toast('ما زبط');});};
   var lr=$('labRs');if(lr)lr.onclick=function(){if(!lr.dataset.ok){lr.dataset.ok='1';lr.textContent='⚠️ أكيد؟ كبسة كمان مرة';return;}lr.disabled=true;lr.textContent='…';
@@ -848,6 +853,17 @@ function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vi
    var a2=bt.dataset.rs.split('|');bt.disabled=true;bt.textContent='⏳';
    prRpc('course_reset',{p_client_id:a2[0],p_course:a2[1]}).then(function(j){if(!j||!j.ok)throw j;toast('🔁 تمام، بس يفتح الكورس بيبلّش من جديد');HBT={};if(HB)hbLoad&&hbLoad().catch(function(){});stOpen(p);})
    .catch(function(e){bt.disabled=false;bt.textContent='ما زبط: '+((e&&e.msg)||'جرّب كمان مرة');});};});});}).catch(function(){$('stB').innerHTML='<p class="mds">ما زبط. فوت كأدمن وجرّب كمان مرة.</p>';});}
+/* 🧭 موافقة المسار: الطالب بيخلّص الكتاب وبيبعت، وإنت بتوافق لينتقل عالكتاب الجاي */
+function paDraw(vids,p){var bx=$('paBox');if(!bx)return;var v=vids[0],NM={course:'⚡ الكتاب الأول',classic:'⚙️ الكلاسيك',solar:'☀️ الطاقة الشمسية'};
+ admGet('path_approvals?vid=eq.'+encodeURIComponent(v)+'&select=book,status,requested_at').then(function(L){var A={};(L||[]).forEach(function(x){A[x.book]=x;});
+  bx.innerHTML='<b style="font-size:16px">🧭 المسار (موافقتك)</b>'+['course','classic','solar'].map(function(b){var x=A[b],st=x&&x.status;
+   return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+NM[b]+(st==='approved'?' · ✅ موافَق':st==='pending'?' · <span style="color:#ffc93c;font-weight:700">⏳ ناطر موافقتك</span>':'')+'</span>'
+    +(st==='approved'?'<button type="button" class="btn alt" data-pa="'+b+'" data-on="0" style="margin:0;width:auto;padding:6px 10px;font-size:12.5px">↩️ رجّعو</button>':'<button type="button" class="btn" data-pa="'+b+'" data-on="1" style="margin:0;width:auto;padding:6px 12px;font-size:13px">✅ وافق</button>')+'</div>';}).join('');
+  [].forEach.call(bx.querySelectorAll('[data-pa]'),function(el){el.onclick=function(){el.disabled=true;prRpc('path_approve',{p_vid:v,p_book:el.dataset.pa,p_on:el.dataset.on==='1'}).then(function(){toast(el.dataset.on==='1'?'✅ وافقت. بينتقل عالكتاب الجاي':'↩️ رجّعناه');paDraw(vids,p);}).catch(function(){el.disabled=false;toast('ما زبط');});};});
+ }).catch(function(){bx.innerHTML='<small>ما زبط التحميل</small>';});}
+function stHash(){var m=location.hash.match(/st=([A-Za-z0-9-]+)/);if(!m)return;try{history.replaceState(null,'',location.pathname);}catch(e){}
+ admGet('students?vid=eq.'+m[1]+'&select=name,phone&order=last_seen.desc&limit=1').then(function(R){var y=(R||[])[0]||{};stOpen({name:y.name||'',phone:y.phone||'',vid:m[1]});}).catch(function(){toast('فوت كأدمن');});}
+window.addEventListener('hashchange',stHash);setTimeout(stHash,800);
 /* 🎛️ مشاريع مختبر التابلو لكل طالب */
 var PJN={dol:'تشغيل وتوقيف موتور',rev:'عكس اتجاه موتور',yd:'ستار دلتا مع تايمر',ats:'ATS بـ3 مصادر',fire:'إنذار حريق ومراوح شفط',room:'غرفة: ضو بمفتاحين درج + بريز',flat:'تابلو شقة مع ديفرنسيال',load:'سخّان ومكيّف: حساب الحمل'};
 function fnm(name){var nw=String(name||'').trim().split(/\s+/);return (/^(ابو|أبو|عبد|ام|أم|ابن)$/.test(nw[0])&&nw[1]?nw[0]+' '+nw[1]:nw[0])||'يا بطل';}
@@ -1078,9 +1094,20 @@ function promoDone(){var d=document.createElement('div');d.className='mdl';d.sty
  try{if(navigator.vibrate)navigator.vibrate(200);}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)promoPoll();});
 setTimeout(function(){promoSub();promoPoll();},3000);
+/* 📚 الكتب: بس الغلاف والاسم وزر «⬇️ نزّل». معك المفتاح؟ بينزل دغري. ما معك؟ بيوصل طلبك لأنور */
 function renderBooks(){var h='';$('promo').innerHTML=promoOn()?giftH():'';BORD.forEach(function(id){var b=BOOKD[id],o=own(id);
- h+='<button type="button" class="card bk" data-bk="'+id+'" style="width:100%;text-align:start"><img class="cv" src="'+b.cv+'" alt=""><div style="flex:1"><b>'+b.t+'</b><span>الكتاب '+b.n+' · '+b.lv+(b.price&&!PLAY?' · '+b.price:'')+'</span><div class="tg">'+(o?'<i class="own">✅ عندك</i>':'')+'<i>🎯 '+b.q+' سؤال</i><i>🛠️ '+b.proj.n+' مشاريع</i><i>🧩 '+b.parts.length+' قطعة 3D</i>'+(b.sample?'<i>📄 عيّنة مجانية</i>':'')+'</div></div><div class="go" style="align-self:center">←</div></button>';});
+ h+='<div class="card bk" style="width:100%;align-items:center"><img class="cv" src="'+b.cv+'" alt=""><div style="flex:1;min-width:0"><b>'+b.t+'</b><span>الكتاب '+b.n+(o?' · ✅ عندك':'')+'</span></div>'
+  +(o||PLAY?'<button type="button" class="btn" data-dl="'+id+'" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px">⬇️ نزّل</button>'
+   :'<a class="btn" href="'+buyU(b)+'" data-buy="'+id+'" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px">⬇️ نزّل</a>')+'</div>';});
  $('bookList').innerHTML=h;renderBookTools();}
+function openDl(id){var b=BOOKD[id];
+ var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt=""><div><b>'+b.t+'</b><span>الكتاب '+b.n+'</span></div></div>'
+  +'<p class="mds" style="margin:10px 0">حط مفتاحك وبينزل الكتاب دغري.</p><div class="kbx" id="kbx"><input id="kIn" placeholder="MEA-XXXX-XXXX" dir="ltr" autocomplete="off" spellcheck="false"><div class="er" id="kEr"></div><button type="button" class="btn" id="kGo" style="width:100%">فعّل ونزّل</button></div>'+paperBtn(id,b);
+ $('bksIn').innerHTML=h;$('bks').hidden=false;document.documentElement.style.overflow='hidden';
+ $('kGo').onclick=function(){var kg=$('kGo');kg.disabled=true;$('kEr').textContent='عم نتحقق…';window.MEAPATH.activateAll($('kIn').value).then(function(r){kg.disabled=false;
+  if(!r.ok){$('kEr').textContent=r.msg;return;}renderBooks();paths();if(r.books.indexOf(id)<0){$('kEr').textContent='✅ انفتح: '+r.books.map(function(x){return BOOKD[x].t;}).join('، ')+'. بس هالمفتاح ما بيشمل هالكتاب.';return;}closeBook();dlBook(id);});};}
+function dlBook(id){if(!own(id))return openDl(id);if(!window.MEAPATH.hasPdf(id)){toast('📕 كتابك مطبوع. إذا بدك نسخة PDF احكي أنور');return;}
+ toast('⏳ عم نجهّز الكتاب…');window.MEAPATH.pdf(id).then(function(r){if(r.ok){toast('📥 عم ينزل الكتاب');location.href=r.url;}else toast(r.msg);});}
 function ri(icon,t,sub,st,href,cls){return (href?'<a class="ri '+(cls||'')+'" href="'+href+'">':'<div class="ri '+(cls||'')+'" data-lk="1">')+'<i>'+icon+'</i><div class="t">'+t+(sub?'<small>'+sub+'</small>':'')+'</div><span class="st">'+st+'</span>'+(href?'</a>':'</div>');}
 function openBook(id){var b=BOOKD[id],o=own(id),L='🔒';
  var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt=""><div><b>'+b.t+'</b><span>الكتاب '+b.n+' · '+b.rules+' قاعدة · '+b.lv+'</span>'+(o?'<span class="own1">✅ الكتاب عندك: كل شي مفتوح</span>':'')+'</div></div>';
@@ -1107,7 +1134,7 @@ function closeBook(){$('bks').hidden=true;document.documentElement.style.overflo
 $('bks').addEventListener('click',function(e){if(e.target.id==='bks'){closeBook();return;}
  if(e.target.closest('[data-lk]')){var k=$('kbx');if(k){k.hidden=false;k.scrollIntoView({block:'center',behavior:'smooth'});$('kIn').focus();}return;}
  var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#path'){e.preventDefault();closeBook();show('courses');}});
-$('bookList').onclick=function(e){var b=e.target.closest('[data-bk]');if(b)openBook(b.dataset.bk);};
+$('bookList').onclick=function(e){var d=e.target.closest('[data-dl]');if(d){dlBook(d.dataset.dl);return;}var b=e.target.closest('[data-bk]');if(b)openBook(b.dataset.bk);};
 function renderBookTools(){var h='';BORD.forEach(function(id){var b=BOOKD[id],o=own(id);h+='<div class="sec2">'+(o?'✅':'🔒')+' مع كتاب '+b.n+': '+b.t+'</div><div class="grid">';
  b.tools.forEach(function(t){h+=o?'<a class="card" href="'+t[1]+'"><div class="ic">🧰</div><div><b>'+t[0]+'</b><span>مفتوحة مع كتابك</span></div><div class="go">←</div></a>'
   :'<button type="button" class="card" data-bk="'+id+'" style="width:100%;text-align:start;opacity:.75"><div class="ic">🔒</div><div><b>'+t[0]+'</b><span>بتنفتح مع كتاب «'+b.t+'»</span></div><div class="go">←</div></button>';});h+='</div>';});
@@ -1216,9 +1243,15 @@ setTimeout(function(){hbLoad().catch(function(){});},2000);
 
 /* ---------- مساري ---------- */
 var VB='<svg class="vb" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="موثّق"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="1.2" stroke-linejoin="round" d="M12.00 1.00 L13.89 2.49 L16.21 1.84 L17.39 3.93 L19.78 4.22 L20.07 6.61 L22.16 7.79 L21.51 10.11 L23.00 12.00 L21.51 13.89 L22.16 16.21 L20.07 17.39 L19.78 19.78 L17.39 20.07 L16.21 22.16 L13.89 21.51 L12.00 23.00 L10.11 21.51 L7.79 22.16 L6.61 20.07 L4.22 19.78 L3.93 17.39 L1.84 16.21 L2.49 13.89 L1.00 12.00 L2.49 10.11 L1.84 7.79 L3.93 6.61 L4.22 4.22 L6.61 3.93 L7.79 1.84 L10.11 2.49Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg>';
+/* 🧭 المسار: كتاب واحد بالمرّة. بس يخلّص ويوافق أنور، بيختفي وبيبيّن الكتاب الجاي */
+function APPR(){try{return JSON.parse(ls('meaAppr')||'{}')||{};}catch(e){return {};}}
+function apprSync(){const v=ls('mea_vid');if(!v)return;fetch(SBU+'/rest/v1/rpc/path_status',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v})}).then(r=>r.json()).then(L=>{if(!Array.isArray(L))return;const A={};L.forEach(x=>{A[x.b]=x.s;});const o=ls('meaAppr')||'{}',n=JSON.stringify(A);if(o!==n){ls('meaAppr',n);paths();}}).catch(()=>{});}
+setTimeout(apprSync,1200);
 function paths(){const M=window.MEAPATH;if(!M)return;M.rules().then(RJ=>{const box=$('paths');let h='';
- const pr=prof();let ORD=['course','classic','solar'];if(pr&&pr.rec){ORD.splice(ORD.indexOf(pr.rec),1);ORD.unshift(pr.rec);}ORD=ORD.filter(x=>M.owned(x)).concat(ORD.filter(x=>!M.owned(x)));
- for(const id of ORD){const s=M.status(id),c=s.c,R=(RJ[id]||{}).rules||[];const T=n=>{const r=R.find(x=>x.n===n);return r?r.t:'';};
+ const AP=APPR(),ALL=['course','classic','solar'],cur=ALL.find(x=>AP[x]!=='approved'),pr=null;
+ if(!cur){box.innerHTML='<div class="pth"><div class="hd"><div class="ic">🏆</div><div><b>خلّصت المسار كلّو 🎉</b><span>التلات كتب، والكورسات، والمشاريع. صرت معلّم!</span></div></div></div>';return;}
+ h+=`<p class="mds" style="margin:0 2px 8px">📍 الكتاب ${ALL.indexOf(cur)+1} من 3</p>`;
+ for(const id of [cur]){const s=M.status(id),c=s.c,R=(RJ[id]||{}).rules||[];const T=n=>{const r=R.find(x=>x.n===n);return r?r.t:'';};
   if(!s.owned){const b=BOOKD[id];h+=`<div class="pth lkc"><div class="hd"><div class="ic">🔒</div><div><b>${c.title}</b><span>بينفتح مع كتاب «${c.book}»</span><span class="byl" style="font-size:12.5px">أنور الجاسم ${VB}</span></div></div><div class="ul">${contents(id).map(x=>`<div><span>${x[0]}</span><span><b>${x[1]}</b> · ${x[2]}</span></div>`).join('')}</div><div class="row">${buyBtns(id,b)}<button type="button" class="btn alt" data-bk="${id}">🔑 عندي مفتاح</button></div></div>`;continue;}
   const pct=Math.round(100*((s.read?1:0)+s.passed/s.total*2+(s.finished?1:0)+(s.unlocked?1:0))/5);
   const s1=s.read,s2=s.finished,s3=s.finished&&s.excellent,s4=s.unlocked;
@@ -1229,12 +1262,16 @@ function paths(){const M=window.MEAPATH;if(!M)return;M.rules().then(RJ=>{const b
    const PG=n=>{const r=R.find(x=>x.n===n);return r&&r.p?` · <b>صفحة ${r.p}</b>`:'';};
    rep=w.length?`<div class="weak">${w.map(r=>`<div>⚠️ <b>القاعدة ${r.n}: ${T(r.n)}</b>${PG(r.n)} · ${r.m} غلطات. ارجع اقراها بالكتاب.</div>`).join('')}</div><details class="qd" data-q="${id}"><summary>📝 الأسئلة اللي غلطت فيها</summary><div class="ql">…</div></details>`:(s.passed?'<div class="weak"><div style="background:rgba(34,199,155,.1);border-color:rgba(34,199,155,.35)">✅ ما في قاعدة ضعيفة لهلّق. كمّل هيك!</div></div>':'');}
   h+=`<div class="stp${s3?' ok':''}${!s.started?' lock':''}"><div class="n">${s3?'✓':'3'}</div><div class="t">التقرير: وين لازم تقوّي<small>${!s.started?'بيطلع بس تبلّش الكورس.':s.excellent?(s.cert?'نتيجتك ممتازة 🎉 وبتستاهل الشهادة من أنور.'+'</small><div style="margin-top:6px">'+certBtn(id==='course'?'electro':id)+'</div><small>':'نتيجتك منيحة 👍 والمشاريع انفتحت. ركّز عالغلطات تحت.'):s.finished?`${s.mistakes} غلطة: لازم ${M.MAX_MISTAKES} أو أقل لتنفتح المشاريع. راجع القواعد تحت وعيد الكورس.`:'هول القواعد اللي غلطت فيها أكتر شي:'}</small>${rep}<div class="rep" id="rep_${id}" hidden></div></div>${s.started?`<button type="button" class="go" data-rep="${id}">🤖 حلّلي</button>`:''}</div>`;
-  h+=`<div class="stp${s4?' ok':' lock'}"><div class="n">${s4?'✓':'🔒'}</div><div class="t">المشاريع العملية (${c.projN})<small>${s4?'انفتحت! طبّق بإيدك بالمختبر.':`بتنفتح بس تخلّص الكورس بـ${M.MAX_MISTAKES} غلطات أو أقل.`}</small></div>${s4?`<a class="go" href="../${c.proj}">افتح ←</a>`:''}</div></div>`;}
+  h+=`<div class="stp${s4?' ok':' lock'}"><div class="n">${s4?'✓':'🔒'}</div><div class="t">المشاريع العملية (${c.projN})<small>${s4?'انفتحت! طبّق بإيدك بالمختبر.':`بتنفتح بس تخلّص الكورس بـ${M.MAX_MISTAKES} غلطات أو أقل.`}</small></div>${s4?`<a class="go" href="../${c.proj}">افتح ←</a>`:''}</div>`;
+  const ap=AP[id],can=s.finished&&s.excellent;
+  h+=`<div class="stp${ap==='pending'?' ok':''}${!can?' lock':''}"><div class="n">${ap==='pending'?'⏳':'5'}</div><div class="t">موافقة أنور${id==='solar'?'':' والكتاب الجاي'}<small>${!can?'بتنفتح بس تخلّص الكورس بنتيجة ممتازة وتطبّق المشاريع.':ap==='pending'?'بعتت لأنور ✓ ناطر موافقتو. بس يوافق، بيبيّنلك الكتاب الجاي.':'خلّصت؟ ابعت لأنور يشوف شغلك ويوافق.'}</small></div>${can&&ap!=='pending'?`<button type="button" class="go" data-appr="${id}">📩 ابعت</button>`:''}</div></div>`;}
  box.innerHTML=h;});}
 $('paths').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.qd')||!d.open||d.dataset.done)return;d.dataset.done=1;const id=d.dataset.q,M=window.MEAPATH,s=M.status(id);
  M.questions(id).then(R=>{const L=[];for(const r of s.per)for(const qi in r.missed){const rule=R.find(x=>x.n===r.n);const q=rule&&rule.q[qi];if(q)L.push({n:r.n,c:r.missed[qi],q:q.q,a:q.a[0]});}
   L.sort((a,b)=>b.c-a.c);d.querySelector('.ql').innerHTML=L.length?L.slice(0,8).map(x=>`<div><b>القاعدة ${x.n}</b> · غلطت ${x.c} ${x.c>1?'مرّات':'مرّة'}<br>${esc(x.q)}${s.finished?`<br><span style="color:var(--volt)">✓ ${esc(x.a)}</span>`:''}</div>`).join('')+(s.finished?'':'<small>الأجوبة الصح بتطلع بس تخلّص الكورس.</small>'):'ما في أسئلة محفوظة.';});},true);
-$('paths').addEventListener('click',e=>{const k=e.target.closest('[data-bk]');if(k){openBook(k.dataset.bk);setTimeout(()=>{const x=$('haveKey');if(x)x.click();},50);return;}const r=e.target.closest('[data-read]');if(r){const id=r.dataset.read;window.MEAPATH.markRead(id,!window.MEAPATH.status(id).read);paths();return;}
+$('paths').addEventListener('click',e=>{const ap=e.target.closest('[data-appr]');if(ap){let l={};try{l=JSON.parse(ls('mea_lead')||'{}')||{};}catch(x){}ap.disabled=true;
+  fetch(SBU+'/rest/v1/rpc/path_request',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:ls('mea_vid')||'',p_book:ap.dataset.appr,p_name:l.name||'',p_phone:l.phone||''})}).then(r=>r.json()).then(r=>{if(r&&r.ok){const A=APPR();if(A[ap.dataset.appr]!=='approved')A[ap.dataset.appr]='pending';ls('meaAppr',JSON.stringify(A));toast('📩 وصل لأنور، بيشوف شغلك ويوافق');paths();}else{ap.disabled=false;toast('ما زبط، جرّب كمان مرة');}}).catch(()=>{ap.disabled=false;toast('ما في إنترنت');});return;}
+const k=e.target.closest('[data-bk]');if(k){openBook(k.dataset.bk);setTimeout(()=>{const x=$('haveKey');if(x)x.click();},50);return;}const r=e.target.closest('[data-read]');if(r){const id=r.dataset.read;window.MEAPATH.markRead(id,!window.MEAPATH.status(id).read);paths();return;}
  const a=e.target.closest('[data-rep]');if(a)report(a.dataset.rep,a);});
 function report(id,btn){const M=window.MEAPATH,s=M.status(id);const out=$('rep_'+id);out.hidden=false;out.textContent=T.thinking;btn.disabled=true;
  M.rules().then(RJ=>{const R=(RJ[id]||{}).rules||[];const T2=n=>{const r=R.find(x=>x.n===n);return r?r.t:'';};
@@ -1244,7 +1281,7 @@ function report(id,btn){const M=window.MEAPATH,s=M.status(id);const out=$('rep_'
   const local=()=>{const w=s.weak.slice(0,4);return (w.length?'ركّز على هول القواعد وارجع اقراها بالكتاب:\n'+w.map(r=>`• القاعدة ${r.n}: ${T2(r.n)}${P2(r.n)} (${r.m} غلطات)`).join('\n'):'شغلك منيح لهلّق، ما في قاعدة ضعيفة.')+(s.finished?(s.excellent?'\n\n🎉 نتيجتك ممتازة، والمشاريع انفتحت.':`\n\nخلّصت بـ${s.mistakes} غلطات. راجع القواعد فوق وعيد الكورس لتنزل لـ${M.MAX_MISTAKES} أو أقل.`):'\n\nكمّل القواعد الباقية.');};
   fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'chat',lang:EN?'en':'ar',vid:ls('mea_vid')||'',play:PLAY,messages:[{role:'user',text:q}]})})
   .then(r=>r.json()).then(d=>d&&d.text?d.text:local()).catch(local).then(t=>{out.innerHTML=fmt(t);btn.disabled=false;});});}
-paths();document.addEventListener('visibilitychange',()=>{if(!document.hidden)paths();});
+paths();document.addEventListener('visibilitychange',()=>{if(!document.hidden){paths();apprSync();}});
 
 
 /* ---------- الترحيب بأوّل فتحة: 20 ثانية ---------- */
