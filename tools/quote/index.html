@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070F0D">
-<title>عرض سعر طاقة شمسية · MrElectroAI</title>
-<meta name="description" content="اعمل عرض سعر لمنظومة طاقة شمسية: ألواح، انفرتر، بطاريات، كابلات وتابلو، وابعتو PDF للزبون.">
+<title>عرض سعر احترافي · MrElectroAI</title>
+<meta name="description" content="اعمل عرض سعر احترافي للزبون: طاقة شمسية أو أعمال كهربا، مع لوغو شركتك، وابعتو PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -65,40 +65,57 @@ textarea{min-height:70px}
 .btn:disabled{opacity:.6}
 .msg{font-size:13.5px;color:var(--muted);margin-top:8px;min-height:20px}
 @media (max-width:560px){.g3{grid-template-columns:1fr 1fr}.g3 .full{grid-column:1/-1}.meta{flex-direction:column}.wheelbox{width:auto}}
-/* PDF */
+/* PDF — تصميم فخم غامق */
 #stage{position:fixed;left:-10000px;top:0;width:794px}
-.pg{width:794px;height:1123px;background:#fff;color:#0B1613;position:relative;overflow:hidden;padding:48px 54px 90px;font-family:'Readex Pro',sans-serif;font-size:14.5px;line-height:1.6}
-.pg .wm{position:absolute;inset:-200px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:90px 70px;transform:rotate(-28deg);pointer-events:none;z-index:0}
-.pg .wm span{font:700 26px 'Readex Pro',sans-serif;color:rgba(14,143,110,.055);white-space:nowrap;direction:ltr}
+.pg{width:794px;height:1123px;background:#fff;color:#16201c;position:relative;overflow:hidden;font-family:'Readex Pro',sans-serif;font-size:13.5px;line-height:1.55;direction:rtl}
+.pg .wm{position:absolute;inset:-200px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:110px 80px;transform:rotate(-28deg);pointer-events:none;z-index:0}
+.pg .wm span{font:700 24px 'Readex Pro',sans-serif;color:rgba(14,143,110,.035);white-space:nowrap;direction:ltr}
 .pg>*:not(.wm){position:relative;z-index:1}
-.pg .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0E8F6E;padding-bottom:14px;margin-bottom:16px}
-.pg .ph h1{font-size:30px;color:#0B1613}
-.pg .ph .no{direction:ltr;text-align:left;font-size:13px;color:#5A6D67;line-height:1.8}
-.pg .ph .no b{color:#0B1613}
-.pg .pp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
-.pg .pp div{background:#F0F5F3;border-radius:10px;padding:10px 14px}
-.pg .pp small{display:block;color:#5A6D67;font-size:12px}
-.pg .pp b{font-family:'Readex Pro',sans-serif;font-size:16px}
-.pg table{width:100%;border-collapse:collapse}
-.pg th{background:#070F0D;color:#fff;padding:7px 8px;font-weight:600;font-size:13px;text-align:start}
-.pg td{padding:8px;border-bottom:1px solid #E1EAE6;vertical-align:top;font-size:14px}
+.pg .hd{background:#070F0D;color:#fff;padding:34px 46px 28px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.pg .hd:before{content:"";position:absolute;left:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(rgba(34,199,155,.35),transparent 68%)}
+.pg .hd>*{position:relative}
+.pg .co{display:flex;align-items:center;gap:14px}
+.pg .co img{max-width:84px;max-height:64px;background:#fff;border-radius:10px;padding:4px}
+.pg .co .cn{font-size:24px;font-weight:700;line-height:1.2}
+.pg .co .cs{color:#9fb3aa;font-size:12.5px;margin-top:3px}
+.pg .qt{text-align:left}
+.pg .qt .k{color:#22C79B;font-size:15px;font-weight:600}
+.pg .qt .no{font-size:21px;font-weight:700;direction:ltr}
+.pg .st{display:flex;background:#0f1b17;color:#fff}
+.pg .st>div{flex:1;padding:12px 46px 12px 20px;border-inline-start:1px solid rgba(34,199,155,.2);font-size:12.5px;line-height:1.55}
+.pg .st>div:first-child{border:none}
+.pg .st span{display:block;color:#22C79B;font-size:11px;font-weight:600}
+.pg .bd{padding:22px 46px 0}
+.pg table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.pg th{font-size:11.5px;color:#6b7a73;font-weight:600;text-align:start;padding:0 10px 2px}
+.pg td{background:#f4f7f6;padding:9px 10px;vertical-align:middle}
+.pg td:first-child{border-radius:0 8px 8px 0;border-right:3px solid #22C79B;color:#0E8F6E;font-weight:700;width:34px;text-align:center;direction:ltr}
+.pg td:last-child{border-radius:8px 0 0 8px}
 .pg td.num,.pg th.num{text-align:center;direction:ltr;white-space:nowrap}
-.pg td .sp{display:block;color:#5A6D67;font-size:12.5px}
-.pg .tt{display:flex;justify-content:flex-end;margin-top:12px}
-.pg .tt div{background:#0E8F6E;color:#fff;border-radius:10px;padding:10px 18px;font:700 20px 'Readex Pro',sans-serif}
-.pg .tt div span{font-size:13px;font-weight:400;margin-inline-end:10px}
-.pg .nt{margin-top:16px;background:#F0F5F3;border-radius:10px;padding:10px 14px;font-size:13.5px;white-space:pre-wrap}
-.pg .vl{margin-top:14px;font-size:13px;color:#8a5a00;background:#FFF4E0;border-radius:8px;padding:6px 12px;display:inline-block}
-.pg .ft{position:absolute;bottom:26px;inset-inline:54px;border-top:1px solid #E1EAE6;padding-top:8px;font-size:11.5px;color:#5A6D67;display:flex;justify-content:space-between;gap:10px}
-.pg .ft b{color:#0E8F6E}
+.pg td.b{font-weight:700}
+.pg td .sp{display:block;color:#6b7a73;font-size:12px}
+.pg .lo{display:flex;gap:22px;margin-top:14px;align-items:flex-start}
+.pg .tm{flex:1;font-size:12.5px;color:#3f4d47}
+.pg .tm h4{font-size:12.5px;color:#070F0D;margin-bottom:4px}
+.pg .tm .nt{white-space:pre-wrap;background:#f4f7f6;border-radius:8px;padding:8px 12px;margin-bottom:8px}
+.pg .tm .vl{color:#8a5a00;background:#FFF4E0;border-radius:8px;padding:6px 12px;display:inline-block}
+.pg .tm .sg{margin-top:34px;width:210px;border-top:1px solid #070F0D;padding-top:4px;color:#6b7a73;font-size:12px}
+.pg .tot{width:270px;background:#070F0D;color:#fff;border-radius:12px;padding:16px 20px}
+.pg .tot div{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0;color:#c9d6d0}
+.pg .tot div b{direction:ltr;font-weight:600}
+.pg .tot .g{border-top:1px solid rgba(34,199,155,.35);margin-top:6px;padding-top:10px;color:#22C79B;font-size:22px;font-weight:700}
+.pg .tot .g b{font-weight:700}
+.pg .ft{position:absolute;bottom:0;left:0;right:0;background:#070F0D;color:#9fb3aa;font-size:11.5px;padding:11px 46px;display:flex;justify-content:space-between;gap:10px}
+.pg .ft b{color:#22C79B;font-weight:600}
 </style>
 <script src="../../lang.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><a href="../">← الأدوات</a><button class="ib" id="th">ليلي/نهاري</button></div>
-  <h1>عرض سعر <b>طاقة شمسية</b></h1>
-  <p class="lede">عبّي المرسل والمستلم، زيد الأصناف بكبسة +، وابعت العرض PDF للزبون.</p>
+  <h1>عرض سعر <b>احترافي</b></h1>
+  <p class="lede">اختار نوع الشغل، عبّي المرسل والمستلم، زيد الأصناف بكبسة +، وابعت العرض PDF للزبون.</p>
+  <div class="chips" id="kind" style="margin:0 0 12px"><button type="button" class="chip" data-v="solar">☀️ طاقة شمسية</button><button type="button" class="chip" data-v="elec">⚡ أعمال كهربا وتحكم</button></div>
 
   <div class="card">
     <h2><span class="n">1</span>المرسل (إنت)</h2>
@@ -107,6 +124,10 @@ textarea{min-height:70px}
       <div><label for="fc">الشركة (اختياري)</label><input id="fc" maxlength="60" placeholder="اسم شركتك"></div>
     </div>
     <label for="fp">رقمك</label><input id="fp" type="tel" dir="ltr" maxlength="25" placeholder="+961 …">
+    <label>لوغو شركتك (اختياري)</label>
+    <div style="display:flex;gap:10px;align-items:center"><div id="lgp" style="width:56px;height:56px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px">لوغو</div>
+      <label class="btn ghost" style="margin:0;color:var(--text);font-size:14px;padding:9px 14px">اختار صورة<input id="lg" type="file" accept="image/*" hidden></label>
+      <button type="button" class="ib" id="lgx" hidden>امحي</button></div>
   </div>
 
   <div class="card">
@@ -132,8 +153,12 @@ textarea{min-height:70px}
   <p class="hint">كل صنف بينختار مرة وحدة بالعرض، و«صنف تاني» فيك تزيدو قدّ ما بدّك. والأسعار إنت بتحطّها.</p>
 
   <div class="card">
-    <h2>ملاحظات (اختياري)</h2>
-    <textarea id="notes" maxlength="600" placeholder="مثلاً: الكفالة، مدة التركيب، طريقة الدفع"></textarea>
+    <h2>حسم (اختياري)</h2>
+    <div class="g2"><div><label for="disc">قيمة الحسم ($)</label><input id="disc" inputmode="decimal" dir="ltr" placeholder="0"></div><div></div></div>
+  </div>
+  <div class="card">
+    <h2>ملاحظات وشروط (اختياري)</h2>
+    <textarea id="notes" maxlength="600" placeholder="مثلاً: 50% دفعة أولى والباقي بعد التسليم&#10;كفالة سنة عالتركيب"></textarea>
   </div>
   <button class="btn ghost" id="clear" style="width:100%">بلّش عرض جديد</button>
 </div>
@@ -150,7 +175,7 @@ textarea{min-height:70px}
 <script>
 (() => {
   const BRAND = { name: 'أنور الحسن الجاسم', phone: '+961 79 434 479', site: 'mrelectroai-spec.github.io/mrelectroai' };
-  const CATS = [
+  const CATS_S = [
     { k: 'panels', n: 'ألواح شمسية', brands: ['Jinko', 'LONGi', 'JA Solar', 'Trina', 'Canadian Solar', 'Risen'], spec: 'قوّة اللوح، مثلاً 590W Mono' },
     { k: 'inverter', n: 'انفرتر', brands: ['Growatt', 'Voltronic', 'Felicity', 'Deye', 'SRNE', 'Must', 'Huawei', 'Victron'], spec: 'القدرة والنوع، مثلاً 6kW هايبرد' },
     { k: 'battery', n: 'بطاريات', types: { 'ليثيوم': ['Deye', 'Dyness', 'Felicity', 'Pylontech', 'Growatt', 'Huawei', 'BYD', 'Shoto'], 'جل': ['Felicity', 'Narada', 'Ritar', 'Vision', 'Leoch'], 'أسيد': [] }, spec: 'السعة، مثلاً 5 kWh 51.2V 100Ah' },
@@ -163,7 +188,23 @@ textarea{min-height:70px}
     { k: 'transport', n: 'نقل', spec: '' },
     { k: 'other', n: 'صنف تاني', spec: '', multi: true },
   ];
-  const cat = (k) => CATS.find((c) => c.k === k);
+  const BR = ['Schneider', 'ABB', 'Hager', 'Legrand', 'Siemens', 'Chint'];
+  const CATS_E = [
+    { k: 'e_cable', n: 'كابلات وشرايط', brands: ['Liban Cables', 'Nexans', 'Prysmian'], spec: 'مثلاً 2.5mm² — كم متر' },
+    { k: 'e_mcb', n: 'قواطع وحمايات', brands: BR, spec: 'مثلاً MCB 16A · RCD 30mA' },
+    { k: 'e_board', n: 'تابلو', brands: ['Schneider', 'Hager', 'Legrand', 'ABB'], spec: 'مثلاً 24 مودول، داخلي/خارجي' },
+    { k: 'e_ctrl', n: 'كونتاكتور وريليه وتايمر', brands: ['Schneider', 'ABB', 'Siemens', 'Chint', 'LS'], spec: 'مثلاً كونتاكتور 25A 220V' },
+    { k: 'e_light', n: 'إنارة', spec: 'مثلاً سبوت 7W · ليد 24V' },
+    { k: 'e_wd', n: 'برايز وكبسات', brands: ['Legrand', 'Schneider', 'Hager', 'Bticino', 'ABB'], spec: 'مثلاً بريز Schuko · كبسة دركسيون' },
+    { k: 'e_sensor', n: 'حسّاسات وتحكم', spec: 'مثلاً طابة خزان · فوتوسيل · سنسر حركة' },
+    { k: 'e_pipe', n: 'مواسير وعلب', spec: 'مثلاً موسورة 20mm · علب' },
+    { k: 'install', n: 'تركيب ويد عاملة', spec: '' },
+    { k: 'transport', n: 'نقل', spec: '' },
+    { k: 'other', n: 'صنف تاني', spec: '', multi: true },
+  ];
+  const KIND = { solar: { set: CATS_S, sub: 'منظومة طاقة شمسية' }, elec: { set: CATS_E, sub: 'أعمال كهرباء وتحكم' } };
+  let CATS = CATS_S;
+  const cat = (k) => CATS_S.find((c) => c.k === k) || CATS_E.find((c) => c.k === k) || CATS_S[CATS_S.length - 1];
   const $ = (i) => document.getElementById(i);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v) => { const n = parseFloat(String(v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
@@ -175,9 +216,11 @@ textarea{min-height:70px}
   // ---------- state ----------
   const DK = 'mea_quote_draft', MK = 'mea_quote_me';
   let D = ls.get(DK) || null;
-  const fresh = () => ({ to: { n: '', c: '', p: '' }, days: 3, items: [], notes: '', no: null });
+  const fresh = () => ({ to: { n: '', c: '', p: '' }, days: 3, items: [], notes: '', no: null, kind: (D && D.kind) || 'solar', disc: '' });
   if (!D) D = fresh();
-  const me = ls.get(MK) || { n: '', c: '', p: '' };
+  if (!D.kind) D.kind = 'solar';
+  CATS = KIND[D.kind].set;
+  const me = ls.get(MK) || { n: '', c: '', p: '', logo: '' };
   let uid = Date.now();
   const save = () => { ls.set(DK, D); ls.set(MK, me); };
 
@@ -197,6 +240,22 @@ textarea{min-height:70px}
   const bind = (id, obj, key) => { const el = $(id); el.value = obj[key] || ''; el.oninput = () => { obj[key] = el.value; save(); }; };
   bind('fn', me, 'n'); bind('fc', me, 'c'); bind('fp', me, 'p');
   bind('tn', D.to, 'n'); bind('tc', D.to, 'c'); bind('tp', D.to, 'p');
+  // نوع العرض
+  const kindUi = () => document.querySelectorAll('#kind .chip').forEach((b) => b.classList.toggle('on', b.dataset.v === D.kind));
+  $('kind').onclick = (e) => { const b = e.target.closest('.chip'); if (!b || b.dataset.v === D.kind) return;
+    if (D.items.some((x) => x.k !== 'other' && x.k !== 'install' && x.k !== 'transport') && !confirm('تغيير النوع بيمحي الأصناف الخاصة بالنوع القديم. كمّل؟')) return;
+    D.kind = b.dataset.v; CATS = KIND[D.kind].set; D.items = D.items.filter((x) => CATS.some((c) => c.k === x.k)); save(); kindUi(); renderItems(); total(); };
+  kindUi();
+  // اللوغو
+  const lgUi = () => { $('lgp').innerHTML = me.logo ? `<img src="${me.logo}" style="max-width:100%;max-height:100%">` : 'لوغو'; $('lgx').hidden = !me.logo; };
+  $('lg').onchange = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 320 / Math.max(im.width, im.height)); const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      me.logo = c.toDataURL('image/png'); save(); lgUi(); }; im.src = r.result; }; r.readAsDataURL(f); };
+  $('lgx').onclick = () => { me.logo = ''; save(); lgUi(); };
+  lgUi();
+  // الحسم
+  $('disc').value = D.disc || ''; $('disc').oninput = () => { D.disc = $('disc').value; save(); total(); };
   $('notes').value = D.notes || ''; $('notes').oninput = () => { D.notes = $('notes').value; save(); };
   const fmtD = (d) => d.toLocaleDateString('ar-LB-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
   function dates() {
@@ -267,7 +326,8 @@ textarea{min-height:70px}
     save(); renderItems();
   });
   $('add').onclick = addItem;
-  function total() { const t = D.items.reduce((a, x) => a + num(x.qty) * num(x.price), 0); $('total').textContent = money(t); return t; }
+  const subT = () => D.items.reduce((a, x) => a + num(x.qty) * num(x.price), 0);
+  function total() { const t = Math.max(0, subT() - num(D.disc)); $('total').textContent = money(t); return t; }
   renderItems(); total();
   $('clear').onclick = () => { if (D.items.length && !confirm('بدّك تمحي هالعرض وتبلّش جديد؟ (معلوماتك إنت بتضلّ)')) return; D = fresh(); save(); location.reload(); };
 
@@ -277,25 +337,32 @@ textarea{min-height:70px}
   function qno() { if (!D.no) { const d = new Date(); D.no = 'Q-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); save(); } return D.no; }
   function pagesHtml() {
     const rows = D.items.filter((x) => x.title || x.spec || num(x.price));
-    const per = 11, pages = Math.max(1, Math.ceil(rows.length / per));
+    const per = 10, pages = Math.max(1, Math.ceil(rows.length / per));
     const t = new Date(), u = new Date(t); u.setDate(u.getDate() + D.days);
-    const wm = '<div class="wm">' + Array.from({ length: 40 }, () => `<span>MrElectroAI · ${BRAND.phone}</span>`).join('') + '</div>';
-    const who = (p) => `<b>${esc(p.n || '—')}</b>${p.c ? `<div>${esc(p.c)}</div>` : ''}${p.p ? `<div dir="ltr" style="text-align:right">${esc(p.p)}</div>` : ''}`;
+    const dd = D.days === 1 ? 'يوم' : D.days === 2 ? 'يومين' : D.days <= 10 ? 'أيام' : 'يوم';
+    const wm = '<div class="wm">' + Array.from({ length: 40 }, () => `<span>MrElectroAI</span>`).join('') + '</div>';
+    const coName = me.c || me.n || '—';
+    const coSub = [me.c ? me.n : '', me.p ? `<bdi dir="ltr">${esc(me.p)}</bdi>` : ''].filter(Boolean).map((v, i) => i === 0 && me.c ? esc(v) : v).join(' · ');
+    const logo = me.logo ? `<img src="${me.logo}">` : `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="#22C79B" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`;
+    const sub = subT(), disc = Math.min(num(D.disc), sub);
     let html = '';
     for (let pi = 0; pi < pages; pi++) {
       const part = rows.slice(pi * per, pi * per + per), last = pi === pages - 1;
       html += `<div class="pg">${wm}
-        <div class="ph"><div><h1>عرض سعر</h1><div style="color:#5A6D67">منظومة طاقة شمسية</div></div>
-          <div class="no">No. <b>${esc(qno())}</b><br>${esc(fmtD(t))}</div></div>
-        ${pi === 0 ? `<div class="pp"><div><small>من</small>${who(me)}</div><div><small>إلى</small>${who(D.to)}</div></div>` : ''}
-        <table><thead><tr><th style="width:34px">#</th><th>الصنف</th><th class="num">العدد</th><th class="num">سعر الوحدة</th><th class="num">المجموع</th></tr></thead><tbody>
-        ${part.map((x, i) => `<tr><td>${pi * per + i + 1}</td><td><b>${esc(x.title || cat(x.k).n)}</b>${details(x) ? `<span class="sp"><bdi>${esc(details(x))}</bdi></span>` : ''}</td>
-          <td class="num">${esc(num(x.qty))}</td><td class="num">${num(x.price) ? money(num(x.price)) : '—'}</td><td class="num">${num(x.price) ? money(num(x.qty) * num(x.price)) : '—'}</td></tr>`).join('')}
+        <div class="hd"><div class="co">${logo}<div><div class="cn">${esc(coName)}</div><div class="cs">${coSub}</div></div></div>
+          <div class="qt"><div class="k">عرض سعر · QUOTATION</div><div class="no">${esc(qno())}</div></div></div>
+        ${pi === 0 ? `<div class="st"><div><span>إلى</span><b>${esc(D.to.n || '—')}</b>${D.to.c ? ' · ' + esc(D.to.c) : ''}${D.to.p ? `<br><bdi dir="ltr">${esc(D.to.p)}</bdi>` : ''}</div>
+          <div><span>الموضوع</span>${esc(KIND[D.kind].sub)}</div>
+          <div><span>التاريخ / صالح لغاية</span>${esc(fmtD(t))}<br>${esc(fmtD(u))}</div></div>` : ''}
+        <div class="bd"><table><thead><tr><th>#</th><th>البيان</th><th class="num">العدد</th><th class="num">سعر الوحدة</th><th class="num">المجموع</th></tr></thead><tbody>
+        ${part.map((x, i) => `<tr><td>${String(pi * per + i + 1).padStart(2, '0')}</td><td><b>${esc(x.title || cat(x.k).n)}</b>${details(x) ? `<span class="sp"><bdi>${esc(details(x))}</bdi></span>` : ''}</td>
+          <td class="num">${esc(num(x.qty))}</td><td class="num">${num(x.price) ? money(num(x.price)) : '—'}</td><td class="num b">${num(x.price) ? money(num(x.qty) * num(x.price)) : '—'}</td></tr>`).join('')}
         </tbody></table>
-        ${last ? `<div class="tt"><div><span>المجموع</span>${money(total())}</div></div>
-          <div class="vl">هالعرض صالح لمدة ${D.days} ${D.days === 1 ? 'يوم' : D.days === 2 ? 'يومين' : D.days <= 10 ? 'أيام' : 'يوم'}، لغاية ${esc(fmtD(u))}.</div>
-          ${D.notes ? `<div class="nt">${esc(D.notes)}</div>` : ''}` : ''}
-        <div class="ft"><span>انعمل بأداة <b>MrElectroAI</b> · ${esc(BRAND.name)} · <bdi dir="ltr">${esc(BRAND.phone)}</bdi></span><span dir="ltr">${esc(BRAND.site)}${pages > 1 ? ` · ${pi + 1}/${pages}` : ''}</span></div>
+        ${last ? `<div class="lo"><div class="tm">${D.notes ? `<h4>ملاحظات وشروط</h4><div class="nt">${esc(D.notes)}</div>` : ''}
+            <div class="vl">هالعرض صالح لمدة ${D.days} ${dd}، لغاية ${esc(fmtD(u))}.</div>
+            <div class="sg">التوقيع</div></div>
+          <div class="tot"><div><span>المجموع</span><b>${money(sub)}</b></div>${disc ? `<div><span>الحسم</span><b>-${money(disc)}</b></div>` : ''}<div class="g"><span>الإجمالي</span><b>${money(sub - disc)}</b></div></div></div>` : ''}</div>
+        <div class="ft"><span>📞 <b><bdi dir="ltr">${esc(me.p || BRAND.phone)}</bdi></b></span><span>انعمل بأداة <b>MrElectroAI</b></span><span dir="ltr">${pages > 1 ? `${pi + 1}/${pages}` : ''}</span></div>
       </div>`;
     }
     return html;
@@ -329,13 +396,13 @@ textarea{min-height:70px}
       if (share) {
         const file = new File([blob], name, { type: 'application/pdf' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'عرض سعر', text: `عرض سعر منظومة طاقة شمسية — ${me.c || me.n}` });
+          await navigator.share({ files: [file], title: 'عرض سعر', text: `عرض سعر ${KIND[D.kind].sub} — ${me.c || me.n}` });
           m.textContent = '✔ انبعت.';
         } else {
           download(blob, name);
           const n = waNum(D.to.p);
           m.textContent = 'نزل الملف عندك. بالواتساب اكبس 📎 وارفقو.';
-          window.open('https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(`مرحبا ${D.to.n} 👋\nمرفق عرض السعر للمنظومة (${qno()}).`), '_blank');
+          window.open('https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(`مرحبا ${D.to.n} 👋\nمرفق عرض السعر (${qno()}).`), '_blank');
         }
       } else { download(blob, name); m.textContent = `نزل الملف: ${name}`; }
     } catch (x) { if (x && x.name === 'AbortError') m.textContent = ''; else m.textContent = 'ما زبط الـPDF. تأكّد إنك متصل بالإنترنت وجرّب مرة تانية.'; }
