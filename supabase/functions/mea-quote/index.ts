@@ -24,7 +24,11 @@ Examples: "5 ألواح لونجي $500" → qty 5, price 100 (500 is the total;
 - One item per distinct product. Keep the order the user said them.
 - If nothing usable, return {"items":[],"heard":"..."}.`;
 
-async function gemini(parts: unknown[]) {
+const TR_SYS = `You translate short texts from an electrician's price quotation (Lebanese/Syrian Arabic, sometimes mixed with English) into clear, professional English for a client quotation.
+Keep brand names, model numbers, units, numbers and English words as they are. Personal names: transliterate to Latin letters (e.g. "جوليا مشترك" → "Julia Moushtarak"). Item names: use the standard English technical term (e.g. "كونتاكتور" → "Contactor", "ريليه حراري" → "Thermal overload relay", "كابل مبروم" → "Twisted cable", "تركيب ويد عاملة" → "Installation & labor", "لوح شمسي" → "Solar panel").
+Input: JSON array of strings. Output ONLY a JSON array of English strings, same length and order.`;
+
+async function gemini(parts: unknown[], sys = SYS) {
   let last = "";
   for (const m of MODELS) {
     for (let att = 0; att < 2; att++) {
@@ -32,7 +36,7 @@ async function gemini(parts: unknown[]) {
       try {
         r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${KEY}`, {
           method: "POST", signal: AbortSignal.timeout(25000), headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents: [{ role: "user", parts }],
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts }],
             generationConfig: { temperature: 0.1, maxOutputTokens: 4096, responseMimeType: "application/json" } }),
         });
       } catch (e) { last = `${m} fetch ${String(e).slice(0, 120)}`; break; }
@@ -64,6 +68,14 @@ Deno.serve(async (req) => {
       const c = await rest(`ai_chats?select=id&vid=eq.${encodeURIComponent(vid)}&q=like.${encodeURIComponent("🧾 *")}&created_at=gte.${since}`, { headers: { Prefer: "count=exact", Range: "0-0" } });
       const n = +((c.headers.get("content-range") || "").split("/")[1] || 0);
       if (n >= 80) return json({ error: "limit" }, 429);
+    }
+    if (b.mode === "tr") {
+      const texts = (Array.isArray(b.texts) ? b.texts : []).slice(0, 120).map((t: unknown) => String(t).slice(0, 500));
+      if (!texts.length) return json({ en: [] });
+      const out = await gemini([{ text: JSON.stringify(texts) }], TR_SYS);
+      let arr: any; try { arr = JSON.parse(out); } catch { arr = null; }
+      if (!Array.isArray(arr) || arr.length !== texts.length) return json({ error: "ai" }, 502);
+      return json({ en: arr.map((x: unknown) => String(x ?? "").slice(0, 300)) });
     }
     const parts: unknown[] = [];
     const text = String(b.text || "").slice(0, 4000).trim();
