@@ -131,6 +131,12 @@ html,body{background:transparent}
 .comp{bottom:calc(104px + env(safe-area-inset-bottom));background:var(--g-chip);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--g-edge2);border-radius:24px;padding:8px;margin-top:8px}
 body.kb .nav{display:none}body.kb .comp{bottom:0}
 /* دائرة الجديد على جنب الشاشة */
+#paths .stp{padding-left:58px}.rgw{position:relative;width:min(300px,86vw);aspect-ratio:1;margin:4px auto 12px}.rgw .rg{width:100%;height:100%;display:block;color:var(--text)}
+.rn{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);cursor:pointer;transition:transform .2s,box-shadow .2s;padding:0}
+.rn i{font-style:normal;font-size:24px;line-height:1}.rn small{position:absolute;top:100%;margin-top:3px;font:700 11px 'Readex Pro',sans-serif;white-space:nowrap;color:var(--muted)}
+.rn.ok{background:#22C79B;border-color:#22C79B;color:#04140F}.rn.ok i{font-weight:800;font-size:22px}.rn.lock{opacity:.55}
+.rn.now{border-color:#22C79B;box-shadow:0 0 0 0 rgba(34,199,155,.55);animation:rnp 1.8s infinite}.rn.sel{transform:translate(-50%,-50%) scale(1.13);box-shadow:0 0 0 4px rgba(34,199,155,.35)}.rn.sel small{color:var(--text)}
+@keyframes rnp{0%{box-shadow:0 0 0 0 rgba(34,199,155,.55)}70%{box-shadow:0 0 0 12px rgba(34,199,155,0)}100%{box-shadow:0 0 0 0 rgba(34,199,155,0)}}
 #fQuiz,#fHb{position:fixed;z-index:20;left:14px;width:58px;height:58px;border-radius:50%;display:none;place-items:center;font-size:26px;border:1px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;color:inherit;cursor:pointer}
 #fQuiz{bottom:calc(166px + env(safe-area-inset-bottom))}#fHb{bottom:calc(236px + env(safe-area-inset-bottom))}#fQuiz small,#fHb small{position:absolute;left:64px;white-space:nowrap;font:700 11.5px 'Readex Pro',sans-serif;padding:3px 8px;border-radius:9px;background:var(--g-chip);border:1px solid var(--g-edge2);opacity:.9}
 body.onc:not(.tmode) #fQuiz,body.onc:not(.tmode) #fHb{display:grid}
@@ -453,7 +459,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.29f";
+var APPV="2026.11.29g";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1271,7 +1277,20 @@ function paths(){const M=window.MEAPATH;if(!M)return;M.rules().then(RJ=>{const b
   h+=`<div class="stp${s4?' ok':' lock'}"><div class="n">${s4?'✓':'🔒'}</div><div class="t">المشاريع العملية (${c.projN})<small>${s4?'انفتحت! طبّق بإيدك بالمختبر.':`بتنفتح بس تخلّص الكورس بـ${M.MAX_MISTAKES} غلطات أو أقل.`}</small></div>${s4?`<a class="go" href="../${c.proj}">افتح ←</a>`:''}</div>`;
   const ap=AP[id],can=s.finished&&s.excellent;
   h+=`<div class="stp${ap==='pending'?' ok':''}${!can?' lock':''}"><div class="n">${ap==='pending'?'⏳':'5'}</div><div class="t">موافقة أنور${id==='solar'?'':' والكتاب الجاي'}<small>${!can?'بتنفتح بس تخلّص الكورس بنتيجة ممتازة وتطبّق المشاريع.':ap==='pending'?'بعتت لأنور ✓ ناطر موافقتو. بس يوافق، بيبيّنلك الكتاب الجاي.':'خلّصت؟ ابعت لأنور يشوف شغلك ويوافق.'}</small></div>${can&&ap!=='pending'?`<button type="button" class="go" data-appr="${id}">📩 ابعت</button>`:''}</div></div>`;}
- box.innerHTML=h;});}
+ box.innerHTML=h;ringize(box);});}
+/* ⭕ المسار دايرة: 5 محطات حوالين الكتاب. بيبيّن بس خطوة وحدة تحت (الحالية)، وبتكبس على أي محطة لتشوفها */
+function ringize(box){const card=box.querySelector('.pth[data-c]');if(!card)return;const S=[].slice.call(card.querySelectorAll('.stp'));if(S.length!==5)return;
+ const IC=['📖','🎯','📊','🛠️','📩'],LB=['القراية','الأسئلة','التقرير','المشاريع','أنور'];
+ const st=S.map(x=>x.classList.contains('ok')?'ok':x.classList.contains('lock')?'lock':'now');let cur=st.indexOf('now');if(cur<0)cur=st.indexOf('lock');if(cur<0)cur=4;
+ const done=st.filter(x=>x==='ok').length,R=104,C=150,L=2*Math.PI*R,ic=card.querySelector('.hd .ic').textContent;
+ const pos=i=>{const a=(-90+i*72)*Math.PI/180;return [C+R*Math.cos(a),C+R*Math.sin(a)];};
+ let g=`<svg viewBox="0 0 300 300" class="rg" aria-hidden="true"><circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--g-edge2)" stroke-width="10"/><circle cx="150" cy="150" r="${R}" fill="none" stroke="url(#rgG)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*done/5} ${L}" transform="rotate(-90 150 150)" style="transition:stroke-dasharray .8s"/><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C79B"/><stop offset="1" stop-color="#7CF0C8"/></linearGradient></defs>`;
+ g+=`<text x="150" y="138" text-anchor="middle" font-size="46">${ic}</text><text x="150" y="178" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${done}/5</text></svg>`;
+ let nodes='';for(let i=0;i<5;i++){const [x,y]=pos(i);nodes+=`<button type="button" class="rn ${st[i]}${i===cur?' sel':''}" data-rn="${i}" style="left:${x/3}%;top:${y/3}%"><i>${st[i]==='ok'?'✓':st[i]==='lock'?'🔒':IC[i]}</i><small>${LB[i]}</small></button>`;}
+ const w=document.createElement('div');w.className='rgw';w.innerHTML=g+nodes;S[0].parentNode.insertBefore(w,S[0]);
+ const bar=card.querySelector('.bar');if(bar)bar.style.display='none';
+ const sel=i=>{S.forEach((x,k)=>{x.style.display=k===i?'':'none';});[].forEach.call(w.querySelectorAll('.rn'),b=>b.classList.toggle('sel',+b.dataset.rn===i));};
+ sel(cur);w.onclick=e=>{const b=e.target.closest('[data-rn]');if(b)sel(+b.dataset.rn);};}
 $('paths').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.qd')||!d.open||d.dataset.done)return;d.dataset.done=1;const id=d.dataset.q,M=window.MEAPATH,s=M.status(id);
  M.questions(id).then(R=>{const L=[];for(const r of s.per)for(const qi in r.missed){const rule=R.find(x=>x.n===r.n);const q=rule&&rule.q[qi];if(q)L.push({n:r.n,c:r.missed[qi],q:q.q,a:q.a[0]});}
   L.sort((a,b)=>b.c-a.c);d.querySelector('.ql').innerHTML=L.length?L.slice(0,8).map(x=>`<div><b>القاعدة ${x.n}</b> · غلطت ${x.c} ${x.c>1?'مرّات':'مرّة'}<br>${esc(x.q)}${s.finished?`<br><span style="color:var(--volt)">✓ ${esc(x.a)}</span>`:''}</div>`).join('')+(s.finished?'':'<small>الأجوبة الصح بتطلع بس تخلّص الكورس.</small>'):'ما في أسئلة محفوظة.';});},true);
