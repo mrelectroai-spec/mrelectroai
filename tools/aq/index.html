@@ -191,8 +191,8 @@ textarea{min-height:120px;resize:vertical}
       <label for="nt">ملاحظات — اختياري</label><textarea id="nt" style="min-height:70px" maxlength="500" placeholder="مثلاً: كفالة سنة عالتركيب"></textarea>
     </div>
     <div class="card">
-      <label style="margin-top:0" for="tp2">📲 رقم واتساب الزبون</label><input id="tp2" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
-      <div class="lede" style="margin:6px 0 0;font-size:12.5px">بكبسة «ارسال للزبون» بيفتح الواتساب عند الزبون والعرض جاهز، بس بتكبس إرسال.</div>
+      <label style="margin-top:0" for="tp2">📲 رقم واتساب الزبون (اختياري)</label><input id="tp2" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
+      <div class="lede" style="margin:6px 0 0;font-size:12.5px">بكبسة «ارسال للزبون» بتختار الواتساب وبعدين الزبون، وبيروحلو الـPDF نفسو.</div>
     </div>
     <div class="card">
       <label style="margin-top:0">لغة عرض السعر</label>
@@ -501,18 +501,43 @@ textarea{min-height:120px;resize:vertical}
     unlock();
   }
   // 💬 ارسال للزبون عالواتساب
+  // 💬 ارسال للزبون: الملف PDF نفسو عبر نافذة المشاركة (واتساب ← الزبون)
+  let ready = null;
+  async function pdfFile() {
+    if (D.lang === 'en') await translateAll();
+    qno();
+    const name = fname(), k = JSON.stringify([D, C.n, C.s, C.p, name]);
+    if (!(upCache.k === k && upCache.blob)) upCache = { k, url: '', name, blob: await buildPdf() };
+    return new File([upCache.blob], name, { type: 'application/pdf' });
+  }
+  function shareText() {
+    const who = D.lang === 'en' ? (TR[D.to.n] || D.to.n) : D.to.n, tot = subT() - Math.min(num(D.disc), subT());
+    return D.lang === 'en' ? `Hello ${who} 👋\nPlease find attached your quotation from ${C.n}.\nTotal: $${(Math.round(tot * 100) / 100).toLocaleString('en-US')}`
+      : `مرحبا ${who} 👋\nمرفق عرض السعر من ${C.n}.\nالإجمالي: ${money(tot)}`;
+  }
+  async function doShare(file) {
+    await navigator.share({ files: [file], text: shareText(), title: file.name.replace(/\.pdf$/, '') });
+    ready = null; $('send').textContent = '💬 ارسال للزبون'; msg('✔ انبعت.');
+  }
   async function sendDirect() {
-    const n = waNum(D.to.p);
-    if (!n) { $('tp2').focus(); $('tp2').scrollIntoView({ behavior: 'smooth', block: 'center' }); msg('حطّ رقم واتساب الزبون أول 📲'); return; }
-    busy(true, D.lang === 'en' ? 'عم ترجم وجهّز العرض…' : 'عم جهّز العرض…');
+    if (ready) { try { await doShare(ready); } catch (e) { if (e.name !== 'AbortError') msg('ما زبط الإرسال، جرّب كمان مرة.'); } return; }
+    busy(true, D.lang === 'en' ? 'عم ترجم وجهّز الـPDF…' : 'عم جهّز الـPDF…');
     try {
+      const file = await pdfFile();
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        unlock();
+        try { await doShare(file); }
+        catch (e) {
+          if (e.name === 'AbortError') { msg(''); return; }
+          ready = file; $('send').textContent = '📤 جاهز، اكبس لتبعت'; msg('✔ الـPDF جاهز. اكبس «جاهز، اكبس لتبعت» واختار الواتساب والزبون.');
+        }
+        return;
+      }
+      // المتصفح ما بيقدر يشارك ملفات (مثلاً من جوّا الواتساب): منبعت رابط الـPDF
+      const n = waNum(D.to.p);
       const u = await makeUrl(); if (!u.url) throw new Error('up');
-      const who = D.lang === 'en' ? (TR[D.to.n] || D.to.n) : D.to.n, tot = subT() - Math.min(num(D.disc), subT());
-      const txt = D.lang === 'en'
-        ? `Hello ${who} 👋\nHere is your quotation from ${C.n} (${qno()}):\n${u.url}\n\nTotal: $${(Math.round(tot * 100) / 100).toLocaleString('en-US')}\nThank you!`
-        : `مرحبا ${who} 👋\nهيدا عرض السعر من ${C.n} (${qno()}):\n${u.url}\n\nالإجمالي: ${money(tot)}\nشكراً إلك!`;
-      msg('✔ جاهز، كبسة «إرسال» بالواتساب.');
-      location.href = 'https://api.whatsapp.com/send?phone=' + n + '&text=' + encodeURIComponent(txt);
+      msg('هالمتصفح ما بيبعت ملفات، فبعتنا رابط الـPDF. لتبعت الملف نفسو افتح الأداة بـChrome.');
+      location.href = 'https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(shareText() + '\n' + u.url);
     } catch (e) { msg('ما زبط الإرسال. تأكّد من النت وجرّب مرة تانية.'); }
     unlock();
   }
