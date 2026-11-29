@@ -459,7 +459,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.29g";
+var APPV="2026.11.29h";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1281,7 +1281,10 @@ function paths(){const M=window.MEAPATH;if(!M)return;M.rules().then(RJ=>{const b
 /* ⭕ المسار دايرة: 5 محطات حوالين الكتاب. بيبيّن بس خطوة وحدة تحت (الحالية)، وبتكبس على أي محطة لتشوفها */
 function ringize(box){const card=box.querySelector('.pth[data-c]');if(!card)return;const S=[].slice.call(card.querySelectorAll('.stp'));if(S.length!==5)return;
  const IC=['📖','🎯','📊','🛠️','📩'],LB=['القراية','الأسئلة','التقرير','المشاريع','أنور'];
- const st=S.map(x=>x.classList.contains('ok')?'ok':x.classList.contains('lock')?'lock':'now');let cur=st.indexOf('now');if(cur<0)cur=st.indexOf('lock');if(cur<0)cur=4;
+ const st=S.map(x=>x.classList.contains('ok')?'ok':x.classList.contains('lock')?'lock':'now');
+ /* 📊 التحليل بينفتح بس يخلّص كورس الأسئلة، وأول مرة بينفتح لحالو */
+ const bid=card.dataset.c,BS=window.MEAPATH.status(bid);if(!BS.finished){st[2]='lock';S[2].classList.add('lock');[].forEach.call(S[2].querySelectorAll('button,a,details'),x=>x.style.display='none');S[2].querySelector('small')&&(S[2].querySelector('small').textContent='🔒 بينفتح تحليلك بس تخلّص كورس الأسئلة.');}
+ let cur=st.indexOf('now');if(cur<0)cur=st.indexOf('lock');if(cur<0)cur=4;const first=BS.finished&&!ls('meaAna_'+bid);if(first)cur=2;
  const done=st.filter(x=>x==='ok').length,R=104,C=150,L=2*Math.PI*R,ic=card.querySelector('.hd .ic').textContent;
  const pos=i=>{const a=(-90+i*72)*Math.PI/180;return [C+R*Math.cos(a),C+R*Math.sin(a)];};
  let g=`<svg viewBox="0 0 300 300" class="rg" aria-hidden="true"><circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--g-edge2)" stroke-width="10"/><circle cx="150" cy="150" r="${R}" fill="none" stroke="url(#rgG)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*done/5} ${L}" transform="rotate(-90 150 150)" style="transition:stroke-dasharray .8s"/><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C79B"/><stop offset="1" stop-color="#7CF0C8"/></linearGradient></defs>`;
@@ -1290,7 +1293,8 @@ function ringize(box){const card=box.querySelector('.pth[data-c]');if(!card)retu
  const w=document.createElement('div');w.className='rgw';w.innerHTML=g+nodes;S[0].parentNode.insertBefore(w,S[0]);
  const bar=card.querySelector('.bar');if(bar)bar.style.display='none';
  const sel=i=>{S.forEach((x,k)=>{x.style.display=k===i?'':'none';});[].forEach.call(w.querySelectorAll('.rn'),b=>b.classList.toggle('sel',+b.dataset.rn===i));};
- sel(cur);w.onclick=e=>{const b=e.target.closest('[data-rn]');if(b)sel(+b.dataset.rn);};}
+ sel(cur);w.onclick=e=>{const b=e.target.closest('[data-rn]');if(b)sel(+b.dataset.rn);};
+ if(first){ls('meaAna_'+bid,'1');toast('🎉 خلّصت الكورس! هيدا تحليلك');const r=S[2].querySelector('[data-rep]');if(r)setTimeout(()=>r.click(),400);}}
 $('paths').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.qd')||!d.open||d.dataset.done)return;d.dataset.done=1;const id=d.dataset.q,M=window.MEAPATH,s=M.status(id);
  M.questions(id).then(R=>{const L=[];for(const r of s.per)for(const qi in r.missed){const rule=R.find(x=>x.n===r.n);const q=rule&&rule.q[qi];if(q)L.push({n:r.n,c:r.missed[qi],q:q.q,a:q.a[0]});}
   L.sort((a,b)=>b.c-a.c);d.querySelector('.ql').innerHTML=L.length?L.slice(0,8).map(x=>`<div><b>القاعدة ${x.n}</b> · غلطت ${x.c} ${x.c>1?'مرّات':'مرّة'}<br>${esc(x.q)}${s.finished?`<br><span style="color:var(--volt)">✓ ${esc(x.a)}</span>`:''}</div>`).join('')+(s.finished?'':'<small>الأجوبة الصح بتطلع بس تخلّص الكورس.</small>'):'ما في أسئلة محفوظة.';});},true);
