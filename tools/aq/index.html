@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#070F0D">
 <meta name="robots" content="noindex">
 <title>عرض سعر بالـAI · MrElectroAI</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عرض سعر">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -70,6 +75,12 @@ textarea{min-height:120px;resize:vertical}
 .sp{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:r .8s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.a2h{position:fixed;inset-inline:12px;top:12px;z-index:80;background:var(--panel);border:1px solid var(--volt);border-radius:18px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;gap:12px;align-items:center;transform:translateY(-140%);transition:transform .35s ease}
+.a2h.on{transform:none}
+.a2h img{width:48px;height:48px;border-radius:12px;flex:none;background:#fff}
+.a2h .tx{flex:1;font-size:14px;line-height:1.45}.a2h .tx b{display:block;font-size:15px}
+.a2h .bt{display:flex;flex-direction:column;gap:6px}.a2h .bt .btn{padding:8px 12px;font-size:14px}
+.a2h .ios{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 /* PDF */
 #stage{position:fixed;left:-10000px;top:0;width:794px}
 .pg{width:794px;height:1123px;background:#fff;color:#16201c;position:relative;overflow:hidden;font-family:'Readex Pro',sans-serif;font-size:13.5px;line-height:1.55;direction:rtl}
@@ -200,6 +211,9 @@ textarea{min-height:120px;resize:vertical}
   <button class="btn" id="send" hidden>📤 ابعت PDF</button>
 </div><div class="msg" id="msg"></div></div>
 <div id="stage" aria-hidden="true"></div>
+<div class="a2h" id="a2h" role="dialog" aria-label="ضيف عالشاشة الرئيسية"><img src="icon-192.png" alt="">
+  <div class="tx"><b>ضيف الأداة عالشاشة الرئيسية 📲</b>بتفتحها بكبسة متل أي تطبيق.<span class="ios" id="a2hi" hidden>بالآيفون: كبسة ⬆️ مشاركة تحت، بعدين «إضافة إلى الشاشة الرئيسية».</span></div>
+  <div class="bt"><button class="btn" id="a2hy">ضيف</button><button class="btn ghost" id="a2hn">لاحقاً</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -470,6 +484,27 @@ textarea{min-height:120px;resize:vertical}
   $('send').onclick = () => run(true);
 
   go(S);
+
+  // 📲 ضيف عالشاشة الرئيسية: بيطلع بعد 10 ثواني من الفتح
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  let bip = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); bip = e; });
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let snooze = 0; try { snooze = +localStorage.getItem('aq_a2h') || 0; } catch (e) {}
+  if (!standalone && Date.now() > snooze) setTimeout(() => {
+    if (!bip && !ios && !/android/i.test(navigator.userAgent)) return;
+    if (ios && !bip) { $('a2hi').hidden = false; $('a2hy').textContent = 'تمام'; }
+    $('a2h').classList.add('on');
+  }, 10000);
+  const hide = (days) => { $('a2h').classList.remove('on'); try { localStorage.setItem('aq_a2h', String(Date.now() + days * 864e5)); } catch (e) {} };
+  $('a2hn').onclick = () => hide(3);
+  $('a2hy').onclick = async () => {
+    if (bip) { bip.prompt(); const r = await bip.userChoice.catch(() => ({})); bip = null; hide(r && r.outcome === 'accepted' ? 3650 : 3); }
+    else if (ios) hide(30);
+    else { $('a2hi').hidden = false; $('a2hi').textContent = 'من قائمة المتصفح ⋮ اختار «إضافة إلى الشاشة الرئيسية».'; $('a2hy').textContent = 'تمام'; $('a2hy').onclick = () => hide(30); }
+  };
+  window.addEventListener('appinstalled', () => hide(3650));
 })();
 </script>
 </body>
