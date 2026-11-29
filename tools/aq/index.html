@@ -110,16 +110,16 @@ textarea{min-height:120px;resize:vertical}
 .pg td.num,.pg th.num{text-align:center;direction:ltr;white-space:nowrap}
 .pg td.b{font-weight:700}
 .pg td .sp2{display:block;color:#6b7a73;font-size:12px}
-.pg .lo{display:flex;gap:22px;margin-top:14px;align-items:flex-start}
+.pg .lo{display:flex;gap:22px;margin-top:18px;align-items:flex-start}
 .pg .tm{flex:1;font-size:12.5px;color:#3f4d47}
 .pg .tm h4{font-size:12.5px;color:#070F0D;margin-bottom:4px}
 .pg .tm .nt{white-space:pre-wrap;background:#f4f7f6;border-radius:8px;padding:8px 12px;margin-bottom:8px}
 .pg .tm .vl{color:#8a5a00;background:#FFF4E0;border-radius:8px;padding:6px 12px;display:inline-block}
 .pg .tm .sg{margin-top:34px;width:210px;border-top:1px solid #070F0D;padding-top:4px;color:#6b7a73;font-size:12px}
-.pg .tot{width:270px;background:#070F0D;color:#fff;border-radius:12px;padding:16px 20px}
-.pg .tot div{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0;color:#c9d6d0}
+.pg .tot{width:220px;background:#070F0D;color:#fff;border-radius:10px;padding:11px 16px;margin-top:26px}
+.pg .tot div{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0;color:#c9d6d0}
 .pg .tot div b{direction:ltr;font-weight:600}
-.pg .tot .g{border-top:1px solid rgba(34,199,155,.35);margin-top:6px;padding-top:10px;color:#22C79B;font-size:22px;font-weight:700}
+.pg .tot .g{border-top:1px solid rgba(34,199,155,.35);margin-top:5px;padding-top:7px;color:#22C79B;font-size:16px;font-weight:700}
 .pg .ft{position:absolute;bottom:0;left:0;right:0;background:#070F0D;color:#9fb3aa;font-size:11.5px;padding:11px 46px;display:flex;justify-content:space-between;gap:10px}
 .pg .ft b{color:#22C79B;font-weight:600}
 .pg.en{direction:ltr}
@@ -192,7 +192,7 @@ textarea{min-height:120px;resize:vertical}
     </div>
     <div class="card">
       <label style="margin-top:0" for="tp2">📲 رقم واتساب الزبون</label><input id="tp2" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
-      <div class="lede" style="margin:6px 0 0;font-size:12.5px">إذا حطّيت الرقم، بكبسة «ابعت» بيفتح الواتساب عند الزبون والعرض جاهز ينبعت.</div>
+      <div class="lede" style="margin:6px 0 0;font-size:12.5px">بكبسة «ارسال للزبون» بيفتح الواتساب عند الزبون والعرض جاهز، بس بتكبس إرسال.</div>
     </div>
     <div class="card">
       <label style="margin-top:0">لغة عرض السعر</label>
@@ -211,8 +211,8 @@ textarea{min-height:120px;resize:vertical}
 <div class="bar"><div class="row">
   <button class="btn ghost" id="back">→ رجوع</button>
   <button class="btn" id="next">التالي ←</button>
-  <button class="btn ghost" id="dl" hidden>⬇️ نزّل PDF</button>
-  <button class="btn" id="send" hidden>📤 ابعت PDF</button>
+  <button class="btn ghost" id="dl" hidden>💾 حفظ عالجهاز</button>
+  <button class="btn" id="send" hidden>💬 ارسال للزبون</button>
 </div><div class="msg" id="msg"></div></div>
 <div id="stage" aria-hidden="true"></div>
 <div class="a2h" id="a2h" role="dialog" aria-label="ضيف عالشاشة الرئيسية"><img src="icon-192.png" alt="">
@@ -470,42 +470,55 @@ textarea{min-height:120px;resize:vertical}
     return D.lang === 'en' ? `Quotation - ${clean(TR[D.to.n] || D.to.n) || 'Client'} - by ${clean(C.n)} - ${ds}.pdf` : `عرض سعر - ${clean(D.to.n) || 'زبون'} - من ${clean(C.n)} - ${ds}.pdf`; };
   function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
   function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d && d.length <= 8) d = '961' + d.replace(/^0/, ''); return d; }
-  async function run(share) {
-    busy(true, D.lang === 'en' ? 'عم ترجم وجهّز الـPDF…' : 'عم جهّز الـPDF…');
-    try {
-      if (D.lang === 'en') { try { await translateAll(); } catch (e) { msg('ما زبطت الترجمة، تأكّد من النت وجرّب.'); ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false); return; } }
-      const blob = await buildPdf(), name = fname();
-      if (share) {
-        const file = new File([blob], name, { type: 'application/pdf' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name.replace(/\.pdf$/, '') }); msg('✔ انبعت.'); }
-        else { download(blob, name); const n = waNum(D.to.p); msg('نزل الملف. بالواتساب اكبس 📎 وارفقو.');
-          window.open('https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(D.lang === 'en' ? `Hello ${TR[D.to.n] || D.to.n} 👋\nPlease find attached your quotation (${qno()}).\n${C.n}` : `مرحبا ${D.to.n} 👋\nمرفق عرض السعر (${qno()}).\n${C.n}`), '_blank'); }
-      } else { download(blob, name); msg('✔ نزل الملف.'); }
-    } catch (x) { msg(x && x.name === 'AbortError' ? '' : 'ما زبط الـPDF. تأكّد من النت وجرّب مرة تانية.'); }
-    ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
+  const unlock = () => ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
+  let upCache = { k: '', url: '', name: '' };
+  // بيعمل الـPDF وبيرفعو مرّة وحدة (إذا ما تغيّر شي بيرجع نفس الرابط)
+  async function makeUrl() {
+    if (D.lang === 'en') await translateAll();
+    qno();
+    const name = fname(), k = JSON.stringify([D, C.n, C.s, C.p, name]);
+    if (upCache.k === k && upCache.url) return upCache;
+    const blob = await buildPdf();
+    $('msg').innerHTML = '<span class="sp"></span> عم جهّز الملف…';
+    const b64 = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+    let url = '';
+    try { const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'up', pdf: b64, name, vid }) });
+      const j = await r.json().catch(() => ({})); if (r.ok && j.url) url = j.url; } catch (e) {}
+    upCache = { k, url, name, blob };
+    return upCache;
   }
-  function sendUi() { const n = waNum(D.to.p); $('send').textContent = n ? `💬 ابعت لـ${(D.to.n || 'الزبون').split(' ')[0]}` : '📤 ابعت PDF'; }
-  $('tp2').oninput = () => { D.to.p = $('tp2').value; $('tp').value = D.to.p; save(); sendUi(); };
+  // 💾 حفظ عالجهاز
+  async function saveDevice() {
+    busy(true, 'عم جهّز الـPDF…');
+    try {
+      const u = await makeUrl();
+      if (u.url) {
+        const a = document.createElement('a'); a.href = u.url + '?download=' + encodeURIComponent(u.name); a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+      } else download(u.blob, u.name);
+      msg('✔ انحفظ بالتلفون، بتلاقيه بـ«التنزيلات / Downloads».');
+    } catch (e) { msg('ما زبط الحفظ. تأكّد من النت وجرّب مرة تانية.'); }
+    unlock();
+  }
+  // 💬 ارسال للزبون عالواتساب
   async function sendDirect() {
-    const n = waNum(D.to.p); if (!n) return run(true);
+    const n = waNum(D.to.p);
+    if (!n) { $('tp2').focus(); $('tp2').scrollIntoView({ behavior: 'smooth', block: 'center' }); msg('حطّ رقم واتساب الزبون أول 📲'); return; }
     busy(true, D.lang === 'en' ? 'عم ترجم وجهّز العرض…' : 'عم جهّز العرض…');
     try {
-      if (D.lang === 'en') await translateAll();
-      const blob = await buildPdf(), name = fname();
-      $('msg').innerHTML = '<span class="sp"></span> عم ارفع العرض…';
-      const b64 = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
-      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'up', pdf: b64, name, vid }) });
-      const j = await r.json().catch(() => ({})); if (!r.ok || !j.url) throw new Error('up');
-      const who = D.lang === 'en' ? (TR[D.to.n] || D.to.n) : D.to.n;
+      const u = await makeUrl(); if (!u.url) throw new Error('up');
+      const who = D.lang === 'en' ? (TR[D.to.n] || D.to.n) : D.to.n, tot = subT() - Math.min(num(D.disc), subT());
       const txt = D.lang === 'en'
-        ? `Hello ${who} 👋\nHere is your quotation from ${C.n} (${qno()}):\n${j.url}\n\nTotal: $${(Math.round((subT() - Math.min(num(D.disc), subT())) * 100) / 100).toLocaleString('en-US')}\nThank you!`
-        : `مرحبا ${who} 👋\nهيدا عرض السعر من ${C.n} (${qno()}):\n${j.url}\n\nالإجمالي: ${money(subT() - Math.min(num(D.disc), subT()))}\nشكراً إلك!`;
+        ? `Hello ${who} 👋\nHere is your quotation from ${C.n} (${qno()}):\n${u.url}\n\nTotal: $${(Math.round(tot * 100) / 100).toLocaleString('en-US')}\nThank you!`
+        : `مرحبا ${who} 👋\nهيدا عرض السعر من ${C.n} (${qno()}):\n${u.url}\n\nالإجمالي: ${money(tot)}\nشكراً إلك!`;
       msg('✔ جاهز، كبسة «إرسال» بالواتساب.');
       location.href = 'https://api.whatsapp.com/send?phone=' + n + '&text=' + encodeURIComponent(txt);
-    } catch (e) { msg(e.message === 'limit' ? 'خلصت محاولات اليوم.' : 'ما زبط الإرسال. تأكّد من النت وجرّب، أو كبّس «نزّل».'); }
-    ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
+    } catch (e) { msg('ما زبط الإرسال. تأكّد من النت وجرّب مرة تانية.'); }
+    unlock();
   }
-  $('dl').onclick = () => run(false);
+  function sendUi() {}
+  $('tp2').oninput = () => { D.to.p = $('tp2').value; $('tp').value = D.to.p; save(); };
+  $('dl').onclick = () => saveDevice();
   $('send').onclick = () => sendDirect();
 
   go(S);
