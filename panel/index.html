@@ -90,6 +90,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 /* SVG */
 .tl{font:700 10.5px 'Readex Pro',sans-serif;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#0b1512;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .pl rect{fill:rgba(6,17,14,.82);stroke:rgba(34,199,155,.7);stroke-width:1.5}.pl text{font:700 13px 'Readex Pro',sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}.pl{pointer-events:none}
+.pl[style] rect{stroke:var(--rc);stroke-width:2.4;fill:rgba(6,17,14,.92)}.pl[style] text{fill:var(--rc)}
 .tp.cand{fill:rgba(34,199,155,.16);stroke:rgba(34,199,155,.75);stroke-width:2;animation:cand 1s ease-in-out infinite alternate}@keyframes cand{to{fill:rgba(34,199,155,.34)}}
 #wbar{position:fixed;z-index:7;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 62px);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;font-size:14px;font-weight:600;max-width:calc(100% - 20px)}
 #wbar button{padding:8px 12px;border-radius:12px;background:rgba(255,90,82,.25);font-size:13px}
@@ -155,6 +156,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <button class="tb run" id="bRun" type="button"><span id="runI">▶</span><span id="runT">شغّل</span></button>
  </header>
  <aside class="task glass" id="task" hidden></aside>
+<div id="zbx" style="position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:30;display:flex;flex-direction:column;gap:8px">
+ <button type="button" id="zIn" class="glass" aria-label="كبّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">+</button>
+ <button type="button" id="zOut" class="glass" aria-label="صغّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">−</button>
+</div>
  <nav class="dock glass" aria-label="الأدوات">
   <button class="tb" id="tLib" type="button"><span>🧩</span><small>القطع</small></button>
   <button class="tb on" id="tMove" type="button"><span>✋</span><small>تحريك</small></button>
@@ -271,7 +276,7 @@ function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC
   const sd=a.d<0?3:2,s0=(sy*GW+sx)*4+sd;gs[s0]=0;sn[s0]=gen;from[s0]=-1;push_(0,s0);let end=-1,it=0;
   while(hp.length&&it++<200000){const [,n]=pop();const cell=n>>2,dir=n&3,cx=cell%GW,cy=(cell/GW)|0;if(cx===tx&&cy===ty){end=n;break;}const g0=G_(n);
    for(let d=0;d<4;d++){if((d^1)===dir&&d>>1===dir>>1)continue;const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=GW||ny>=GH)continue;const nc=ny*GW+nx;
-    if(blk[nc]&&!(nx===tx&&ny===ty))continue;const hz=d<2;let c2=1+(d!==dir?6:0)+(hz?uH[nc]:uV[nc])*8;const m=nc*4+d,g=g0+c2;
+    if(blk[nc]&&!(nx===tx&&ny===ty))continue;const hz=d<2;let c2=1+(d!==dir?5:0)+(hz?uH[nc]:uV[nc])*40+(hz?uV[nc]:uH[nc])*1;const m=nc*4+d,g=g0+c2;
     if(g<G_(m)){gs[m]=g;sn[m]=gen;from[m]=n;push_(g+2*(Math.abs(nx-tx)+Math.abs(ny-ty)),m);}}}
   if(end<0)continue;const cells=[];for(let n=end;n>=0;n=from[n]){cells.push(n);if(n===s0)break;}cells.reverse();
   for(let i=1;i<cells.length;i++){const c=cells[i]>>2,d=cells[i]&3;if(d<2)uH[c]=Math.min(9,uH[c]+1);else uV[c]=Math.min(9,uV[c]+1);}
@@ -300,10 +305,10 @@ function draw(){
   s+=`<g class="part${sel===c.id?' sel':''}" data-c="${c.id}" transform="translate(${c.x} ${c.y})" filter="url(#fShadow)"><rect class="ol" x="-8" y="-24" width="${pw(c)+16}" height="${d.h+32}" rx="12" fill="transparent" stroke="none"/>${d.draw(c,B)}</g>`;}
  // الشرايط
  let wl='',fl='',sl='';
- for(const w of B.wires){const p=wpath(w);if(!p)continue;const col=w.color==='gy'?'url(#pGY)':(COLORS[w.color]||COLORS.bk)[0];const sw=3.2+w.mm2*1.1;
+ for(const w of B.wires){const p=wpath(w);if(!p)continue;const col=w.color==='gy'?'url(#pGY)':(COLORS[w.color]||COLORS.bk)[0];const sw=1.8+w.mm2*0.55;
   if(selW===w.id)wl+=`<path class="wsel" d="${p.d}" stroke-width="${sw+7}"/>`;
   if(WFLAG[w.id])wl+=`<path d="${p.d}" fill="none" stroke="${WFLAG[w.id]==='bad'?'#ff4d4d':'#ffc93c'}" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw+10}"/>`;
-  wl+=`<path class="wire" d="${p.d}" stroke="rgba(0,0,0,.35)" stroke-width="${sw+2.4}" transform="translate(0 2)"/>`;
+  wl+=`<path class="wire" d="${p.d}" stroke="rgba(0,0,0,.35)" stroke-width="${sw+1.6}" transform="translate(0 1.2)"/>`;
   wl+=`<path class="wire${w.heat>0.3?' hot':''}" d="${p.d}" stroke="${col}" stroke-width="${sw}"/>`;
   wl+=`<path class="wire" d="${p.d}" stroke="rgba(255,255,255,.28)" stroke-width="${Math.max(1,sw/3.5)}" transform="translate(-${sw/5} -${sw/5})"/>`;
   wl+=`<path d="${p.d}" stroke="transparent" stroke-width="${sw+16}" fill="none" data-w="${w.id}" style="cursor:pointer"/>`;
@@ -312,7 +317,8 @@ function draw(){
 }
  s+=`<g>${wl}</g><g>${fl}</g><g>${sl}</g>`;
  // أسماء القطع: فوق كل شي، بخلفية غامقة لتنقرا
- for(const c of B.comps){if(!c.label||P[c.type].mount)continue;const L=String(c.label),w=L.length*8.5+18,x=c.x+pw(c)/2;s+=`<g class="pl"><rect x="${x-w/2}" y="${c.y-34}" width="${w}" height="22" rx="11"/><text x="${x}" y="${c.y-18}">${esc(L)}</text></g>`;}
+ const RL=kcRoles();
+ for(const c of B.comps){if(!c.label||P[c.type].mount)continue;const L=String(c.label)+(RL[c.id]?' '+RL[c.id]:''),w=L.length*8.5+18,x=c.x+pw(c)/2;s+=`<g class="pl${RL[c.id]?' r'+RL[c.id].length:''}"${RL[c.id]?` style="--rc:${RL[c.id].includes('ستار')?'#ffc93c':RL[c.id].includes('دلتا')?'#5aa9ff':'#22C79B'}"`:''}><rect x="${x-w/2}" y="${c.y-34}" width="${w}" height="22" rx="11"/><text x="${x}" y="${c.y-18}">${esc(L)}</text></g>`;}
  // الماركة والموديل تحت القطعة
  for(const c of B.comps){if(!c.model)continue;const x=c.x+pw(c)/2,y=c.y+P[c.type].h+16;s+=`<text class="pm" x="${x}" y="${y}">${esc(c.brand+' '+c.model)}</text>`;}
  // الأطراف (فوق كل شي لتنكبس)
@@ -323,6 +329,19 @@ function draw(){
  svg.innerHTML=s;applyCam();}
 function wbar(){const b=$('wbar');if(!pend){b.hidden=true;return;}const [id,t]=pend.split('.');const c=B.comps.find(x=>x.id===id);$('wbarT').textContent=`〰️ من ${(c&&(c.label||P[c.type].name))||''}·${t}: اكبس عالطرف التاني`;b.hidden=false;}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ⭐ ستار / △ دلتا / رئيسي: من الشرايط. الستار: مخارجو مقصورين ببعض. الدلتا: واصل على U2/V2/W2 ومش ستار */
+function kcRoles(){const R={};const m=B.comps.find(c=>Array.isArray(P[c.type].terms)&&P[c.type].terms.some(t=>t.n==='U2'));if(!m)return R;
+ const par={},f=a=>{while(par[a]!==a)a=par[a];return a;},add=a=>{if(!par[a])par[a]=a;},u=(a,b)=>{add(a);add(b);a=f(a);b=f(b);if(a!==b)par[a]=b;};
+ for(const w of B.wires)u(w.a,w.b);
+ for(const c of B.comps)if(c.type==='ol')[['1','2'],['3','4'],['5','6']].forEach(([x,y])=>u(c.id+'.'+x,c.id+'.'+y));
+ const r=t=>par[t]?f(t):'#'+t;const S1=['U1','V1','W1'].map(t=>r(m.id+'.'+t)),S2=['U2','V2','W2'].map(t=>r(m.id+'.'+t));
+ const ol=B.comps.filter(c=>c.type==='ol').map(c=>r(c.id+'.2'));let MS=new Set(S1),OS=new Set(S2);
+ if(ol.some(x=>S2.includes(x))&&!ol.some(x=>S1.includes(x))){MS=new Set(S2);OS=new Set(S1);}
+ for(const c of B.comps){if(c.type!=='kc')continue;const O=['2','4','6'].map(t=>r(c.id+'.'+t)),I=['1','3','5'].map(t=>r(c.id+'.'+t)),A=O.concat(I);
+  const sh=X=>X[0]===X[1]&&X[1]===X[2]&&X[0][0]!=='#';
+  if(sh(O)||sh(I))R[c.id]='⭐ ستار';else if(A.some(x=>OS.has(x)))R[c.id]='△ دلتا';else if(A.some(x=>MS.has(x)))R[c.id]='رئيسي';}
+ if(!Object.values(R).some(x=>x!=='رئيسي'))return {};return R;}
+function zoomBy(k){const cx=cam.x+cam.w/2,cy=cam.y+cam.h/2,nw=Math.max(110,Math.min(W*2.6,cam.w*k)),nh=nw*cam.h/cam.w;cam={x:cx-nw/2,y:cy-nh/2,w:nw,h:nh};applyCam();}
 function applyCam(){svg.setAttribute('viewBox',`${cam.x} ${cam.y} ${cam.w} ${cam.h}`);}
 function fit(anim){const r=svg.getBoundingClientRect();const vw=r.width||innerWidth,vh=r.height||innerHeight;
  const top=(innerWidth<700?78:84)+ (PJ&&!$('task').classList.contains('min')&&!$('task').hidden?$('task').offsetHeight+8:0),bot=86;
@@ -378,6 +397,7 @@ function cabCheck(){if(!PJ)return toast('فحص الشرايط بيشتغل جو
 $('tCab').onclick=cabCheck;
 $('resBody').addEventListener('click',e=>{const li=e.target.closest('[data-cw]');if(!li||B.on)return;const w=B.wires.find(x=>x.id===li.dataset.cw);if(!w)return;selW=w.id;sel=null;draw();chipWire(w);});
 function lockMsg(){toast('🔒 الكهربا شغّالة: بس الكبسات والقواطع. طفّي لتعدّل.');}
+$('zIn').onclick=()=>zoomBy(1/1.4);$('zOut').onclick=()=>zoomBy(1.4);
 $('tMove').onclick=()=>setTool('move');$('tWire').onclick=()=>{if(B.on)return lockMsg();setTool('wire');};$('tProbe').onclick=()=>setTool('probe');
 $('tTask').onclick=()=>{if(!PJ){toast('بالمختبر الحرّ ما في مهمّة. جرّب أي دارة.');return;}$('task').hidden=false;$('task').classList.toggle('min');};
 $('tLib').onclick=()=>{if(B.on)return lockMsg();openSheet('sLib');};
@@ -467,7 +487,7 @@ svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.cli
  drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false};});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const k=Math.max(.25,Math.min(4,pinch.d/d));
-  const nw=Math.max(300,Math.min(W*2.6,pinch.cam.w*k)),nh=nw*pinch.cam.h/pinch.cam.w;const r=svg.getBoundingClientRect();
+  const nw=Math.max(110,Math.min(W*2.6,pinch.cam.w*k)),nh=nw*pinch.cam.h/pinch.cam.w;const r=svg.getBoundingClientRect();
   const mx=((a.x+b.x)/2-r.left)/r.width,my=((a.y+b.y)/2-r.top)/r.height;cam={x:pinch.mid.x-mx*nw,y:pinch.mid.y-my*nh,w:nw,h:nh};applyCam();return;}
  if(!drag)return;const p=wpt(e);
  if(drag.t==='pan'){const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.sx)/r.width*drag.cam.w,dy=(e.clientY-drag.sy)/r.height*drag.cam.h;if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>4)drag.moved=true;cam={...drag.cam,x:drag.cam.x-dx,y:drag.cam.y-dy};applyCam();}
@@ -487,7 +507,7 @@ function endPtr(e){ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;
  if(d.t==='pan'&&!d.moved&&d.lk){lockMsg();return;}
  if(d.t==='pan'&&!d.moved){if(sel||selW||pend){sel=null;selW=null;pend=null;closeSheets();draw();}}}
 svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
-svg.addEventListener('wheel',e=>{e.preventDefault();const p=wpt(e);const k=Math.exp(e.deltaY*0.0015);const nw=Math.max(300,Math.min(W*2.6,cam.w*k)),nh=nw*cam.h/cam.w;
+svg.addEventListener('wheel',e=>{e.preventDefault();const p=wpt(e);const k=Math.exp(e.deltaY*0.0015);const nw=Math.max(110,Math.min(W*2.6,cam.w*k)),nh=nw*cam.h/cam.w;
  cam={x:p.x-(p.x-cam.x)*nw/cam.w,y:p.y-(p.y-cam.y)*nh/cam.h,w:nw,h:nh};applyCam();},{passive:false});
 function drawWiresOnly(){draw();}
 function connect(a,b){if(a===b)return;if(a.split('.')[0]===b.split('.')[0]&&P[B.comps.find(c=>c.id===a.split('.')[0]).type].links)
