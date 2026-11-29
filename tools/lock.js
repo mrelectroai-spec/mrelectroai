@@ -261,8 +261,24 @@
   const FREE = ['roof','inverters'];
   const BOOK_OF = { wirephase:'course', transformer:'classic', load:'solar', quote:'solar' };
   function openByBook(){ try{ return localStorage.getItem('meaTeacher')==='1' || (BOOK_OF[TOOL] && (function(v){ return v==='1' || (!!v && v.slice(0,6)==='until:' && v.slice(6)>=new Date().toISOString().slice(0,10)); })(localStorage.getItem('meaBook_'+BOOK_OF[TOOL]))); }catch(e){ return false; } }
+  /* 🎁 أول 3 أيام من أول ما فتح التطبيق: كل الأدوات ببلاش. بعدها: أدوات الكتب مع كتابها، والباقي مع أي كتاب */
+  function first(){ try{ let v=localStorage.getItem('meaFirst'); if(!v){ v=new Date().toISOString(); localStorage.setItem('meaFirst',v); } return Date.parse(v)||Date.now(); }catch(e){ return Date.now(); } }
+  const FREE_LEFT = Math.ceil(3 - (Date.now()-first())/864e5);
+  function valid(v){ return v==='1' || (!!v && v.slice(0,6)==='until:' && v.slice(6)>=new Date().toISOString().slice(0,10)); }
+  function anyBook(){ try{ return ['course','classic','solar'].some(function(b){ return valid(localStorage.getItem('meaBook_'+b)); }); }catch(e){ return false; } }
+  function freeBanner(d){ const b=document.createElement('div');
+    b.style.cssText='position:fixed;bottom:0;inset-inline:0;z-index:9998;background:#22C79B;color:#04140F;font-family:Readex Pro,sans-serif;font-size:12.5px;font-weight:700;padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;direction:rtl';
+    b.textContent='🎁 كل الأدوات ببلاش إلك — باقي '+d+' '+(d===1?'يوم':'أيام'); document.body.appendChild(b); }
+  function gate(){ const o=document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(4,12,10,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);direction:rtl;font-family:Readex Pro,sans-serif';
+    o.innerHTML='<div style="max-width:340px;width:100%;background:#0E1D19;border:1px solid rgba(34,199,155,.45);border-radius:22px;padding:22px;text-align:center;color:#fff"><div style="font-size:42px">🔒</div><b style="display:block;font-size:18px;margin:8px 0">خلصت الأيام المجانية</b><p style="color:#9FB8B0;line-height:1.8;font-size:14px;margin:0 0 14px">هالأداة بتنفتح مع '+(BOOK_OF[TOOL]?'كتابها':'أي كتاب')+' من كتب MrElectroAI.</p><a href="'+SITE+'app/#books" style="display:block;padding:12px;border-radius:14px;background:#22C79B;color:#04140F;font-weight:700;text-decoration:none">📚 شوف الكتب</a></div>';
+    document.body.appendChild(o); }
   async function boot(){
-    if(FREE.includes(TOOL) || openByBook()) return;
+    try{ if(localStorage.getItem('meaTeacher')==='1') return; }catch(e){}
+    if(FREE_LEFT>0){ freeBanner(FREE_LEFT); return; }
+    if(!BOOK_OF[TOOL]){ if(anyBook()) return; gate(); return; }
+    if(openByBook()) return;
+    if(INAPP){ gate(); return; }
     const d = trialLeft();
     if(d > 0){ trialBanner(d); return; }
     const saved = localStorage.getItem(KEY);

@@ -385,8 +385,8 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 
 <section class="tab" id="t-tools">
   <h2>أدوات الفنيين</h2><p class="sub">كل أداة بتحل مشكلة بالشغل، من الموبايل.</p>
-  <div class="sec2">🎁 مجانية للكل</div>
-  <div class="grid">
+  <div class="sec2" id="frH">🎁 مجانية للكل</div>
+  <div class="grid" id="frG">
     <a class="card" href="../tools/part/"><div class="ic">📷</div><div><b>كاميرا القطع <span style="color:#22C79B;font-size:12px">جديد</span></b><span>صوّر أي قطعة كهربا: بيقلّك شو هيّي وبيجيبلك الداتا شيت</span></div><div class="go">←</div></a>
     <a class="card" href="../tools/roof/"><div class="ic">🛰️</div><div><b>قياس السطح</b><span>ارسم السطح وشوف كم لوح بيدخل</span></div><div class="go">←</div></a>
     <a class="card" href="../tools/inverters/"><div class="ic">⚙️</div><div><b>إعدادات الإنفرترات</b><span>Deye وFelicity وغيرهن: على أي برنامج تفوت وشو تحط</span></div><div class="go">←</div></a>
@@ -1135,8 +1135,14 @@ $('bks').addEventListener('click',function(e){if(e.target.id==='bks'){closeBook(
  if(e.target.closest('[data-lk]')){var k=$('kbx');if(k){k.hidden=false;k.scrollIntoView({block:'center',behavior:'smooth'});$('kIn').focus();}return;}
  var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#path'){e.preventDefault();closeBook();show('courses');}});
 $('bookList').onclick=function(e){var d=e.target.closest('[data-dl]');if(d){dlBook(d.dataset.dl);return;}var b=e.target.closest('[data-bk]');if(b)openBook(b.dataset.bk);};
-function renderBookTools(){var h='';BORD.forEach(function(id){var b=BOOKD[id],o=own(id);h+='<div class="sec2">'+(o?'✅':'🔒')+' مع كتاب '+b.n+': '+b.t+'</div><div class="grid">';
- b.tools.forEach(function(t){h+=o?'<a class="card" href="'+t[1]+'"><div class="ic">🧰</div><div><b>'+t[0]+'</b><span>مفتوحة مع كتابك</span></div><div class="go">←</div></a>'
+/* 🎁 أول 3 أيام: كل الأدوات ببلاش. بعدها بتتسكّر: أدوات الكتاب مع كتابها، والباقي مع أي كتاب */
+(function(){try{if(!ls('meaFirst'))ls('meaFirst',new Date().toISOString());}catch(e){}})();
+function FREEL(){return Math.ceil(3-(Date.now()-(Date.parse(ls('meaFirst')||'')||Date.now()))/864e5);}
+function toolsGate(){var d=FREEL(),T=ls('meaTeacher')==='1',any=BORD.some(own),open=T||d>0||any;
+ $('frH').textContent=d>0&&!T?'🎁 كل الأدوات ببلاش إلك · باقي '+d+' '+(d===1?'يوم':'أيام'):open?'🧰 أدواتك':'🔒 خلصت الأيام المجانية · بتنفتح مع أي كتاب';
+ [].forEach.call($('frG').querySelectorAll('a.card'),function(a){a.style.opacity=open?'':'.55';a.querySelector('.ic').dataset.ic=a.querySelector('.ic').dataset.ic||a.querySelector('.ic').textContent;a.querySelector('.ic').textContent=open?a.querySelector('.ic').dataset.ic:'🔒';a.onclick=open?null:function(e){e.preventDefault();toast('🔒 بتنفتح مع أي كتاب');show('books');};});}
+function renderBookTools(){var h='';toolsGate();BORD.forEach(function(id){var b=BOOKD[id],o=own(id)||(FREEL()>0);h+='<div class="sec2">'+(o?'✅':'🔒')+' مع كتاب '+b.n+': '+b.t+'</div><div class="grid">';
+ b.tools.forEach(function(t){h+=o?'<a class="card" href="'+t[1]+'"><div class="ic">🧰</div><div><b>'+t[0]+'</b><span>'+(own(id)?'مفتوحة مع كتابك':'🎁 ببلاش هلّق')+'</span></div><div class="go">←</div></a>'
   :'<button type="button" class="card" data-bk="'+id+'" style="width:100%;text-align:start;opacity:.75"><div class="ic">🔒</div><div><b>'+t[0]+'</b><span>بتنفتح مع كتاب «'+b.t+'»</span></div><div class="go">←</div></button>';});h+='</div>';});
  $('bookTools').innerHTML=h;}
 $('bookTools').onclick=function(e){var b=e.target.closest('[data-bk]');if(b)openBook(b.dataset.bk);};
