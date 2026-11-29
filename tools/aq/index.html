@@ -133,7 +133,7 @@ textarea{min-height:120px;resize:vertical}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand" id="brand"></div><button class="ib" id="set" hidden>⚙️ شركتي</button></div>
+  <div class="top"><div class="brand" id="brand"></div><div style="display:flex;gap:6px"><button class="ib" id="a2hB" hidden>📲 للشاشة الرئيسية</button><button class="ib" id="set" hidden>⚙️ شركتي</button></div></div>
   <div class="steps" id="steps"></div>
 
   <!-- 0: الشركة (مرّة وحدة) -->
@@ -569,6 +569,14 @@ textarea{min-height:120px;resize:vertical}
   }, 10000);
   const hide = (days) => { $('a2h').classList.remove('on'); try { localStorage.setItem('aq_a2h', String(Date.now() + days * 864e5)); } catch (e) {} };
   $('a2hn').onclick = () => hide(3);
+  // 📲 زر دايم فوق: بيضيف الأداة عالشاشة الرئيسية بأي وقت
+  if (!standalone) $('a2hB').hidden = false;
+  window.addEventListener('appinstalled', () => { $('a2hB').hidden = true; });
+  $('a2hB').onclick = async () => {
+    if (bip) { bip.prompt(); const r = await bip.userChoice.catch(() => ({})); bip = null; if (r && r.outcome === 'accepted') $('a2hB').hidden = true; return; }
+    $('a2hi').hidden = false; $('a2hi').textContent = ios ? 'بالآيفون: كبسة ⬆️ مشاركة تحت، بعدين «إضافة إلى الشاشة الرئيسية».' : 'من قائمة المتصفح ⋮ فوق، اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».';
+    $('a2hy').textContent = 'تمام'; $('a2hy').onclick = () => hide(30); $('a2h').classList.add('on');
+  };
   $('a2hy').onclick = async () => {
     if (bip) { bip.prompt(); const r = await bip.userChoice.catch(() => ({})); bip = null; hide(r && r.outcome === 'accepted' ? 3650 : 3); }
     else if (ios) hide(30);
