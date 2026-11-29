@@ -136,6 +136,7 @@ body.kb .nav{display:none}body.kb .comp{bottom:0}
 .rn i{font-style:normal;font-size:24px;line-height:1}.rn small{position:absolute;top:100%;margin-top:3px;font:700 11px 'Readex Pro',sans-serif;white-space:nowrap;color:var(--muted)}
 .rn.ok{background:#22C79B;border-color:#22C79B;color:#04140F}.rn.ok i{font-weight:800;font-size:22px}.rn.lock{opacity:.55}
 .rn.now{border-color:#22C79B;box-shadow:0 0 0 0 rgba(34,199,155,.55);animation:rnp 1.8s infinite}.rn.sel{transform:translate(-50%,-50%) scale(1.13);box-shadow:0 0 0 4px rgba(34,199,155,.35)}.rn.sel small{color:var(--text)}
+@keyframes rgup{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}.rgup{animation:rgup 2.4s forwards;transform-box:fill-box}
 @keyframes rnp{0%{box-shadow:0 0 0 0 rgba(34,199,155,.55)}70%{box-shadow:0 0 0 12px rgba(34,199,155,0)}100%{box-shadow:0 0 0 0 rgba(34,199,155,0)}}
 #fQuiz,#fHb{position:fixed;z-index:20;left:14px;width:58px;height:58px;border-radius:50%;display:none;place-items:center;font-size:26px;border:1px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;color:inherit;cursor:pointer}
 #fQuiz{bottom:calc(166px + env(safe-area-inset-bottom))}#fHb{bottom:calc(236px + env(safe-area-inset-bottom))}#fQuiz small,#fHb small{position:absolute;left:64px;white-space:nowrap;font:700 11.5px 'Readex Pro',sans-serif;padding:3px 8px;border-radius:9px;background:var(--g-chip);border:1px solid var(--g-edge2);opacity:.9}
@@ -459,7 +460,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.29h";
+var APPV="2026.11.29i";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1288,7 +1289,11 @@ function ringize(box){const card=box.querySelector('.pth[data-c]');if(!card)retu
  const done=st.filter(x=>x==='ok').length,R=104,C=150,L=2*Math.PI*R,ic=card.querySelector('.hd .ic').textContent;
  const pos=i=>{const a=(-90+i*72)*Math.PI/180;return [C+R*Math.cos(a),C+R*Math.sin(a)];};
  let g=`<svg viewBox="0 0 300 300" class="rg" aria-hidden="true"><circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--g-edge2)" stroke-width="10"/><circle cx="150" cy="150" r="${R}" fill="none" stroke="url(#rgG)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*done/5} ${L}" transform="rotate(-90 150 150)" style="transition:stroke-dasharray .8s"/><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C79B"/><stop offset="1" stop-color="#7CF0C8"/></linearGradient></defs>`;
- g+=`<text x="150" y="138" text-anchor="middle" font-size="46">${ic}</text><text x="150" y="178" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${done}/5</text></svg>`;
+ /* ٪ بيطلع مع كل سؤال: القراية 10 + الأسئلة 60 (كل جواب صح) + التحليل 5 + المشاريع 20 + أنور 5 */
+ const PJ={course:['room','flat','load'],classic:['dol','rev','yd','ats','fire'],solar:['s1','s2','s3','s4','s5','s6']}[bid]||[],pk=bid==='solar'?'solarDone_':'panelDone_';
+ const qf=Math.min(1,Math.max(0,(BS.answers-BS.mistakes))/(BS.total*10)),pf=PJ.length?PJ.filter(x=>ls(pk+x)==='1').length/PJ.length:0,ap=APPR()[bid];
+ const pct=Math.min(100,Math.round((BS.read?10:0)+60*(BS.finished?1:qf)+(BS.finished?5:0)+20*pf+(ap?5:0))),old=+(ls('meaPct_'+bid)||pct);ls('meaPct_'+bid,String(pct));g=g.replace(`stroke-dasharray="${L*done/5} ${L}"`,`stroke-dasharray="${L*pct/100} ${L}"`);
+ g+=`<text x="150" y="128" text-anchor="middle" font-size="36">${ic}</text><text x="150" y="176" text-anchor="middle" font-size="40" font-weight="800" fill="currentColor" font-family="Readex Pro,sans-serif">${pct}%</text><text x="150" y="202" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6" font-family="Readex Pro,sans-serif">${done}/5 محطات</text>${pct>old?`<text x="150" y="232" text-anchor="middle" font-size="16" font-weight="800" fill="#22C79B" font-family="Readex Pro,sans-serif" class="rgup">+${pct-old}%</text>`:''}</svg>`;
  let nodes='';for(let i=0;i<5;i++){const [x,y]=pos(i);nodes+=`<button type="button" class="rn ${st[i]}${i===cur?' sel':''}" data-rn="${i}" style="left:${x/3}%;top:${y/3}%"><i>${st[i]==='ok'?'✓':st[i]==='lock'?'🔒':IC[i]}</i><small>${LB[i]}</small></button>`;}
  const w=document.createElement('div');w.className='rgw';w.innerHTML=g+nodes;S[0].parentNode.insertBefore(w,S[0]);
  const bar=card.querySelector('.bar');if(bar)bar.style.display='none';
