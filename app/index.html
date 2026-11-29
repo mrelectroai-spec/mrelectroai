@@ -450,7 +450,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.29d";
+var APPV="2026.11.29e";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -965,7 +965,7 @@ $('pList').onclick=function(e){var bt=e.target.closest('[data-del]');if(!bt)retu
 /* 🔔 إشعار لشخص واحد بس: بيكبس عليه وبيوصل عالمحلّ يلي اخترتو */
 var PTGT=null;
 function pushOne(g){PTGT=g;$('pH').textContent='🔔 إشعار لـ'+(g.name||'هالشخص')+' بس';$('pS').textContent='بيوصل لتلفونو هوّي بس. اختار لوين بيوصل لما يكبس عليه.';$('pList').style.display='none';$('pList').previousElementSibling.style.display='none';$('pE').textContent='';$('pushM').style.zIndex=70;$('pushM').hidden=false;}
-$('pushBtn').onclick=function(){PTGT=null;$('pH').textContent='📣 ابعت إشعار للكل';$('pS').textContent='بيوصل لكل يلي منزّلين التطبيق دغري، وبيطلع بدائرة الجديد.';$('pList').style.display='';$('pList').previousElementSibling.style.display='';$('pushM').style.zIndex='';$('pE').textContent='';$('pushM').hidden=false;pList();newsReload();};
+$('pushBtn').onclick=function(){PTGT=null;$('pH').textContent='📣 ابعت إشعار للكل';$('pS').textContent='بيوصل لكل يلي منزّلين التطبيق دغري، وبيطلع بدائرة الجديد.';$('pList').style.display='';$('pList').previousElementSibling.style.display='';$('pushM').style.zIndex='60';$('pE').textContent='';$('pushM').hidden=false;pList();newsReload();};
 $('pX').onclick=function(){$('pushM').hidden=true;};
 $('pushM').onclick=function(e){if(e.target.id==='pushM')$('pushM').hidden=true;};
 $('pGo').onclick=function(){var t=$('pT').value.trim(),b=$('pB').value.trim(),u=$('pU').value;
