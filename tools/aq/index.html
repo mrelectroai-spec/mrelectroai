@@ -261,16 +261,27 @@ textarea{min-height:120px;resize:vertical}
 
   // بديل بسيط إذا الـAI ما ردّ: كل سطر = صنف، أرقامو = عدد وسعر
   function localParse(t) {
-    return t.split(/\n|،|,(?!\d)/).map((l) => l.trim()).filter(Boolean).map((l) => {
-      const ns = (l.match(/\d+(?:\.\d+)?/g) || []).map(Number);
-      const title = l.replace(/\d+(?:\.\d+)?\s*(\$|دولار)?/g, '').replace(/\bبـ?\s*$|كل وحدة|بـ/g, ' ').replace(/\s+/g, ' ').trim() || l;
-      let qty = 1, price = null;
-      if (ns.length >= 2) { qty = ns[0]; price = ns[ns.length - 1]; } else if (ns.length === 1) price = ns[0];
-      return { title, spec: '', qty, price };
+    return latin(t).split(/\n|،|؛/).map((l) => l.trim()).filter(Boolean).map((l) => {
+      let price = null, qty = 1, rest = l;
+      const pm = rest.match(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:\$|دولار)|(?:^|\s)بـ?\s*(\d+(?:\.\d+)?)/);
+      if (pm) { price = +(pm[1] || pm[2] || pm[3]); rest = rest.replace(pm[0], ' '); }
+      const qm = rest.match(/^\s*(\d+)\s+(?!kW|kw|A\b|W\b|mm)/);
+      if (qm) { qty = +qm[1]; rest = rest.replace(qm[0], ' '); }
+      if (price == null) { const lm = rest.match(/(\d+(?:\.\d+)?)\s*$/); if (lm) { price = +lm[1]; rest = rest.replace(lm[0], ' '); } }
+      return { title: rest.replace(/\s+/g, ' ').trim() || l, spec: '', qty, price };
     });
   }
+  const AD = '٠١٢٣٤٥٦٧٨٩', PD = '۰۱۲۳۴۵۶۷۸۹';
+  const latin = (t) => String(t).replace(/[٠-٩۰-۹]/g, (c) => String(Math.max(AD.indexOf(c), PD.indexOf(c)))).replace(/٫/g, '.').replace(/٬/g, ',');
   async function ask(body) {
-    const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, vid }) });
+    if (body.text) body.text = latin(body.text);
+    for (let k = 0; k < 2; k++) {
+      try { return await ask1(body); } catch (e) { if (e.message === 'limit' || k) throw e; await new Promise((ok) => setTimeout(ok, 1500)); }
+    }
+  }
+  async function ask1(body) {
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 60000);
+    const r = await fetch(FN, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, vid }) }); clearTimeout(to);
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'ai');
     return j;

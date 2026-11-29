@@ -1,6 +1,6 @@
 // MrElectroAI: عرض سعر بالـAI — نص أو فويس ← أصناف (اسم، تفاصيل، عدد، سعر)
 const KEY = Deno.env.get("GEMINI_API_KEY") || "";
-const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
+const MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.5-flash-lite"];
 const SB = Deno.env.get("SUPABASE_URL")!;
 const SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const CORS = {
@@ -27,11 +27,11 @@ Examples: "5 ألواح لونجي $500" → qty 5, price 100 (500 is the total;
 async function gemini(parts: unknown[]) {
   let last = "";
   for (const m of MODELS) {
-    for (let att = 0; att < 3; att++) {
+    for (let att = 0; att < 2; att++) {
       let r: Response;
       try {
         r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${KEY}`, {
-          method: "POST", signal: AbortSignal.timeout(45000), headers: { "Content-Type": "application/json" },
+          method: "POST", signal: AbortSignal.timeout(25000), headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents: [{ role: "user", parts }],
             generationConfig: { temperature: 0.1, maxOutputTokens: 4096, responseMimeType: "application/json" } }),
         });
@@ -44,7 +44,7 @@ async function gemini(parts: unknown[]) {
       }
       last = `${m} ${r.status} ${(await r.text()).slice(0, 300)}`;
       console.error(last);
-      if ((r.status === 503 || r.status === 429 || r.status === 500) && att < 2) { await new Promise((ok) => setTimeout(ok, 1200 * (att + 1))); continue; }
+      if (r.status === 500 && att < 1) { await new Promise((ok) => setTimeout(ok, 800)); continue; }
       break;
     }
   }
