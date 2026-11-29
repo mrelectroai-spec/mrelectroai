@@ -69,6 +69,19 @@ Deno.serve(async (req) => {
       const n = +((c.headers.get("content-range") || "").split("/")[1] || 0);
       if (n >= 80) return json({ error: "limit" }, 429);
     }
+    if (b.mode === "up") {
+      const pdf = String(b.pdf || "");
+      if (pdf.length < 1000 || pdf.length > 8_000_000) return json({ error: "big" }, 400);
+      const bin = Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0));
+      if (String.fromCharCode(...bin.slice(0, 4)) !== "%PDF") return json({ error: "pdf" }, 400);
+      const nm = String(b.name || "Quotation.pdf").replace(/[\\/:*?"<>|#%]/g, "").slice(0, 120) || "Quotation.pdf";
+      const d = new Date(), key = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}/${crypto.randomUUID().slice(0, 12)}/${nm}`;
+      const path = key.split("/").map(encodeURIComponent).join("/");
+      const r = await fetch(`${SB}/storage/v1/object/quotes/${path}`, { method: "POST", headers: { apikey: SR, Authorization: `Bearer ${SR}`, "Content-Type": "application/pdf", "x-upsert": "false" }, body: bin });
+      if (!r.ok) { console.error("up", r.status, (await r.text()).slice(0, 200)); return json({ error: "up" }, 502); }
+      rest("ai_chats", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ vid, q: "🧾 [pdf] " + nm, a: key }) }).catch(() => {});
+      return json({ url: `${SB}/storage/v1/object/public/quotes/${path}` });
+    }
     if (b.mode === "tr") {
       const texts = (Array.isArray(b.texts) ? b.texts : []).slice(0, 120).map((t: unknown) => String(t).slice(0, 500));
       if (!texts.length) return json({ en: [] });

@@ -156,7 +156,7 @@ textarea{min-height:120px;resize:vertical}
     <p class="lede">اسم الزبون بس، والباقي اختياري.</p>
     <div class="card">
       <label for="tn">اسم الزبون</label><input id="tn" maxlength="60" placeholder="مثلاً: جوليا مشترك">
-      <label for="tp">رقمو (اختياري)</label><input id="tp" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
+      <label for="tp">📲 رقم واتساب الزبون — لتبعتلو العرض دغري</label><input id="tp" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
       <label>نوع الشغل</label>
       <div class="chips" id="pj"></div>
       <input id="tj" maxlength="60" placeholder="أو اكتب شي تاني (اختياري)" style="margin-top:8px">
@@ -189,6 +189,10 @@ textarea{min-height:120px;resize:vertical}
       <label>شروط الدفع</label>
       <div class="chips" id="pay"></div>
       <label for="nt">ملاحظات — اختياري</label><textarea id="nt" style="min-height:70px" maxlength="500" placeholder="مثلاً: كفالة سنة عالتركيب"></textarea>
+    </div>
+    <div class="card">
+      <label style="margin-top:0" for="tp2">📲 رقم واتساب الزبون</label><input id="tp2" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
+      <div class="lede" style="margin:6px 0 0;font-size:12.5px">إذا حطّيت الرقم، بكبسة «ابعت» بيفتح الواتساب عند الزبون والعرض جاهز ينبعت.</div>
     </div>
     <div class="card">
       <label style="margin-top:0">لغة عرض السعر</label>
@@ -389,7 +393,7 @@ textarea{min-height:120px;resize:vertical}
     $('back').hidden = s === 0 && !coReady() || s === 1;
     $('next').hidden = s === 3; $('dl').hidden = $('send').hidden = s !== 3;
     $('next').textContent = s === 0 ? (coReady() ? 'حفظ ←' : 'يلّا نبلّش ←') : s === 2 ? 'تمام، كمّل ←' : 'التالي ←';
-    if (s === 2) renderList(); if (s === 3) { daysUi(); sums(); }
+    if (s === 2) renderList(); if (s === 3) { daysUi(); sums(); $('tp2').value = D.to.p || ''; sendUi(); }
     brand(); msg(''); window.scrollTo(0, 0);
   }
   $('next').onclick = () => {
@@ -480,8 +484,29 @@ textarea{min-height:120px;resize:vertical}
     } catch (x) { msg(x && x.name === 'AbortError' ? '' : 'ما زبط الـPDF. تأكّد من النت وجرّب مرة تانية.'); }
     ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
   }
+  function sendUi() { const n = waNum(D.to.p); $('send').textContent = n ? `💬 ابعت لـ${(D.to.n || 'الزبون').split(' ')[0]}` : '📤 ابعت PDF'; }
+  $('tp2').oninput = () => { D.to.p = $('tp2').value; $('tp').value = D.to.p; save(); sendUi(); };
+  async function sendDirect() {
+    const n = waNum(D.to.p); if (!n) return run(true);
+    busy(true, D.lang === 'en' ? 'عم ترجم وجهّز العرض…' : 'عم جهّز العرض…');
+    try {
+      if (D.lang === 'en') await translateAll();
+      const blob = await buildPdf(), name = fname();
+      $('msg').innerHTML = '<span class="sp"></span> عم ارفع العرض…';
+      const b64 = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'up', pdf: b64, name, vid }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok || !j.url) throw new Error('up');
+      const who = D.lang === 'en' ? (TR[D.to.n] || D.to.n) : D.to.n;
+      const txt = D.lang === 'en'
+        ? `Hello ${who} 👋\nHere is your quotation from ${C.n} (${qno()}):\n${j.url}\n\nTotal: $${(Math.round((subT() - Math.min(num(D.disc), subT())) * 100) / 100).toLocaleString('en-US')}\nThank you!`
+        : `مرحبا ${who} 👋\nهيدا عرض السعر من ${C.n} (${qno()}):\n${j.url}\n\nالإجمالي: ${money(subT() - Math.min(num(D.disc), subT()))}\nشكراً إلك!`;
+      msg('✔ جاهز، كبسة «إرسال» بالواتساب.');
+      location.href = 'https://api.whatsapp.com/send?phone=' + n + '&text=' + encodeURIComponent(txt);
+    } catch (e) { msg(e.message === 'limit' ? 'خلصت محاولات اليوم.' : 'ما زبط الإرسال. تأكّد من النت وجرّب، أو كبّس «نزّل».'); }
+    ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
+  }
   $('dl').onclick = () => run(false);
-  $('send').onclick = () => run(true);
+  $('send').onclick = () => sendDirect();
 
   go(S);
 
