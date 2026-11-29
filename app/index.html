@@ -149,6 +149,10 @@ body.kb .nav{display:none}body.kb .comp{bottom:0}
 #nbl a.nw1{border-color:rgba(34,199,155,.6)}#nbl a.nw1 b::before{content:'● ';color:#ff4d4f;font-size:11px;vertical-align:2px}
 @keyframes pop{from{opacity:0;transform:translate(-20px,30px) scale(.4)}to{opacity:1;transform:none}}
 /* الكتب */
+body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tmode .nav button:not(.tn){display:none}body:not(.tmode) .nav button.tn{display:none}
+.ttg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ttg button[hidden]{display:none}.ttg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 6px;border-radius:20px;background:var(--g-chip);border:1px solid var(--g-edge2);font:700 14px 'Readex Pro',sans-serif;color:var(--text);position:relative}.ttg i{font-style:normal;font-size:30px;line-height:1}.ttg .pri{background:rgba(34,199,155,.3);border-color:rgba(34,199,155,.6)}
+.tnl{display:flex;flex-direction:column;gap:8px}.tnl button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;border-radius:16px;background:var(--g-chip);border:1px solid var(--g-edge2);font:700 15.5px 'Readex Pro',sans-serif;color:var(--text);text-align:start}.tnl button span{display:flex;align-items:center;gap:6px;min-width:0}.tnl small{font-weight:600;color:var(--muted);font-size:12.5px;flex:0 0 auto}
+.tsr{width:100%;padding:12px 14px;margin:0 0 10px;border-radius:14px;border:1px solid var(--g-edge2);background:var(--g-chip);color:var(--text);font:600 15px 'Readex Pro',sans-serif}
 #tchBar{margin:-6px 0 14px;padding:10px;border-radius:20px;background:rgba(34,199,155,.14);border:1px solid rgba(34,199,155,.45)}#tchBar .tbh{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}#tchBar .tbh b{font-size:14.5px}#tchBar .tbx{padding:5px 10px;border-radius:10px;background:var(--g-chip);border:1px solid var(--g-edge2);font-size:12px;font-weight:700;color:var(--muted)}#tchBar .tbg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#tchBar .tbg button[hidden]{display:none}#tchBar .tbg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border-radius:14px;background:var(--g-chip);border:1px solid var(--g-edge2);font-weight:700;font-size:11.5px;line-height:1.2;color:var(--text);min-width:0}#tchBar .tbg i{font-style:normal;font-size:21px;line-height:1}#tchBar .tbg .pri{background:rgba(34,199,155,.3);border-color:rgba(34,199,155,.6)}
 .pli{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--g-chip);border:1px solid var(--g-edge2);margin-top:6px}.pli div{flex:1;min-width:0}.pli b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pli small{color:var(--muted);font-size:12px}.pli button{width:38px;height:38px;border-radius:10px;background:rgba(255,90,82,.18);border:1px solid rgba(255,90,82,.45);font-size:17px;flex:0 0 38px}
 .kli{display:block;width:100%;text-align:start;padding:10px 12px;border-radius:14px;background:var(--g-chip);border:1px solid var(--g-edge2);margin-top:6px;color:var(--text)}.kli b{font-size:14.5px}.kli code{direction:ltr;display:inline-block;font-size:12.5px;color:var(--volt);margin-inline-start:10px}.kli small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.kli.off{opacity:.55}
@@ -404,6 +408,10 @@ body.kb .nav{display:none}body.kb .comp{bottom:0}
   <form class="comp" id="comp"><textarea id="q" rows="1" placeholder="اكتب سؤالك هون…" aria-label="سؤالك"></textarea><button type="submit" id="send" aria-label="ابعت">➤</button></form>
 </section>
 
+<section class="tab" id="t-tp"><h2>🎛️ المشاريع</h2><input class="tsr" id="tpQ" placeholder="🔎 فتّش عن اسم" autocomplete="off"><div class="tnl" id="tpL"><p class="mds">⏳</p></div></section>
+<section class="tab" id="t-tc"><h2>🎓 الكورسات</h2><input class="tsr" id="tcQ" placeholder="🔎 فتّش عن اسم" autocomplete="off"><div class="tnl" id="tcL"><p class="mds">⏳</p></div></section>
+<section class="tab" id="t-tk"><h2>🔑 المفاتيح</h2><div class="ttg" id="tkG"></div></section>
+<section class="tab" id="t-tm"><h2>⚙️ المزيد</h2><div class="ttg" id="tmG"></div></section>
 <section class="tab" id="t-settings">
   <h2>الإعدادات</h2>
   <div class="set" id="accBox">
@@ -432,6 +440,7 @@ body.kb .nav{display:none}body.kb .comp{bottom:0}
 
 <nav class="nav" aria-label="الأقسام">
   <span class="nind" aria-hidden="true"></span>
+  <button type="button" class="tn" data-t="tp"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8v8M12 8v8M17 8v8"/></svg></i><b>المشاريع</b></button><button type="button" class="tn" data-t="tc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></i><b>الكورسات</b></button><button type="button" class="tn" data-t="tk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></i><b>المفاتيح</b></button><button type="button" class="tn" data-t="tm"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i><b>المزيد</b></button><button type="button" class="tn" data-t="tw"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><circle cx="16" cy="13.5" r="1.4"/></svg></i><b>المحفظة</b></button>
   <button type="button" data-t="lab" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></i><b>المختبر</b></button>
   <button type="button" data-t="books"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg></i><b>الكتب</b></button>
   <button type="button" data-t="courses"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg></i><b>مساري</b></button>
@@ -440,7 +449,7 @@ body.kb .nav{display:none}body.kb .comp{bottom:0}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.29a";
+var APPV="2026.11.29b";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -458,13 +467,45 @@ var T=EN?{noNet:'No internet. Try again.',notIn:'Notifications work in the Andro
 /* ---------- التبويبات ---------- */
 function navInd(){var b=document.querySelector('.nav button.on'),k=document.querySelector('.nind');if(!b||!k)return;k.style.transform='translateX('+(b.offsetLeft+b.offsetWidth/2-27)+'px)';}
 window.addEventListener('resize',navInd);setTimeout(navInd,60);setTimeout(navInd,600);
-function show(t){if(!$('t-'+t))t='lab';document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t);});
+var TT=['tp','tc','tk','tm'];function TM(){return ls('meaTeacher')==='1';}
+function show(t){if(t==='tw'){$('wlBtn').click();return;}if(TM()&&TT.indexOf(t)<0&&t!=='settings')t='tp';if(!TM()&&TT.indexOf(t)>=0)t='lab';if(!$('t-'+t))t='lab';if(t==='tp')tpLoad();if(t==='tc')tcLoad();document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t);});
  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});navInd();if(t!=='settings')ls(K,t);$('nb').hidden=!NEWS.length||t==='ai'||t==='settings';$('nbl').hidden=true;scrollTo(0,0);
  if(t==='ai')openAI();if(t==='settings')loadSet();}
 document.querySelector('.nav').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)show(b.dataset.t);});
 $('gear').onclick=function(){show('settings');};
 function fromHash(){var h=location.hash.slice(1);if(h==='news'){h='lab';OPENNEWS=1;}if(h==='path')h='courses';if(h&&$('t-'+h)){show(h);return true;}return false;}
 window.addEventListener('hashchange',fromHash);
+
+/* ---------- 🎓 وضع الأستاذ: شريط تحت خاص (مشاريع · كورسات · مفاتيح · المزيد · محفظة) ---------- */
+var VB='<svg class="vb" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="موثّق"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="1.2" stroke-linejoin="round" d="M12.00 1.00 L13.89 2.49 L16.21 1.84 L17.39 3.93 L19.78 4.22 L20.07 6.61 L22.16 7.79 L21.51 10.11 L23.00 12.00 L21.51 13.89 L22.16 16.21 L20.07 17.39 L19.78 19.78 L17.39 20.07 L16.21 22.16 L13.89 21.51 L12.00 23.00 L10.11 21.51 L7.79 22.16 L6.61 20.07 L4.22 19.78 L3.93 17.39 L1.84 16.21 L2.49 13.89 L1.00 12.00 L2.49 10.11 L1.84 7.79 L3.93 6.61 L4.22 4.22 L6.61 3.93 L7.79 1.84 L10.11 2.49Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg>',VER={},TPD=null,TCD=null;
+function verLoad(){return admGet('verified_people?select=vid').then(function(L){VER={};(L||[]).forEach(function(x){VER[x.vid]=1;});}).catch(function(){});}
+function tnName(n,v){return '<span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(n||'بلا اسم')+'</b>'+(VER[v]?VB:'')+'</span>';}
+function k8(x){return x.vid||String(x.phone||'').replace(/\D/g,'').slice(-8)||x.name;}
+function tpLoad(){if(!admTok()){$('tpL').innerHTML='<p class="mds">🔐 فوت كأدمن أول (المزيد ← دخول).</p>';return;}
+ Promise.all([admGet('lab_progress?select=id,vid,name,phone,project,best,total,done_at,updated_at,has_board:board->>comps&project=neq._t&order=updated_at.desc&limit=2000'),verLoad()]).then(function(R){var G={},O=[];(R[0]||[]).forEach(function(x){var k=x.vid;var g=G[k];if(!g){g=G[k]={vid:x.vid,name:x.name,phone:x.phone,P:[]};O.push(g);}if(!g.name&&x.name)g.name=x.name;if(!g.phone&&x.phone)g.phone=x.phone;g.P.push(x);});TPD=O;tpDraw();}).catch(function(){$('tpL').innerHTML='<p class="mds">ما زبط، جرّب كمان مرة</p>';});}
+function tpDraw(){if(!TPD)return;var q=ppNorm($('tpQ').value||''),L=TPD.filter(function(g){return !q||ppNorm(g.name||'').indexOf(q)>=0;});
+ $('tpL').innerHTML=L.length?L.map(function(g){var i=TPD.indexOf(g),d=g.P.filter(function(x){return x.done_at;}).length;return '<button type="button" data-tp="'+i+'">'+tnName(g.name,g.vid)+'<small>'+d+'/'+g.P.length+' ✅</small></button>';}).join(''):'<p class="mds">ما في حدا.</p>';}
+$('tpQ').oninput=tpDraw;
+$('tpL').onclick=function(e){var b=e.target.closest('[data-tp]');if(!b)return;var g=TPD[+b.dataset.tp];var P=g.P.slice().sort(function(a,c){return (PJO[a.project]||9)-(PJO[c.project]||9);});
+ $('stT').innerHTML='🎛️ '+esc(g.name||'')+(VER[g.vid]?' '+VB:'');$('stM').hidden=false;
+ $('stB').innerHTML='<div class="tnl">'+P.map(function(x){return x.has_board?'<button type="button" data-pv="'+x.id+'"><span>'+(x.done_at?'✅':'⏳')+' '+esc(PJN[x.project]||x.project)+'</span><small dir="ltr">'+(x.best||0)+'/'+(x.total||'?')+'</small></button>':'<button type="button" disabled style="opacity:.6"><span>'+(x.done_at?'✅':'⏳')+' '+esc(PJN[x.project]||x.project)+'</span><small dir="ltr">'+(x.best||0)+'/'+(x.total||'?')+'</small></button>';}).join('')+'</div>'
+  +'<button type="button" class="btn alt" id="tpFull" style="width:100%;margin-top:12px">📊 التقرير الكامل عنو</button>';
+ $('tpFull').onclick=function(){stOpen({name:g.name,phone:g.phone,vid:g.vid});};
+ [].forEach.call($('stB').querySelectorAll('[data-pv]'),function(el){el.onclick=function(){location.href='../panel/#view='+el.dataset.pv;};});};
+var PJO={room:1,flat:2,load:3,dol:1,rev:2,yd:3,ats:4,fire:5};
+function tcLoad(){if(!admTok()){$('tcL').innerHTML='<p class="mds">🔐 فوت كأدمن أول (المزيد ← دخول).</p>';return;}
+ Promise.all([admGet('students?select=vid,name,phone,course,rules_done,total,finished_at,last_seen&order=last_seen.desc&limit=3000'),verLoad()]).then(function(R){var G={},O=[];(R[0]||[]).forEach(function(x){var k=k8(x);var g=G[k];if(!g){g=G[k]={vid:x.vid,name:x.name,phone:x.phone,C:{}};O.push(g);}if(!g.vid&&x.vid)g.vid=x.vid;if(!g.phone&&x.phone)g.phone=x.phone;if(!g.C[x.course])g.C[x.course]=x;});TCD=O;tcDraw();}).catch(function(){$('tcL').innerHTML='<p class="mds">ما زبط، جرّب كمان مرة</p>';});}
+function tcDraw(){if(!TCD)return;var q=ppNorm($('tcQ').value||''),L=TCD.filter(function(g){return !q||ppNorm(g.name||'').indexOf(q)>=0;}),IC={electro:'⚡',classic:'⚙️',solar:'☀️'};
+ $('tcL').innerHTML=L.length?L.map(function(g){var i=TCD.indexOf(g);return '<button type="button" data-tc="'+i+'">'+tnName(g.name,g.vid)+'<small>'+Object.keys(g.C).map(function(c){return (IC[c]||'')+(g.C[c].finished_at?'🏁':'');}).join(' ')+'</small></button>';}).join(''):'<p class="mds">ما في حدا.</p>';}
+$('tcQ').oninput=tcDraw;
+$('tcL').onclick=function(e){var b=e.target.closest('[data-tc]');if(!b)return;var g=TCD[+b.dataset.tc];stOpen({name:g.name,phone:g.phone,vid:g.vid});};
+/* الأزرار القديمة منحطّها جوّا التبويبات (نفس الشغل) */
+(function(){var K=$('tkG'),M=$('tmG');['keyBtn','klBtn','prBtn','ctBtn','pdfBtn'].forEach(function(id){var b=$(id);if(b)K.appendChild(b);});
+ ['ppBtn','pushBtn'].forEach(function(id){var b=$(id);if(b)M.appendChild(b);});
+ M.insertAdjacentHTML('beforeend','<button type="button" id="tmHb"><i>🏆</i>لوحة الشرف</button><button type="button" id="tmAdm"><i>🔐</i>دخول الأدمن</button><button type="button" id="tmSet"><i>⚙️</i>الإعدادات</button><button type="button" id="tmOut"><i>👤</i>رجوع طالب</button>');
+ $('tmHb').onclick=function(){$('hbOpen').click();};$('tmSet').onclick=function(){show('settings');};
+ $('tmOut').onclick=function(){tchSet(false);toast('👤 رجعت طالب عادي');};
+ $('tmAdm').onclick=function(){admin().then(function(){toast('✅ داخل كأدمن');var t=document.querySelector('.nav button.on');show('tp');}).catch(function(){});};})();
 
 /* ---------- الأخبار: دائرة عجنب الشاشة ---------- */
 function seen(){try{return JSON.parse(ls('newsSeen')||'[]');}catch(e){return [];}}
@@ -514,7 +555,7 @@ $('segLang').onclick=function(e){var b=e.target.closest('button');if(!b)return;i
 $('reOnb').onclick=function(){onb();};
 /* وضع الأستاذ: كلمة سر (منخزّن الـ hash بس) ← بيفتح المشاريع وبيخلّيه يتخطّى القواعد بالكورسات */
 var TCH='7c884873b4a8f2c95a579b0f275146e69fc063481b4d601ec8adff43dbd8088a';
-function tchUI(){var on=ls('meaTeacher')==='1',ok=ls('meaTeacherOk')==='1';$('tchSw').setAttribute('aria-checked',on?'true':'false');$('tchSub').textContent=on?'✅ إنت هلّق أستاذ: كل شي مفتوح':ok?'إنت هلّق متل أي طالب. شغّلو لترجع أستاذ':'بكلمة سر: بيفتح كل شي بدون أسئلة';$('tchBar').hidden=!on;}
+function tchUI(){var on=ls('meaTeacher')==='1',ok=ls('meaTeacherOk')==='1';$('tchSw').setAttribute('aria-checked',on?'true':'false');$('tchSub').textContent=on?'✅ إنت هلّق أستاذ: كل شي مفتوح':ok?'إنت هلّق متل أي طالب. شغّلو لترجع أستاذ':'بكلمة سر: بيفتح كل شي بدون أسئلة';$('tchBar').hidden=!on;var was=document.body.classList.contains('tmode');document.body.classList.toggle('tmode',on);if(was!==on)setTimeout(function(){show(on?'tp':'lab');},0);}
 function tchSet(on){ls('meaTeacher',on?'1':'0');tchUI();try{paths();renderBooks();}catch(e){}}
 if(ls('meaTeacher')==='1')ls('meaTeacherOk','1');
 tchUI();
@@ -771,7 +812,7 @@ function stMsg(name,L){var nw=String(name||'').trim().split(/\s+/),fn=(/^(ابو
  return m+'\n\nإذا عندك أي سؤال أنا حاضر 🙏';}
 /* 📊 نتيجة كورس الأسئلة لكل طالب: شو خلّص، وين غلط، وكم مرة */
 var CRS2={electro:'⚡ كورس الكهربا',classic:'⚙️ كورس الكلاسيك',solar:'☀️ كورس الطاقة الشمسية'};
-function stOpen(p){if(!p)return;$('stT').textContent='📊 '+(p.name||'')+' · نتيجة الكورسات';$('stB').innerHTML='<p class="mds">⏳</p>';$('stM').hidden=false;
+function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vid&&VER[p.vid]?' '+VB:'');$('stB').innerHTML='<p class="mds">⏳</p>';$('stM').hidden=false;
  var d8=String(p.phone||'').replace(/\D/g,'').slice(-8),or=[];if(d8.length>=7)or.push('phone.like.*'+d8);if(p.vid)or.push('vid.eq.'+encodeURIComponent(p.vid));
  if(!or.length){$('stB').innerHTML='<p class="mds">ما في رقم لنفتّش فيه.</p>';return;}
  var LQ=admGet('lab_progress?select=*&or=('+or.join(',')+')&order=updated_at.desc').catch(function(){return [];});
@@ -791,8 +832,10 @@ function stOpen(p){if(!p)return;$('stT').textContent='📊 '+(p.name||'')+' · �
    h+='<button type="button" class="btn alt" data-rs="'+esc(x.client_id)+'|'+x.course+'" style="width:100%;margin-top:6px">🔁 خلّيه يعيد هالكورس من الأول</button>'+(x.reset_at?'<small style="opacity:.7">آخر إعادة: '+ppAgo(x.reset_at)+'</small>':'')+'</div>';});
   h+=labHTML(LB,p.name||(L[0]&&L[0].name)||(LB[0]&&LB[0].name)||'',wp);
   var vids=[];[p.vid].concat(L.map(function(x){return x.vid;}),LB.map(function(x){return x.vid;})).forEach(function(v){if(v&&vids.indexOf(v)<0)vids.push(v);});
+  if(vids.length)h='<button type="button" class="btn alt" id="vbT" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;padding:10px">'+(VER[vids[0]]?'❌ شيل الشارة الزرقاء':VB+' اعطيه الشارة الزرقاء')+'</button>'+h;
   if(vids.length)h+='<button type="button" class="btn alt" id="labRs" style="display:block;width:100%;margin:0 0 10px;padding:10px">🔒 قفّل المشاريع ورجّعو لمشروع 1</button>';
   $('stB').innerHTML=h;
+  var vb=$('vbT');if(vb)vb.onclick=function(){var on=!VER[vids[0]];vb.disabled=true;prRpc('set_verified',{p_vid:vids[0],p_name:p.name||'',p_phone:p.phone||'',p_on:on}).then(function(){if(on)VER[vids[0]]=1;else delete VER[vids[0]];vb.disabled=false;vb.innerHTML=on?'❌ شيل الشارة الزرقاء':VB+' اعطيه الشارة الزرقاء';$('stT').innerHTML='📊 '+esc(p.name||'')+(on?' '+VB:'');toast(on?'✅ صار عندو الشارة الزرقاء':'شلنا الشارة');try{tpDraw();tcDraw();}catch(e){}}).catch(function(){vb.disabled=false;toast('ما زبط');});};
   var lr=$('labRs');if(lr)lr.onclick=function(){if(!lr.dataset.ok){lr.dataset.ok='1';lr.textContent='⚠️ أكيد؟ كبسة كمان مرة';return;}lr.disabled=true;lr.textContent='…';
    Promise.all(vids.map(function(v){return prRpc('lab_reset',{p_vid:v});})).then(function(){lr.textContent='✅ تقفّلو. بس يفتح التطبيق، بيبقى مفتوح بس مشروع 1';}).catch(function(){lr.disabled=false;lr.textContent='ما زبط، جرّب كمان مرة';});};
   [].forEach.call($('stB').querySelectorAll('[data-rs]'),function(bt){bt.onclick=function(){
@@ -1119,7 +1162,7 @@ var HB=null,hbC='electro';
 function hbDraw(){var L=(HB||[]).filter(function(x){return x.c===hbC;});
  var me=L.filter(function(x){return x.me;})[0];$('hbMe').innerHTML=me?myBox(me):'';
  $('hbL').innerHTML=L.length?L.map(function(x){var md=x.r===1?'🥇':x.r===2?'🥈':x.r===3?'🥉':'<b style="display:inline-block;min-width:26px;text-align:center">'+x.r+'</b>';
-  return '<div class="pli" style="'+(x.me?'background:rgba(34,199,155,.22);border-radius:14px;padding-inline:8px':'')+'"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">'+md+'</span><div><b>'+esc(x.n)+(x.cert?' 🎓':'')+(x.me?' (إنت)':'')+'</b><small>'+x.m+' غلط'+(x.a!=null?' · فهم '+x.a+'%':'')+'</small></div></div></div>';}).join('')
+  return '<div class="pli" style="'+(x.me?'background:rgba(34,199,155,.22);border-radius:14px;padding-inline:8px':'')+'"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">'+md+'</span><div><b>'+esc(x.n)+(x.v?' '+VB:'')+(x.cert?' 🎓':'')+(x.me?' (إنت)':'')+'</b><small>'+x.m+' غلط'+(x.a!=null?' · فهم '+x.a+'%':'')+'</small></div></div></div>';}).join('')
   :'<p class="mds" style="text-align:center;padding:16px">لسّا ما حدا خلّص هالكورس. كون إنت الأوّل! 💪</p>';
  hbTeach();}
 /* 🎓 وضع الأستاذ: كبسة عأي اسم بلوحة الشرف بتورجيك أسئلتو ووين وصل، وتحت لستة كل الطلاب بهالكورس */
