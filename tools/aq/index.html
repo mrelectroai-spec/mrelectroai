@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070F0D">
+<meta name="robots" content="noindex">
+<title>عرض سعر بالـAI · MrElectroAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#070F0D;--panel:#0E1A17;--panel-2:#14241F;--line:#1E332D;--volt:#22C79B;--volt-ink:#031310;--text:#E8F2EE;--muted:#7B928C;--fault:#F06A6A}
+[data-theme="light"]{--void:#F7F9F8;--panel:#FFF;--panel-2:#F0F5F3;--line:#E1EAE6;--volt:#0E8F6E;--volt-ink:#FFF;--text:#0B1613;--muted:#5A6D67;--fault:#C93C3C}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--void);color:var(--text);font-family:'Readex Pro',system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 130px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.brand b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}
+.steps{display:flex;gap:6px;margin:6px 0 16px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--volt)}
+h1{font-size:22px;line-height:1.35;margin-bottom:4px}
+.lede{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:2px solid var(--volt);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--volt);color:var(--volt-ink);border:0;border-radius:14px;padding:13px 18px;font:600 16px 'Readex Pro',sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.55}
+.w100{width:100%}
+.logo{display:flex;gap:12px;align-items:center}
+.logo .pv{width:72px;height:72px;border-radius:14px;background:var(--panel-2);border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;flex:none}
+.logo .pv img{max-width:100%;max-height:100%}
+.in{display:flex;gap:10px;margin-top:10px}
+.mic{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--panel-2);color:var(--volt);font-size:24px;cursor:pointer;border:1px solid var(--line)}
+.mic.rec{background:var(--fault);color:#fff;border-color:var(--fault);animation:pl 1s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 10px rgba(240,106,106,.15)}}
+.rec-t{font-size:13px;color:var(--fault);text-align:center;margin-top:6px;min-height:20px}
+.list{counter-reset:n}
+.it{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.it .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--volt);color:var(--volt-ink);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.it .b{flex:1;min-width:0}
+.it .t{font-weight:600}
+.it .s{font-size:13px;color:var(--muted)}
+.it .m{font-size:14px;margin-top:2px;direction:ltr;text-align:right}
+.it .m b{color:var(--volt)}
+.it .m .np{color:var(--fault)}
+.it .x{flex:none;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px}
+.ed{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:8px}
+.ed input{padding:8px 9px;font-size:14.5px}
+.ed .full{grid-column:1/-1}
+.empty{color:var(--muted);text-align:center;font-size:14px;padding:18px 6px;border:1px dashed var(--line);border-radius:14px}
+.heard{font-size:13px;color:var(--muted);background:var(--panel-2);border-radius:10px;padding:8px 10px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--volt);color:var(--volt-ink);border-color:var(--volt);font-weight:600}
+.sum{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.sum.g{font-size:20px;font-weight:700;color:var(--volt);border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.bar{position:fixed;bottom:0;inset-inline:0;background:rgba(7,15,13,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:50}
+[data-theme="light"] .bar{background:rgba(247,249,248,.95)}
+.bar .row{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.bar .row .btn{flex:1}
+.msg{max-width:640px;margin:6px auto 0;font-size:13.5px;color:var(--muted);text-align:center;min-height:18px}
+.sp{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+/* PDF */
+#stage{position:fixed;left:-10000px;top:0;width:794px}
+.pg{width:794px;height:1123px;background:#fff;color:#16201c;position:relative;overflow:hidden;font-family:'Readex Pro',sans-serif;font-size:13.5px;line-height:1.55;direction:rtl}
+.pg .hd{background:#070F0D;color:#fff;padding:34px 46px 28px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
+.pg .hd:before{content:"";position:absolute;left:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(rgba(34,199,155,.35),transparent 68%)}
+.pg .hd>*{position:relative}
+.pg .co{display:flex;align-items:center;gap:14px}
+.pg .co img{max-width:84px;max-height:64px;background:#fff;border-radius:10px;padding:4px}
+.pg .co .cn{font-size:24px;font-weight:700;line-height:1.2}
+.pg .co .cs{color:#9fb3aa;font-size:12.5px;margin-top:3px}
+.pg .qt{text-align:left}
+.pg .qt .k{color:#22C79B;font-size:15px;font-weight:600}
+.pg .qt .no{font-size:21px;font-weight:700;direction:ltr}
+.pg .st{display:flex;background:#0f1b17;color:#fff}
+.pg .st>div{flex:1;padding:12px 46px 12px 20px;border-inline-start:1px solid rgba(34,199,155,.2);font-size:12.5px;line-height:1.55}
+.pg .st>div:first-child{border:none}
+.pg .st span{display:block;color:#22C79B;font-size:11px;font-weight:600}
+.pg .bd{padding:22px 46px 0}
+.pg table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.pg th{font-size:11.5px;color:#6b7a73;font-weight:600;text-align:start;padding:0 10px 2px}
+.pg td{background:#f4f7f6;padding:9px 10px;vertical-align:middle}
+.pg td:first-child{border-radius:0 8px 8px 0;border-right:3px solid #22C79B;color:#0E8F6E;font-weight:700;width:34px;text-align:center;direction:ltr}
+.pg td:last-child{border-radius:8px 0 0 8px}
+.pg td.num,.pg th.num{text-align:center;direction:ltr;white-space:nowrap}
+.pg td.b{font-weight:700}
+.pg td .sp2{display:block;color:#6b7a73;font-size:12px}
+.pg .lo{display:flex;gap:22px;margin-top:14px;align-items:flex-start}
+.pg .tm{flex:1;font-size:12.5px;color:#3f4d47}
+.pg .tm h4{font-size:12.5px;color:#070F0D;margin-bottom:4px}
+.pg .tm .nt{white-space:pre-wrap;background:#f4f7f6;border-radius:8px;padding:8px 12px;margin-bottom:8px}
+.pg .tm .vl{color:#8a5a00;background:#FFF4E0;border-radius:8px;padding:6px 12px;display:inline-block}
+.pg .tm .sg{margin-top:34px;width:210px;border-top:1px solid #070F0D;padding-top:4px;color:#6b7a73;font-size:12px}
+.pg .tot{width:270px;background:#070F0D;color:#fff;border-radius:12px;padding:16px 20px}
+.pg .tot div{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0;color:#c9d6d0}
+.pg .tot div b{direction:ltr;font-weight:600}
+.pg .tot .g{border-top:1px solid rgba(34,199,155,.35);margin-top:6px;padding-top:10px;color:#22C79B;font-size:22px;font-weight:700}
+.pg .ft{position:absolute;bottom:0;left:0;right:0;background:#070F0D;color:#9fb3aa;font-size:11.5px;padding:11px 46px;display:flex;justify-content:space-between;gap:10px}
+.pg .ft b{color:#22C79B;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand" id="brand"></div><button class="ib" id="set" hidden>⚙️ شركتي</button></div>
+  <div class="steps" id="steps"></div>
+
+  <!-- 0: الشركة (مرّة وحدة) -->
+  <section data-s="0">
+    <h1>أهلا 👋 خلّينا نجهّز شركتك</h1>
+    <p class="lede">هالمعلومات بتعبّيها <b>مرّة وحدة بس</b>، وبتطلع بكل عرض سعر.</p>
+    <div class="card">
+      <label>لوغو الشركة</label>
+      <div class="logo"><div class="pv" id="lgp">لوغو</div>
+        <div><label class="btn ghost" style="margin:0;font-size:15px">📷 اختار صورة<input id="lg" type="file" accept="image/*" hidden></label></div></div>
+      <label for="cn">اسم الشركة</label><input id="cn" maxlength="50" placeholder="مثلاً: FADY ELECTRIC">
+      <label for="cs">شو بتشتغلوا (اختياري)</label><input id="cs" maxlength="70" placeholder="مثلاً: Solar · Security · Electrical works">
+      <label for="cp">رقم التلفون</label><input id="cp" type="tel" dir="ltr" maxlength="25" placeholder="81 750 465">
+    </div>
+  </section>
+
+  <!-- 1: الزبون -->
+  <section data-s="1" hidden>
+    <h1>لمين العرض؟</h1>
+    <p class="lede">اسم الزبون بس، والباقي اختياري.</p>
+    <div class="card">
+      <label for="tn">اسم الزبون</label><input id="tn" maxlength="60" placeholder="مثلاً: جوليا مشترك">
+      <label for="tp">رقمو (اختياري)</label><input id="tp" type="tel" dir="ltr" maxlength="25" placeholder="70 123 456">
+      <label for="tj">الشغل (اختياري)</label><input id="tj" maxlength="60" placeholder="مثلاً: تحكم خزان المي وإنارة">
+    </div>
+  </section>
+
+  <!-- 2: الأصناف -->
+  <section data-s="2" hidden>
+    <h1>شو الأصناف؟</h1>
+    <p class="lede">اكتب أو سجّل فويس متل ما بتحكي: الصنف، العدد، والسعر. والـAI بيرتّبهن.</p>
+    <div class="card">
+      <textarea id="tx" placeholder="مثلاً:&#10;ريليه حراري بـ13&#10;كونتاكتور 25A بـ12&#10;12 لمبة ليد كل وحدة بـ2.5&#10;تركيب 60"></textarea>
+      <div class="in"><button class="mic" id="mic" aria-label="سجّل فويس">🎙️</button>
+        <button class="btn w100" id="go">✨ رتّب الأصناف</button></div>
+      <div class="rec-t" id="rect"></div>
+    </div>
+    <div id="heard"></div>
+    <h2 style="font-size:16px;margin:14px 2px 8px">الأصناف (<span id="cnt">0</span>)</h2>
+    <div class="list" id="list"></div>
+    <p class="lede" style="margin-top:6px;font-size:13px">كبسة على أي صنف لتعدّلو. وفيك تزيد أصناف تانية بنفس الطريقة.</p>
+  </section>
+
+  <!-- 3: الأخير -->
+  <section data-s="3" hidden>
+    <h1>آخر شي ✔</h1>
+    <div class="card">
+      <label style="margin-top:0">العرض صالح لمدّة</label>
+      <div class="chips" id="days"></div>
+      <label for="disc">حسم ($) — اختياري</label><input id="disc" inputmode="decimal" dir="ltr" placeholder="0">
+      <label for="nt">ملاحظات وشروط — اختياري</label><textarea id="nt" style="min-height:80px" maxlength="500" placeholder="مثلاً: 50% دفعة أولى والباقي بعد التسليم"></textarea>
+    </div>
+    <div class="card">
+      <div class="sum"><span>المجموع</span><b id="s1"></b></div>
+      <div class="sum" id="s2r"><span>الحسم</span><b id="s2"></b></div>
+      <div class="sum g"><span>الإجمالي</span><b id="s3"></b></div>
+    </div>
+    <button class="btn ghost w100" id="new">＋ عرض جديد</button>
+  </section>
+</div>
+
+<div class="bar"><div class="row">
+  <button class="btn ghost" id="back">→ رجوع</button>
+  <button class="btn" id="next">التالي ←</button>
+  <button class="btn ghost" id="dl" hidden>⬇️ نزّل PDF</button>
+  <button class="btn" id="send" hidden>📤 ابعت PDF</button>
+</div><div class="msg" id="msg"></div></div>
+<div id="stage" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(() => {
+  const FN = 'https://utjpvjnhffapbwpbkkuc.supabase.co/functions/v1/mea-quote';
+  const $ = (i) => document.getElementById(i);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+  const money = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US') + '$';
+  const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  try { const t = localStorage.getItem('mea_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  const CK = 'aq_co', DK = 'aq_draft';
+  let C = ls.get(CK) || { n: '', s: '', p: '', logo: '' };
+  const fresh = () => ({ to: { n: '', p: '', j: '' }, items: [], days: 7, disc: '', notes: (D && D.notes) || '', no: null });
+  let D = null; D = ls.get(DK) || fresh();
+  let vid = localStorage.getItem('aq_vid'); if (!vid) { vid = 'aq-' + Math.random().toString(36).slice(2, 12); try { localStorage.setItem('aq_vid', vid); } catch (e) {} }
+  const save = () => { ls.set(CK, C); ls.set(DK, D); };
+  const coReady = () => !!(C.n.trim());
+  let S = coReady() ? (D.items.length ? 2 : 1) : 0;
+
+  // ---------- header ----------
+  function brand() {
+    $('brand').innerHTML = coReady() ? `${C.logo ? `<img src="${C.logo}" alt="">` : '⚡'}<b>${esc(C.n)}</b>` : '<b>⚡ عرض سعر بالـAI</b>';
+    $('set').hidden = !coReady() || S === 0;
+  }
+  $('set').onclick = () => go(0);
+
+  // ---------- step 0 ----------
+  const bind = (id, o, k) => { const el = $(id); el.value = o[k] || ''; el.oninput = () => { o[k] = el.value; save(); brand(); }; };
+  bind('cn', C, 'n'); bind('cs', C, 's'); bind('cp', C, 'p');
+  const lgUi = () => { $('lgp').innerHTML = C.logo ? `<img src="${C.logo}" alt="">` : 'لوغو'; };
+  $('lg').onchange = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 360 / Math.max(im.width, im.height)); const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      C.logo = c.toDataURL('image/jpeg', 0.9); save(); lgUi(); brand(); }; im.src = r.result; }; r.readAsDataURL(f); };
+  lgUi();
+
+  // ---------- step 1 ----------
+  bind('tn', D.to, 'n'); bind('tp', D.to, 'p'); bind('tj', D.to, 'j');
+
+  // ---------- step 2: items ----------
+  let editing = null;
+  function renderList() {
+    $('cnt').textContent = D.items.length;
+    if (!D.items.length) { $('list').innerHTML = '<div class="empty">لسّا ما في أصناف. اكتب أو سجّل فويس فوق 👆</div>'; return; }
+    $('list').innerHTML = D.items.map((x, i) => `<div class="it" data-i="${i}"><div class="n">${i + 1}</div><div class="b">
+      <div class="t">${esc(x.title)}</div>${x.spec ? `<div class="s"><bdi>${esc(x.spec)}</bdi></div>` : ''}
+      <div class="m">${x.qty} × ${x.price == null ? '<span class="np">بلا سعر</span>' : money(x.price)} = <b>${x.price == null ? '—' : money(x.qty * x.price)}</b></div>
+      ${editing === i ? `<div class="ed"><input class="full" data-f="title" value="${esc(x.title)}" placeholder="الصنف"><input class="full" data-f="spec" value="${esc(x.spec)}" placeholder="التفاصيل (اختياري)" dir="auto">
+        <input data-f="qty" inputmode="decimal" dir="ltr" value="${esc(x.qty)}" placeholder="العدد"><input data-f="price" inputmode="decimal" dir="ltr" value="${x.price == null ? '' : esc(x.price)}" placeholder="السعر $"><button class="btn" data-ok style="padding:8px">✓</button></div>` : ''}
+      </div><button class="x" data-del aria-label="امحي">×</button></div>`).join('');
+  }
+  $('list').addEventListener('click', (e) => {
+    const it = e.target.closest('.it'); if (!it) return; const i = +it.dataset.i;
+    if (e.target.closest('[data-del]')) { D.items.splice(i, 1); editing = null; save(); renderList(); return; }
+    if (e.target.closest('[data-ok]')) { editing = null; renderList(); return; }
+    if (e.target.closest('input')) return;
+    editing = editing === i ? null : i; renderList();
+  });
+  $('list').addEventListener('input', (e) => {
+    const it = e.target.closest('.it'); const f = e.target.dataset.f; if (!it || !f) return; const x = D.items[+it.dataset.i];
+    if (f === 'qty') x.qty = num(e.target.value) || 0; else if (f === 'price') x.price = e.target.value.trim() === '' ? null : num(e.target.value); else x[f] = e.target.value;
+    save(); const m = it.querySelector('.m'); if (m) m.innerHTML = `${x.qty} × ${x.price == null ? '<span class="np">بلا سعر</span>' : money(x.price)} = <b>${x.price == null ? '—' : money(x.qty * x.price)}</b>`;
+    if (f === 'title') it.querySelector('.t').textContent = x.title;
+  });
+
+  // بديل بسيط إذا الـAI ما ردّ: كل سطر = صنف، أرقامو = عدد وسعر
+  function localParse(t) {
+    return t.split(/\n|،|,(?!\d)/).map((l) => l.trim()).filter(Boolean).map((l) => {
+      const ns = (l.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      const title = l.replace(/\d+(?:\.\d+)?\s*(\$|دولار)?/g, '').replace(/\bبـ?\s*$|كل وحدة|بـ/g, ' ').replace(/\s+/g, ' ').trim() || l;
+      let qty = 1, price = null;
+      if (ns.length >= 2) { qty = ns[0]; price = ns[ns.length - 1]; } else if (ns.length === 1) price = ns[0];
+      return { title, spec: '', qty, price };
+    });
+  }
+  async function ask(body) {
+    const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, vid }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'ai');
+    return j;
+  }
+  function addItems(items, heard) {
+    D.items.push(...items.map((x) => ({ title: x.title, spec: x.spec || '', qty: +x.qty || 1, price: x.price == null ? null : +x.price })));
+    save(); editing = null; renderList();
+    $('heard').innerHTML = heard ? `<div class="heard">🎧 فهمت: ${esc(heard)}</div>` : '';
+    const miss = items.filter((x) => x.price == null).length;
+    msg(`✔ زدت ${items.length} ${items.length === 1 ? 'صنف' : 'أصناف'}` + (miss ? ` — ${miss} بلا سعر، كبسة عليهن وحطّ السعر.` : '.'));
+  }
+  $('go').onclick = async () => {
+    const t = $('tx').value.trim(); if (!t) { $('tx').focus(); msg('اكتب الأصناف أو سجّل فويس 🎙️'); return; }
+    busy(true, 'عم رتّب الأصناف…');
+    try { const j = await ask({ text: t }); if (!j.items.length) { msg('ما فهمت أصناف. جرّب تكتب كل صنف بسطر مع سعرو.'); busy(false); return; } addItems(j.items, ''); $('tx').value = ''; }
+    catch (e) { if (e.message === 'limit') { msg('خلصت محاولات اليوم.'); } else { const it = localParse(t); addItems(it, ''); $('tx').value = ''; msg('✔ رتّبتهن بدون AI (النت ضعيف). راجعهن.'); } }
+    busy(false, null);
+  };
+
+  // 🎙️ فويس
+  let rec = null, chunks = [], t0 = 0, tick = null;
+  $('mic').onclick = async () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { msg('تلفونك ما بيدعم التسجيل هون. افتح الرابط بـChrome، أو اكتب كتابة.'); return; }
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { msg('اسمحلي بالمايك من إعدادات المتصفح 🎙️'); return; }
+    const mt = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+    rec = new MediaRecorder(stream, mt ? { mimeType: mt } : undefined); chunks = [];
+    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop()); clearInterval(tick); $('mic').classList.remove('rec'); $('mic').textContent = '🎙️'; $('rect').textContent = '';
+      const blob = new Blob(chunks, { type: rec.mimeType || mt || 'audio/webm' }); if (blob.size < 1500) { msg('التسجيل قصير كتير.'); return; }
+      busy(true, 'عم اسمع الفويس ورتّب الأصناف…');
+      try {
+        const b64 = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+        const j = await ask({ audio: b64, mime: blob.type });
+        if (!j.items.length) msg('ما فهمت أصناف من الفويس. احكي الصنف والسعر بوضوح، أو اكتب.'); else addItems(j.items, j.heard);
+      } catch (e) { msg(e.message === 'limit' ? 'خلصت محاولات اليوم.' : 'ما زبط الفويس. تأكّد من النت وجرّب، أو اكتب كتابة.'); }
+      busy(false, null);
+    };
+    rec.start(); t0 = Date.now(); $('mic').classList.add('rec'); $('mic').textContent = '■';
+    tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('rect').textContent = `● عم سجّل ${s} ث — كبسة ■ لتوقّف`; if (s >= 120) rec.stop(); }, 300);
+  };
+
+  // ---------- step 3 ----------
+  const DAYS = [3, 7, 15, 30];
+  const dd = (d) => d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? 'أيام' : 'يوم';
+  $('days').innerHTML = DAYS.map((d) => `<button class="chip" data-d="${d}">${d} ${dd(d)}</button>`).join('');
+  const daysUi = () => document.querySelectorAll('#days .chip').forEach((b) => b.classList.toggle('on', +b.dataset.d === D.days));
+  $('days').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; D.days = +b.dataset.d; save(); daysUi(); };
+  $('disc').value = D.disc || ''; $('disc').oninput = () => { D.disc = $('disc').value; save(); sums(); };
+  $('nt').value = D.notes || ''; $('nt').oninput = () => { D.notes = $('nt').value; save(); };
+  const subT = () => D.items.reduce((a, x) => a + (x.price == null ? 0 : x.qty * x.price), 0);
+  function sums() { const s = subT(), d = Math.min(num(D.disc), s); $('s1').textContent = money(s); $('s2r').hidden = !d; $('s2').textContent = '-' + money(d); $('s3').textContent = money(s - d); }
+  $('new').onclick = () => { if (!confirm('بدّك تبلّش عرض جديد؟')) return; D = fresh(); save(); location.reload(); };
+
+  // ---------- navigation ----------
+  const NAMES = 4;
+  function go(s) {
+    S = s; document.querySelectorAll('section').forEach((x) => x.hidden = +x.dataset.s !== s);
+    $('steps').innerHTML = Array.from({ length: NAMES }, (_, i) => `<i class="${i <= s ? 'on' : ''}"></i>`).join('');
+    $('steps').hidden = s === 0 && !coReady();
+    $('back').hidden = s === 0 && !coReady() || s === 1;
+    $('next').hidden = s === 3; $('dl').hidden = $('send').hidden = s !== 3;
+    $('next').textContent = s === 0 ? (coReady() ? 'حفظ ←' : 'يلّا نبلّش ←') : s === 2 ? 'تمام، كمّل ←' : 'التالي ←';
+    if (s === 2) renderList(); if (s === 3) { daysUi(); sums(); }
+    brand(); msg(''); window.scrollTo(0, 0);
+  }
+  $('next').onclick = () => {
+    if (S === 0) { if (!C.n.trim()) { $('cn').focus(); return msg('اكتب اسم الشركة.'); } return go(D.to.n ? 2 : 1); }
+    if (S === 1) { if (!D.to.n.trim()) { $('tn').focus(); return msg('اكتب اسم الزبون.'); } return go(2); }
+    if (S === 2) { if (!D.items.length) return msg('زيد صنف واحد عالأقل.'); const np = D.items.filter((x) => x.price == null).length; if (np && !confirm(`في ${np} صنف بلا سعر. بدّك تكمّل هيك؟`)) return; return go(3); }
+  };
+  $('back').onclick = () => { if (S === 0) return go(1); go(Math.max(1, S - 1)); };
+  function msg(t) { $('msg').textContent = t || ''; }
+  function busy(on, t) { ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = on); if (t) $('msg').innerHTML = `<span class="sp"></span> ${esc(t)}`; else if (on === false && t === undefined) msg(''); }
+
+  // ---------- PDF ----------
+  const fmtD = (d) => d.toLocaleDateString('ar-LB-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
+  function qno() { if (!D.no) { const d = new Date(); D.no = 'Q-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); save(); } return D.no; }
+  function pagesHtml() {
+    const rows = D.items, per = 10, pages = Math.max(1, Math.ceil(rows.length / per));
+    const t = new Date(), u = new Date(t); u.setDate(u.getDate() + D.days);
+    const logo = C.logo ? `<img src="${C.logo}">` : `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="#22C79B" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`;
+    const sub = subT(), disc = Math.min(num(D.disc), sub);
+    let html = '';
+    for (let pi = 0; pi < pages; pi++) {
+      const part = rows.slice(pi * per, pi * per + per), last = pi === pages - 1;
+      html += `<div class="pg">
+        <div class="hd"><div class="co">${logo}<div><div class="cn">${esc(C.n)}</div><div class="cs">${[C.s ? esc(C.s) : '', C.p ? `<bdi dir="ltr">${esc(C.p)}</bdi>` : ''].filter(Boolean).join(' · ')}</div></div></div>
+          <div class="qt"><div class="k">عرض سعر · QUOTATION</div><div class="no">${esc(qno())}</div></div></div>
+        ${pi === 0 ? `<div class="st"><div><span>إلى</span><b>${esc(D.to.n)}</b>${D.to.p ? `<br><bdi dir="ltr">${esc(D.to.p)}</bdi>` : ''}</div>
+          ${D.to.j ? `<div><span>الموضوع</span>${esc(D.to.j)}</div>` : ''}
+          <div><span>التاريخ / صالح لغاية</span>${esc(fmtD(t))}<br>${esc(fmtD(u))}</div></div>` : ''}
+        <div class="bd"><table><thead><tr><th>#</th><th>البيان</th><th class="num">العدد</th><th class="num">سعر الوحدة</th><th class="num">المجموع</th></tr></thead><tbody>
+        ${part.map((x, i) => `<tr><td>${String(pi * per + i + 1).padStart(2, '0')}</td><td><b>${esc(x.title)}</b>${x.spec ? `<span class="sp2"><bdi>${esc(x.spec)}</bdi></span>` : ''}</td>
+          <td class="num">${esc(x.qty)}</td><td class="num">${x.price == null ? '—' : money(x.price)}</td><td class="num b">${x.price == null ? '—' : money(x.qty * x.price)}</td></tr>`).join('')}
+        </tbody></table>
+        ${last ? `<div class="lo"><div class="tm">${D.notes ? `<h4>ملاحظات وشروط</h4><div class="nt">${esc(D.notes)}</div>` : ''}
+            <div class="vl">هالعرض صالح لمدة ${D.days} ${dd(D.days)}، لغاية ${esc(fmtD(u))}.</div>
+            <div class="sg">التوقيع</div></div>
+          <div class="tot"><div><span>المجموع</span><b>${money(sub)}</b></div>${disc ? `<div><span>الحسم</span><b>-${money(disc)}</b></div>` : ''}<div class="g"><span>الإجمالي</span><b>${money(sub - disc)}</b></div></div></div>` : ''}</div>
+        <div class="ft"><span>${C.p ? `📞 <b><bdi dir="ltr">${esc(C.p)}</bdi></b>` : ''}</span><span>${esc(C.n)}</span><span dir="ltr">${pages > 1 ? `${pi + 1}/${pages}` : ''}</span></div>
+      </div>`;
+    }
+    return html;
+  }
+  async function buildPdf() {
+    if (!window.html2canvas || !window.jspdf) throw new Error('libs');
+    const st = $('stage'); st.innerHTML = pagesHtml();
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+    const pgs = [...st.querySelectorAll('.pg')];
+    for (let i = 0; i < pgs.length; i++) { const c = await html2canvas(pgs[i], { scale: 2, backgroundColor: '#ffffff', logging: false }); if (i) pdf.addPage(); pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297); }
+    st.innerHTML = ''; return pdf.output('blob');
+  }
+  const fname = () => `عرض سعر - ${(D.to.n || 'زبون').replace(/[\\/:*?"<>|]/g, '')} - ${qno()}.pdf`;
+  function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d && d.length <= 8) d = '961' + d.replace(/^0/, ''); return d; }
+  async function run(share) {
+    busy(true, 'عم جهّز الـPDF…');
+    try {
+      const blob = await buildPdf(), name = fname();
+      if (share) {
+        const file = new File([blob], name, { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'عرض سعر' }); msg('✔ انبعت.'); }
+        else { download(blob, name); const n = waNum(D.to.p); msg('نزل الملف. بالواتساب اكبس 📎 وارفقو.');
+          window.open('https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(`مرحبا ${D.to.n} 👋\nمرفق عرض السعر (${qno()}).\n${C.n}`), '_blank'); }
+      } else { download(blob, name); msg('✔ نزل الملف.'); }
+    } catch (x) { msg(x && x.name === 'AbortError' ? '' : 'ما زبط الـPDF. تأكّد من النت وجرّب مرة تانية.'); }
+    ['go', 'mic', 'next', 'dl', 'send'].forEach((i) => $(i).disabled = false);
+  }
+  $('dl').onclick = () => run(false);
+  $('send').onclick = () => run(true);
+
+  go(S);
+})();
+</script>
+</body>
+</html>

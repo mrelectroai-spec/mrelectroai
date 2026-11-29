@@ -1,0 +1,90 @@
+// MrElectroAI: عرض سعر بالـAI — نص أو فويس ← أصناف (اسم، تفاصيل، عدد، سعر)
+const KEY = Deno.env.get("GEMINI_API_KEY") || "";
+const MODELS = (Deno.env.get("GEMINI_MODEL") || "gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-flash-latest").split(",").map((s) => s.trim()).filter(Boolean);
+const SB = Deno.env.get("SUPABASE_URL")!;
+const SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+const rest = (path: string, init: RequestInit = {}) =>
+  fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: SR, Authorization: `Bearer ${SR}`, "Content-Type": "application/json", ...(init.headers || {}) } });
+
+const SYS = `You turn an electrician's notes into price-quotation line items. The notes are typed or spoken (audio), in Lebanese Arabic, Syrian Arabic, English, or mixed (e.g. "كونتاكتور 25 أمبير شنايدر بـ12 دولار، 12 لمبة ليد كل وحدة بدولارين ونص، تركيب 60").
+Return ONLY JSON: {"items":[{"title":"...","spec":"...","qty":number,"price":number|null}],"heard":"short transcript of what you understood"}
+Rules:
+- title: short item name as an electrician writes it. Keep technical/brand words in English letters (Contactor, MCB, RCD, Schuko, LED, Schneider...) and the rest in Arabic as said. Fix obvious typos.
+- spec: rating/size/brand/model details if said (e.g. "25A · Schneider", "2×1 mm² مبروم", "8 module"), else "". Never repeat the same word in both title and spec (brand goes in spec only).
+- qty: number of units, default 1. Words like "دزينة"=12, "تنعش"=12, "عشرين"=20.
+- price: UNIT price in USD. Numbers can be words ("دولارين ونص"=2.5, "ميّة"=100). If the user gives a total for several units ("12 لمبة بـ30 دولار كلهن", "المجموع/بالجملة"), divide by qty. If only one price and no total wording, treat it as unit price. If no price is said, null. Never invent prices or items.
+- Labor/installation/transport/service are items too (e.g. "تركيب ويد عاملة").
+- One item per distinct product. Keep the order the user said them.
+- If nothing usable, return {"items":[],"heard":"..."}.`;
+
+async function gemini(parts: unknown[]) {
+  let last = "";
+  for (const m of MODELS) {
+    for (let att = 0; att < 3; att++) {
+      let r: Response;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${KEY}`, {
+          method: "POST", signal: AbortSignal.timeout(45000), headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents: [{ role: "user", parts }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 4096, responseMimeType: "application/json" } }),
+        });
+      } catch (e) { last = `${m} fetch ${String(e).slice(0, 120)}`; break; }
+      if (r.ok) {
+        const d = await r.json();
+        const t = (d?.candidates?.[0]?.content?.parts || []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text || "").join("").trim();
+        if (t) return t;
+        last = `${m} empty`; break;
+      }
+      last = `${m} ${r.status} ${(await r.text()).slice(0, 300)}`;
+      console.error(last);
+      if ((r.status === 503 || r.status === 429 || r.status === 500) && att < 2) { await new Promise((ok) => setTimeout(ok, 1200 * (att + 1))); continue; }
+      break;
+    }
+  }
+  throw new Error(last);
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  if (!KEY) return json({ error: "nokey" }, 503);
+  let b: any;
+  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  try {
+    const vid = String(b.vid || "").slice(0, 60) || null;
+    if (vid) {
+      const since = new Date(Date.now() - 864e5).toISOString();
+      const c = await rest(`ai_chats?select=id&vid=eq.${encodeURIComponent(vid)}&q=like.${encodeURIComponent("🧾 *")}&created_at=gte.${since}`, { headers: { Prefer: "count=exact", Range: "0-0" } });
+      const n = +((c.headers.get("content-range") || "").split("/")[1] || 0);
+      if (n >= 80) return json({ error: "limit" }, 429);
+    }
+    const parts: unknown[] = [];
+    const text = String(b.text || "").slice(0, 4000).trim();
+    const audio = String(b.audio || "");
+    if (audio) {
+      if (audio.length > 8_000_000) return json({ error: "big" }, 400);
+      parts.push({ inline_data: { mime_type: String(b.mime || "audio/webm").split(";")[0], data: audio } });
+      parts.push({ text: "Extract the quotation items from this voice note." });
+    } else if (text) {
+      parts.push({ text });
+    } else return json({ error: "empty" }, 400);
+    const out = await gemini(parts);
+    let p: any; try { p = JSON.parse(out); } catch { p = null; }
+    if (!p || !Array.isArray(p.items)) return json({ error: "ai" }, 502);
+    const items = p.items.slice(0, 60).map((x: any) => ({
+      title: String(x.title || "").slice(0, 80), spec: String(x.spec || "").slice(0, 100),
+      qty: Math.max(0, +x.qty || 1), price: x.price == null || x.price === "" || isNaN(+x.price) ? null : Math.max(0, +x.price),
+    })).filter((x: any) => x.title);
+    rest("ai_chats", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ vid, q: "🧾 " + (audio ? "[voice] " : "") + (text || p.heard || "").slice(0, 500), a: JSON.stringify(items).slice(0, 4000) }) }).catch(() => {});
+    return json({ items, heard: String(p.heard || "").slice(0, 600) });
+  } catch (e) {
+    console.error("handler", String(e).slice(0, 300));
+    return json({ error: "ai" }, 502);
+  }
+});
