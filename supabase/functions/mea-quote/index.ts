@@ -82,6 +82,8 @@ Deno.serve(async (req) => {
       title: String(x.title || "").slice(0, 80), spec: String(x.spec || "").slice(0, 100),
       qty: Math.max(0, +x.qty || 1), price: x.price == null || x.price === "" || isNaN(+x.price) ? null : Math.max(0, +x.price),
     })).filter((x: any) => x.title);
+    // الـAI أحياناً بيحوّل السعر لواط ($500 → 500W): منشيل أي واط ما انذكر بالنص
+    if (text) for (const x of items) x.spec = x.spec.replace(/\s*·?\s*(\d+(?:\.\d+)?)\s*W\b\s*·?/gi, (m: string, n: string) => new RegExp(n + "\\s*(W|واط|وات)", "i").test(text) ? m : " ").replace(/\s+/g, " ").replace(/^\s*·\s*|\s*·\s*$/g, "").trim();
     rest("ai_chats", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ vid, q: "🧾 " + (audio ? "[voice] " : "") + (text || p.heard || "").slice(0, 500), a: JSON.stringify(items).slice(0, 4000) }) }).catch(() => {});
     return json({ items, heard: String(p.heard || "").slice(0, 600) });
   } catch (e) {
