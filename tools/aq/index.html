@@ -527,7 +527,12 @@ textarea{min-height:120px;resize:vertical}
     ready = null; $('send').textContent = '💬 ارسال للزبون'; msg('✔ انبعت.');
   }
   async function sendDirect() {
-    if (ready) { try { await doShare(ready); } catch (e) { if (e.name !== 'AbortError') msg('ما زبط الإرسال، جرّب كمان مرة.'); } return; }
+    if (ready) {
+      try { await doShare(ready); return; } catch (e) { if (e.name === 'AbortError') return; }
+      // بعض التلفونات بترفض الملف مع نص: منجرّب الملف لحالو، وإذا ما زبط منبعت رابط الـPDF عالواتساب
+      try { await navigator.share({ files: [ready] }); ready = null; $('send').textContent = '💬 ارسال للزبون'; msg('✔ انبعت.'); return; } catch (e) { if (e.name === 'AbortError') return; }
+      ready = null; $('send').textContent = '💬 ارسال للزبون'; return viaLink();
+    }
     busy(true, D.lang === 'en' ? 'عم ترجم وجهّز الـPDF…' : 'عم جهّز الـPDF…');
     try {
       const file = await pdfFile();
@@ -541,10 +546,20 @@ textarea{min-height:120px;resize:vertical}
         return;
       }
       // المتصفح ما بيقدر يشارك ملفات (مثلاً من جوّا الواتساب): منبعت رابط الـPDF
+      unlock(); return viaLink();
+    } catch (e) { msg('ما زبط الإرسال. تأكّد من النت وجرّب مرة تانية.'); }
+    unlock();
+  }
+  // 🔗 خطة ب: منرفع الـPDF ومنفتح واتساب الزبون مع الرابط
+  async function viaLink() {
+    busy(true, 'عم نرفع الـPDF…');
+    try {
       const n = waNum(D.to.p);
       const u = await makeUrl(); if (!u.url) throw new Error('up');
-      msg('هالمتصفح ما بيبعت ملفات، فبعتنا رابط الـPDF. لتبعت الملف نفسو افتح الأداة بـChrome.');
+      msg('✔ فتحنا الواتساب مع رابط الـPDF، الزبون بيفتحو بكبسة.');
+      unlock();
       location.href = 'https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(shareText() + '\n' + u.url);
+      return;
     } catch (e) { msg('ما زبط الإرسال. تأكّد من النت وجرّب مرة تانية.'); }
     unlock();
   }
