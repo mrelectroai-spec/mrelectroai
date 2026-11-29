@@ -85,7 +85,7 @@ textarea{min-height:120px;resize:vertical}
 #stage{position:fixed;left:-10000px;top:0;width:794px}
 .pg{width:794px;height:1123px;background:#fff;color:#16201c;position:relative;overflow:hidden;font-family:'Readex Pro',sans-serif;font-size:13.5px;line-height:1.55;direction:rtl}
 .pg .wm{position:absolute;inset:-200px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:95px 70px;transform:rotate(-28deg);pointer-events:none;z-index:0}
-.pg .wm span{font:700 22px 'Readex Pro',sans-serif;color:rgba(14,143,110,.06);white-space:nowrap;direction:ltr}
+.pg .wm span{font:700 22px 'Readex Pro',sans-serif;color:rgba(14,143,110,.03);white-space:nowrap;direction:ltr}
 .pg>*:not(.wm){position:relative;z-index:1}
 .pg .hd{background:#070F0D;color:#fff;padding:34px 46px 28px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
 .pg .hd:before{content:"";position:absolute;left:-90px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(rgba(34,199,155,.35),transparent 68%)}
@@ -128,32 +128,6 @@ textarea{min-height:120px;resize:vertical}
 .pg.en .st>div{padding:12px 20px 12px 46px}
 .pg.en td:first-child{border-right:0;border-left:3px solid #22C79B;border-radius:8px 0 0 8px}
 .pg.en td:last-child{border-radius:0 8px 8px 0}
-.pv{width:794px;height:1123px;background:#fff;color:#111;position:relative;overflow:hidden;font-family:'Readex Pro',sans-serif;font-size:13px;line-height:1.5;direction:rtl}
-.pv .wm{position:absolute;inset:-200px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:110px 90px;transform:rotate(-28deg);pointer-events:none;z-index:0}
-.pv .wm span{font:600 18px 'Readex Pro',sans-serif;color:rgba(0,0,0,.022);white-space:nowrap;direction:ltr}
-.pv>*:not(.wm){position:relative;z-index:1}
-.pv .sd{position:absolute;right:0;top:0;bottom:0;width:14px;background:#C8102E}
-.pv .vin{padding:50px 70px 0 54px}
-.pv .vtop{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.pv h1{font-size:44px;font-weight:300;line-height:1.1}
-.pv .no{margin-top:8px;color:#666;font-size:12.5px}
-.pv .co{text-align:end;max-width:330px;display:block}.pv .co img{max-width:84px;max-height:66px}.pv .co .cn{font-size:18px;font-weight:700}.pv .co p{font-size:11.5px;color:#666}
-.pv .bill{display:flex;gap:60px;margin:30px 0 20px;padding:16px 0;border-top:2px solid #111;border-bottom:1px solid #ddd}
-.pv .lb{display:block;font-size:10.5px;color:#C8102E;font-weight:700}
-.pv .bill b{font-size:16px}.pv .bill p{font-size:12.5px;color:#444}
-.pv table{width:100%;border-collapse:collapse}
-.pv th{padding:8px;font-size:11px;color:#666;border-bottom:2px solid #111;text-align:start;font-weight:600}
-.pv td{padding:10px 8px;border-bottom:1px solid #e5e5e5;vertical-align:middle}
-.pv .c{text-align:center}.pv .r{text-align:end;direction:ltr;white-space:nowrap}.pv th.r{direction:inherit}.pv .b{font-weight:700}
-.pv td small{display:block;color:#666;font-size:11.5px}
-.pv .lo{display:flex;justify-content:space-between;gap:24px;margin-top:20px}
-.pv .nt{flex:1;font-size:12.5px;white-space:pre-wrap}
-.pv .tot{width:270px}.pv .tot div{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px solid #eee}
-.pv .tot div b{direction:ltr}.pv .tot .g{border:0;border-top:2px solid #111;margin-top:4px;padding-top:10px;font-size:20px;font-weight:700}.pv .tot .g b{color:#C8102E}
-.pv .sig{display:flex;justify-content:space-between;margin-top:100px}.pv .sig div{width:240px;border-top:1px solid #111;padding-top:5px;font-size:12px;color:#555}
-.pv .ft{position:absolute;bottom:30px;right:70px;left:54px;font-size:11.5px;color:#777;border-top:1px solid #ddd;padding-top:8px;display:flex;justify-content:space-between;gap:10px}
-.pv .ft .by{color:#aaa;font-size:10.5px;direction:ltr}
-.pv.en{direction:ltr}.pv.en .sd{right:auto;left:0}.pv.en .vin{padding:50px 54px 0 70px}.pv.en .ft{right:54px;left:70px}
 .pg .tm .pt{background:#eaf7f2;border-radius:8px;padding:6px 12px;margin-bottom:8px;color:#0b5d47;font-weight:600}
 </style>
 </head>
@@ -455,7 +429,6 @@ textarea{min-height:120px;resize:vertical}
     ls.set('aq_tr', TR);
   }
   function pagesHtml() {
-    if (INV()) return invHtml();
     const EN = D.lang === 'en', T = (t) => (EN && t && TR[t]) || t || '';
     const L = EN ? { q: INV() ? 'INVOICE' : 'QUOTATION', to: INV() ? 'Bill to' : 'To', sub: 'Subject', dt: INV() ? 'Date' : 'Date / Valid until', d: 'Description', qty: 'Qty', up: 'Unit Price', am: 'Amount', pay: 'Payment terms', nt: 'Notes', sg: 'Signature', st: 'Subtotal', ds: 'Discount', tt: 'TOTAL' }
       : { q: INV() ? 'فاتورة' : 'عرض سعر', to: 'إلى', sub: 'الموضوع', dt: INV() ? 'التاريخ' : 'التاريخ / صالح لغاية', d: 'البيان', qty: 'العدد', up: 'سعر الوحدة', am: 'المجموع', pay: 'شروط الدفع', nt: 'ملاحظات', sg: 'التوقيع', st: 'المجموع', ds: 'الحسم', tt: 'الإجمالي' };
@@ -465,7 +438,7 @@ textarea{min-height:120px;resize:vertical}
     const t = new Date(), u = new Date(t); u.setDate(u.getDate() + D.days);
     const logo = C.logo ? `<img src="${C.logo}">` : `<svg width="40" height="40" viewBox="0 0 24 24"><path fill="#22C79B" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`;
     const sub = subT(), disc = Math.min(num(D.disc), sub);
-    const pay = PAY.find((p) => p[0] === D.pay);
+    const pay = INV() ? null : PAY.find((p) => p[0] === D.pay);
     const subj = [...(D.to.pj || []).map((x) => x.replace(/^\S+\s/, '')), T(D.to.j)].filter((x) => x && x.trim()).join(' · ');
     const valid = INV() ? (EN ? 'Thank you for your business.' : 'شكراً لثقتكم.') : EN ? `This quotation is valid for ${D.days} day${D.days > 1 ? 's' : ''}, until ${fd(u)}.` : `هالعرض صالح لمدة ${D.days} ${dd(D.days)}، لغاية ${fmtD(u)}.`;
     let html = '';
@@ -490,39 +463,12 @@ textarea{min-height:120px;resize:vertical}
     }
     return html;
   }
-  function invHtml() {
-    const EN = D.lang === 'en', T = (t) => (EN && t && TR[t]) || t || '';
-    const L = EN ? { h: 'Invoice', no: 'No.', to: 'Bill to', fr: 'For', d: 'Description', qty: 'Qty', up: 'Unit Price', am: 'Amount', nt: 'Notes', st: 'Subtotal', ds: 'Discount', tt: 'Amount Due', s1: 'Authorized Signature & Stamp', s2: 'Received by', ty: 'Thank you for your business' }
-      : { h: 'فاتورة', no: 'رقم', to: 'إلى السيد/ة', fr: 'عن', d: 'البيان', qty: 'العدد', up: 'سعر الوحدة', am: 'المجموع', nt: 'ملاحظات', st: 'المجموع', ds: 'الحسم', tt: 'المبلغ المطلوب', s1: 'التوقيع والختم', s2: 'توقيع المستلم', ty: 'شكراً لثقتكم' };
-    const mny = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US');
-    const dt = new Date(), fd = EN ? dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : fmtD(dt);
-    const rows = D.items, per = 10, pages = Math.max(1, Math.ceil(rows.length / per));
-    const sub = subT(), disc = Math.min(num(D.disc), sub);
-    const subj = [...(D.to.pj || []).map((x) => x.replace(/^\S+\s/, '')), T(D.to.j)].filter((x) => x && x.trim()).join(' · ');
-    const logo = C.logo ? `<img src="${C.logo}">` : '';
-    let html = '';
-    for (let pi = 0; pi < pages; pi++) {
-      const part = rows.slice(pi * per, pi * per + per), last = pi === pages - 1;
-      html += `<div class="pv${EN ? ' en' : ''}"><div class="wm">${Array.from({ length: 40 }, () => '<span>MrElectroAI · +961 79 434 479</span>').join('')}</div><div class="sd"></div>
-        <div class="vin"><div class="vtop"><div><h1>${L.h}</h1><p class="no">${L.no} <bdi dir="ltr">${esc(qno())}</bdi> · ${esc(fd)}</p></div>
-          <div class="co">${logo}<div class="cn">${esc(C.n)}</div>${C.s ? `<p>${esc(C.s)}</p>` : ''}${C.p ? `<p><bdi dir="ltr">${esc(C.p)}</bdi></p>` : ''}</div></div>
-        ${pi === 0 ? `<div class="bill"><div><span class="lb">${L.to}</span><b>${esc(T(D.to.n))}</b>${D.to.p ? `<p><bdi dir="ltr">${esc(D.to.p)}</bdi></p>` : ''}</div>${subj ? `<div><span class="lb">${L.fr}</span><p>${esc(subj)}</p></div>` : ''}</div>` : '<div style="height:24px"></div>'}
-        <table><thead><tr><th class="c">#</th><th>${L.d}</th><th class="c">${L.qty}</th><th class="r">${L.up}</th><th class="r">${L.am}</th></tr></thead><tbody>
-        ${part.map((x, i) => `<tr><td class="c">${pi * per + i + 1}</td><td><b>${esc(T(x.title))}</b>${x.spec ? `<small><bdi>${esc(T(x.spec))}</bdi></small>` : ''}</td><td class="c">${esc(x.qty)}</td><td class="r">${x.price == null ? '—' : mny(x.price)}</td><td class="r b">${x.price == null ? '—' : mny(x.qty * x.price)}</td></tr>`).join('')}
-        </tbody></table>
-        ${last ? `<div class="lo"><div class="nt">${D.notes ? `<span class="lb">${L.nt}</span>${esc(T(D.notes))}` : ''}</div>
-          <div class="tot">${disc ? `<div><span>${L.st}</span><b>${mny(sub)}</b></div><div><span>${L.ds}</span><b>-${mny(disc)}</b></div>` : ''}<div class="g"><span>${L.tt}</span><b>${mny(sub - disc)}</b></div></div></div>
-          <div class="sig"><div>${L.s1}</div><div>${L.s2}</div></div>` : ''}</div>
-        <div class="ft"><span>${L.ty} — ${esc(C.n)}${C.p ? ` · <bdi dir="ltr">${esc(C.p)}</bdi>` : ''}${pages > 1 ? ` · ${pi + 1}/${pages}` : ''}</span><span class="by">by MrElectroAI · +961 79 434 479</span></div></div>`;
-    }
-    return html;
-  }
   async function buildPdf() {
     if (!window.html2canvas || !window.jspdf) throw new Error('libs');
     const st = $('stage'); st.innerHTML = pagesHtml();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-    const pgs = [...st.querySelectorAll('.pg,.pv')];
+    const pgs = [...st.querySelectorAll('.pg')];
     for (let i = 0; i < pgs.length; i++) { const c = await html2canvas(pgs[i], { scale: 2, backgroundColor: '#ffffff', logging: false }); if (i) pdf.addPage(); pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297); }
     st.innerHTML = ''; return pdf.output('blob');
   }
