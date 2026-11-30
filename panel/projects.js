@@ -9,7 +9,7 @@ const all=(b,t,f)=>b.comps.filter(c=>c.type===t&&(!f||f(c)));
 
 // بيشغّل سيناريو على نسخة من التابلو (ما بيغيّر شغل الطالب)
 function sandbox(board){
- const b=clone({comps:board.comps,wires:board.wires});b.on=true;b.blown=false;
+ const b=clone({comps:board.comps,wires:board.wires});b.on=true;b.blown=false;LASTS=b;
  for(const c of b.comps){c.st={};if(c.type==='mcb1'||c.type==='mcb3'||c.type==='rcd')c.st.on=true;}
  const E=window.PENGINE(b);const ev=[];const maxI={};const prot={};if(SBX)SBX.push({maxI,prot});
  const rec=()=>{for(const w of b.wires){if((w.I||0)>(maxI[w.id]||0))maxI[w.id]=w.I;if(w.I>0.05){const p=E.protector(w);if(p&&(!prot[w.id]||p.A>prot[w.id].A))prot[w.id]={A:p.A,c:p.c.label};}}};
@@ -27,7 +27,18 @@ let SBX=null;
 /* 🧵 فحص الشرايط: منشغّل فحص المشروع على نسخة ومنجمع أعلى تيار والحماية فوق كل شريط */
 function wireReport(board,check){SBX=[];try{check(board);}catch(e){}const L=SBX;SBX=null;const maxI={},prot={};
  for(const x of L){for(const k in x.maxI)maxI[k]=Math.max(maxI[k]||0,x.maxI[k]);for(const k in x.prot)if(!prot[k]||x.prot[k].A>prot[k].A)prot[k]=x.prot[k];}return {maxI,prot};}
-function R(){const out=[];const ok=(pass,txt,hint)=>out.push({pass:!!pass,txt,hint:hint||''});return {out,ok};}
+/* 👨‍🏫 للأستاذ: حالة كل قطعة لحظة كل بند بالفحص (مين ساحب، الموتور شو عم يعمل…) */
+let LASTS=null;
+function snap(b){if(!b)return '';const M={off:'واقف',run:'شغّال',hum:'عم يزنّ (فاز ناقص)',star:'ستار',delta:'دلتا'},o=[];
+ for(const c of b.comps){const n=c.label||P[c.type].name,s=c.st||{};
+  if(c.type==='kc'||c.type==='relay')o.push(n+(s.burnt?' محروق':s.e?' ساحب':' مفلوت'));
+  else if(c.type==='tmr')o.push(n+(s.done?' قلب':s.e?' عم يعدّ':' طافي'));
+  else if(c.type==='motor'||c.type==='motor6')o.push(n+' '+(M[s.m]||'واقف'));
+  else if(c.type==='lamp'||c.type==='bulb'||c.type==='siren'||c.type==='load')o.push(n+(s.on?' ضاوي/شغّال':' طافي'));
+  else if((c.type.startsWith('mcb')||c.type==='rcd')&&s.trip)o.push(n+' فاصل');
+  else if(c.type==='ol'&&s.trip)o.push(n+' فاصل');}
+ if(b.blown)o.push('الفيوز الرئيسي ضارب');return o.join(' · ');}
+function R(){const out=[];const ok=(pass,txt,hint)=>out.push({pass:!!pass,txt,hint:hint||'',snap:window.PANEL_TRACE&&!pass?snap(LASTS):''});LASTS=null;return {out,ok};}
 // فحص الكابلات والحماية والأرضي (مشترك)
 function common(S,ok,opts){
  const f=S.fault();ok(!f,'ما في قصر ولا شي محروق',f||'');

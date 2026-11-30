@@ -200,8 +200,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <script src="../app/path.js?v=1126"></script>
 <script src="parts.js?v=1130b"></script>
 <script src="catalog.js"></script>
-<script src="engine.js"></script>
-<script src="projects.js"></script>
+<script src="engine.js?v=1130c"></script>
+<script src="projects.js?v=1130c"></script>
 <script>
 (function(){
 'use strict';
@@ -211,7 +211,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const W=1700,H=1150; // ورقة التابلو
 if(ls('meaTeacher')!=='1'){location.replace('index.html'+location.hash);return;}
 const pw=c=>c.len||P[c.type].w;const SC=c=>c.sc||1;
-let WFLAG={},VW=null,MARK=[];let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,moveId=null,undo=[],events=[];
+let WFLAG={},VW=null,MARK=[],FIXM=null;let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,moveId=null,undo=[],events=[];
 
 /* ---------- الصفحات ---------- */
 function done(id){return ls('panelDone_'+id)==='1';}
@@ -243,8 +243,8 @@ function viewOpen(id){const AUTO=/&chk/.test(id);id=String(id).split('&')[0];con
  fetch('https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/lab_progress?id=eq.'+encodeURIComponent(id)+'&select=project,name,phone,board,best,total',{headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK',Authorization:'Bearer '+t.a}}).then(r=>r.json()).then(R=>{const x=(R||[])[0];
   const p=x&&window.PROJECTS.find(y=>y.id===x.project);if(!p){fail('ما لقيت المشروع');return;}if(location.hash!==raw)return;$('lockBox').hidden=true;
   if(!x.board||!x.board.comps){toast('هالطالب لسّا ما فحص من بعد التحديث، ما في تابلو محفوظ',true);}
-  open(p,x.board&&x.board.comps?x.board:null,'view_'+id);VW={id,name:x.name||'',phone:x.phone||''};if(AUTO&&x.board&&x.board.comps)setTimeout(check,700);$('ttl').textContent='👀 '+(x.name||'طالب')+' · '+p.title+' ('+(x.best||0)+'/'+(x.total||'?')+')';}).catch(()=>fail('النت ضعيف، ما قدرت افتح التابلو'));}
-function open(p,brd,vk){PJ=p;VW=null;MARK=[];KEY='pbeta_'+(vk||(p?p.id:'free'));$('home').hidden=true;$('lab').hidden=false;$('ttl').textContent=p?`مشروع ${p.n}: ${p.title}`:'مختبر حرّ';
+  open(p,x.board&&x.board.comps?x.board:null,'view_'+id);VW={id,name:x.name||'',phone:x.phone||''};window.PANEL_TRACE=1;if(AUTO&&x.board&&x.board.comps)setTimeout(check,700);$('ttl').textContent='👀 '+(x.name||'طالب')+' · '+p.title+' ('+(x.best||0)+'/'+(x.total||'?')+')';}).catch(()=>fail('النت ضعيف، ما قدرت افتح التابلو'));}
+function open(p,brd,vk){PJ=p;VW=null;MARK=[];FIXM=null;window.PANEL_TRACE=0;KEY='pbeta_'+(vk||(p?p.id:'free'));$('home').hidden=true;$('lab').hidden=false;$('ttl').textContent=p?`مشروع ${p.n}: ${p.title}`:'مختبر حرّ';
  B.on=false;B.blown=false;runUI();
  let saved=brd?JSON.parse(JSON.stringify(brd)):null;if(!saved)try{saved=JSON.parse(ls(KEY)||'null');}catch(e){}
  if(saved&&saved.comps){B.comps=saved.comps;B.wires=saved.wires;for(const c of B.comps){c.st={};if(c.type.startsWith('mcb')||c.type==='rcd')c.st.on=true;}}
@@ -378,6 +378,7 @@ function draw(){
  if(selW&&!B.on){const w=B.wires.find(x=>x.id===selW);const E=w&&wlist(w);if(E){const r=Math.max(5,12*cam.w/(svg.clientWidth||400));for(let i=1;i<=E.length-3;i++){const a=E[i],b=E[i+1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<4)continue;s+=`<circle class="wh2" data-sg="${i}" cx="${(a[0]+b[0])/2}" cy="${(a[1]+b[1])/2}" r="${r}"/>`;}}}
  if(pend&&DP){const a=tpos(pend);if(a){const L=[[a.x,a.y],[a.x,a.y+a.d*22],...DP];s+=`<path d="${rounded(L)}" fill="none" stroke="#22C79B" stroke-width="3" stroke-dasharray="8 6"/>`;for(const p of DP)s+=`<circle class="wh2 k" cx="${p[0]}" cy="${p[1]}" r="${TR*.45}"/>`;}}
  {const BG={};for(const m of MARK){let f=0;const ord=[...m.ids].sort((a,b)=>(BG[a]||0)-(BG[b]||0));for(const id of ord){const c=B.comps.find(x=>x.id===id);if(!c)continue;const k=SC(c),w=pw(c)*k,h=P[c.type].h*k;if(!(id in BG))s+=`<rect x="${c.x-10}" y="${c.y-10}" width="${w+20}" height="${h+20}" rx="12" fill="rgba(255,60,60,.08)" stroke="#ff3b3b" stroke-width="4" stroke-dasharray="12 7"/>`;if(!f){const o=(BG[id]||0)*40;BG[id]=(BG[id]||0)+1;s+=`<circle cx="${c.x-10+o}" cy="${c.y-10}" r="17" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><text x="${c.x-10+o}" y="${c.y-4}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${m.n}</text>`;f=1;}}}}
+ if(FIXM)for(const [a,b] of FIXM.add){const p=tpos(a),q=tpos(b);if(!p||!q)continue;s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#22C79B" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#22C79B" stroke-width="4"/><circle cx="${q.x}" cy="${q.y}" r="9" fill="none" stroke="#22C79B" stroke-width="4"/>`;}
  s+=`<path id="rub" class="rub" d="" /></g>`;
  abar();
  svg.innerHTML=s;applyCam();sbar();}
@@ -698,7 +699,7 @@ function labLog(ev,x){try{const v=ls('mea_vid');if(!v||ls('meaTeacher')==='1')re
  fetch('https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/rpc/lab_save',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK',Authorization:'Bearer sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK','Content-Type':'application/json'},
  body:JSON.stringify({p:Object.assign({vid:v,name:l.name||'',phone:l.phone||'',project:PJ.id,course:PJ.course,ev},x||{})})}).catch(()=>{});}catch(e){}}
 /* الرموز الإنكليزية (KM2 21-22) بتنقلب بالنص العربي: منعزلها LTR */
-const ltr=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9.\-\/() ]*[A-Za-z0-9)]|[A-Za-z0-9]/g,m=>'<span dir="ltr" style="unicode-bidi:isolate">'+m+'</span>');
+const ltr=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9.\-\/() ·↔→²]*[A-Za-z0-9)²]|[A-Za-z0-9]/g,m=>'<span dir="ltr" style="unicode-bidi:isolate">'+m+'</span>');
 /* 📖 التلميح بيدلّ عالكتاب (القاعدة والصفحة) بدل ما يعطي الحل. أنور (أستاذ) بيضلّ يشوف الحل */
 const BK={E:{t:'كتاب الكهربا',p:n=>2+2*n,r:['','الفولت، الأمبير، والأوم','الشرايط التلاتة (فاز، نتر، تير)','ربط النحاس بالألمنيوم','سماكة الشرايط','الديجنتير العادي والدفرانسير','مفاتيح الدركسيون','شدّ البرايز والتشريك','حسبة الوات والأمبير','الـTimer والـPhotocell','الـContactor','كبسة القازان البيبولير','الـThermostat والـResistance','طابة الأتوماتيك','حماية الفولت (البرتيزار)','عدّة الشنطة الأساسية','ترتيب التابلو','كيف تلاقي العطل','الأخطاء الـ 6 القاتلة']},
  C:{t:'كتاب الكلاسيك',p:n=>[0,6,10,14,17,21,25,29,32,35,39,42,46,49,52,56,60,64,67,71,74,78,82,86,89,92][n],r:['','دارة القوة ودارة التحكم','الكهربا بتفوت عالبناية','التأريض','Relay الفازات','الدولة والمولّد','السولار مع الدولة والمولّد','الـContactor','الـOverload والقواطع','الكبسات واللمبات والـSelector','دارة التثبيت','الـRelay المساعد والـTimer','حواس البناية','قراية المخطط','لمبات الطيران وإنارة الدرج','خزانات المي والترمبات','ترمبة النشّ والتناوب','الـExhaust والـFresh Air','Star-Delta','باب الكراج وعكس الدوران','الأسانسور','مضخة الحريق والـJockey','الـFire Alarm وشفاط الدرج','إنارة الطوارئ','الإنتروجن والبنك','مين بيأمر مين']}};
@@ -714,7 +715,7 @@ function check(){const r=PJ.check(B);const n=r.filter(x=>x.pass).length,all=n===
  if(all&&!VW){ls('panelDone_'+PJ.id,'1');try{window.meaTrack&&window.meaTrack('done_'+PJ.id);}catch(e){}}
  $('resBody').innerHTML=`<h3>${all?'🎉 مشروعك زابط!':'نتيجة الفحص'}<button type="button" data-close>سكّر</button></h3>
  <div class="score${all?' win':''}">${n} / ${r.length}<small>${all?'برافو! الدارة شغّالة متل التابلو الحقيقي.':'صلّح اللي عليه ✗ وافحص كمان مرّة.'}</small></div>
- <ul class="res">${r.map(x=>`<li><i>${x.pass?'✅':'❌'}</i><div>${ltr(x.txt)}${x.pass?'':`<small>${ltr(TEA()?x.hint:iref(x.txt,x.hint))}</small>`}</div></li>`).join('')}</ul>
+ <ul class="res">${r.map(x=>`<li><i>${x.pass?'✅':'❌'}</i><div>${ltr(x.txt)}${x.pass?'':`<small>${ltr(TEA()?x.hint:iref(x.txt,x.hint))}</small>`}${x.snap?`<small style="opacity:.8">🔎 لحظتها: ${ltr(esc(x.snap))}</small>`:''}</div></li>`).join('')}</ul>
  ${all&&NX?`<a class="nxt" href="#${NX.id}" data-close>🔓 انفتحلك مشروع ${NX.n}: ${NX.title} ←</a>`:''}
  ${all&&!VW?`<button class="big" type="button" onclick="location.hash=''">رجوع للمشاريع</button>`:''}${VW?`<div id="vwBox" style="margin-top:12px"><div class="lbl">⏳ عم جهّز الصورة…</div></div>`:''}`;openSheet('sRes');if(all&&!VW)setTimeout(confetti,250);if(VW)teaSend(r,n,all);}
 /* 👨‍🏫 أنور فاتح تابلو طالب: بيفحص، منعلّم المشاكل بالأحمر عالتابلو، ومنجهّزلو صورة + رسالة يبعتهن عالواتس */
@@ -752,7 +753,18 @@ async function teaSend(r,n,all){const F=r.filter(x=>!x.pass);MARK=F.map((x,i)=>(
  <div class="lbl">✏️ الرسالة (فيك تعدّلها)</div><textarea id="vwTxt" style="width:100%;min-height:170px;border-radius:14px;padding:10px;font:14px 'Readex Pro',sans-serif;background:rgba(0,0,0,.25);color:inherit;border:1px solid rgba(255,255,255,.18);box-sizing:border-box">${esc(teaMsg(r,n,all))}</textarea>
  <button class="big" type="button" id="vwSend" style="margin-top:8px;background:#25D366;color:#fff">📲 ابعتلو الصورة والرسالة عالواتس</button>
  ${ph?'':'<p class="lbl" style="color:#ff8a80">ما في رقم لهالطالب: رح تختار هوّي من الواتس.</p>'}<p class="lbl" id="vwMsg" style="text-align:center"></p>`;
+ if(!all){box.insertAdjacentHTML('afterbegin',`<div id="fxBox" style="border:1px solid rgba(34,199,155,.45);border-radius:16px;padding:10px 12px;margin-bottom:12px;background:rgba(34,199,155,.06)"><b style="font-size:16px">🔧 العطل بالضبط (إلك بس)</b><div id="fxIn" class="lbl" style="margin-top:6px">⏳ عم دوّر عالعطل: بجرّب كل تصليح عنسخة…</div></div>`);fixRun();}
  $('vwSend').onclick=()=>teaGo(ph);}
+function ldS(u){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u+'?v='+((Date.now()/3e5)|0);sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
+async function fixRun(){const I=()=>$('fxIn');try{if(!window.PANEL_REFS)await ldS('refs.js');if(!window.PANEL_FIX)await ldS('fix.js');}catch(e){if(I())I().textContent='ما قدرت حمّل لقّيط العطل، جرّب كمان مرة';return;}
+ const brd=JSON.parse(snapState());const R=await window.PANEL_FIX.find(PJ,brd,(it,i,n)=>{if(I())I().textContent=`⏳ عم دوّر عالعطل… (${i}/${n})`;});if(!I())return;
+ if(R.none){I().innerHTML='ما في حل نموذجي لهالمشروع لسّا. شوف «🔎 لحظتها» تحت كل بند غلط.';return;}
+ FIXM={add:[]};for(const st of R.steps){FIXM.add.push(...st.m.add);for(const id of st.m.del)WFLAG[id]='bad';}draw();
+ let h='';if(R.steps.length)h+='<ol style="margin:6px 0 0;padding-inline-start:20px;font-size:14.5px;line-height:1.8">'+R.steps.map(st=>`<li style="margin-bottom:6px">${st.txt.split('\n').map(t=>ltr(esc(t))).join('<br>')}${st.fixed.length?`<br><small style="opacity:.8">✅ بيزبّط: ${st.fixed.map(t=>ltr(esc(t))).join(' · ')}</small>`:''}</li>`).join('')+'</ol>';
+ h+=R.done?'<p style="margin:6px 0 0;color:var(--volt);font-weight:700">👌 هيك بيطلع 100%. جرّبتها عنسخة من تابلو الطالب.</p>':(R.steps.length?'':'<p style="margin:6px 0 0">ما لقيت تصليح أكيد: الطالب عامل طريقة مختلفة عن الحل النموذجي. شوف «🔎 لحظتها» تحت كل بند غلط.</p>')+(R.left.length&&R.steps.length?`<p class="lbl" style="margin-top:6px">بعد هالتصليحات بيضلّ: ${R.left.map(t=>ltr(esc(t))).join(' · ')}</p>`:'');
+ if(!R.done&&(R.raw.adds.length||R.raw.dels.length))h+=`<details style="margin-top:6px"><summary class="lbl" style="cursor:pointer">الفرق عن الحل النموذجي</summary><p class="lbl">${R.raw.adds.length?'➕ بالحل وما عندو: '+R.raw.adds.map(t=>ltr(esc(t))).join(' · '):''}${R.raw.dels.length?'<br>✂️ عندو وما بالحل: '+R.raw.dels.map(t=>ltr(esc(t))).join(' · '):''}</p></details>`;
+ if(R.steps.length){h+='<p class="lbl" style="margin-top:6px">عالتابلو: الأخضر المقطّع = شريط ناقص، الأحمر = شريط غلط.</p><button type="button" class="big alt" id="fxAdd" style="margin-top:6px">➕ حطّ التصليح بالرسالة</button>';}
+ I().innerHTML=h;const fa=$('fxAdd');if(fa)fa.onclick=()=>{const t=$('vwTxt');if(t){t.value=t.value.replace(/\n*صلّحهن واكبس[\s\S]*$/,'')+'\n\n🔧 التصليح:\n'+R.steps.map(st=>st.txt).join('\n')+'\n\nصلّحهن واكبس «✓ افحص مشروعي» كمان مرة 💪';fa.textContent='✔ انحطّ بالرسالة';fa.disabled=true;}};}
 async function teaGo(ph){const t=$('vwTxt').value,M=$('vwMsg'),b=$('vwSend');b.disabled=true;
  try{if(SHOT&&navigator.canShare){const fl=new File([SHOT],'mrelectroai-'+PJ.id+'.png',{type:'image/png'});if(navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],text:t});M.textContent='✔ اختار الواتس والطالب';b.disabled=false;return;}catch(e){if(e.name==='AbortError'){b.disabled=false;return;}}}}}catch(e){}
  // التطبيق ما بيقدر يشارك صور: منرفع الصورة ومنفتح واتس الطالب مع الرسالة ورابط الصورة

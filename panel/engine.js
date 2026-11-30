@@ -77,10 +77,12 @@ function E(board){
     const three=a=>a.every(Boolean)&&new Set(a.map(x=>x.s+'|'+x.p)).size===3&&a.every(x=>x.s===a[0].s&&PIDX[x.p]!=null);
     const starPt=!L2.some(Boolean)&&N.find(key(c.id,'U2'))===N.find(key(c.id,'V2'))&&N.find(key(c.id,'V2'))===N.find(key(c.id,'W2'));
     const delta=three(L1)&&L2.every(Boolean)&&[0,1,2].every(i=>!(L1[i].s===L2[i].s&&L1[i].p===L2[i].p));
-    if(three(L1)&&starPt){c.st.m='star';c.st.I=I*0.58;}
+    // الستار بيزبط من الطرفين: باور على U1V1W1 ونقطة الستار U2V2W2، أو العكس
+    const starPt1=!L1.some(Boolean)&&N.find(key(c.id,'U1'))===N.find(key(c.id,'V1'))&&N.find(key(c.id,'V1'))===N.find(key(c.id,'W1'));
+    if((three(L1)&&starPt)||(three(L2)&&starPt1)){c.st.m='star';c.st.I=I*0.58;}
     else if(delta){c.st.m='delta';c.st.I=I;}
     else if(L1.filter(Boolean).length+L2.filter(Boolean).length>=2&&!(three(L1)&&!L2.some(Boolean))){c.st.m='hum';c.st.I=I*1.5;}
-    if(three(L1)){const o=L1.map(x=>PIDX[x.p]);c.st.dir=((o[1]-o[0]+3)%3===1)?1:-1;}}
+    {const LL=three(L1)?L1:three(L2)?L2:null;if(LL){const o=LL.map(x=>PIDX[x.p]);c.st.dir=((o[1]-o[0]+3)%3===1)?1:-1;}}}
   }
   B._N=N;return N;}
 
