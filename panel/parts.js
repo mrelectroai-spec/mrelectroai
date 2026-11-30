@@ -15,7 +15,7 @@ const body=(x,y,w,h,r,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"
 const P={
  src:{name:'مصدر 400V',cat:'وصل',w:290,h:96,pre:'',
   terms:[T('L1',34,74,1,1),T('L2',86,74,1,1),T('L3',138,74,1,1),T('N',196,74,1),T('PE',252,74,1)],
-  draw(c,S){const col={L1:'#8B5A2B',L2:'#2a2d31',L3:'#8d949b',N:'#2f6fd6',PE:'#3fae49'};
+  draw(c,S){const col={L1:'#d93636',L2:'#f2c21b',L3:'#2f6fd6',N:'#24272b',PE:'#3fae49'};
    return body(0,0,290,96,12,'url(#gDark)')+`<rect x="1" y="1" width="288" height="94" rx="11" fill="none" stroke="rgba(255,255,255,.12)"/>`+
    `<text x="16" y="24" class="lt w b" style="text-anchor:start">شبكة 400V · 3 فاز</text><circle cx="270" cy="20" r="5" fill="${S.on?'#3dff8f':'#24452f'}" ${S.on?'filter="url(#fGlow)"':''}/>`+
    this.terms.map(t=>`<rect x="${t.x-13}" y="40" width="26" height="12" rx="3" fill="${col[t.n]}"/>${t.n==='PE'?`<rect x="${t.x-13}" y="44" width="26" height="4" fill="#f2d33b"/>`:''}`).join('')+
@@ -121,7 +121,7 @@ const P={
    return tag(c,200)+body(0,0,200,110,12,'url(#gDark)')+`<rect x="1" y="1" width="198" height="108" rx="11" fill="none" stroke="${K[1]}" stroke-opacity=".55" stroke-width="2"/>`+
    `<text x="16" y="25" class="lt w b" text-anchor="start" style="text-anchor:start">${K[0]}</text>`+
    `<g data-act="avail" class="act"><rect x="120" y="10" width="70" height="24" rx="12" fill="${av?'#2fbf5b':'#5b2a2a'}"/><circle cx="${av?177:133}" cy="22" r="9" fill="#fff"/><text x="${av?143:166}" y="26" class="lt s w">${av?'فيه':'مقطوع'}</text></g>`+
-   `<rect x="27" y="52" width="26" height="12" rx="3" fill="#8B5A2B"/><rect x="87" y="52" width="26" height="12" rx="3" fill="#2f6fd6"/><rect x="147" y="52" width="26" height="12" rx="3" fill="#3fae49"/><rect x="147" y="56" width="26" height="4" fill="#f2d33b"/>`+
+   `<rect x="27" y="52" width="26" height="12" rx="3" fill="#d93636"/><rect x="87" y="52" width="26" height="12" rx="3" fill="#24272b"/><rect x="147" y="52" width="26" height="12" rx="3" fill="#3fae49"/><rect x="147" y="56" width="26" height="4" fill="#f2d33b"/>`+
    `<text x="40" y="48" class="lt w">L</text><text x="100" y="48" class="lt w">N</text><text x="160" y="48" class="lt w">PE</text>`+
    this.terms.map(t=>screw(t.x,t.y,'',false)).join('');},
   links:()=>[]},
@@ -224,7 +224,7 @@ function motorI(kw){return kw*1000/(1.732*400*0.85*0.88);}
 const CAP={0.75:6,1:10,1.5:14,2.5:19,4:26,6:34,10:46};
 const GAUGES=[0.75,1,1.5,2.5,4,6,10];
 const RAT1=[2,4,6,10,16,20,25,32,40,63],RAT3=[6,10,16,20,25,32,40,50];
-const COLORS={br:['#8B5A2B','بني'],bk:['#24272b','أسود'],gr:['#8d949b','رمادي'],bl:['#2f6fd6','أزرق'],gy:['#3fae49','أخضر/أصفر'],rd:['#d93636','أحمر'],or:['#f08a24','برتقالي'],wh:['#e9edf0','أبيض']};
+const COLORS={ye:['#f2c21b','أصفر'],br:['#8B5A2B','بني'],bk:['#24272b','أسود'],gr:['#8d949b','رمادي'],bl:['#2f6fd6','أزرق'],gy:['#3fae49','أخضر/أصفر'],rd:['#d93636','أحمر'],or:['#f08a24','برتقالي'],wh:['#e9edf0','أبيض']};
 const DEFS=`<defs>
 <linearGradient id="gPlast" x1="0" x2="1"><stop offset="0" stop-color="#e3e6e9"/><stop offset=".5" stop-color="#f7f8f9"/><stop offset="1" stop-color="#d2d6da"/></linearGradient>
 <linearGradient id="gPlast2" x1="0" x2="1"><stop offset="0" stop-color="#cfd4d8"/><stop offset="1" stop-color="#bfc5ca"/></linearGradient>

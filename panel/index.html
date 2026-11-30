@@ -176,7 +176,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 </section>
 
 <script src="../app/path.js?v=1126"></script>
-<script src="parts.js"></script>
+<script src="parts.js?v=1130"></script>
 <script src="catalog.js"></script>
 <script src="engine.js"></script>
 <script src="projects.js"></script>
@@ -187,7 +187,7 @@ const {P,motorI,CAP,GAUGES,RAT1,RAT3,COLORS,DEFS}=window.PARTS;
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
 const W=1700,H=1150; // ورقة التابلو
-const pw=c=>c.len||P[c.type].w;
+const pw=c=>c.len||P[c.type].w;const SC=c=>c.sc||1;
 let WFLAG={};let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,undo=[],events=[];
 
 /* ---------- الصفحات ---------- */
@@ -249,7 +249,7 @@ const snap=v=>Math.round(v/10)*10;
 const DIN={mcb1:1,mcb3:1,rcd:1,kc:1,ol:1,relay:1,tmr:1,tb:1};
 function railY(c,y){const h=P[c.type].h;if(!DIN[c.type])return snap(y);
  for(const r of B.comps)if(r.type==='rail'){const cy=r.y+18;if(c.x+P[c.type].w>r.x&&c.x<r.x+pw(r)&&Math.abs(y+h/2-cy)<60)return cy-h/2;}return snap(y);}
-function tpos(k){const [id,n]=k.split('.');const c=B.comps.find(x=>x.id===id);if(!c)return null;const t=P[c.type].terms.find(x=>x.n===n);return t?{x:c.x+t.x,y:c.y+t.y,d:t.d}:null;}
+function tpos(k){const [id,n]=k.split('.');const c=B.comps.find(x=>x.id===id);if(!c)return null;const t=P[c.type].terms.find(x=>x.n===n),f=SC(c);return t?{x:c.x+t.x*f,y:c.y+t.y*f,d:t.d}:null;}
 
 /* ---------- الرسم ---------- */
 const svg=$('svg');
@@ -261,10 +261,10 @@ function frame(){let s=`<rect x="0" y="0" width="${W}" height="${H}" rx="28" fil
  return s;}
 /* الشرايط بتمشي حوالين القطع، مش فوقها (شبكة 10 + A*). منحسبها مرة لكل ترتيب، وخلال السحب منستعمل الطريق البسيط */
 const G=10,GW=Math.ceil(W/G)+1,GH=Math.ceil(H/G)+1;let RC={key:'',R:{}},FAST=false,RGEN=0;const RGS=new Float32Array(GW*GH*4),RFR=new Int32Array(GW*GH*4),RSN=new Int32Array(GW*GH*4);
-function routeKey(){return B.comps.map(c=>c.id+','+c.type+','+c.x+','+c.y+','+(c.len||'')).join(';')+'|'+B.wires.map(w=>w.id+w.a+w.b).join(';');}
+function routeKey(){return B.comps.map(c=>c.id+','+c.type+','+c.x+','+c.y+','+(c.len||'')+','+SC(c)).join(';')+'|'+B.wires.map(w=>w.id+w.a+w.b).join(';');}
 function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC.R;
  const blk=new Uint8Array(GW*GH),uH=new Uint8Array(GW*GH),uV=new Uint8Array(GW*GH);
- for(const c of B.comps){const d=P[c.type];if(d.mount)continue;const x0=Math.max(0,Math.floor((c.x-4)/G)),x1=Math.min(GW-1,Math.ceil((c.x+pw(c)+4)/G)),y0=Math.max(0,Math.floor((c.y-4)/G)),y1=Math.min(GH-1,Math.ceil((c.y+d.h+4)/G));
+ for(const c of B.comps){const d=P[c.type];if(d.mount)continue;const f=SC(c),x0=Math.max(0,Math.floor((c.x-4)/G)),x1=Math.min(GW-1,Math.ceil((c.x+pw(c)*f+4)/G)),y0=Math.max(0,Math.floor((c.y-4)/G)),y1=Math.min(GH-1,Math.ceil((c.y+d.h*f+4)/G));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)blk[y*GW+x]=1;}
  // من الطرف لبرّا لحتى نلاقي خانة فاضية
  const exit=t=>{let gx=Math.round(t.x/G),gy=Math.round((t.y+t.d*22)/G);for(let i=0;i<40&&gy>0&&gy<GH-1&&blk[gy*GW+gx];i++)gy+=t.d;return [gx,gy];};
@@ -284,6 +284,18 @@ function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC
   const q=[];for(const p of pts){const l=q[q.length-1];if(l&&l[0]===p[0]&&l[1]===p[1])continue;if(q.length>1){const k=q[q.length-2];if((k[0]===l[0]&&l[0]===p[0])||(k[1]===l[1]&&l[1]===p[1])){q[q.length-1]=p;continue;}}q.push(p);}
   R[w.id]=q;}
  RC={key:k,R};return R;}
+/* 🎨 الألوان لحالها: L1 أحمر · L2 أصفر · L3 أزرق · N أسود · أرضي أخضر/أصفر · شرايط الكنترول أصفر */
+let WCOL={key:'',M:{}};
+function wcolors(){const k=routeKey();if(WCOL.key===k)return WCOL.M;const adj={},add=(a,b)=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a);};
+ for(const w of B.wires)add(w.a,w.b);const SV=[{},{on:true,e:true,p:true,done:true},{on:true,e:false,p:false}];
+ for(const c of B.comps){for(const st of SV){let L=[];try{L=P[c.type].links(Object.assign({},c,{st}));}catch(e){}for(const [a,b] of L)add(c.id+'.'+a,c.id+'.'+b);}}
+ const lab={},q=[];for(const c of B.comps){const T=c.type==='src'?[['L1','L1'],['L2','L2'],['L3','L3'],['N','N'],['PE','PE']]:c.type==='src1'?[['L','L1'],['N','N'],['PE','PE']]:[];for(const [t,v] of T){lab[c.id+'.'+t]=v;q.push(c.id+'.'+t);}}
+ for(let i=0;i<q.length;i++){const n=q[i];for(const m of adj[n]||[])if(!(m in lab)){lab[m]=lab[n];q.push(m);}}
+ const M={};for(const w of B.wires){const pe=/\.PE$/.test(w.a)||/\.PE$/.test(w.b);const ph=lab[w.a]||lab[w.b];let c=null;
+  if(pe||ph==='PE')c='gy';else if(ph==='N')c='bk';else if(ph){let pw=true;try{pw=E.isPower(w);}catch(e){}c=!pw?'ye':ph==='L1'?'rd':ph==='L2'?'ye':'bl';}
+  if(c)M[w.id]=c;}
+ WCOL={key:k,M};return M;}
+function wcol(w){return wcolors()[w.id]||w.color;}
 function wpath(w){const a=tpos(w.a),b=tpos(w.b);if(!a||!b)return null;
  const RR=routes();if(RR&&RR[w.id]){const pts=RR[w.id],m=pts[Math.floor(pts.length/2)];return {d:rounded(pts),my:m[1],a,b,a1:{x:a.x,y:a.y+a.d*22},b1:{x:b.x,y:b.y+b.d*22}};}
  const a1={x:a.x,y:a.y+a.d*22},b1={x:b.x,y:b.y+b.d*22};
@@ -302,10 +314,10 @@ function draw(){
  // القطع
  const ord=B.comps.filter(c=>P[c.type].mount).concat(B.comps.filter(c=>!P[c.type].mount));
  for(const c of ord){const d=P[c.type];
-  s+=`<g class="part${sel===c.id?' sel':''}" data-c="${c.id}" transform="translate(${c.x} ${c.y})" filter="url(#fShadow)"><rect class="ol" x="-8" y="-24" width="${pw(c)+16}" height="${d.h+32}" rx="12" fill="transparent" stroke="none"/>${d.draw(c,B)}</g>`;}
+  s+=`<g class="part${sel===c.id?' sel':''}" data-c="${c.id}" transform="translate(${c.x} ${c.y})${SC(c)!==1?` scale(${SC(c)})`:''}" filter="url(#fShadow)"><rect class="ol" x="-8" y="-24" width="${pw(c)+16}" height="${d.h+32}" rx="12" fill="transparent" stroke="none"/>${d.draw(c,B)}</g>`;}
  // الشرايط
  let wl='',fl='',sl='';
- for(const w of B.wires){const p=wpath(w);if(!p)continue;const col=w.color==='gy'?'url(#pGY)':(COLORS[w.color]||COLORS.bk)[0];const sw=1.8+w.mm2*0.55;
+ for(const w of B.wires){const p=wpath(w);if(!p)continue;const wc=wcol(w),col=wc==='gy'?'url(#pGY)':(COLORS[wc]||COLORS.bk)[0];const sw=1.8+w.mm2*0.55;
   if(selW===w.id)wl+=`<path class="wsel" d="${p.d}" stroke-width="${sw+7}"/>`;
   if(WFLAG[w.id])wl+=`<path d="${p.d}" fill="none" stroke="${WFLAG[w.id]==='bad'?'#ff4d4d':'#ffc93c'}" stroke-opacity=".55" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw+10}"/>`;
   wl+=`<path class="wire" d="${p.d}" stroke="rgba(0,0,0,.35)" stroke-width="${sw+1.6}" transform="translate(0 1.2)"/>`;
@@ -442,12 +454,13 @@ function chipFor(c){const d=P[c.type];let h=`<h3>${d.name} <span style="color:va
  if(c.type==='src1')h+=`<div class="lbl">نوع المصدر</div><div class="row">${[['grid','الدولة'],['gen','الموتير'],['inv','الإنفرتر']].map(([v,n])=>`<button class="chip${c.kind===v?' on':''}" data-p="kind" data-v="${v}" data-s="1">${n}</button>`).join('')}</div>`;
  if(c.type==='load')h+=`<div class="lbl">قدرة الحمل</div><div class="row">${[500,750,1000,2000,2600,3000,5000,7000].map(w=>`<button class="chip${c.watt===w?' on':''}" data-p="watt" data-v="${w}">${w>=1000?(w/1000)+'kW':w+'W'} · ${(w/230).toFixed(1)}A</button>`).join('')}</div>`;
  if(c.type==='lamp')h+=`<div class="lbl">اللون</div><div class="row">${[['g','خضرا'],['r','حمرا'],['y','صفرا'],['w','بيضا']].map(([v,n])=>`<button class="chip${c.color===v?' on':''}" data-p="color" data-v="${v}" data-s="1">${n}</button>`).join('')}</div>`;
+ if(!P[c.type].mount)h+=`<div class="lbl">📏 حجم القطعة</div><div class="step"><button data-step="sc" data-d="-0.1">−</button><b>${Math.round(SC(c)*100)}%</b><button data-step="sc" data-d="0.1">+</button></div>`;
  if(!P[c.type].mount&&c.type!=='src')h+=`<div class="lbl">الاسم عالمخطط</div><input class="inp" id="pLabel" value="${esc(c.label||'')}" maxlength="8">`;
  h+=`<button class="big bad" type="button" data-del="${c.id}">🗑️ احذف القطعة وشرايطها</button>`;
  $('propBody').innerHTML=h;$('propBody').dataset.c=c.id;delete $('propBody').dataset.w;openSheet('sProp');
  const L=$('pLabel');if(L)L.onchange=()=>{push();c.label=L.value.trim();save();draw();};}
 function chipWire(w){const pw=E.isPower(w);let h=`<h3>〰️ شريط ${pw?'باور':'تحكم'}<button type="button" data-close>سكّر</button></h3>`;
- h+=`<div class="lbl">اللون</div><div class="row">${Object.entries(COLORS).map(([k,[c,n]])=>`<button class="sw${w.color===k?' on':''}" data-wp="color" data-v="${k}" data-s="1" title="${n}" style="background:${k==='gy'?'repeating-linear-gradient(45deg,#3fae49 0 6px,#f2d33b 6px 12px)':c}"></button>`).join('')}</div>`;
+ h+=`<div class="lbl">اللون</div><p style="margin:0 0 8px;font-size:13px;opacity:.85">🎨 أوتوماتيك حسب الفاز: <b style="color:#d93636">L1 أحمر</b> · <b style="color:#f2c21b">L2 أصفر</b> · <b style="color:#2f6fd6">L3 أزرق</b> · N أسود · الأرضي أخضر/أصفر · الكنترول أصفر</p>`;
  h+=`<div class="lbl">المقطع (mm²)</div><div class="row">${GAUGES.map(g=>`<button class="chip${w.mm2===g?' on':''}" data-wp="mm2" data-v="${g}">${g} mm²</button>`).join('')}</div>`;
  h+=`<div class="lbl">رقم الشريط</div><input class="inp" id="wNum" value="${esc(w.num||'')}" maxlength="5" placeholder="مثلاً 1، 2، L1…">`;
  if(w.I)h+=`<p class="lbl" style="margin-top:8px">التيار فيه هلّق: <b style="color:${w.I>(CAP[w.mm2]||0)?'var(--bad)':'var(--volt)'}">${w.I.toFixed(1)}A</b></p>`;
@@ -462,7 +475,7 @@ $('propBody').onclick=e=>{const pb=$('propBody');
  if(b.dataset.del){B.wires=B.wires.filter(x=>!x.a.startsWith(b.dataset.del+'.')&&!x.b.startsWith(b.dataset.del+'.'));B.comps=B.comps.filter(x=>x.id!==b.dataset.del);sel=null;closeSheets();}
  else if(b.dataset.delw){B.wires=B.wires.filter(x=>x.id!==b.dataset.delw);selW=null;closeSheets();}
  else if(c&&b.dataset.p){c[b.dataset.p]=b.dataset.s?b.dataset.v:+b.dataset.v;if(c.model&&['rating','kw','color'].includes(b.dataset.p)){delete c.model;delete c.brand;autoBrand(c);}chipFor(c);}
- else if(c&&b.dataset.step){const k=b.dataset.step;c[k]=Math.round((c[k]+ +b.dataset.d)*10)/10;if(k==='setA')c[k]=Math.max(c.olMin||1,Math.min(c.olMax||32,c[k]));if(k==='sec')c[k]=Math.max(1,Math.min(60,c[k]));chipFor(c);}
+ else if(c&&b.dataset.step){const k=b.dataset.step;if(k==='sc'){push();c.sc=Math.max(.5,Math.min(2,Math.round((SC(c)+ +b.dataset.d)*10)/10));if(c.sc===1)delete c.sc;save();draw();chipFor(c);return;}c[k]=Math.round((c[k]+ +b.dataset.d)*10)/10;if(k==='setA')c[k]=Math.max(c.olMin||1,Math.min(c.olMax||32,c[k]));if(k==='sec')c[k]=Math.max(1,Math.min(60,c[k]));chipFor(c);}
  else if(w&&b.dataset.wp){w[b.dataset.wp]=b.dataset.s?b.dataset.v:+b.dataset.v;chipWire(w);}
  save();sim();draw();};
 
@@ -493,7 +506,7 @@ svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set
  if(drag.t==='pan'){const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.sx)/r.width*drag.cam.w,dy=(e.clientY-drag.sy)/r.height*drag.cam.h;if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>4)drag.moved=true;cam={...drag.cam,x:drag.cam.x-dx,y:drag.cam.y-dy};applyCam();}
  else if(drag.t==='part'){if(!drag.moved&&Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>6){drag.moved=true;push();FAST=true;try{svg.setPointerCapture(e.pointerId);}catch(x){}}
   if(drag.moved){const c=drag.c,d=P[c.type];c.x=Math.max(10,Math.min(W-pw(c)-10,snap(p.x-drag.dx)));c.y=Math.max(30,Math.min(H-d.h-10,p.y-drag.dy));
-   const g=svg.querySelector(`[data-c="${c.id}"]`);if(g)g.setAttribute('transform',`translate(${c.x} ${c.y})`);drawWiresOnly();}}
+   const g=svg.querySelector(`[data-c="${c.id}"]`);if(g)g.setAttribute('transform',`translate(${c.x} ${c.y})`+(SC(c)!==1?` scale(${SC(c)})`:''));drawWiresOnly();}}
  else if(drag.t==='link'){if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>8){drag.moved=true;const a=tpos(drag.from);const rub=$('rub');const n=nearT(p,drag.from);const b=n?tpos(n):p;rub.setAttribute('d',`M${a.x} ${a.y}L${a.x} ${b.y}L${b.x} ${b.y}`);
   svg.querySelectorAll('.tp.hot').forEach(x=>x.classList.remove('hot'));if(n){const el=svg.querySelector(`[data-t="${n}"]`);if(el)el.classList.add('hot');}}}
  else if(drag.t==='wh'){drag.w.my=snap(drag.my0+(p.y-drag.y0));drawWiresOnly();}});
@@ -514,7 +527,7 @@ function connect(a,b){if(a===b)return;if(a.split('.')[0]===b.split('.')[0]&&P[B.
  {}
  if(B.wires.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a))){toast('هالشريط موجود');draw();return;}
  push();const pa=E.termInfo(a),pb=E.termInfo(b);const pw=pa&&pb&&pa.pw&&pb.pw;const isPE=/\.PE$/.test(a)||/\.PE$/.test(b);const isN=/\.N$/.test(a)||/\.N$/.test(b);
- const ph=(/\.(L1|U1|L)$/.test(a)||/\.L$/.test(b)||/\.(L1|U1)$/.test(b))?'br':(/\.(L2|V1)$/.test(a)||/\.(L2|V1)$/.test(b))?'bk':(/\.(L3|W1)$/.test(a)||/\.(L3|W1)$/.test(b))?'gr':null;
+ const ph=(/\.(L1|U1|L)$/.test(a)||/\.L$/.test(b)||/\.(L1|U1)$/.test(b))?'rd':(/\.(L2|V1)$/.test(a)||/\.(L2|V1)$/.test(b))?'ye':(/\.(L3|W1)$/.test(a)||/\.(L3|W1)$/.test(b))?'bl':null;
  let i=1;while(B.wires.some(w=>w.id==='w'+i))i++;
  const w={id:'w'+i,a,b,color:isPE?'gy':isN?'bl':pw?(ph||'bk'):'rd',mm2:isPE?2.5:pw?1.5:1,num:''};
  B.wires.push(w);pend=null;save();sim();draw();toast(pw?'شريط باور: شيك المقطع على تيار الموتور':'شريط تحكم');}
