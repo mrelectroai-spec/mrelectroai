@@ -460,7 +460,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.30g";
+var APPV="2026.11.30h";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -884,8 +884,9 @@ function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vi
   if(vids.length)h='<button type="button" class="btn" id="p1T" style="width:100%;margin:0 0 8px;padding:10px">🔔 ابعتلو إشعار لإلو بس</button>'+h;
   if(vids.length)h='<button type="button" class="btn alt" id="vbT" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;padding:10px">'+(VER[vids[0]]?'❌ شيل الشارة الزرقاء':VB+' اعطيه الشارة الزرقاء')+'</button>'+h;
   if(vids.length)h+='<button type="button" class="btn alt" id="labRs" style="display:block;width:100%;margin:0 0 10px;padding:10px">🔒 قفّل المشاريع ورجّعو لمشروع 1</button>';
+  if(vids.length)h+='<div class="pli" id="cuBox" style="flex-direction:column;align-items:stretch;gap:8px;margin-bottom:10px"><b style="font-size:16px">🔓 فتح المشاريع (من عندك)</b><small>⏳</small></div>';
   if(vids.length)h+='<div class="pli" id="paBox" style="flex-direction:column;align-items:stretch;gap:8px;margin-bottom:10px"><b style="font-size:16px">🧭 المسار (موافقتك)</b><small>⏳</small></div>';
-  $('stB').innerHTML=h;paDraw(vids,p);
+  $('stB').innerHTML=h;paDraw(vids,p);cuDraw(vids,p,L);
   var p1=$('p1T');if(p1)p1.onclick=function(){pushOne({vid:vids[0],name:p.name});};
   var vb=$('vbT');if(vb)vb.onclick=function(){var on=!VER[vids[0]];vb.disabled=true;prRpc('set_verified',{p_vid:vids[0],p_name:p.name||'',p_phone:p.phone||'',p_on:on}).then(function(){if(on)VER[vids[0]]=1;else delete VER[vids[0]];vb.disabled=false;vb.innerHTML=on?'❌ شيل الشارة الزرقاء':VB+' اعطيه الشارة الزرقاء';$('stT').innerHTML='📊 '+esc(p.name||'')+(on?' '+VB:'');toast(on?'✅ صار عندو الشارة الزرقاء':'شلنا الشارة');try{tpDraw();tcDraw();}catch(e){}}).catch(function(){vb.disabled=false;toast('ما زبط');});};
   var lr=$('labRs');if(lr)lr.onclick=function(){if(!lr.dataset.ok){lr.dataset.ok='1';lr.textContent='⚠️ أكيد؟ كبسة كمان مرة';return;}lr.disabled=true;lr.textContent='…';
@@ -895,6 +896,21 @@ function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vi
    var a2=bt.dataset.rs.split('|');bt.disabled=true;bt.textContent='⏳';
    prRpc('course_reset',{p_client_id:a2[0],p_course:a2[1]}).then(function(j){if(!j||!j.ok)throw j;toast('🔁 تمام، بس يفتح الكورس بيبلّش من جديد');HBT={};if(HB)hbLoad&&hbLoad().catch(function(){});stOpen(p);})
    .catch(function(e){bt.disabled=false;bt.textContent='ما زبط: '+((e&&e.msg)||'جرّب كمان مرة');});};});});}).catch(function(){$('stB').innerHTML='<p class="mds">ما زبط. فوت كأدمن وجرّب كمان مرة.</p>';});}
+/* 🔓 فتح المشاريع من عند الأستاذ: للطالب يلي ما جاب 80% بكورس الأسئلة (أكتر من 15 غلطة) أو ما خلّص */
+function cuDraw(vids,p,L){var bx=$('cuBox');if(!bx)return;var v=vids[0],NM={electro:'⚡ الكهربا (الكتاب الأول)',classic:'⚙️ الكلاسيك',solar:'☀️ الطاقة الشمسية'},LAB={electro:'panel/',classic:'panel/',solar:'sim/'};
+ admGet('course_unlocks?vid=in.('+vids.map(encodeURIComponent).join(',')+')&select=course,created_at').then(function(U){var A={};(U||[]).forEach(function(x){A[x.course]=x;});
+  bx.innerHTML='<b style="font-size:16px">🔓 فتح المشاريع (من عندك)</b><small>للي ما جاب 80% بكورس الأسئلة أو ما خلّصو، وبدك تفتحلو المشاريع.</small>'+['electro','classic','solar'].map(function(c){
+   var x=(L||[]).filter(function(r){return r.course===c;})[0],ok=x&&x.finished_at&&(x.mistakes||0)<=15,u=A[c];
+   var st=ok?'<span style="color:var(--volt);font-weight:700">✅ نجح، مفتوحة لحالها</span>':u?'<span style="color:var(--volt);font-weight:700">🔓 إنت فاتحها</span>':x?(x.finished_at?'<span style="color:#e5484d">خلّص بـ'+(x.mistakes||0)+' غلطة</span>':'<span style="opacity:.75">لسّا ما خلّص ('+(x.rules_done||0)+'/'+(x.total||'?')+')</span>'):'<span style="opacity:.6">ما بلّش</span>';
+   var bt=ok?'':u?'<button type="button" class="btn alt" data-cu="'+c+'" data-on="0" style="margin:0;width:auto;padding:6px 10px;font-size:12.5px">↩️ سكّرها</button>':'<button type="button" class="btn" data-cu="'+c+'" data-on="1" style="margin:0;width:auto;padding:6px 12px;font-size:13px">🔓 افتحلو</button>';
+   return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)"><span>'+NM[c]+'<br><small>'+st+'</small></span>'+bt+'</div>';}).join('');
+  [].forEach.call(bx.querySelectorAll('[data-cu]'),function(el){el.onclick=function(){var c=el.dataset.cu,on=el.dataset.on==='1';
+   if(!on&&!el.dataset.ok){el.dataset.ok='1';el.textContent='أكيد؟';return;}el.disabled=true;el.textContent='⏳';
+   Promise.all(vids.map(function(vv){return prRpc('set_course_unlock',{p_vid:vv,p_course:c,p_phone:p.phone||'',p_on:on});})).then(function(){
+    if(on){toast('🔓 فتحتلو مشاريع '+NM[c].replace(/\s*\(.*\)/,'')+'. بعتنالو إشعار');
+     uid16(v).then(function(uid){return admin().then(function(a){return fetch(SBU+'/functions/v1/mea-push',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify({topic:'u_'+uid,id:'u-'+uid+'-'+Date.now(),title:'🔓 انفتحتلك المشاريع',body:'أنور فتحلك مشاريع '+NM[c].replace(/\s*\(.*\)/,'')+'. فوت وبلّش 💪',url:'https://mrelectroai-spec.github.io/mrelectroai/'+LAB[c]})});});}).catch(function(){});}
+    else toast('↩️ سكّرناها (إذا ما فتح التطبيق لسّا)');cuDraw(vids,p,L);}).catch(function(){el.disabled=false;el.textContent='ما زبط';});};});
+ }).catch(function(){bx.innerHTML='<small>ما زبط التحميل</small>';});}
 /* 🧭 موافقة المسار: الطالب بيخلّص الكتاب وبيبعت، وإنت بتوافق لينتقل عالكتاب الجاي */
 function paDraw(vids,p){var bx=$('paBox');if(!bx)return;var v=vids[0],NM={course:'⚡ الكتاب الأول',classic:'⚙️ الكلاسيك',solar:'☀️ الطاقة الشمسية'};
  admGet('path_approvals?vid=eq.'+encodeURIComponent(v)+'&select=book,status,requested_at').then(function(L){var A={};(L||[]).forEach(function(x){A[x.book]=x;});
