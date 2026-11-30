@@ -194,7 +194,7 @@ const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
 const W=1700,H=1150; // ورقة التابلو
 const pw=c=>c.len||P[c.type].w;const SC=c=>c.sc||1;
-let WFLAG={};let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,moveId=null,undo=[],events=[];
+let WFLAG={},VW=null,MARK=[];let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,moveId=null,undo=[],events=[];
 
 /* ---------- الصفحات ---------- */
 function done(id){return ls('panelDone_'+id)==='1';}
@@ -222,11 +222,11 @@ window.addEventListener('mea-unl',()=>{if(!$('lockBox').hidden)route();else if(!
 /* 👀 أنور بيفتح تابلو الطالب متل ما وصّلو (نسخة، ما بتأثّر عالطالب) */
 function viewOpen(id){let t=null;try{t=JSON.parse(ls('meaAdm')||'null');}catch(e){}
  if(!t||!t.a||Date.now()>t.exp){alert('فوت عالتطبيق بوضع الأستاذ (أدمن) أول، ورجاع افتح المشروع');location.hash='';return;}
- fetch('https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/lab_progress?id=eq.'+encodeURIComponent(id)+'&select=project,name,board,best,total',{headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK',Authorization:'Bearer '+t.a}}).then(r=>r.json()).then(R=>{const x=(R||[])[0];
+ fetch('https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/lab_progress?id=eq.'+encodeURIComponent(id)+'&select=project,name,phone,board,best,total',{headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK',Authorization:'Bearer '+t.a}}).then(r=>r.json()).then(R=>{const x=(R||[])[0];
   const p=x&&window.PROJECTS.find(y=>y.id===x.project);if(!p){toast('ما لقيت المشروع',true);return;}
   if(!x.board||!x.board.comps){toast('هالطالب لسّا ما فحص من بعد التحديث، ما في تابلو محفوظ',true);}
-  open(p,x.board&&x.board.comps?x.board:null,'view_'+id);$('ttl').textContent='👀 '+(x.name||'طالب')+' · '+p.title+' ('+(x.best||0)+'/'+(x.total||'?')+')';}).catch(()=>toast('ما زبط، جرّب كمان مرة',true));}
-function open(p,brd,vk){PJ=p;KEY='panel_'+(vk||(p?p.id:'free'));$('home').hidden=true;$('lab').hidden=false;$('ttl').textContent=p?`مشروع ${p.n}: ${p.title}`:'مختبر حرّ';
+  open(p,x.board&&x.board.comps?x.board:null,'view_'+id);VW={id,name:x.name||'',phone:x.phone||''};$('ttl').textContent='👀 '+(x.name||'طالب')+' · '+p.title+' ('+(x.best||0)+'/'+(x.total||'?')+')';}).catch(()=>toast('ما زبط، جرّب كمان مرة',true));}
+function open(p,brd,vk){PJ=p;VW=null;MARK=[];KEY='panel_'+(vk||(p?p.id:'free'));$('home').hidden=true;$('lab').hidden=false;$('ttl').textContent=p?`مشروع ${p.n}: ${p.title}`:'مختبر حرّ';
  B.on=false;B.blown=false;runUI();
  let saved=brd?JSON.parse(JSON.stringify(brd)):null;if(!saved)try{saved=JSON.parse(ls(KEY)||'null');}catch(e){}
  if(saved&&saved.comps){B.comps=saved.comps;B.wires=saved.wires;for(const c of B.comps){c.st={};if(c.type.startsWith('mcb')||c.type==='rcd')c.st.on=true;}}
@@ -350,6 +350,7 @@ function draw(){
  // الأطراف (فوق كل شي لتنكبس)
  const TR=Math.max(14,Math.min(30,22*cam.w/(svg.clientWidth||400)));
  for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;s+=`<circle class="tp${pend===k?' pend':pend?' cand':''}" data-t="${k}" cx="${c.x+t.x}" cy="${c.y+t.y}" r="${TR}"/>`;}
+ {const BG={};for(const m of MARK){let f=0;const ord=[...m.ids].sort((a,b)=>(BG[a]||0)-(BG[b]||0));for(const id of ord){const c=B.comps.find(x=>x.id===id);if(!c)continue;const k=SC(c),w=pw(c)*k,h=P[c.type].h*k;if(!(id in BG))s+=`<rect x="${c.x-10}" y="${c.y-10}" width="${w+20}" height="${h+20}" rx="12" fill="rgba(255,60,60,.08)" stroke="#ff3b3b" stroke-width="4" stroke-dasharray="12 7"/>`;if(!f){const o=(BG[id]||0)*40;BG[id]=(BG[id]||0)+1;s+=`<circle cx="${c.x-10+o}" cy="${c.y-10}" r="17" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><text x="${c.x-10+o}" y="${c.y-4}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${m.n}</text>`;f=1;}}}}
  s+=`<path id="rub" class="rub" d="" /></g>`;
  wbar();
  svg.innerHTML=s;applyCam();}
@@ -643,12 +644,57 @@ let hi=0;function hint(){const R=(PREF[PJ.id]||[]).map(bref);const L=TEA()||!R.l
  const h=L[hi%L.length];hi++;labLog('hint');$('resBody').innerHTML=`<h3>💡 تلميح ${((hi-1)%L.length)+1} من ${L.length}<button type="button" data-close>سكّر</button></h3><p style="font-size:15px;line-height:1.9;margin:0 4px 10px">${h}</p><button class="big alt" type="button" id="nh">التلميح الجاي</button>`;openSheet('sRes');$('nh').onclick=hint;}
 function check(){const r=PJ.check(B);const n=r.filter(x=>x.pass).length,all=n===r.length;const NX=all&&ls('meaTeacher')!=='1'?window.PROJECTS.filter(x=>x.course===PJ.course&&x.n===PJ.n+1&&!x.soon)[0]:null;
  labLog('check',{board:JSON.parse(snapState()),n,t:r.length,fail:r.filter(x=>!x.pass).map(x=>String(x.txt).replace(/<[^>]*>/g,'').slice(0,200)),tip:r.filter(x=>!x.pass).map(x=>String(x.hint||'').replace(/<[^>]*>/g,'').slice(0,300))});
- if(all){ls('panelDone_'+PJ.id,'1');try{window.meaTrack&&window.meaTrack('done_'+PJ.id);}catch(e){}}
+ if(all&&!VW){ls('panelDone_'+PJ.id,'1');try{window.meaTrack&&window.meaTrack('done_'+PJ.id);}catch(e){}}
  $('resBody').innerHTML=`<h3>${all?'🎉 مشروعك زابط!':'نتيجة الفحص'}<button type="button" data-close>سكّر</button></h3>
  <div class="score${all?' win':''}">${n} / ${r.length}<small>${all?'برافو! الدارة شغّالة متل التابلو الحقيقي.':'صلّح اللي عليه ✗ وافحص كمان مرّة.'}</small></div>
  <ul class="res">${r.map(x=>`<li><i>${x.pass?'✅':'❌'}</i><div>${ltr(x.txt)}${x.pass?'':`<small>${ltr(TEA()?x.hint:iref(x.txt,x.hint))}</small>`}</div></li>`).join('')}</ul>
  ${all&&NX?`<a class="nxt" href="#${NX.id}" data-close>🔓 انفتحلك مشروع ${NX.n}: ${NX.title} ←</a>`:''}
- ${all?`<button class="big" type="button" onclick="location.hash=''">رجوع للمشاريع</button>`:''}`;openSheet('sRes');if(all)setTimeout(confetti,250);}
+ ${all&&!VW?`<button class="big" type="button" onclick="location.hash=''">رجوع للمشاريع</button>`:''}${VW?`<div id="vwBox" style="margin-top:12px"><div class="lbl">⏳ عم جهّز الصورة…</div></div>`:''}`;openSheet('sRes');if(all&&!VW)setTimeout(confetti,250);if(VW)teaSend(r,n,all);}
+/* 👨‍🏫 أنور فاتح تابلو طالب: بيفحص، منعلّم المشاكل بالأحمر عالتابلو، ومنجهّزلو صورة + رسالة يبعتهن عالواتس */
+const TK=[[/أوفرلود|Overload|95|97/i,['ol']],[/كونتاكتور|Contactor|كويل|KM/i,['kc']],[/الخضرا|تشغيل|Start/i,['pbg']],[/الحمرا|توقيف|Stop|طوارئ/i,['pbr','es']],[/لمبة/,['lamp']],[/قاطع الموتور|قاطع 3P/,['mcb3']],[/قاطع 1P|دارة التحكم/,['mcb1']],[/تايمر|Timer|KT/i,['tmr']],[/ديفرنسيال|RCD|تسريب/i,['rcd']],[/ريليه|Relay/i,['relay']],[/موتور|الأرضي|PE/,['motor','motor6']],[/بريز/,['socket']],[/مفتاح|درج/,['sw1','sw2']],[/اللمبة|ضو/,['bulb']]];
+function teaIds(x){const cl=v=>String(v||'').replace(/<[^>]*>/g,''),t=cl(x.txt)+' '+cl(x.hint);const ids=new Set();
+ for(const c of B.comps)if(c.label&&new RegExp('(^|[^A-Za-z0-9])'+c.label+'([^0-9]|$)').test(t))ids.add(c.id);
+ if(!ids.size)for(const src of [cl(x.hint),cl(x.txt)]){for(const [re,ty] of TK)if(re.test(src)){for(const c of B.comps)if(ty.includes(c.type))ids.add(c.id);}if(ids.size)break;}
+ return [...ids];}
+function teaWires(){WFLAG={};try{const Rp=window.WIRE_REPORT(B,PJ.check),ST=cabStatic();for(const w of B.wires){if(/\.PE$/.test(w.a)||/\.PE$/.test(w.b)){if(w.mm2<1.5)WFLAG[w.id]='bad';continue;}const I=Rp.maxI[w.id]||0,pr=Rp.prot[w.id]||ST(w),need=Math.max(I,pr?pr.A:0);if(need>=0.05&&(CAP[w.mm2]||0)<need-0.01)WFLAG[w.id]='bad';}}catch(e){}}
+function waPh(x){let ph=String(x||'').replace(/[^\d]/g,'');if(ph.indexOf('00')===0)ph=ph.slice(2);else if(ph.length<=8)ph='961'+ph.replace(/^0/,'');else if(/^09\d{8}$/.test(ph))ph='963'+ph.slice(1);return ph;}
+function fnm(n){const w=String(n||'').trim().split(/\s+/);return (/^(ابو|أبو|عبد|ام|أم|ابن)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0])||'يا بطل';}
+const NUM=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+function teaMsg(r,n,all){const f=fnm(VW.name),F=r.filter(x=>!x.pass),cl=x=>String(x||'').replace(/<[^>]*>/g,'').trim();
+ if(all)return `برافو ${f} 👏🔥\nفتحت مشروعك «${PJ.title}» وفحصتو: زابط ${n}/${r.length} ✅\nكمّل عالمشروع الجاي 💪`;
+ return `مرحبا ${f} 👋\nفتحت مشروعك «${PJ.title}» وفحصتو: ${n}/${r.length}.\nفي ${F.length===1?'شغلة وحدة':F.length+' شغلات'} بدها تصليح، معلّمين بالأحمر بالصورة:\n\n`+F.map((x,i)=>`${NUM[i]||i+1} ${cl(x.txt)}`+(x.hint?`\n💡 ${cl(x.hint)}`:'')).join('\n\n')+`\n\nصلّحهن واكبس «✓ افحص مشروعي» كمان مرة، وأنا عم تابعك 💪`;}
+let SHOT=null;
+async function teaShot(focus){const cl=svg.cloneNode(true);cl.querySelectorAll('.tp,.wh,.wh2,#rub').forEach(e=>e.remove());
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const ext=(a,b,c,d)=>{x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,c);y1=Math.max(y1,d);};
+ const L=focus.length?B.comps.filter(c=>focus.includes(c.id)):B.comps.filter(c=>!P[c.type].mount||c.type==='rail');
+ for(const c of (L.length?L:B.comps)){const k=SC(c);ext(c.x,c.y,c.x+pw(c)*k,c.y+P[c.type].h*k);}
+ if(focus.length)for(const w of B.wires)if(WFLAG[w.id]){const a=tpos(w.a),b=tpos(w.b);if(a&&b)ext(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.max(a.x,b.x),Math.max(a.y,b.y));}
+ if(x0>x1){x0=0;y0=0;x1=W;y1=H;}const pad=90;x0-=pad;y0-=pad;x1+=pad;y1+=pad;let vw=x1-x0,vh=y1-y0;const ar=1080/1258;if(vw/vh>ar){const nh=vw/ar;y0-=(nh-vh)/2;vh=nh;}else{const nw=vh*ar;x0-=(nw-vw)/2;vw=nw;}
+ cl.setAttribute('viewBox',`${x0} ${y0} ${vw} ${vh}`);cl.setAttribute('width',1080);cl.setAttribute('height',1258);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ let css='';for(const ss of document.styleSheets){try{for(const ru of ss.cssRules)css+=ru.cssText+'\n';}catch(e){}}
+ const st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent=css;cl.insertBefore(st,cl.firstChild);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}));
+ const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const g=cv.getContext('2d');g.fillStyle='#0b1a16';g.fillRect(0,0,1080,1350);g.drawImage(im,0,92,1080,1258);URL.revokeObjectURL(url);
+ g.fillStyle='rgba(7,15,13,.82)';g.fillRect(0,0,1080,92);g.fillStyle='#22C79B';g.font='700 38px sans-serif';g.textAlign='center';g.direction='rtl';g.fillText('MrElectroAI · '+PJ.title,540,58);
+ return await new Promise(ok=>cv.toBlob(ok,'image/png'));}
+async function teaSend(r,n,all){const F=r.filter(x=>!x.pass);MARK=F.map((x,i)=>({n:i+1,ids:teaIds(x)})).filter(m=>m.ids.length);teaWires();draw();
+ const focus=[...new Set(MARK.flatMap(m=>m.ids))];let blob=null;try{blob=await teaShot(focus);}catch(e){}SHOT=blob;const box=$('vwBox');if(!box)return;
+ const ph=waPh(VW.phone);
+ box.innerHTML=`${blob?`<img src="${URL.createObjectURL(blob)}" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-bottom:8px" alt="">`:''}
+ <div class="lbl">✏️ الرسالة (فيك تعدّلها)</div><textarea id="vwTxt" style="width:100%;min-height:170px;border-radius:14px;padding:10px;font:14px 'Readex Pro',sans-serif;background:rgba(0,0,0,.25);color:inherit;border:1px solid rgba(255,255,255,.18);box-sizing:border-box">${esc(teaMsg(r,n,all))}</textarea>
+ <button class="big" type="button" id="vwSend" style="margin-top:8px;background:#25D366;color:#fff">📲 ابعتلو الصورة والرسالة عالواتس</button>
+ ${ph?'':'<p class="lbl" style="color:#ff8a80">ما في رقم لهالطالب: رح تختار هوّي من الواتس.</p>'}<p class="lbl" id="vwMsg" style="text-align:center"></p>`;
+ $('vwSend').onclick=()=>teaGo(ph);}
+async function teaGo(ph){const t=$('vwTxt').value,M=$('vwMsg'),b=$('vwSend');b.disabled=true;
+ try{if(SHOT&&navigator.canShare){const fl=new File([SHOT],'mrelectroai-'+PJ.id+'.png',{type:'image/png'});if(navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],text:t});M.textContent='✔ اختار الواتس والطالب';b.disabled=false;return;}catch(e){if(e.name==='AbortError'){b.disabled=false;return;}}}}}catch(e){}
+ // التطبيق ما بيقدر يشارك صور: منرفع الصورة ومنفتح واتس الطالب مع الرسالة ورابط الصورة
+ let u='';M.textContent='⏳ عم نرفع الصورة…';
+ try{const tk=JSON.parse(ls('meaAdm')||'null').a,nm=VW.id+'_'+Date.now()+'.png',SB='https://utjpvjnhffapbwpbkkuc.supabase.co';
+  const rr=await fetch(SB+'/storage/v1/object/labshots/'+nm,{method:'POST',headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK',Authorization:'Bearer '+tk,'Content-Type':'image/png','x-upsert':'true'},body:SHOT});
+  if(rr.ok)u=SB+'/storage/v1/object/public/labshots/'+nm;}catch(e){}
+ M.textContent=u?'':'ما زبط رفع الصورة، بعتنا الرسالة لحالها';b.disabled=false;
+ location.href='https://api.whatsapp.com/send?'+(ph?'phone='+ph+'&':'')+'text='+encodeURIComponent(t+(u?'\n\n📷 صورة التابلو (المشاكل بالأحمر):\n'+u:''));}
 
 /* ✨ كبسة: دايرة صغيرة + رجفة خفيفة للتلفون */
 function tapFx(e){try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),500);}
