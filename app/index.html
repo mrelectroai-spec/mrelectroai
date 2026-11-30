@@ -764,7 +764,7 @@ var BYN={course:'كتاب «الكهرباء بالمختصر المفيد» �
 function buyMsg(B){var fn=String(B.name||'').trim().split(/\s+/);fn=(/^(ابو|أبو|عبد|ام|أم)$/.test(fn[0])&&fn[1]?fn[0]+' '+fn[1]:fn[0])||'';
  var P={course:['📘 الكهرباء بالمختصر المفيد',10],classic:['📗 الكلاسيك كنترول بالمختصر المفيد',19],solar:['📙 الطاقة الشمسية بالمختصر المفيد',39]},bk=P[B.book],all=B.book==='all'||!bk,paper=B.kind==='paper',ask=B.kind==='ask';
  var ph=waPh($('btP').value||B.phone),lb=ph.indexOf('961')===0;
- var t='مرحبا'+(fn?' '+fn:'')+' 👋\nأنا أنور الجاسم، وصلني '+(ask?'سؤالك عن ':'طلبك على ')+(all?'الكتب التلاتة 🎁':bk[0])+(paper?' (نسخة مطبوعة 📕)':'')+' 🙏\n\n';
+ var t='مرحبا'+(fn?' '+fn:'')+' 👋\nأنا أنور الجاسم'+(B.gen?'، حابب خبّرك عن ':'، وصلني '+(ask?'سؤالك عن ':'طلبك على '))+(all?'الكتب التلاتة 🎁':bk[0])+(paper?' (نسخة مطبوعة 📕)':'')+' 🙏\n\n';
  if(ask)t+='شو سؤالك؟ أنا حاضر جاوبك 😊\n\n';
  t+='📦 *شو بيوصلك:*\n📖 الكتاب '+(paper?'مطبوع لعندك':'PDF باسمك')+'\n🎯 كورس أسئلة جوّا التطبيق، مع تحليل بنقاط ضعفك وأرقام الصفحات\n🛠️ مشاريع عملية بمختبر التابلو\n👨‍🏫 متابعة شخصية مني عالواتساب\n🎓 شهادة موقّعة مني إذا خلّصت الكورس بـ5 غلطات أو أقل\n\n💵 *السعر:*\n';
  if(all)t+='🎁 التلاتة سوا (بدل 68$):\n'+(paper?'📕 مطبوع: خصم 10% ← *61.20$*':'📄 PDF: خصم 25% ← *51$*\n📕 مطبوع: خصم 10% ← *61.20$*')+'\n';
@@ -810,7 +810,7 @@ function buyOpen(id){if(ls('meaTeacher')!=='1')return;$('btM').hidden=false;$('b
   $('btX').value=BT._g=buyMsg(BT);btLink();})
  .catch(function(){$('btS').textContent='ما زبط. تأكد من الإنترنت.';});}
 $('btX').oninput=btLink;$('btP').oninput=function(){if(BT&&$('btX').value===BT._g){$('btX').value=BT._g=buyMsg(BT);}btLink();};
-$('btPS').onclick=function(){if(!BT)return;var v=$('btP').value.trim();if(v.replace(/\D/g,'').length<7){toast('الرقم ناقص');return;}var nv='+'+waPh(v);
+$('btPS').onclick=function(){if(!BT)return;if(!BT.id){btLink();toast('✔ الرقم تغيّر بالرسالة');return;}var v=$('btP').value.trim();if(v.replace(/\D/g,'').length<7){toast('الرقم ناقص');return;}var nv='+'+waPh(v);
  admin().then(function(a){return fetch(SBU+'/rest/v1/buy_requests?id=eq.'+BT.id,{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({phone:nv})});})
  .then(function(r){if(!r.ok)throw 0;BT.phone=nv;$('btP').value=nv;btLink();toast('💾 انحفظ الرقم');if(HUB)hubLoad().catch(function(){});}).catch(function(){toast('ما انحفظ، جرّب كمان مرة');});};
 $('btGo').addEventListener('click',function(){if(!BT||!BT.id)return;var id=BT.id;admin().then(function(a){return fetch(SBU+'/rest/v1/buy_requests?id=eq.'+id,{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sent_at:new Date().toISOString()})});})
@@ -821,7 +821,7 @@ $('btSave').onclick=function(){if(!BT)return;var fn=String(BT.name||'').split(' 
  .then(function(r){if(!r.ok)throw 0;toast('💾 انحفظت، هيك بتطلع لكل الناس');}).catch(function(){toast('ما انحفظت، جرّب كمان مرة');});};
 /* 💬 رسالة جاهزة لأي حدا بـ«الناس»: إذا عندو طلب، نفس رسالة الطلب. وإلا عرض عالكتاب الجاي يلي ما عندو مع الدفع */
 function msgOpen(p){if(p.buy){buyOpen(p.buy.id);return;}var own=String(p.books||'').split(','),nx=own.indexOf('book')<0?'course':own.indexOf('book2')<0?'classic':own.indexOf('book3')<0?'solar':'all';
- BT={id:null,name:p.name||'',phone:p.phone||'',book:nx,kind:''};$('btM').hidden=false;$('btT').textContent='💬 رسالة لـ'+(p.name||'');$('btS').innerHTML='<span dir="ltr">'+esc(p.phone||'')+'</span> · عرض: '+esc(BYN[nx]||'الكتب التلاتة');
+ BT={id:null,gen:1,name:p.name||'',phone:p.phone||'',book:nx,kind:''};$('btM').hidden=false;$('btT').textContent='💬 رسالة لـ'+(p.name||'');$('btS').innerHTML='<span dir="ltr">'+esc(p.phone||'')+'</span> · عرض: '+esc(BYN[nx]||'الكتب التلاتة');
  $('btP').value=p.phone||'';$('btX').value=BT._g=buyMsg(BT);btLink();}
 function buyHash(){var m=location.hash.match(/buy=(\d+)/);if(!m)return;try{history.replaceState(null,'',location.pathname);}catch(e){}buyOpen(m[1]);}
 window.addEventListener('hashchange',buyHash);setTimeout(buyHash,600);
