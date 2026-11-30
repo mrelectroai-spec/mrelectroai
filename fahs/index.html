@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبر نفسك – الفحص المهني كهربائي | MrElectroAI</title>
+<meta name="description" content="10 أسئلة مجانية تحاكي اختبار الفحص المهني للكهربائي في السعودية. اعرف مستواك خلال 10 دقائق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070F0D; --card:#0E1A17; --line:#1C2E29; --accent:#22C79B;
+    --text:#E8F2EF; --muted:#8FA8A1; --bad:#F06A6A; --good:#22C79B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;min-height:100vh}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  h1,h2,.brand,.btn,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+  .brand{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.3px;margin-bottom:22px;direction:ltr;justify-content:flex-end}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+  h1{font-size:25px;line-height:1.45;margin-bottom:12px}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--muted);font-size:16px;margin-bottom:18px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+  .fact b{display:block;font-family:"Readex Pro";color:var(--accent);font-size:20px}
+  .fact small{color:var(--muted);font-size:12.5px}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+  .btn-main{background:var(--accent);color:#04120D}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:10px}
+  .btn-wa{background:#25D366;color:#04120D;margin-top:14px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:var(--muted)}
+  .timer{font-family:"Readex Pro";color:var(--accent);font-size:16px;direction:ltr}
+  .timer.low{color:var(--bad)}
+  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .tag{display:inline-block;font-size:12.5px;color:var(--accent);border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+  .q{font-size:19px;font-weight:600;margin-bottom:16px;line-height:1.6}
+  .opt{display:block;width:100%;text-align:right;background:var(--bg);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;font:inherit;font-size:16px;cursor:pointer;transition:border-color .15s}
+  .opt:hover{border-color:#2d4a43}
+  .opt.sel{border-color:var(--accent);background:#0f2620}
+  .en{direction:ltr;unicode-bidi:isolate;font-family:"Readex Pro",sans-serif;font-size:.95em}
+  .nav{display:flex;gap:10px;margin-top:8px}
+  .nav .btn{margin:0}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .score{text-align:center;margin-bottom:14px}
+  .score .num{font-size:56px;font-weight:700;color:var(--accent);line-height:1.1}
+  .score .num.mid{color:#F2C14E}
+  .score .num.low{color:var(--bad)}
+  .verdict{font-size:18px;font-weight:600;text-align:center;margin-bottom:6px}
+  .sub{color:var(--muted);text-align:center;font-size:15px;margin-bottom:16px}
+  .offer{background:var(--bg);border:1px solid var(--accent);border-radius:14px;padding:16px;margin-top:18px}
+  .offer h2{font-size:18px;margin-bottom:8px}
+  .offer ul{list-style:none;font-size:15px}
+  .offer li{padding:3px 0}
+  .offer li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  .review{margin-top:22px}
+  .review h2{font-size:17px;margin-bottom:10px}
+  .ri{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:15px}
+  .ri .rq{font-weight:600;margin-bottom:6px}
+  .ri .ok{color:var(--good)}
+  .ri .no{color:var(--bad)}
+  .ri .ex{color:var(--muted);font-size:14px;margin-top:6px}
+  .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:24px;line-height:1.6}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">MrElectroAI <span class="dot"></span></div>
+
+  <!-- البداية -->
+  <section id="start" class="card">
+    <h1>هل أنت جاهز لاختبار <span>الفحص المهني – كهربائي</span>؟</h1>
+    <p class="lead">بدون اجتياز الفحص المهني لا يمكن إصدار أو تجديد رخصة العمل، وعندك 3 محاولات فقط. جرّب 10 أسئلة بنفس أسلوب الاختبار واعرف مستواك قبل ما تدخل.</p>
+    <div class="facts">
+      <div class="fact"><b>10</b><small>أسئلة</small></div>
+      <div class="fact"><b>10</b><small>دقائق</small></div>
+      <div class="fact"><b>50%</b><small>علامة النجاح</small></div>
+    </div>
+    <button class="btn btn-main" onclick="startQuiz()">ابدأ الاختبار المجاني</button>
+    <p class="note">إعداد: أنور الحسن الجاسم – كهربائي ومدرّب بخبرة 13 سنة في الميدان</p>
+  </section>
+
+  <!-- الأسئلة -->
+  <section id="quiz" class="card hide">
+    <div class="top">
+      <span id="counter"></span>
+      <span class="timer" id="timer">10:00</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="tag" id="topic"></span>
+    <div class="q" id="question"></div>
+    <div id="options"></div>
+    <div class="nav">
+      <button class="btn btn-ghost" id="prevBtn" onclick="prev()">السابق</button>
+      <button class="btn btn-main" id="nextBtn" onclick="next()" disabled>التالي</button>
+    </div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="result" class="card hide">
+    <div class="score"><div class="num" id="scoreNum"></div></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="sub" id="subtext"></div>
+
+    <div class="offer">
+      <h2>التحضير الكامل للفحص المهني – كهربائي</h2>
+      <ul>
+        <li>كتيّب شامل للمواضيع الأربعة بأسلوب بسيط وأسرار من الورشة</li>
+        <li>فصل خاص بالجزء العملي: شو ممكن يطلبوا منك تطبّق</li>
+        <li>أكثر من 100 سؤال بتوقيت الاختبار مع شرح كل جواب</li>
+      </ul>
+      <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">اطلب التحضير الكامل على واتساب</a>
+    </div>
+
+    <div class="review">
+      <h2>مراجعة أجوبتك</h2>
+      <div id="reviewList"></div>
+    </div>
+    <button class="btn btn-ghost" onclick="location.reload()">أعد الاختبار</button>
+  </section>
+
+  <p class="note">محتوى تدريبي مستقل، غير تابع لأي جهة حكومية أو لمنصة الفحص المهني. الأسئلة للتمرين ولا تمثّل أسئلة الاختبار الرسمي.</p>
+</div>
+
+<script>
+const WA_NUMBER = "96179434479";
+const TOTAL_SECONDS = 600;
+
+// a = رقم الجواب الصحيح (يبدأ من 0)
+const QUESTIONS = [
+  {t:"السلامة", q:"قبل ما تشتغل على دارة كهربائية، شو الخطوة الصح؟",
+   o:["تفصل القاطع وتبدأ فوراً","تفصل القاطع، تقفله وتعلّق عليه بطاقة، وتتأكد بجهاز الفحص إنه ما في جهد","تشتغل بكفوف عازلة والكهرباء شغّالة","تطلب من زميلك يوقف جنب التابلو"],
+   a:1, e:"هذا الإجراء اسمه <span class='en'>Lockout/Tagout</span>. بعد القفل لازم تفحص بجهاز الفحص إنه ما في جهد قبل ما تلمس شي."},
+  {t:"السلامة", q:"شو لون سلك الأرضي <span class='en'>(Earth)</span> حسب المعيار الدولي <span class='en'>IEC</span>؟",
+   o:["أزرق","بني","أخضر/أصفر","أسود"],
+   a:2, e:"الأخضر/الأصفر للأرضي فقط، الأزرق للنوترال، والبني أو الأسود أو الرمادي للفاز."},
+  {t:"السلامة", q:"قاطع التسريب <span class='en'>RCD</span> اللي بيحمي الأشخاص من الصعقة، أديش لازم تكون حساسيته؟",
+   o:["<span class='en'>300 mA</span>","<span class='en'>100 mA</span>","<span class='en'>30 mA</span>","<span class='en'>500 mA</span>"],
+   a:2, e:"<span class='en'>30 mA</span> هو المعيار لحماية الأشخاص. القيم الأعلى مثل <span class='en'>300 mA</span> تُستعمل للحماية من الحريق."},
+  {t:"التمديدات", q:"الكبّاس <span class='en'>(Switch)</span> لازم يقطع أي سلك؟",
+   o:["النوترال <span class='en'>(Neutral)</span>","الفاز <span class='en'>(Line)</span>","الأرضي","الاثنين مع بعض"],
+   a:1, e:"إذا قطع الكبّاس النوترال، اللمبة بتطفي لكن الفاز بيضل واصل عليها، وأي حدا بيغيّرها ممكن ينصعق."},
+  {t:"التمديدات", q:"بدك تشعل لمبة من مكانين (أول الدرج وآخره). شو بتستعمل؟",
+   o:["كبّاسين عاديين","كبّاسين <span class='en'>Two-way</span>","<span class='en'>Contactor</span>","<span class='en'>Dimmer</span>"],
+   a:1, e:"كبّاسين <span class='en'>Two-way</span> مربوطين ببعض بسلكين، كل واحد منهم بيغيّر حالة اللمبة."},
+  {t:"التمديدات", q:"القاطع <span class='en'>(MCB)</span> بالأساس بيحمي مين من الحمل الزايد؟",
+   o:["الجهاز","الشخص","الكابل","العداد"],
+   a:2, e:"القاطع بيحمي الكابل من السخونة، لهيك عيار القاطع لازم يكون أقل أو يساوي قدرة تحمّل الكابل."},
+  {t:"العدة والقياس", q:"بأي جهاز منقيس مقاومة العزل بين الأسلاك؟",
+   o:["<span class='en'>Multimeter</span>","<span class='en'>Megger</span>","<span class='en'>Clamp meter</span>","<span class='en'>Voltage tester</span>"],
+   a:1, e:"الـ <span class='en'>Megger</span> بيطلع جهد عالي (مثلاً <span class='en'>500V</span>) ليكشف إذا في ضعف بعزل الكابل."},
+  {t:"العدة والقياس", q:"بدك تقيس التيار من دون ما تفك أي سلك. شو بتستعمل؟",
+   o:["<span class='en'>Clamp meter</span>","<span class='en'>Megger</span>","<span class='en'>Multimeter</span> على الفولت","<span class='en'>Earth tester</span>"],
+   a:0, e:"الـ <span class='en'>Clamp meter</span> بيقيس التيار من المجال المغناطيسي حول السلك. لازم يمسك سلك واحد فقط، مش الكابل كله."},
+  {t:"الأعطال والحسابات", q:"دفاية على <span class='en'>230V</span> بتسحب <span class='en'>10A</span>. أديش قدرتها؟",
+   o:["<span class='en'>23W</span>","<span class='en'>230W</span>","<span class='en'>2300W</span>","<span class='en'>23000W</span>"],
+   a:2, e:"القدرة = الجهد × التيار، يعني 230 × 10 = <span class='en'>2300W</span>."},
+  {t:"الأعطال والحسابات", q:"كل ما توصّل الغسالة، قاطع التسريب <span class='en'>RCD</span> بيفصل فوراً. شو المشكلة الأرجح؟",
+   o:["القاطع ضعيف","في تسريب من الغسالة على الأرضي","الجهد عالي","الكابل طويل"],
+   a:1, e:"الـ <span class='en'>RCD</span> بيفصل لما يحس بفرق بين التيار الرايح والراجع، يعني في تيار عم يهرب على الأرضي من الغسالة."}
+];
+
+let order=[], answers=[], idx=0, left=TOTAL_SECONDS, tick=null;
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+
+function startQuiz(){
+  // نخلط ترتيب الخيارات لكل سؤال
+  order = QUESTIONS.map(q=>shuffle(q.o.map((_,i)=>i)));
+  answers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById("start").classList.add("hide");
+  document.getElementById("quiz").classList.remove("hide");
+  render();
+  tick = setInterval(()=>{left--;drawTimer();if(left<=0)finish()},1000);
+  drawTimer();
+}
+
+function drawTimer(){
+  const m=String(Math.floor(Math.max(left,0)/60)).padStart(2,"0"), s=String(Math.max(left,0)%60).padStart(2,"0");
+  const el=document.getElementById("timer");
+  el.textContent=m+":"+s;
+  el.classList.toggle("low",left<=60);
+}
+
+function render(){
+  const q=QUESTIONS[idx];
+  document.getElementById("counter").textContent="سؤال "+(idx+1)+" من "+QUESTIONS.length;
+  document.getElementById("bar").style.width=((idx)/QUESTIONS.length*100)+"%";
+  document.getElementById("topic").textContent=q.t;
+  document.getElementById("question").innerHTML=q.q;
+  const box=document.getElementById("options"); box.innerHTML="";
+  order[idx].forEach(oi=>{
+    const b=document.createElement("button");
+    b.className="opt"+(answers[idx]===oi?" sel":"");
+    b.innerHTML=q.o[oi];
+    b.onclick=()=>{answers[idx]=oi;render()};
+    box.appendChild(b);
+  });
+  document.getElementById("prevBtn").disabled = idx===0;
+  const nb=document.getElementById("nextBtn");
+  nb.disabled = answers[idx]===null;
+  nb.textContent = idx===QUESTIONS.length-1 ? "أنهِ الاختبار" : "التالي";
+}
+
+function next(){ if(idx<QUESTIONS.length-1){idx++;render()} else finish() }
+function prev(){ if(idx>0){idx--;render()} }
+
+function finish(){
+  clearInterval(tick);
+  const correct = QUESTIONS.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0);
+  const pct = Math.round(correct/QUESTIONS.length*100);
+  document.getElementById("quiz").classList.add("hide");
+  document.getElementById("result").classList.remove("hide");
+  const num=document.getElementById("scoreNum");
+  num.textContent=correct+"/"+QUESTIONS.length;
+  let verdict, sub;
+  if(pct>=80){verdict="مستواك ممتاز 👏";sub="أساسك قوي، والتمرين على أسئلة أكثر وعلى الجزء العملي بيخليك تدخل الاختبار وإنت مرتاح.";}
+  else if(pct>=50){num.classList.add("mid");verdict="ناجح، بس على الحد";sub="بالاختبار الحقيقي الأسئلة أكثر والوقت أضيق، وأي غلطة ممكن تكلّفك محاولة من الثلاث.";}
+  else{num.classList.add("low");verdict="لسّا بدك تحضير";sub="لا تدخل الاختبار هيك. عندك 3 محاولات بس، وإذا رسبت فيهم ما فيك تجدّد رخصة العمل.";}
+  document.getElementById("verdict").textContent=verdict;
+  document.getElementById("subtext").textContent=sub;
+  const msg="مرحبا، عملت الاختبار المجاني للفحص المهني - كهربائي وطلعت علامتي "+correct+"/"+QUESTIONS.length+". بدي التحضير الكامل.";
+  document.getElementById("waBtn").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);
+  const list=document.getElementById("reviewList"); list.innerHTML="";
+  QUESTIONS.forEach((q,i)=>{
+    const ok=answers[i]===q.a;
+    const d=document.createElement("div"); d.className="ri";
+    d.innerHTML="<div class='rq'>"+(i+1)+". "+q.q+"</div>"+
+      (answers[i]===null?"<div class='no'>✗ ما جاوبت</div>":
+        "<div class='"+(ok?"ok":"no")+"'>"+(ok?"✓ ":"✗ ")+"جوابك: "+q.o[answers[i]]+"</div>")+
+      (ok?"":"<div class='ok'>الجواب الصحيح: "+q.o[q.a]+"</div>")+
+      "<div class='ex'>"+q.e+"</div>";
+    list.appendChild(d);
+  });
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
