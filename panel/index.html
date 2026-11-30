@@ -129,6 +129,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .pc.unl .i{animation:unl 1.1s ease .2s both}@keyframes unl{0%{transform:scale(1)}30%{transform:scale(1.35) rotate(-12deg)}55%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(1)}}
 .pc.unl{animation:unlg 1.6s ease .2s both}@keyframes unlg{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px #22C79B,0 0 28px #22C79B88}}
 .nxt{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:14px;background:#22C79B22;border:1.5px solid #22C79B;color:inherit;text-decoration:none;font-weight:700;animation:win .7s cubic-bezier(.3,1.6,.5,1) .5s both}
+#ptb{position:fixed;z-index:35;transform:translate(-50%,-100%);padding:8px;border-radius:18px;background:rgba(14,26,23,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff;font-family:'Readex Pro',sans-serif;max-width:94vw}
+#ptb .pti{font-size:12px;text-align:center;opacity:.85;margin:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ptb .ptr{display:flex;gap:6px}
+#ptb button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:8px 10px;font:700 13px 'Readex Pro',sans-serif;white-space:nowrap;cursor:pointer}#ptb button.on{background:#22C79B;color:#04140F;border-color:#22C79B}
+.part.mov{outline:none}.part.mov .ol{stroke:#22C79B;stroke-width:3;stroke-dasharray:8 6}
 </style>
 <script src="../t.js" data-page="panel" defer></script>
 <script src="../lang.js" defer></script>
@@ -156,6 +160,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <button class="tb run" id="bRun" type="button"><span id="runI">▶</span><span id="runT">شغّل</span></button>
  </header>
  <aside class="task glass" id="task" hidden></aside>
+<div id="ptb" hidden><div class="pti" id="ptI"></div><div class="ptr"><button type="button" data-pt="mv">✋ نقل</button><button type="button" data-pt="rot">🔄 اقلب</button><button type="button" data-pt="in">➕</button><button type="button" data-pt="out">➖</button><button type="button" data-pt="info">ℹ️</button></div></div>
 <div id="zbx" style="position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:30;display:flex;flex-direction:column;gap:8px">
  <button type="button" id="zIn" class="glass" aria-label="كبّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">+</button>
  <button type="button" id="zOut" class="glass" aria-label="صغّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">−</button>
@@ -188,7 +193,7 @@ const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
 const W=1700,H=1150; // ورقة التابلو
 const pw=c=>c.len||P[c.type].w;const SC=c=>c.sc||1;
-let WFLAG={};let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,undo=[],events=[];
+let WFLAG={};let B={comps:[],wires:[],on:false,blown:false},E=window.PENGINE(B),PJ=null,KEY='',cam={x:0,y:0,w:W,h:H},tool='move',sel=null,selW=null,pend=null,moveId=null,undo=[],events=[];
 
 /* ---------- الصفحات ---------- */
 function done(id){return ls('panelDone_'+id)==='1';}
@@ -249,26 +254,26 @@ const snap=v=>Math.round(v/10)*10;
 const DIN={mcb1:1,mcb3:1,rcd:1,kc:1,ol:1,relay:1,tmr:1,tb:1};
 function railY(c,y){const h=P[c.type].h;if(!DIN[c.type])return snap(y);
  for(const r of B.comps)if(r.type==='rail'){const cy=r.y+18;if(c.x+P[c.type].w>r.x&&c.x<r.x+pw(r)&&Math.abs(y+h/2-cy)<60)return cy-h/2;}return snap(y);}
-function tpos(k){const [id,n]=k.split('.');const c=B.comps.find(x=>x.id===id);if(!c)return null;const t=P[c.type].terms.find(x=>x.n===n),f=SC(c);return t?{x:c.x+t.x*f,y:c.y+t.y*f,d:t.d}:null;}
+function ptf(c){const f=SC(c);return `translate(${c.x} ${c.y})`+(f!==1?` scale(${f})`:'')+(c.rot?` rotate(180 ${pw(c)/2} ${P[c.type].h/2})`:'');}
+function tpos(k){const [id,n]=k.split('.');const c=B.comps.find(x=>x.id===id);if(!c)return null;const t=P[c.type].terms.find(x=>x.n===n),f=SC(c);if(!t)return null;
+ return c.rot?{x:c.x+(pw(c)-t.x)*f,y:c.y+(P[c.type].h-t.y)*f,d:-t.d}:{x:c.x+t.x*f,y:c.y+t.y*f,d:t.d};}
 
 /* ---------- الرسم ---------- */
 const svg=$('svg');
-function frame(){let s=`<rect x="0" y="0" width="${W}" height="${H}" rx="28" fill="url(#gPlate)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><rect x="0" y="0" width="${W}" height="${H}" rx="28" fill="url(#gSheen)" pointer-events="none"/><defs><pattern id="pGrd" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1"/></pattern></defs><rect x="0" y="0" width="${W}" height="${H}" rx="28" fill="url(#pGrd)" pointer-events="none"/>`;
- s+=`<g class="frame">`;for(let i=0;i<8;i++){const x=40+i*(W-80)/8;s+=`<line x1="${x}" y1="18" x2="${x}" y2="34" stroke="rgba(255,255,255,.25)"/><text x="${x+(W-80)/16}" y="31">${i+1}</text>`;}
- 'ABCDE'.split('').forEach((L,i)=>{const y=60+i*(H-120)/5;s+=`<text x="22" y="${y+(H-120)/10+5}">${L}</text>`;});s+=`</g>`;
- s+=`<rect x="40" y="40" width="${W-80}" height="${H-80}" rx="16" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 8"/>`;
- s+=`<g transform="translate(${W-420} ${H-96})"><rect width="380" height="64" rx="12" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.2)"/><text x="190" y="27" style="font:700 15px 'Readex Pro';fill:#dffcf2;text-anchor:middle">MrElectroAI · مختبر التابلو</text><text x="190" y="49" style="font:500 12.5px 'Readex Pro';fill:rgba(255,255,255,.6);text-anchor:middle">${PJ?'مشروع '+PJ.n+': '+PJ.title:'مختبر حرّ'}</text></g>`;
- return s;}
+function frame(){/* 🗺️ مساحة مفتوحة متل الأوتوكاد: شبكة بلا حدود */
+ return `<defs><pattern id="pGrd" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/></pattern><pattern id="pGrd2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1.2"/></pattern></defs><rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#pGrd)"/><rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#pGrd2)"/>`;}
 /* الشرايط بتمشي حوالين القطع، مش فوقها (شبكة 10 + A*). منحسبها مرة لكل ترتيب، وخلال السحب منستعمل الطريق البسيط */
-const G=10,GW=Math.ceil(W/G)+1,GH=Math.ceil(H/G)+1;let RC={key:'',R:{}},FAST=false,RGEN=0;const RGS=new Float32Array(GW*GH*4),RFR=new Int32Array(GW*GH*4),RSN=new Int32Array(GW*GH*4);
-function routeKey(){return B.comps.map(c=>c.id+','+c.type+','+c.x+','+c.y+','+(c.len||'')+','+SC(c)).join(';')+'|'+B.wires.map(w=>w.id+w.a+w.b).join(';');}
+const G=10;let GW=Math.ceil(W/G)+1,GH=Math.ceil(H/G)+1,OX=0,OY=0;let RC={key:'',R:{}},FAST=false,RGEN=0;let RGS=new Float32Array(GW*GH*4),RFR=new Int32Array(GW*GH*4),RSN=new Int32Array(GW*GH*4);
+function routeKey(){return B.comps.map(c=>c.id+','+c.type+','+c.x+','+c.y+','+(c.len||'')+','+SC(c)+','+(c.rot||0)).join(';')+'|'+B.wires.map(w=>w.id+w.a+w.b).join(';');}
 /* ترتيب الشرايط متل المخطط: ما تركب فوق القطع، ولا فوق بعض، وأقل تقاطع ولفّات. منمرّق كل شريط كذا مرّة (rip-up & reroute) */
 window.RP=window.RP||{bend:6,par:60,same:10,cross:25,passes:4};
 function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC.R;const RPm=window.RP;
+ {let x0=0,y0=0,x1=W,y1=H;for(const c of B.comps){const f=SC(c);x0=Math.min(x0,c.x-200);y0=Math.min(y0,c.y-200);x1=Math.max(x1,c.x+pw(c)*f+200);y1=Math.max(y1,c.y+P[c.type].h*f+200);}
+  OX=Math.floor(x0/G)*G;OY=Math.floor(y0/G)*G;GW=Math.ceil((x1-OX)/G)+1;GH=Math.ceil((y1-OY)/G)+1;if(RGS.length<GW*GH*4){RGS=new Float32Array(GW*GH*4);RFR=new Int32Array(GW*GH*4);RSN=new Int32Array(GW*GH*4);RGEN=0;}}
  const blk=new Uint8Array(GW*GH),uH=new Uint8Array(GW*GH),uV=new Uint8Array(GW*GH),nH=new Int32Array(GW*GH),nV=new Int32Array(GW*GH);
- for(const c of B.comps){const d=P[c.type];if(d.mount)continue;const f=SC(c),x0=Math.max(0,Math.floor((c.x-4)/G)),x1=Math.min(GW-1,Math.ceil((c.x+pw(c)*f+4)/G)),y0=Math.max(0,Math.floor((c.y-4)/G)),y1=Math.min(GH-1,Math.ceil((c.y+d.h*f+4)/G));
+ for(const c of B.comps){const d=P[c.type];if(d.mount)continue;const f=SC(c),x0=Math.max(0,Math.floor((c.x-4-OX)/G)),x1=Math.min(GW-1,Math.ceil((c.x+pw(c)*f+4-OX)/G)),y0=Math.max(0,Math.floor((c.y-4-OY)/G)),y1=Math.min(GH-1,Math.ceil((c.y+d.h*f+4-OY)/G));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)blk[y*GW+x]=1;}
- const exit=t=>{let gx=Math.round(t.x/G),gy=Math.round((t.y+t.d*22)/G);for(let i=0;i<40&&gy>0&&gy<GH-1&&blk[gy*GW+gx];i++)gy+=t.d;return [gx,gy];};
+ const exit=t=>{let gx=Math.round((t.x-OX)/G),gy=Math.round((t.y+t.d*22-OY)/G);for(let i=0;i<40&&gy>0&&gy<GH-1&&blk[gy*GW+gx];i++)gy+=t.d;return [gx,gy];};
  // كل مجموعة شرايط موصولة ببعض = net واحد (مسموح يمشوا سوا)
  const par={},fd=x=>{while(par[x]!==x)x=par[x]=par[par[x]];return x;};for(const w of B.wires){par[w.a]=par[w.a]||w.a;par[w.b]=par[w.b]||w.b;par[fd(w.a)]=fd(w.b);}
  const netId={};let nn=0;const net=w=>{const r=fd(w.a);return netId[r]||(netId[r]=++nn);};
@@ -287,7 +292,7 @@ function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC
   if(end<0)return null;const cells=[];for(let n=end;n>=0;n=from[n]){cells.push(n);if(n===s0)break;}cells.reverse();it.sy=sy;it.ty=ty;return cells;};
  for(let ps=0;ps<RPm.passes;ps++){for(const it of L){if(ps)use(it,-1);const c=one(it);if(c)it.cells=c;use(it,1);}}
  const R={};for(const it of L){if(!it.cells)continue;const {a,b}=it;
-  const pts=[[a.x,a.y],[a.x,it.sy*G],...it.cells.map(n=>[(n>>2)%GW*G,((n>>2)/GW|0)*G]),[b.x,it.ty*G],[b.x,b.y]];
+  const pts=[[a.x,a.y],[a.x,it.sy*G+OY],...it.cells.map(n=>[(n>>2)%GW*G+OX,((n>>2)/GW|0)*G+OY]),[b.x,it.ty*G+OY],[b.x,b.y]];
   const q=[];for(const p of pts){const l=q[q.length-1];if(l&&l[0]===p[0]&&l[1]===p[1])continue;if(q.length>1){const k2=q[q.length-2];if((k2[0]===l[0]&&l[0]===p[0])||(k2[1]===l[1]&&l[1]===p[1])){q[q.length-1]=p;continue;}}q.push(p);}
   R[it.w.id]=q;}
  RC={key:k,R};return R;}
@@ -322,7 +327,7 @@ function draw(){
  // القطع
  const ord=B.comps.filter(c=>P[c.type].mount).concat(B.comps.filter(c=>!P[c.type].mount));
  for(const c of ord){const d=P[c.type];
-  s+=`<g class="part${sel===c.id?' sel':''}" data-c="${c.id}" transform="translate(${c.x} ${c.y})${SC(c)!==1?` scale(${SC(c)})`:''}" filter="url(#fShadow)"><rect class="ol" x="-8" y="-24" width="${pw(c)+16}" height="${d.h+32}" rx="12" fill="transparent" stroke="none"/>${d.draw(c,B)}</g>`;}
+  s+=`<g class="part${sel===c.id?' sel':''}${moveId===c.id?' mov':''}" data-c="${c.id}" transform="${ptf(c)}" filter="url(#fShadow)"><rect class="ol" x="-8" y="-24" width="${pw(c)+16}" height="${d.h+32}" rx="12" fill="transparent" stroke="none"/>${d.draw(c,B)}</g>`;}
  // الشرايط
  let wl='',fl='',sl='';
  for(const w of B.wires){const p=wpath(w);if(!p)continue;const wc=wcol(w),col=wc==='gy'?'url(#pGY)':(COLORS[wc]||COLORS.bk)[0];const sw=1.3+w.mm2*0.4;
@@ -361,8 +366,8 @@ function kcRoles(){const R={};const m=B.comps.find(c=>Array.isArray(P[c.type].te
   const sh=X=>X[0]===X[1]&&X[1]===X[2]&&X[0][0]!=='#';
   if(sh(O)||sh(I))R[c.id]='⭐ ستار';else if(A.some(x=>OS.has(x)))R[c.id]='△ دلتا';else if(A.some(x=>MS.has(x)))R[c.id]='رئيسي';}
  if(!Object.values(R).some(x=>x!=='رئيسي'))return {};return R;}
-function zoomBy(k){const cx=cam.x+cam.w/2,cy=cam.y+cam.h/2,nw=Math.max(110,Math.min(W*2.6,cam.w*k)),nh=nw*cam.h/cam.w;cam={x:cx-nw/2,y:cy-nh/2,w:nw,h:nh};applyCam();}
-function applyCam(){svg.setAttribute('viewBox',`${cam.x} ${cam.y} ${cam.w} ${cam.h}`);}
+function zoomBy(k){const cx=cam.x+cam.w/2,cy=cam.y+cam.h/2,nw=Math.max(40,Math.min(20000,cam.w*k)),nh=nw*cam.h/cam.w;cam={x:cx-nw/2,y:cy-nh/2,w:nw,h:nh};applyCam();}
+function applyCam(){svg.setAttribute('viewBox',`${cam.x} ${cam.y} ${cam.w} ${cam.h}`);ptbPos();}
 function fit(anim){const r=svg.getBoundingClientRect();const vw=r.width||innerWidth,vh=r.height||innerHeight;
  const top=(innerWidth<700?78:84)+ (PJ&&!$('task').classList.contains('min')&&!$('task').hidden?$('task').offsetHeight+8:0),bot=86;
  let x0=0,y0=0,x1=W,y1=H;
@@ -381,7 +386,20 @@ $('bUndo').onclick=()=>{if(B.on)return lockMsg();const s=undo.pop();if(!s){toast
 $('bFit').onclick=()=>fit(true);
 
 /* ---------- الأدوات ---------- */
-function setTool(t){tool=t;pend=null;['tMove','tWire','tProbe'].forEach(i=>$(i).classList.toggle('on',i==='t'+t[0].toUpperCase()+t.slice(1)));draw();
+/* 🧰 فقسة وحدة عالقطعة: معلوماتها + أزرار (نقل · اقلب · كبّر · صغّر · تفاصيل). القطعة ما بتتحرّك إلا بـ«✋ نقل» */
+let PTC=null;
+function ptbShow(c){if(B.on)return;PTC=c;const d=P[c.type];$('ptI').textContent=[c.label,d.name,c.brand&&c.model?c.brand+' '+c.model:'',c.rating?c.rating+'A':'',c.setA?c.setA+'A':'',c.kw?c.kw+'kW':''].filter(Boolean).join(' · ');
+ $('ptb').querySelector('[data-pt=mv]').classList.toggle('on',moveId===c.id);$('ptb').querySelector('[data-pt=mv]').textContent=moveId===c.id?'✔ خلص':'✋ نقل';
+ $('ptb').querySelector('[data-pt=rot]').hidden=!!d.mount;$('ptb').hidden=false;ptbPos();}
+function ptbHide(){$('ptb').hidden=true;PTC=null;}
+function ptbPos(){if(!PTC||$('ptb').hidden)return;const g=svg.querySelector(`[data-c="${PTC.id}"]`);if(!g){ptbHide();return;}const r=g.getBoundingClientRect(),T=$('ptb');
+ let x=r.left+r.width/2,y=r.top-10;const w=T.offsetWidth||260;x=Math.max(w/2+8,Math.min(innerWidth-w/2-8,x));if(y<150)y=Math.min(innerHeight-120,r.bottom+10+(T.offsetHeight||80));T.style.left=x+'px';T.style.top=y+'px';}
+$('ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b||!PTC)return;const c=PTC,a=b.dataset.pt;
+ if(a==='mv'){moveId=moveId===c.id?null:c.id;if(moveId)toast('✋ اسحب القطعة لمحلّها، وبعدين «✔ خلص»');draw();ptbShow(c);return;}
+ if(a==='rot'){push();c.rot=c.rot?0:180;if(!c.rot)delete c.rot;save();draw();ptbShow(c);return;}
+ if(a==='in'||a==='out'){push();c.sc=Math.max(.5,Math.min(2.5,Math.round((SC(c)+(a==='in'?.15:-.15))*100)/100));if(c.sc===1)delete c.sc;save();draw();ptbShow(c);return;}
+ if(a==='info'){ptbHide();chipFor(c);}});
+function setTool(t){tool=t;pend=null;moveId=null;ptbHide();['tMove','tWire','tProbe'].forEach(i=>$(i).classList.toggle('on',i==='t'+t[0].toUpperCase()+t.slice(1)));draw();
  if(t==='wire')toast('اكبس على طرف، بعدين عالطرف التاني. أو اسحب من طرف لطرف.');if(t==='probe')toast('اكبس على أي طرف لتقيس الفولت.');}
 /* وقت التشغيل: ما في تحريك ولا شرايط ولا قطع جديدة. بس الكبسات والقواطع والملتيميتر */
 /* 🧵 فحص الشرايط: كل شريط شو مقطعو، وإذا مزبوط على التيار والقاطع يلي فوقو. بلا ما نقلّو كل مقطع قدّيش بيحمل: هو يفكّر */
@@ -498,37 +516,39 @@ svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.cli
  // الكبسات والقواطع أهم من الشريط اللي مارق فوقها
  const stack=document.elementsFromPoint(e.clientX,e.clientY);const pick=sel=>{for(const el of stack){const m=el.closest&&el.closest(sel);if(m&&svg.contains(m))return m;}return null;};
  const RUN=B.on&&tool!=='probe';const tp=RUN?null:tg.closest('[data-t]'),wh=RUN?null:tg.closest('[data-wh]'),act=tp||wh?null:pick('[data-act]'),wr=act?null:tg.closest('[data-w]'),pt=act?act.closest('[data-c]'):tg.closest('[data-c]');
- if(tp&&tool!=='probe'){drag={t:'link',from:tp.dataset.t,p0:p,moved:false};return;}
+ if(tp&&tool==='wire'){drag={t:'link',from:tp.dataset.t,p0:p,moved:false};return;}
  if(tp&&tool==='probe'){probe(tp.dataset.t);return;}
  if(act&&pt){tapFx(e);control(pt.dataset.c,act.dataset.act,true);drag={t:'act',c:pt.dataset.c,a:act.dataset.act};return;}
  if(wh){const w=B.wires.find(x=>x.id===wh.dataset.wh);push();drag={t:'wh',w,y0:p.y,my0:wpath(w).my};return;}
  if(B.on&&!act&&(pt||wr)){drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false,lk:1};return;}
- if(pt&&tool!=='probe'){const c=B.comps.find(x=>x.id===pt.dataset.c);drag={t:'part',c,dx:p.x-c.x,dy:p.y-c.y,p0:p,moved:false};return;}
+ const ptx=pt||(tp&&tool==='move'?tp.closest('[data-c]'):null);
+ if(ptx&&tool!=='probe'){const c=B.comps.find(x=>x.id===ptx.dataset.c);if(moveId===c.id){drag={t:'part',c,dx:p.x-c.x,dy:p.y-c.y,p0:p,moved:false};return;}drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false,pc:c};return;}
  if(wr){drag={t:'wtap',id:wr.dataset.w,p0:p};return;}
  drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false};});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const k=Math.max(.25,Math.min(4,pinch.d/d));
-  const nw=Math.max(110,Math.min(W*2.6,pinch.cam.w*k)),nh=nw*pinch.cam.h/pinch.cam.w;const r=svg.getBoundingClientRect();
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const k=Math.max(.1,Math.min(10,pinch.d/d));
+  const nw=Math.max(40,Math.min(20000,pinch.cam.w*k)),nh=nw*pinch.cam.h/pinch.cam.w;const r=svg.getBoundingClientRect();
   const mx=((a.x+b.x)/2-r.left)/r.width,my=((a.y+b.y)/2-r.top)/r.height;cam={x:pinch.mid.x-mx*nw,y:pinch.mid.y-my*nh,w:nw,h:nh};applyCam();return;}
  if(!drag)return;const p=wpt(e);
  if(drag.t==='pan'){const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.sx)/r.width*drag.cam.w,dy=(e.clientY-drag.sy)/r.height*drag.cam.h;if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>4)drag.moved=true;cam={...drag.cam,x:drag.cam.x-dx,y:drag.cam.y-dy};applyCam();}
  else if(drag.t==='part'){if(!drag.moved&&Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>6){drag.moved=true;push();FAST=true;try{svg.setPointerCapture(e.pointerId);}catch(x){}}
-  if(drag.moved){const c=drag.c,d=P[c.type];c.x=Math.max(10,Math.min(W-pw(c)-10,snap(p.x-drag.dx)));c.y=Math.max(30,Math.min(H-d.h-10,p.y-drag.dy));
-   const g=svg.querySelector(`[data-c="${c.id}"]`);if(g)g.setAttribute('transform',`translate(${c.x} ${c.y})`+(SC(c)!==1?` scale(${SC(c)})`:''));drawWiresOnly();}}
+  if(drag.moved){const c=drag.c,d=P[c.type];c.x=snap(p.x-drag.dx);c.y=p.y-drag.dy;
+   const g=svg.querySelector(`[data-c="${c.id}"]`);if(g)g.setAttribute('transform',ptf(c));ptbPos();drawWiresOnly();}}
  else if(drag.t==='link'){if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>8){drag.moved=true;const a=tpos(drag.from);const rub=$('rub');const n=nearT(p,drag.from);const b=n?tpos(n):p;rub.setAttribute('d',`M${a.x} ${a.y}L${a.x} ${b.y}L${b.x} ${b.y}`);
   svg.querySelectorAll('.tp.hot').forEach(x=>x.classList.remove('hot'));if(n){const el=svg.querySelector(`[data-t="${n}"]`);if(el)el.classList.add('hot');}}}
  else if(drag.t==='wh'){drag.w.my=snap(drag.my0+(p.y-drag.y0));drawWiresOnly();}});
 function endPtr(e){ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;if(drag&&drag.t==='part'&&FAST){FAST=false;draw();}drag=null;return;}if(!drag)return;const d=drag;drag=null;const p=wpt(e);
  if(d.t==='act'){control(d.c,d.a,false);return;}
- if(d.t==='part'){FAST=false;if(d.moved){d.c.y=railY(d.c,d.c.y);save();draw();}else{sel=d.c.id;selW=null;draw();chipFor(d.c);}return;}
+ if(d.t==='part'){FAST=false;if(d.moved){d.c.y=railY(d.c,d.c.y);save();draw();}ptbShow(d.c);return;}
  if(d.t==='link'){$('rub').setAttribute('d','');if(d.moved){const n=nearT(p,d.from);if(n)connect(d.from,n);else draw();}
   else{if(pend&&pend!==d.from){connect(pend,d.from);pend=null;}else{pend=pend===d.from?null:d.from;draw();}}return;}
  if(d.t==='wh'){save();draw();return;}
  if(d.t==='wtap'){selW=d.id;sel=null;draw();chipWire(B.wires.find(x=>x.id===d.id));return;}
  if(d.t==='pan'&&!d.moved&&d.lk){lockMsg();return;}
- if(d.t==='pan'&&!d.moved){if(sel||selW||pend){sel=null;selW=null;pend=null;closeSheets();draw();}}}
+ if(d.t==='pan'&&!d.moved&&d.pc){sel=d.pc.id;selW=null;if(moveId&&moveId!==d.pc.id)moveId=null;draw();ptbShow(d.pc);return;}
+ if(d.t==='pan'&&!d.moved){if(sel||selW||pend||moveId){sel=null;selW=null;pend=null;moveId=null;closeSheets();ptbHide();draw();}}}
 svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
-svg.addEventListener('wheel',e=>{e.preventDefault();const p=wpt(e);const k=Math.exp(e.deltaY*0.0015);const nw=Math.max(110,Math.min(W*2.6,cam.w*k)),nh=nw*cam.h/cam.w;
+svg.addEventListener('wheel',e=>{e.preventDefault();const p=wpt(e);const k=Math.exp(e.deltaY*0.0015);const nw=Math.max(40,Math.min(20000,cam.w*k)),nh=nw*cam.h/cam.w;
  cam={x:p.x-(p.x-cam.x)*nw/cam.w,y:p.y-(p.y-cam.y)*nh/cam.h,w:nw,h:nh};applyCam();},{passive:false});
 function drawWiresOnly(){draw();}
 function connect(a,b){if(a===b)return;if(a.split('.')[0]===b.split('.')[0]&&P[B.comps.find(c=>c.id===a.split('.')[0]).type].links)
@@ -575,7 +595,7 @@ function report(ev){for(const x of ev){
  if(x.k==='oltrip')toast(x.why==='phase'?`الأوفرلود ${x.c.label} فصل: فاز ناقص عالموتور`:`الأوفرلود ${x.c.label} فصل: ضبطو أقل من تيار الموتور`,true);
  if(x.k==='chatter')toast('الدارة عم ترجف (الكونتاكتور عم يفصل ويوصل). شيك التثبيت.',true);}}
 function runUI(){$('bRun').classList.toggle('on',B.on);$('runI').textContent=B.on?'■':'▶';$('runT').textContent=B.on?'طفّي':'شغّل';}
-$('bRun').onclick=()=>{B.on=!B.on;B.blown=false;if(B.on){pend=null;sel=null;selW=null;closeSheets();if(tool==='wire')setTool('move');for(const c of B.comps){if(c.st.burnt)c.st.burnt=false;}last=performance.now();sim();raf=requestAnimationFrame(loop);toast('⚡ الكهربا شغّالة: جرّب الكبسات والقواطع. التحريك مقفول لحتى تطفّي.');}else stop();runUI();draw();};
+$('bRun').onclick=()=>{B.on=!B.on;B.blown=false;if(B.on){pend=null;sel=null;selW=null;moveId=null;ptbHide();closeSheets();if(tool==='wire')setTool('move');for(const c of B.comps){if(c.st.burnt)c.st.burnt=false;}last=performance.now();sim();raf=requestAnimationFrame(loop);toast('⚡ الكهربا شغّالة: جرّب الكبسات والقواطع. التحريك مقفول لحتى تطفّي.');}else stop();runUI();draw();};
 function stop(){B.on=false;cancelAnimationFrame(raf);sim();runUI();}
 
 /* ---------- المهمّة والفحص ---------- */
