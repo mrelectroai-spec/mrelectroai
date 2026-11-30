@@ -460,7 +460,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.30b";
+var APPV="2026.11.30c";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -813,12 +813,16 @@ $('btX').oninput=btLink;$('btP').oninput=function(){if(BT&&$('btX').value===BT._
 $('btPS').onclick=function(){if(!BT)return;var v=$('btP').value.trim();if(v.replace(/\D/g,'').length<7){toast('الرقم ناقص');return;}var nv='+'+waPh(v);
  admin().then(function(a){return fetch(SBU+'/rest/v1/buy_requests?id=eq.'+BT.id,{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({phone:nv})});})
  .then(function(r){if(!r.ok)throw 0;BT.phone=nv;$('btP').value=nv;btLink();toast('💾 انحفظ الرقم');if(HUB)hubLoad().catch(function(){});}).catch(function(){toast('ما انحفظ، جرّب كمان مرة');});};
-$('btGo').addEventListener('click',function(){if(!BT)return;var id=BT.id;admin().then(function(a){return fetch(SBU+'/rest/v1/buy_requests?id=eq.'+id,{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sent_at:new Date().toISOString()})});})
+$('btGo').addEventListener('click',function(){if(!BT||!BT.id)return;var id=BT.id;admin().then(function(a){return fetch(SBU+'/rest/v1/buy_requests?id=eq.'+id,{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sent_at:new Date().toISOString()})});})
  .then(function(){if(HUB)hubLoad().then(function(){if(!$('ppM').hidden)ppDraw();});}).catch(function(){});setTimeout(function(){$('btM').hidden=true;},400);});
 $('btClr').onclick=function(){$('btX').value='';btLink();$('btX').focus();};$('btRe').onclick=function(){if(BT){$('btX').value=BT._g=buyMsg(BT);btLink();}};
 $('btSave').onclick=function(){if(!BT)return;var fn=String(BT.name||'').split(' ')[0],t=$('btX').value;if(fn)t=t.split(fn).join('{الاسم}');t=t.split(BYN[BT.book]||'\u0000').join('{الكتاب}');
  admin().then(function(a){return fetch(SBU+'/rest/v1/site_settings',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({key:'buy_msg',value:t,updated_at:new Date().toISOString()})});})
  .then(function(r){if(!r.ok)throw 0;toast('💾 انحفظت، هيك بتطلع لكل الناس');}).catch(function(){toast('ما انحفظت، جرّب كمان مرة');});};
+/* 💬 رسالة جاهزة لأي حدا بـ«الناس»: إذا عندو طلب، نفس رسالة الطلب. وإلا عرض عالكتاب الجاي يلي ما عندو مع الدفع */
+function msgOpen(p){if(p.buy){buyOpen(p.buy.id);return;}var own=String(p.books||'').split(','),nx=own.indexOf('book')<0?'course':own.indexOf('book2')<0?'classic':own.indexOf('book3')<0?'solar':'all';
+ BT={id:null,name:p.name||'',phone:p.phone||'',book:nx,kind:''};$('btM').hidden=false;$('btT').textContent='💬 رسالة لـ'+(p.name||'');$('btS').innerHTML='<span dir="ltr">'+esc(p.phone||'')+'</span> · عرض: '+esc(BYN[nx]||'الكتب التلاتة');
+ $('btP').value=p.phone||'';$('btX').value=BT._g=buyMsg(BT);btLink();}
 function buyHash(){var m=location.hash.match(/buy=(\d+)/);if(!m)return;try{history.replaceState(null,'',location.pathname);}catch(e){}buyOpen(m[1]);}
 window.addEventListener('hashchange',buyHash);setTimeout(buyHash,600);
 function labHash(){var m=location.hash.match(/lab=(\d+)/);if(!m)return;try{history.replaceState(null,'',location.pathname);}catch(e){}
@@ -937,7 +941,7 @@ var CRS={electro:'⚡ الكهربا',classic:'⚙️ الكلاسيك',solar:'�
 function needs(p){return (p.buy&&!p.buy.sent_at)||(p.gift&&p.gift.s==='wait')||(p.certs||[]).some(function(c){return c.s==='wait';})||(p.elig&&p.elig.length);}
 function waPh(x){var ph=String(x||'').replace(/[^\d]/g,'');if(ph.indexOf('00')===0)ph=ph.slice(2);else if(ph.length<=8)ph='961'+ph.replace(/^0/,'');else if(/^09\d{8}$/.test(ph))ph='963'+ph.slice(1);return ph;}
 function ppRow(p,i){var ph=waPh(p.phone),h='<div class="pli" style="flex-direction:column;align-items:stretch;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="min-width:0"><b>'+esc(p.name||'بلا اسم')+(p.dev==='app'?' 📱':'')+'</b><small><span dir="ltr">'+esc(p.phone||'')+'</span>'+(p.last_at?' · '+ppAgo(p.last_at):'')+(p.books?' · 📚 '+p.books.split(',').map(function(t){return {book:'1',book2:'2',book3:'3'}[t]||t;}).sort().join('،'):'')+'</small></div>'+
- '<div style="display:flex;gap:6px;flex:0 0 auto">'+(p.phone||p.vid?'<button type="button" class="btn alt" style="margin:0;padding:7px 10px;width:auto" data-st="'+i+'" title="نتيجة الكورس">📊</button>':'')+(p.vid?'<button type="button" class="btn" style="margin:0;padding:7px 10px;width:auto" data-gv="'+i+'" title="فعّل كتب">🔑</button>':'')+(ph?'<a class="btn alt" style="margin:0;padding:7px 10px;width:auto;flex:0 0 auto" href="https://wa.me/'+ph+'">💬</a>':'')+'</div></div>',a='';
+ '<div style="display:flex;gap:6px;flex:0 0 auto">'+(p.phone||p.vid?'<button type="button" class="btn alt" style="margin:0;padding:7px 10px;width:auto" data-st="'+i+'" title="نتيجة الكورس">📊</button>':'')+(p.vid?'<button type="button" class="btn" style="margin:0;padding:7px 10px;width:auto" data-gv="'+i+'" title="فعّل كتب">🔑</button>':'')+(ph?'<button type="button" class="btn alt" style="margin:0;padding:7px 10px;width:auto;flex:0 0 auto" data-pm="'+i+'" title="رسالة جاهزة">💬</button>':'')+'</div></div>',a='';
  if(p.buy)a+='<span class="tg">🛒 بدّو '+esc((BYN[p.buy.book]||'كتاب').replace(/ [^ ]+$/,''))+(p.buy.sent_at?' · ✅ بعتلو':'')+'</span>'+(p.buy.sent_at?'':'<button type="button" class="mini ok" data-bt="'+p.buy.id+'">📲 ابعتلو الأسعار</button>');
  if(p.gift){if(p.gift.s==='wait')a+='<span class="tg">🎁 بدّو الهدية</span><button type="button" class="mini ok" data-ga="'+esc(p.gift.code)+'">✅ عطيه</button><button type="button" class="mini no" data-gr="'+esc(p.gift.code)+'">❌</button>';else a+='<span class="tg">'+(p.gift.s==='ok'?'🎁 أخد الهدية ✅':'🎁 مرفوضة ❌')+'</span>';}
  (p.certs||[]).forEach(function(c){if(c.s==='wait')a+='<span class="tg">🎓 بدّو شهادة '+(CRS[c.course]||'')+' ('+c.m+' غلط)</span><button type="button" class="mini ok" data-ca="'+esc(c.code)+'" data-u="'+p.uid+'">✅ وافق</button><button type="button" class="mini no" data-cr="'+esc(c.code)+'">❌</button>';else if(c.s==='ok')a+='<a class="tg" href="../cert/?c='+esc(c.code)+'">🎓 شهادة '+(CRS[c.course]||'')+' ✅ 📄</a>';});
@@ -964,7 +968,7 @@ $('ppBtn').onclick=function(){$('ppM').hidden=false;$('ppE').textContent='⏳';
   if(!j.people.some(needs)&&val('ppF')==='act'){setOn('ppF',['all']);}ppDraw();})
  .catch(function(e){$('ppE').textContent=(e&&(e.msg||e.message))||'ما زبط. تأكد من الإنترنت.';});};
 $('ppF').addEventListener('click',function(){setTimeout(ppDraw,0);});$('ppQ').oninput=ppDraw;
-$('ppL').addEventListener('click',function(e){var st=e.target.closest('[data-st]');if(st){stOpen(HUB.people[+st.dataset.st]);return;}var t=e.target.closest('[data-bt]');if(t){buyOpen(t.dataset.bt);return;}var b=e.target.closest('[data-ga],[data-gr],[data-ca],[data-cr],[data-cn]');if(!b)return;b.disabled=true;var P;
+$('ppL').addEventListener('click',function(e){var st=e.target.closest('[data-st]');if(st){stOpen(HUB.people[+st.dataset.st]);return;}var pm=e.target.closest('[data-pm]');if(pm){msgOpen(HUB.people[+pm.dataset.pm]);return;}var t=e.target.closest('[data-bt]');if(t){buyOpen(t.dataset.bt);return;}var b=e.target.closest('[data-ga],[data-gr],[data-ca],[data-cr],[data-cn]');if(!b)return;b.disabled=true;var P;
  if(b.dataset.ga)P=prRpc('promo_approve',{p_code:b.dataset.ga,p_pdf:true}).then(function(j){if(j&&j.ok&&!j.already)admin().then(function(a){return fetch(SBU+'/functions/v1/mea-push',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify({topic:'promo_'+b.dataset.ga,id:'promo-'+b.dataset.ga,title:'🎉 تم قبولك!',body:'صار عندك كتاب «الكهرباء بالمختصر المفيد» مع الـPDF. افتح التطبيق ← الكتب ← الكتاب الأول.',url:'https://mrelectroai-spec.github.io/mrelectroai/app/#books'})});}).catch(function(){});return j;});
  else if(b.dataset.gr)P=prRpc('promo_reject',{p_code:b.dataset.gr});
  else if(b.dataset.ca)P=prRpc('cert_decide',{p_code:b.dataset.ca,p_ok:true,p_name:null}).then(function(j){if(j&&j.ok&&j.uid)pushTo(j.uid,'🎓 شهادتك جاهزة!','أنور وافق على شهادتك. افتح التطبيق، احفظها PDF وشاركها.').catch(function(){});return j;});
