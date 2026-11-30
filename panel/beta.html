@@ -601,9 +601,9 @@ svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.cli
  if(sg&&selW){const w=B.wires.find(x=>x.id===selW);const E=wlist(w);if(E){push();const I=E.slice(1,-1).map(q=>[q[0],q[1]]);let j=+sg.dataset.sg-1;const hz=I[j][1]===I[j+1][1];
   if(j===0){I.unshift([I[0][0],I[0][1]]);j=1;}if(j+1===I.length-1){I.splice(j+1,0,[I[j+1][0],I[j+1][1]]);}
   drag={t:'seg',w,I,j,hz,v0:hz?I[j][1]:I[j][0],p0:p};try{svg.setPointerCapture(e.pointerId);}catch(x){}return;}}
- if(tp&&tool==='wire'){drag={t:'link',from:tp.dataset.t,p0:p,moved:false};return;}
+ if(tp&&tool==='wire'){/* الأطراف قراب من بعض: منختار الأقرب لمحل الإصبع، مش الدائرة يلي فوق */drag={t:'link',from:nearT(p)||tp.dataset.t,p0:p,moved:false};return;}
  if(tool==='wire'&&pend&&!tp){drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false,dp:1};return;}
- if(tp&&tool==='probe'){probe(tp.dataset.t);return;}
+ if(tp&&tool==='probe'){probe(nearT(p)||tp.dataset.t);return;}
  if(act&&pt){tapFx(e);control(pt.dataset.c,act.dataset.act,true);drag={t:'act',c:pt.dataset.c,a:act.dataset.act};return;}
  if(wh){const w=B.wires.find(x=>x.id===wh.dataset.wh);push();drag={t:'wh',w,y0:p.y,my0:wpath(w).my};return;}
  if(B.on&&!act&&(pt||wr)){drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false,lk:1};return;}

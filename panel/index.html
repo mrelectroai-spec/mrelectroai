@@ -345,12 +345,12 @@ function draw(){
  s+=`<g>${wl}</g><g>${fl}</g><g>${sl}</g>`;
  // أسماء القطع: فوق كل شي، بخلفية غامقة لتنقرا
  const RL=kcRoles();
- for(const c of B.comps){if(!c.label||P[c.type].mount)continue;const L=String(c.label)+(RL[c.id]?' '+RL[c.id]:''),w=L.length*8.5+18,x=c.x+pw(c)/2;s+=`<g class="pl${RL[c.id]?' r'+RL[c.id].length:''}"${RL[c.id]?` style="--rc:${RL[c.id].includes('ستار')?'#ffc93c':RL[c.id].includes('دلتا')?'#5aa9ff':'#22C79B'}"`:''}><rect x="${x-w/2}" y="${c.y-34}" width="${w}" height="22" rx="11"/><text x="${x}" y="${c.y-18}">${esc(L)}</text></g>`;}
+ for(const c of B.comps){if(!c.label||P[c.type].mount)continue;const L=String(c.label)+(RL[c.id]?' '+RL[c.id]:''),w=L.length*8.5+18,x=c.x+pw(c)*SC(c)/2;s+=`<g class="pl${RL[c.id]?' r'+RL[c.id].length:''}"${RL[c.id]?` style="--rc:${RL[c.id].includes('ستار')?'#ffc93c':RL[c.id].includes('دلتا')?'#5aa9ff':'#22C79B'}"`:''}><rect x="${x-w/2}" y="${c.y-34}" width="${w}" height="22" rx="11"/><text x="${x}" y="${c.y-18}">${esc(L)}</text></g>`;}
  // الماركة والموديل تحت القطعة
- for(const c of B.comps){if(!c.model)continue;const x=c.x+pw(c)/2,y=c.y+P[c.type].h+16;s+=`<text class="pm" x="${x}" y="${y}">${esc(c.brand+' '+c.model)}</text>`;}
+ for(const c of B.comps){if(!c.model)continue;const x=c.x+pw(c)*SC(c)/2,y=c.y+P[c.type].h*SC(c)+16;s+=`<text class="pm" x="${x}" y="${y}">${esc(c.brand+' '+c.model)}</text>`;}
  // الأطراف (فوق كل شي لتنكبس)
  const TR=Math.max(14,Math.min(30,22*cam.w/(svg.clientWidth||400)));
- for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;s+=`<circle class="tp${pend===k?' pend':pend?' cand':''}" data-t="${k}" cx="${c.x+t.x}" cy="${c.y+t.y}" r="${TR}"/>`;}
+ for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;const q=tpos(k);s+=`<circle class="tp${pend===k?' pend':pend?' cand':''}" data-t="${k}" cx="${q.x}" cy="${q.y}" r="${TR}"/>`;}
  {const BG={};for(const m of MARK){let f=0;const ord=[...m.ids].sort((a,b)=>(BG[a]||0)-(BG[b]||0));for(const id of ord){const c=B.comps.find(x=>x.id===id);if(!c)continue;const k=SC(c),w=pw(c)*k,h=P[c.type].h*k;if(!(id in BG))s+=`<rect x="${c.x-10}" y="${c.y-10}" width="${w+20}" height="${h+20}" rx="12" fill="rgba(255,60,60,.08)" stroke="#ff3b3b" stroke-width="4" stroke-dasharray="12 7"/>`;if(!f){const o=(BG[id]||0)*40;BG[id]=(BG[id]||0)+1;s+=`<circle cx="${c.x-10+o}" cy="${c.y-10}" r="17" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><text x="${c.x-10+o}" y="${c.y-4}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${m.n}</text>`;f=1;}}}}
  if(FIXM)for(const [a,b] of FIXM.add){const p=tpos(a),q=tpos(b);if(!p||!q)continue;s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#22C79B" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#22C79B" stroke-width="4"/><circle cx="${q.x}" cy="${q.y}" r="9" fill="none" stroke="#22C79B" stroke-width="4"/>`;}
  s+=`<path id="rub" class="rub" d="" /></g>`;
@@ -534,15 +534,15 @@ $('propBody').onclick=e=>{const pb=$('propBody');
 const ptrs=new Map();let drag=null,pinch=null;
 function wpt(e){const r=svg.getBoundingClientRect();return {x:cam.x+(e.clientX-r.left)/r.width*cam.w,y:cam.y+(e.clientY-r.top)/r.height*cam.h};}
 function nearT(p,except){let best=null,bd=(34*cam.w/svg.getBoundingClientRect().width)+8;
- for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;if(k===except)continue;const d=Math.hypot(c.x+t.x-p.x,c.y+t.y-p.y);if(d<bd){bd=d;best=k;}}return best;}
+ for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;if(k===except)continue;const q=tpos(k);const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=k;}}return best;}
 svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cam:{...cam},mid:wpt({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2})};drag=null;return;}
  const p=wpt(e),tg=e.target;
  // الكبسات والقواطع أهم من الشريط اللي مارق فوقها
  const stack=document.elementsFromPoint(e.clientX,e.clientY);const pick=sel=>{for(const el of stack){const m=el.closest&&el.closest(sel);if(m&&svg.contains(m))return m;}return null;};
  const RUN=B.on&&tool!=='probe';const tp=RUN?null:tg.closest('[data-t]'),wh=RUN?null:tg.closest('[data-wh]'),act=tp||wh?null:pick('[data-act]'),wr=act?null:tg.closest('[data-w]'),pt=act?act.closest('[data-c]'):tg.closest('[data-c]');
- if(tp&&tool==='wire'){drag={t:'link',from:tp.dataset.t,p0:p,moved:false};return;}
- if(tp&&tool==='probe'){probe(tp.dataset.t);return;}
+ if(tp&&tool==='wire'){/* الأطراف قراب من بعض: منختار الأقرب لمحل الإصبع، مش الدائرة يلي فوق */drag={t:'link',from:nearT(p)||tp.dataset.t,p0:p,moved:false};return;}
+ if(tp&&tool==='probe'){probe(nearT(p)||tp.dataset.t);return;}
  if(act&&pt){tapFx(e);control(pt.dataset.c,act.dataset.act,true);drag={t:'act',c:pt.dataset.c,a:act.dataset.act};return;}
  if(wh){const w=B.wires.find(x=>x.id===wh.dataset.wh);push();drag={t:'wh',w,y0:p.y,my0:wpath(w).my};return;}
  if(B.on&&!act&&(pt||wr)){drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false,lk:1};return;}
