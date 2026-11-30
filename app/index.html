@@ -460,7 +460,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.11.30d";
+var APPV="2026.11.30e";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -533,6 +533,7 @@ function cartBadge(){admGet('buy_requests?select=id&sent_at=is.null&created_at=g
 /* الأزرار القديمة منحطّها جوّا التبويبات (نفس الشغل) */
 (function(){var K=$('tkG'),M=$('tmG');K.insertAdjacentHTML('afterbegin','<button type="button" id="cartBtn" class="pri" style="position:relative"><i>🛒</i>طلبات الكتب<span id="cartN" hidden style="position:absolute;top:6px;left:10px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;line-height:20px;font-weight:700"></span></button>');$('cartBtn').onclick=cartOpen;['keyBtn','klBtn','prBtn','ctBtn','pdfBtn'].forEach(function(id){var b=$(id);if(b)K.appendChild(b);});
  ['ppBtn','pushBtn'].forEach(function(id){var b=$(id);if(b)M.appendChild(b);});
+ M.insertAdjacentHTML('afterbegin','<button type="button" id="tmBeta" class="pri"><i>🧪</i>مختبر التجربة</button>');$('tmBeta').onclick=function(){location.href='../panel/beta.html';};
  M.insertAdjacentHTML('beforeend','<button type="button" id="tmHb"><i>🏆</i>لوحة الشرف</button><button type="button" id="tmAdm"><i>🔐</i>دخول الأدمن</button><button type="button" id="tmSet"><i>⚙️</i>الإعدادات</button><button type="button" id="tmOut"><i>👤</i>رجوع طالب</button>');
  $('tmHb').onclick=function(){$('hbOpen').click();};$('tmSet').onclick=function(){show('settings');};
  $('tmOut').onclick=function(){tchSet(false);toast('👤 رجعت طالب عادي');};
