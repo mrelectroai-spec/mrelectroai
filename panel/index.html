@@ -130,8 +130,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .pc.unl{animation:unlg 1.6s ease .2s both}@keyframes unlg{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px #22C79B,0 0 28px #22C79B88}}
 .nxt{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:14px;background:#22C79B22;border:1.5px solid #22C79B;color:inherit;text-decoration:none;font-weight:700;animation:win .7s cubic-bezier(.3,1.6,.5,1) .5s both}
 #ptb{position:fixed;z-index:35;transform:translate(-50%,-100%);padding:8px;border-radius:18px;background:rgba(14,26,23,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff;font-family:'Readex Pro',sans-serif;max-width:94vw}
-#ptb .pti{font-size:12px;text-align:center;opacity:.85;margin:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ptb .ptr{display:flex;gap:6px}
-#ptb button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:8px 10px;font:700 13px 'Readex Pro',sans-serif;white-space:nowrap;cursor:pointer}#ptb button.on{background:#22C79B;color:#04140F;border-color:#22C79B}
+#ptb .pti{font-size:12px;text-align:center;opacity:.85;margin:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ptb .ptr{display:flex;gap:8px;flex-wrap:wrap}
+#ptb button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:11px 16px;font:700 15px 'Readex Pro',sans-serif;white-space:nowrap;cursor:pointer;min-height:46px}#ptb button.on{background:#22C79B;color:#04140F;border-color:#22C79B}
+#ptb .ptrow2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .part.mov{outline:none}.part.mov .ol{stroke:#22C79B;stroke-width:3;stroke-dasharray:8 6}
 </style>
 <script src="../t.js" data-page="panel" defer></script>
@@ -160,7 +161,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <button class="tb run" id="bRun" type="button"><span id="runI">▶</span><span id="runT">شغّل</span></button>
  </header>
  <aside class="task glass" id="task" hidden></aside>
-<div id="ptb" hidden><div class="pti" id="ptI"></div><div class="ptr"><button type="button" data-pt="mv">✋ نقل</button><button type="button" data-pt="rot">🔄 اقلب</button><button type="button" data-pt="in">➕</button><button type="button" data-pt="out">➖</button><button type="button" data-pt="info">ℹ️</button></div></div>
+<div id="ptb" hidden><div class="pti" id="ptI"></div><div class="ptr" id="ptbBtns"></div></div>
 <div id="zbx" style="position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:30;display:flex;flex-direction:column;gap:8px">
  <button type="button" id="zIn" class="glass" aria-label="كبّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">+</button>
  <button type="button" id="zOut" class="glass" aria-label="صغّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">−</button>
@@ -387,18 +388,39 @@ $('bFit').onclick=()=>fit(true);
 
 /* ---------- الأدوات ---------- */
 /* 🧰 فقسة وحدة عالقطعة: معلوماتها + أزرار (نقل · اقلب · كبّر · صغّر · تفاصيل). القطعة ما بتتحرّك إلا بـ«✋ نقل» */
-let PTC=null;
-function ptbShow(c){if(B.on)return;PTC=c;const d=P[c.type];$('ptI').textContent=[c.label,d.name,c.brand&&c.model?c.brand+' '+c.model:'',c.rating?c.rating+'A':'',c.setA?c.setA+'A':'',c.kw?c.kw+'kW':''].filter(Boolean).join(' · ');
- $('ptb').querySelector('[data-pt=mv]').classList.toggle('on',moveId===c.id);$('ptb').querySelector('[data-pt=mv]').textContent=moveId===c.id?'✔ خلص':'✋ نقل';
- $('ptb').querySelector('[data-pt=rot]').hidden=!!d.mount;$('ptb').hidden=false;ptbPos();}
-function ptbHide(){$('ptb').hidden=true;PTC=null;}
-function ptbPos(){if(!PTC||$('ptb').hidden)return;const g=svg.querySelector(`[data-c="${PTC.id}"]`);if(!g){ptbHide();return;}const r=g.getBoundingClientRect(),T=$('ptb');
+let PTC=null,PTW=null;
+function ptbShowComp(c){if(B.on)return;PTC=c;PTW=null;const d=P[c.type];
+ $('ptI').textContent=[c.label,d.name,c.brand&&c.model?c.brand+' '+c.model:'',c.rating?c.rating+'A':'',c.setA?c.setA+'A':'',c.kw?c.kw+'kW':''].filter(Boolean).join(' · ');
+ const mvLbl=moveId===c.id?'✔ خلص':'✋ نقل';
+ $('ptbBtns').innerHTML=`<button type="button" data-pt="mv" class="${moveId===c.id?'on':''}">${mvLbl}</button>${d.mount?'':'<button type="button" data-pt="rot">🔄 اقلب</button>'}<button type="button" data-pt="in">➕</button><button type="button" data-pt="out">➖</button><button type="button" data-pt="info">ℹ️</button>`;
+ $('ptb').hidden=false;ptbPos();}
+function ptbShow(c){ptbShowComp(c);}
+function ptbShowWire(w,mx,my){if(B.on)return;PTW=w;PTC=null;
+ const col=wcol(w),cn=(COLORS[col]||COLORS.bk)[1]||'';
+ $('ptI').textContent=`〰️ ${w.mm2} mm² · ${cn}`;
+ $('ptbBtns').innerHTML=GAUGES.map(g=>`<button type="button" data-ptw="mm2" data-v="${g}" class="${w.mm2===g?'on':''}">${g}</button>`).join('')+`<button type="button" data-ptw="my" data-d="-20">🔼</button><button type="button" data-ptw="my" data-d="20">🔽</button><button type="button" data-ptw="del" style="color:#f97;border-color:#f97">🗑️</button>`;
+ $('ptb').hidden=false;
+ // position near tap
+ const T=$('ptb');const tw=T.offsetWidth||260;
+ let x=mx??innerWidth/2,y=my??innerHeight/2-80;
+ x=Math.max(tw/2+8,Math.min(innerWidth-tw/2-8,x));
+ if(y<80)y=Math.min(innerHeight-120,y+120);
+ T.style.left=x+'px';T.style.top=y+'px';}
+function ptbHide(){$('ptb').hidden=true;PTC=null;PTW=null;}
+function ptbPos(){
+ if(PTW){return;}// wire toolbar positioned at tap, no reposition needed
+ if(!PTC||$('ptb').hidden)return;const g=svg.querySelector(`[data-c="${PTC.id}"]`);if(!g){ptbHide();return;}const r=g.getBoundingClientRect(),T=$('ptb');
  let x=r.left+r.width/2,y=r.top-10;const w=T.offsetWidth||260;x=Math.max(w/2+8,Math.min(innerWidth-w/2-8,x));if(y<150)y=Math.min(innerHeight-120,r.bottom+10+(T.offsetHeight||80));T.style.left=x+'px';T.style.top=y+'px';}
-$('ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b||!PTC)return;const c=PTC,a=b.dataset.pt;
- if(a==='mv'){moveId=moveId===c.id?null:c.id;if(moveId)toast('✋ اسحب القطعة لمحلّها، وبعدين «✔ خلص»');draw();ptbShow(c);return;}
- if(a==='rot'){push();c.rot=c.rot?0:180;if(!c.rot)delete c.rot;save();draw();ptbShow(c);return;}
- if(a==='in'||a==='out'){push();c.sc=Math.max(.5,Math.min(2.5,Math.round((SC(c)+(a==='in'?.15:-.15))*100)/100));if(c.sc===1)delete c.sc;save();draw();ptbShow(c);return;}
- if(a==='info'){ptbHide();chipFor(c);}});
+$('ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pt],[data-ptw]');if(!b)return;
+ if(b.dataset.pt&&PTC){const c=PTC,a=b.dataset.pt;
+  if(a==='mv'){moveId=moveId===c.id?null:c.id;if(moveId)toast('✋ اسحب القطعة لمحلّها، وبعدين «✔ خلص»');draw();ptbShowComp(c);return;}
+  if(a==='rot'){push();c.rot=c.rot?0:180;if(!c.rot)delete c.rot;save();draw();ptbShowComp(c);return;}
+  if(a==='in'||a==='out'){push();c.sc=Math.max(.5,Math.min(2.5,Math.round((SC(c)+(a==='in'?.15:-.15))*100)/100));if(c.sc===1)delete c.sc;save();draw();ptbShowComp(c);return;}
+  if(a==='info'){ptbHide();chipFor(c);}}
+ if(b.dataset.ptw&&PTW){const w=PTW,a=b.dataset.ptw;
+  if(a==='del'){push();B.wires=B.wires.filter(x=>x.id!==w.id);PTW=null;ptbHide();save();draw();return;}
+  if(a==='my'){push();w.my=(w.my||0)+ +b.dataset.d;save();draw();ptbShowWire(w);return;}
+  if(a==='mm2'){push();w.mm2=+b.dataset.v;save();draw();ptbShowWire(w);return;}}});
 function setTool(t){tool=t;pend=null;moveId=null;ptbHide();['tMove','tWire','tProbe'].forEach(i=>$(i).classList.toggle('on',i==='t'+t[0].toUpperCase()+t.slice(1)));draw();
  if(t==='wire')toast('اكبس على طرف، بعدين عالطرف التاني. أو اسحب من طرف لطرف.');if(t==='probe')toast('اكبس على أي طرف لتقيس الفولت.');}
 /* وقت التشغيل: ما في تحريك ولا شرايط ولا قطع جديدة. بس الكبسات والقواطع والملتيميتر */
@@ -543,7 +565,7 @@ function endPtr(e){ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;
  if(d.t==='link'){$('rub').setAttribute('d','');if(d.moved){const n=nearT(p,d.from);if(n)connect(d.from,n);else draw();}
   else{if(pend&&pend!==d.from){connect(pend,d.from);pend=null;}else{pend=pend===d.from?null:d.from;draw();}}return;}
  if(d.t==='wh'){save();draw();return;}
- if(d.t==='wtap'){selW=d.id;sel=null;draw();chipWire(B.wires.find(x=>x.id===d.id));return;}
+ if(d.t==='wtap'){selW=d.id;sel=null;draw();const wp=wpt(e);const r=svg.getBoundingClientRect();const cx=r.left+((wp.x-cam.x)/cam.w)*r.width,cy=r.top+((wp.y-cam.y)/cam.h)*r.height;ptbShowWire(B.wires.find(x=>x.id===d.id),cx,cy);return;}
  if(d.t==='pan'&&!d.moved&&d.lk){lockMsg();return;}
  if(d.t==='pan'&&!d.moved&&d.pc){sel=d.pc.id;selW=null;if(moveId&&moveId!==d.pc.id)moveId=null;draw();ptbShow(d.pc);return;}
  if(d.t==='pan'&&!d.moved){if(sel||selW||pend||moveId){sel=null;selW=null;pend=null;moveId=null;closeSheets();ptbHide();draw();}}}
