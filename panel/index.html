@@ -176,7 +176,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 </section>
 
 <script src="../app/path.js?v=1126"></script>
-<script src="parts.js?v=1130"></script>
+<script src="parts.js?v=1130b"></script>
 <script src="catalog.js"></script>
 <script src="engine.js"></script>
 <script src="projects.js"></script>
@@ -284,7 +284,7 @@ function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC
   const q=[];for(const p of pts){const l=q[q.length-1];if(l&&l[0]===p[0]&&l[1]===p[1])continue;if(q.length>1){const k=q[q.length-2];if((k[0]===l[0]&&l[0]===p[0])||(k[1]===l[1]&&l[1]===p[1])){q[q.length-1]=p;continue;}}q.push(p);}
   R[w.id]=q;}
  RC={key:k,R};return R;}
-/* 🎨 الألوان لحالها: L1 أحمر · L2 أصفر · L3 أزرق · N أسود · أرضي أخضر/أصفر · شرايط الكنترول أصفر */
+/* 🎨 الألوان لحالها: L1 أحمر · L2 أصفر · L3 أزرق · N أسود · أرضي أخضر/أصفر · شرايط الكنترول أخضر */
 let WCOL={key:'',M:{}};
 function wcolors(){const k=routeKey();if(WCOL.key===k)return WCOL.M;const adj={},add=(a,b)=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a);};
  for(const w of B.wires)add(w.a,w.b);const SV=[{},{on:true,e:true,p:true,done:true},{on:true,e:false,p:false}];
@@ -292,7 +292,7 @@ function wcolors(){const k=routeKey();if(WCOL.key===k)return WCOL.M;const adj={}
  const lab={},q=[];for(const c of B.comps){const T=c.type==='src'?[['L1','L1'],['L2','L2'],['L3','L3'],['N','N'],['PE','PE']]:c.type==='src1'?[['L','L1'],['N','N'],['PE','PE']]:[];for(const [t,v] of T){lab[c.id+'.'+t]=v;q.push(c.id+'.'+t);}}
  for(let i=0;i<q.length;i++){const n=q[i];for(const m of adj[n]||[])if(!(m in lab)){lab[m]=lab[n];q.push(m);}}
  const M={};for(const w of B.wires){const pe=/\.PE$/.test(w.a)||/\.PE$/.test(w.b);const ph=lab[w.a]||lab[w.b];let c=null;
-  if(pe||ph==='PE')c='gy';else if(ph==='N')c='bk';else if(ph){let pw=true;try{pw=E.isPower(w);}catch(e){}c=!pw?'ye':ph==='L1'?'rd':ph==='L2'?'ye':'bl';}
+  if(pe||ph==='PE')c='gy';else if(ph==='N')c='bk';else if(ph){let pw=true;try{pw=E.isPower(w);}catch(e){}c=!pw?'gn':ph==='L1'?'rd':ph==='L2'?'ye':'bl';}
   if(c)M[w.id]=c;}
  WCOL={key:k,M};return M;}
 function wcol(w){return wcolors()[w.id]||w.color;}
@@ -460,7 +460,7 @@ function chipFor(c){const d=P[c.type];let h=`<h3>${d.name} <span style="color:va
  $('propBody').innerHTML=h;$('propBody').dataset.c=c.id;delete $('propBody').dataset.w;openSheet('sProp');
  const L=$('pLabel');if(L)L.onchange=()=>{push();c.label=L.value.trim();save();draw();};}
 function chipWire(w){const pw=E.isPower(w);let h=`<h3>〰️ شريط ${pw?'باور':'تحكم'}<button type="button" data-close>سكّر</button></h3>`;
- h+=`<div class="lbl">اللون</div><p style="margin:0 0 8px;font-size:13px;opacity:.85">🎨 أوتوماتيك حسب الفاز: <b style="color:#d93636">L1 أحمر</b> · <b style="color:#f2c21b">L2 أصفر</b> · <b style="color:#2f6fd6">L3 أزرق</b> · N أسود · الأرضي أخضر/أصفر · الكنترول أصفر</p>`;
+ h+=`<div class="lbl">اللون</div><p style="margin:0 0 8px;font-size:13px;opacity:.85">🎨 أوتوماتيك حسب الفاز: <b style="color:#d93636">L1 أحمر</b> · <b style="color:#f2c21b">L2 أصفر</b> · <b style="color:#2f6fd6">L3 أزرق</b> · N أسود · الأرضي أخضر/أصفر · <b style="color:#22b35e">الكنترول أخضر</b></p>`;
  h+=`<div class="lbl">المقطع (mm²)</div><div class="row">${GAUGES.map(g=>`<button class="chip${w.mm2===g?' on':''}" data-wp="mm2" data-v="${g}">${g} mm²</button>`).join('')}</div>`;
  h+=`<div class="lbl">رقم الشريط</div><input class="inp" id="wNum" value="${esc(w.num||'')}" maxlength="5" placeholder="مثلاً 1، 2، L1…">`;
  if(w.I)h+=`<p class="lbl" style="margin-top:8px">التيار فيه هلّق: <b style="color:${w.I>(CAP[w.mm2]||0)?'var(--bad)':'var(--volt)'}">${w.I.toFixed(1)}A</b></p>`;

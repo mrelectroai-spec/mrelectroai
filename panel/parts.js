@@ -224,7 +224,7 @@ function motorI(kw){return kw*1000/(1.732*400*0.85*0.88);}
 const CAP={0.75:6,1:10,1.5:14,2.5:19,4:26,6:34,10:46};
 const GAUGES=[0.75,1,1.5,2.5,4,6,10];
 const RAT1=[2,4,6,10,16,20,25,32,40,63],RAT3=[6,10,16,20,25,32,40,50];
-const COLORS={ye:['#f2c21b','أصفر'],br:['#8B5A2B','بني'],bk:['#24272b','أسود'],gr:['#8d949b','رمادي'],bl:['#2f6fd6','أزرق'],gy:['#3fae49','أخضر/أصفر'],rd:['#d93636','أحمر'],or:['#f08a24','برتقالي'],wh:['#e9edf0','أبيض']};
+const COLORS={ye:['#f2c21b','أصفر'],gn:['#22b35e','أخضر'],br:['#8B5A2B','بني'],bk:['#24272b','أسود'],gr:['#8d949b','رمادي'],bl:['#2f6fd6','أزرق'],gy:['#3fae49','أخضر/أصفر'],rd:['#d93636','أحمر'],or:['#f08a24','برتقالي'],wh:['#e9edf0','أبيض']};
 const DEFS=`<defs>
 <linearGradient id="gPlast" x1="0" x2="1"><stop offset="0" stop-color="#e3e6e9"/><stop offset=".5" stop-color="#f7f8f9"/><stop offset="1" stop-color="#d2d6da"/></linearGradient>
 <linearGradient id="gPlast2" x1="0" x2="1"><stop offset="0" stop-color="#cfd4d8"/><stop offset="1" stop-color="#bfc5ca"/></linearGradient>
