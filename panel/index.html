@@ -262,28 +262,36 @@ function frame(){let s=`<rect x="0" y="0" width="${W}" height="${H}" rx="28" fil
 /* الشرايط بتمشي حوالين القطع، مش فوقها (شبكة 10 + A*). منحسبها مرة لكل ترتيب، وخلال السحب منستعمل الطريق البسيط */
 const G=10,GW=Math.ceil(W/G)+1,GH=Math.ceil(H/G)+1;let RC={key:'',R:{}},FAST=false,RGEN=0;const RGS=new Float32Array(GW*GH*4),RFR=new Int32Array(GW*GH*4),RSN=new Int32Array(GW*GH*4);
 function routeKey(){return B.comps.map(c=>c.id+','+c.type+','+c.x+','+c.y+','+(c.len||'')+','+SC(c)).join(';')+'|'+B.wires.map(w=>w.id+w.a+w.b).join(';');}
-function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC.R;
- const blk=new Uint8Array(GW*GH),uH=new Uint8Array(GW*GH),uV=new Uint8Array(GW*GH);
+/* ترتيب الشرايط متل المخطط: ما تركب فوق القطع، ولا فوق بعض، وأقل تقاطع ولفّات. منمرّق كل شريط كذا مرّة (rip-up & reroute) */
+window.RP=window.RP||{bend:6,par:60,same:3,cross:25,passes:4};
+function routes(){if(FAST)return null;const k=routeKey();if(RC.key===k)return RC.R;const RPm=window.RP;
+ const blk=new Uint8Array(GW*GH),uH=new Uint8Array(GW*GH),uV=new Uint8Array(GW*GH),nH=new Int32Array(GW*GH),nV=new Int32Array(GW*GH);
  for(const c of B.comps){const d=P[c.type];if(d.mount)continue;const f=SC(c),x0=Math.max(0,Math.floor((c.x-4)/G)),x1=Math.min(GW-1,Math.ceil((c.x+pw(c)*f+4)/G)),y0=Math.max(0,Math.floor((c.y-4)/G)),y1=Math.min(GH-1,Math.ceil((c.y+d.h*f+4)/G));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)blk[y*GW+x]=1;}
- // من الطرف لبرّا لحتى نلاقي خانة فاضية
  const exit=t=>{let gx=Math.round(t.x/G),gy=Math.round((t.y+t.d*22)/G);for(let i=0;i<40&&gy>0&&gy<GH-1&&blk[gy*GW+gx];i++)gy+=t.d;return [gx,gy];};
- const R={};const L=B.wires.map(w=>({w,a:tpos(w.a),b:tpos(w.b)})).filter(x=>x.a&&x.b).sort((p,q)=>(Math.abs(p.a.x-p.b.x)+Math.abs(p.a.y-p.b.y))-(Math.abs(q.a.x-q.b.x)+Math.abs(q.a.y-q.b.y)));
+ // كل مجموعة شرايط موصولة ببعض = net واحد (مسموح يمشوا سوا)
+ const par={},fd=x=>{while(par[x]!==x)x=par[x]=par[par[x]];return x;};for(const w of B.wires){par[w.a]=par[w.a]||w.a;par[w.b]=par[w.b]||w.b;par[fd(w.a)]=fd(w.b);}
+ const netId={};let nn=0;const net=w=>{const r=fd(w.a);return netId[r]||(netId[r]=++nn);};
+ const L=B.wires.map(w=>({w,a:tpos(w.a),b:tpos(w.b),n:net(w),cells:null})).filter(x=>x.a&&x.b).sort((p,q)=>(Math.abs(q.a.x-q.b.x)+Math.abs(q.a.y-q.b.y))-(Math.abs(p.a.x-p.b.x)+Math.abs(p.a.y-p.b.y)));
  const DX=[1,-1,0,0],DY=[0,0,1,-1];
- for(const {w,a,b} of L){const [sx,sy]=exit(a),[tx,ty]=exit(b);const gen=++RGEN;const gs=RGS,from=RFR,sn=RSN;const G_=m=>sn[m]===gen?gs[m]:1e9;
+ const use=(it,s)=>{if(!it.cells)return;const C=it.cells;for(let i=1;i<C.length;i++){const c=C[i]>>2,d=C[i]&3;if(d<2){uH[c]=Math.max(0,Math.min(9,uH[c]+s));if(s>0)nH[c]=it.n;}else{uV[c]=Math.max(0,Math.min(9,uV[c]+s));if(s>0)nV[c]=it.n;}}};
+ const one=it=>{const {a,b}=it;const [sx,sy]=exit(a),[tx,ty]=exit(b);const gen=++RGEN;const gs=RGS,from=RFR,sn=RSN;const G_=m=>sn[m]===gen?gs[m]:1e9;
   const hp=[],push_=(f,n)=>{hp.push([f,n]);let i=hp.length-1;while(i){const j=(i-1)>>1;if(hp[j][0]<=hp[i][0])break;[hp[i],hp[j]]=[hp[j],hp[i]];i=j;}},
    pop=()=>{const r=hp[0],l=hp.pop();if(hp.length){hp[0]=l;let i=0;for(;;){const a2=2*i+1,b2=a2+1;let m=i;if(a2<hp.length&&hp[a2][0]<hp[m][0])m=a2;if(b2<hp.length&&hp[b2][0]<hp[m][0])m=b2;if(m===i)break;[hp[i],hp[m]]=[hp[m],hp[i]];i=m;}}return r;};
-  const sd=a.d<0?3:2,s0=(sy*GW+sx)*4+sd;gs[s0]=0;sn[s0]=gen;from[s0]=-1;push_(0,s0);let end=-1,it=0;
-  while(hp.length&&it++<200000){const [,n]=pop();const cell=n>>2,dir=n&3,cx=cell%GW,cy=(cell/GW)|0;if(cx===tx&&cy===ty){end=n;break;}const g0=G_(n);
-   for(let d=0;d<4;d++){if((d^1)===dir&&d>>1===dir>>1)continue;const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=GW||ny>=GH)continue;const nc=ny*GW+nx;
-    if(blk[nc]&&!(nx===tx&&ny===ty))continue;const hz=d<2;let c2=1+(d!==dir?5:0)+(hz?uH[nc]:uV[nc])*40+(hz?uV[nc]:uH[nc])*1;const m=nc*4+d,g=g0+c2;
-    if(g<G_(m)){gs[m]=g;sn[m]=gen;from[m]=n;push_(g+2*(Math.abs(nx-tx)+Math.abs(ny-ty)),m);}}}
-  if(end<0)continue;const cells=[];for(let n=end;n>=0;n=from[n]){cells.push(n);if(n===s0)break;}cells.reverse();
-  for(let i=1;i<cells.length;i++){const c=cells[i]>>2,d=cells[i]&3;if(d<2)uH[c]=Math.min(9,uH[c]+1);else uV[c]=Math.min(9,uV[c]+1);}
-  const pts=[[a.x,a.y],[a.x,sy*G],...cells.map(n=>[(n>>2)%GW*G,((n>>2)/GW|0)*G]),[b.x,ty*G],[b.x,b.y]];
-  const q=[];for(const p of pts){const l=q[q.length-1];if(l&&l[0]===p[0]&&l[1]===p[1])continue;if(q.length>1){const k=q[q.length-2];if((k[0]===l[0]&&l[0]===p[0])||(k[1]===l[1]&&l[1]===p[1])){q[q.length-1]=p;continue;}}q.push(p);}
-  R[w.id]=q;}
+  const sd=a.d<0?3:2,s0=(sy*GW+sx)*4+sd;gs[s0]=0;sn[s0]=gen;from[s0]=-1;push_(0,s0);let end=-1,itn=0;
+  while(hp.length&&itn++<250000){const [,n]=pop();const cell=n>>2,dir=n&3,cx=cell%GW,cy=(cell/GW)|0;if(cx===tx&&cy===ty){end=n;break;}const g0=G_(n);
+   for(let d=0;d<4;d++){if((d^1)===dir)continue;const nx=cx+DX[d],ny=cy+DY[d];if(nx<0||ny<0||nx>=GW||ny>=GH)continue;const nc=ny*GW+nx;
+    if(blk[nc]&&!(nx===tx&&ny===ty))continue;const hz=d<2,pu=hz?uH[nc]:uV[nc],cu=hz?uV[nc]:uH[nc],pn=hz?nH[nc]:nV[nc];
+    const c2=1+(d!==dir?RPm.bend:0)+(pu?(pn===it.n?RPm.same:RPm.par*pu):0)+(cu?RPm.cross:0);const m=nc*4+d,g=g0+c2;
+    if(g<G_(m)){gs[m]=g;sn[m]=gen;from[m]=n;push_(g+1.5*(Math.abs(nx-tx)+Math.abs(ny-ty)),m);}}}
+  if(end<0)return null;const cells=[];for(let n=end;n>=0;n=from[n]){cells.push(n);if(n===s0)break;}cells.reverse();it.sy=sy;it.ty=ty;return cells;};
+ for(let ps=0;ps<RPm.passes;ps++){for(const it of L){if(ps)use(it,-1);const c=one(it);if(c)it.cells=c;use(it,1);}}
+ const R={};for(const it of L){if(!it.cells)continue;const {a,b}=it;
+  const pts=[[a.x,a.y],[a.x,it.sy*G],...it.cells.map(n=>[(n>>2)%GW*G,((n>>2)/GW|0)*G]),[b.x,it.ty*G],[b.x,b.y]];
+  const q=[];for(const p of pts){const l=q[q.length-1];if(l&&l[0]===p[0]&&l[1]===p[1])continue;if(q.length>1){const k2=q[q.length-2];if((k2[0]===l[0]&&l[0]===p[0])||(k2[1]===l[1]&&l[1]===p[1])){q[q.length-1]=p;continue;}}q.push(p);}
+  R[it.w.id]=q;}
  RC={key:k,R};return R;}
+window.PANEL_R=()=>RC.R;
 /* 🎨 الألوان لحالها: L1 أحمر · L2 أصفر · L3 أزرق · N أسود · أرضي أخضر/أصفر · شرايط الكنترول أخضر */
 let WCOL={key:'',M:{}};
 function wcolors(){const k=routeKey();if(WCOL.key===k)return WCOL.M;const adj={},add=(a,b)=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a);};
