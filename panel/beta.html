@@ -237,12 +237,13 @@ window.addEventListener('hashchange',route);
 window.addEventListener('mea-unl',()=>{if(!$('lockBox').hidden)route();else if(!$('home').hidden)homeList();});
 
 /* 👀 أنور بيفتح تابلو الطالب متل ما وصّلو (نسخة، ما بتأثّر عالطالب) */
-function viewOpen(id){const AUTO=/&chk/.test(id);id=String(id).split('&')[0];let t=null;try{t=JSON.parse(ls('meaAdm')||'null');}catch(e){}
- if(!t||!t.a||Date.now()>t.exp){alert('فوت عالتطبيق بوضع الأستاذ (أدمن) أول، ورجاع افتح المشروع');location.hash='';return;}
+function viewOpen(id){const AUTO=/&chk/.test(id);id=String(id).split('&')[0];const raw=location.hash;const box=m=>{$('home').hidden=true;$('lab').hidden=true;$('lockBox').innerHTML=`<div class="lockc"><div style="font-size:40px">${m?'⚠️':'⏳'}</div><b>${m||'عم افتح تابلو الطالب…'}</b>${m?`<a href="#" id="vwRetry">🔄 جرّب كمان مرة</a>`:''}</div>`;$('lockBox').hidden=false;if(m)$('vwRetry').onclick=e=>{e.preventDefault();viewOpen(raw.slice(6));};};box('');
+ const fail=m=>{if(location.hash!==raw)return;box(m);};let t=null;try{t=JSON.parse(ls('meaAdm')||'null');}catch(e){}
+ if(!t||!t.a||Date.now()>t.exp){fail('فوت عالتطبيق كأدمن أول (المزيد ← دخول الأدمن)، ورجاع افتح المشروع');return;}
  fetch('https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/lab_progress?id=eq.'+encodeURIComponent(id)+'&select=project,name,phone,board,best,total',{headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK',Authorization:'Bearer '+t.a}}).then(r=>r.json()).then(R=>{const x=(R||[])[0];
-  const p=x&&window.PROJECTS.find(y=>y.id===x.project);if(!p){toast('ما لقيت المشروع',true);return;}
+  const p=x&&window.PROJECTS.find(y=>y.id===x.project);if(!p){fail('ما لقيت المشروع');return;}if(location.hash!==raw)return;$('lockBox').hidden=true;
   if(!x.board||!x.board.comps){toast('هالطالب لسّا ما فحص من بعد التحديث، ما في تابلو محفوظ',true);}
-  open(p,x.board&&x.board.comps?x.board:null,'view_'+id);VW={id,name:x.name||'',phone:x.phone||''};if(AUTO&&x.board&&x.board.comps)setTimeout(check,700);$('ttl').textContent='👀 '+(x.name||'طالب')+' · '+p.title+' ('+(x.best||0)+'/'+(x.total||'?')+')';}).catch(()=>toast('ما زبط، جرّب كمان مرة',true));}
+  open(p,x.board&&x.board.comps?x.board:null,'view_'+id);VW={id,name:x.name||'',phone:x.phone||''};if(AUTO&&x.board&&x.board.comps)setTimeout(check,700);$('ttl').textContent='👀 '+(x.name||'طالب')+' · '+p.title+' ('+(x.best||0)+'/'+(x.total||'?')+')';}).catch(()=>fail('النت ضعيف، ما قدرت افتح التابلو'));}
 function open(p,brd,vk){PJ=p;VW=null;MARK=[];KEY='pbeta_'+(vk||(p?p.id:'free'));$('home').hidden=true;$('lab').hidden=false;$('ttl').textContent=p?`مشروع ${p.n}: ${p.title}`:'مختبر حرّ';
  B.on=false;B.blown=false;runUI();
  let saved=brd?JSON.parse(JSON.stringify(brd)):null;if(!saved)try{saved=JSON.parse(ls(KEY)||'null');}catch(e){}
