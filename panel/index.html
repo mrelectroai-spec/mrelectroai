@@ -91,7 +91,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .tl{font:700 10.5px 'Readex Pro',sans-serif;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#0b1512;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .pl rect{fill:rgba(6,17,14,.82);stroke:rgba(34,199,155,.7);stroke-width:1.5}.pl text{font:700 13px 'Readex Pro',sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}.pl{pointer-events:none}
 .pl[style] rect{stroke:var(--rc);stroke-width:2.4;fill:rgba(6,17,14,.92)}.pl[style] text{fill:var(--rc)}
-.tp.cand{fill:rgba(34,199,155,.16);stroke:rgba(34,199,155,.75);stroke-width:2;animation:cand 1s ease-in-out infinite alternate}@keyframes cand{to{fill:rgba(34,199,155,.34)}}
+.tpv{fill:transparent;pointer-events:none}.tpv.cand{fill:rgba(34,199,155,.18);stroke:rgba(34,199,155,.85);stroke-width:2;animation:cand 1s ease-in-out infinite alternate}.tpv.hot{fill:rgba(34,199,155,.4);stroke:var(--volt);stroke-width:2.5}.tpv.pend{fill:rgba(255,200,0,.45);stroke:#ffc400;stroke-width:2.5}@keyframes cand{to{fill:rgba(34,199,155,.34)}}
 #wbar{position:fixed;z-index:7;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 62px);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;font-size:14px;font-weight:600;max-width:calc(100% - 20px)}
 #wbar button{padding:8px 12px;border-radius:12px;background:rgba(255,90,82,.25);font-size:13px}
 .lt{font:600 11px 'Readex Pro',sans-serif;text-anchor:middle;fill:#38414a;pointer-events:none}
@@ -99,8 +99,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .tag{font:700 13px 'Readex Pro',sans-serif;text-anchor:middle;fill:#e8fff6;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;pointer-events:none}
 .part{cursor:grab}.part.sel>.ol{stroke:var(--volt);stroke-width:2.5;stroke-dasharray:6 5;fill:rgba(34,199,155,.06)}
 .act{cursor:pointer}
-.tp{fill:transparent;cursor:crosshair}.tp.hot{fill:rgba(34,199,155,.35);stroke:var(--volt);stroke-width:2}
-.tp.pend{fill:rgba(255,200,0,.4);stroke:#ffc400;stroke-width:2.5}
+.tp{fill:transparent;cursor:crosshair}.tp.hot{fill:transparent}
+.tp.pend{fill:transparent}
 .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .wsel{fill:none;stroke:#fff;stroke-opacity:.55;stroke-linecap:round;stroke-linejoin:round}
 .flow{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 13;animation:flow .9s linear infinite;pointer-events:none}
@@ -130,8 +130,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .pc.unl{animation:unlg 1.6s ease .2s both}@keyframes unlg{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px #22C79B,0 0 28px #22C79B88}}
 .nxt{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:14px;background:#22C79B22;border:1.5px solid #22C79B;color:inherit;text-decoration:none;font-weight:700;animation:win .7s cubic-bezier(.3,1.6,.5,1) .5s both}
 #ptb{position:fixed;z-index:35;transform:translate(-50%,-100%);padding:8px;border-radius:18px;background:rgba(14,26,23,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff;font-family:'Readex Pro',sans-serif;max-width:94vw}
-#ptb .pti{font-size:12px;text-align:center;opacity:.85;margin:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ptb .ptr{display:flex;gap:8px;flex-wrap:wrap}
-#ptb button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:11px 16px;font:700 15px 'Readex Pro',sans-serif;white-space:nowrap;cursor:pointer;min-height:46px}#ptb button.on{background:#22C79B;color:#04140F;border-color:#22C79B}
+#ptb .pti{font-size:12px;text-align:center;opacity:.85;margin:0 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ptb .ptr{display:flex;flex-direction:column;gap:6px}
+#ptb .pth{touch-action:none;cursor:grab;text-align:center;font-size:12px;opacity:.75;padding:2px 6px 8px;user-select:none;-webkit-user-select:none;letter-spacing:.5px}#ptb.fx{transform:none}#ptb{user-select:none;-webkit-user-select:none}#ptb{width:150px;max-width:150px}#ptb .pti{white-space:normal!important;line-height:1.5}
+#ptb button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:8px 12px;font:700 15px 'Readex Pro',sans-serif;white-space:nowrap;cursor:pointer;min-height:42px;width:100%}#ptb button.on{background:#22C79B;color:#04140F;border-color:#22C79B}
 #ptb .ptrow2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .part.mov{outline:none}.part.mov .ol{stroke:#22C79B;stroke-width:3;stroke-dasharray:8 6}
 </style>
@@ -161,7 +162,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <button class="tb run" id="bRun" type="button"><span id="runI">▶</span><span id="runT">شغّل</span></button>
  </header>
  <aside class="task glass" id="task" hidden></aside>
-<div id="ptb" hidden><div class="pti" id="ptI"></div><div class="ptr" id="ptbBtns"></div></div>
+<div id="ptb" hidden><div class="pth" id="ptH">✥ اسحبني وبيضلّ هون</div><div class="pti" id="ptI"></div><div class="ptr" id="ptbBtns"></div></div>
 <div id="zbx" style="position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:30;display:flex;flex-direction:column;gap:8px">
  <button type="button" id="zIn" class="glass" aria-label="كبّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">+</button>
  <button type="button" id="zOut" class="glass" aria-label="صغّر" style="width:46px;height:46px;border-radius:50%;font:700 26px/1 'Readex Pro',sans-serif;color:inherit;border:1px solid rgba(255,255,255,.18);background:rgba(20,40,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">−</button>
@@ -350,7 +351,7 @@ function draw(){
  for(const c of B.comps){if(!c.model)continue;const x=c.x+pw(c)*SC(c)/2,y=c.y+P[c.type].h*SC(c)+16;s+=`<text class="pm" x="${x}" y="${y}">${esc(c.brand+' '+c.model)}</text>`;}
  // الأطراف (فوق كل شي لتنكبس)
  const TR=Math.max(14,Math.min(30,22*cam.w/(svg.clientWidth||400)));
- for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;const q=tpos(k);s+=`<circle class="tp${pend===k?' pend':pend?' cand':''}" data-t="${k}" cx="${q.x}" cy="${q.y}" r="${TR}"/>`;}
+ for(const c of B.comps)for(const t of P[c.type].terms){const k=c.id+'.'+t.n;const q=tpos(k),st=pend===k?' pend':pend?' cand':'';s+=`<circle class="tp${st}" data-t="${k}" cx="${q.x}" cy="${q.y}" r="${TR}"/><circle class="tpv${st}" data-v="${k}" cx="${q.x}" cy="${q.y}" r="${9*SC(c)}"/>`;}
  {const BG={};for(const m of MARK){let f=0;const ord=[...m.ids].sort((a,b)=>(BG[a]||0)-(BG[b]||0));for(const id of ord){const c=B.comps.find(x=>x.id===id);if(!c)continue;const k=SC(c),w=pw(c)*k,h=P[c.type].h*k;if(!(id in BG))s+=`<rect x="${c.x-10}" y="${c.y-10}" width="${w+20}" height="${h+20}" rx="12" fill="rgba(255,60,60,.08)" stroke="#ff3b3b" stroke-width="4" stroke-dasharray="12 7"/>`;if(!f){const o=(BG[id]||0)*40;BG[id]=(BG[id]||0)+1;s+=`<circle cx="${c.x-10+o}" cy="${c.y-10}" r="17" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><text x="${c.x-10+o}" y="${c.y-4}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${m.n}</text>`;f=1;}}}}
  if(FIXM)for(const [a,b] of FIXM.add){const p=tpos(a),q=tpos(b);if(!p||!q)continue;s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#22C79B" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#22C79B" stroke-width="4"/><circle cx="${q.x}" cy="${q.y}" r="9" fill="none" stroke="#22C79B" stroke-width="4"/>`;}
  s+=`<path id="rub" class="rub" d="" /></g>`;
@@ -402,18 +403,30 @@ function ptbShowWire(w,mx,my){if(B.on)return;PTW=w;PTC=null;
  const col=wcol(w),cn=(COLORS[col]||COLORS.bk)[1]||'';
  $('ptI').textContent=`〰️ ${w.mm2} mm² · ${cn}`;
  $('ptbBtns').innerHTML=GAUGES.map(g=>`<button type="button" data-ptw="mm2" data-v="${g}" class="${w.mm2===g?'on':''}">${g}</button>`).join('')+`<button type="button" data-ptw="my" data-d="-20">🔼</button><button type="button" data-ptw="my" data-d="20">🔽</button><button type="button" data-ptw="del" style="color:#f97;border-color:#f97">🗑️</button>`;
- $('ptb').hidden=false;
+ $('ptb').hidden=false;if(ptbFix())return;
  // position near tap
  const T=$('ptb');const tw=T.offsetWidth||260;
  let x=mx??innerWidth/2,y=my??innerHeight/2-80;
  x=Math.max(tw/2+8,Math.min(innerWidth-tw/2-8,x));
- if(y<80)y=Math.min(innerHeight-120,y+120);
+ const th=T.offsetHeight||300;if(y-th<8)y=Math.min(innerHeight-8,th+8);
  T.style.left=x+'px';T.style.top=y+'px';}
 function ptbHide(){$('ptb').hidden=true;PTC=null;PTW=null;}
+/* ✥ الشريط بينسحب مرة وحدة وبيضلّ بمحلّو لكل القطع والشرايط (دبل كبسة عالمسكة بترجّعو أوتوماتيك) */
+function ptbXY(){try{return JSON.parse(ls('ptbXY')||'null');}catch(e){return null;}}
+function ptbFix(){const p=ptbXY(),T=$('ptb');if(!p){T.classList.remove('fx');$('ptH').textContent='✥ اسحبني وبيضلّ هون';return false;}
+ T.classList.add('fx');$('ptH').textContent='✥ مثبّت · دبل كبسة بترجّعو';const w=T.offsetWidth||150,h=T.offsetHeight||300;
+ T.style.left=Math.max(4,Math.min(innerWidth-w-4,p.x))+'px';T.style.top=Math.max(4,Math.min(innerHeight-h-4,p.y))+'px';return true;}
+(function(){const H=$('ptH'),T=$('ptb');let dg=null,lt=0;
+ H.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=T.getBoundingClientRect();T.classList.add('fx');T.style.left=r.left+'px';T.style.top=r.top+'px';dg={dx:e.clientX-r.left,dy:e.clientY-r.top,m:false};try{H.setPointerCapture(e.pointerId);}catch(x){}});
+ H.addEventListener('pointermove',e=>{if(!dg)return;dg.m=true;const w=T.offsetWidth,h=T.offsetHeight;T.style.left=Math.max(4,Math.min(innerWidth-w-4,e.clientX-dg.dx))+'px';T.style.top=Math.max(4,Math.min(innerHeight-h-4,e.clientY-dg.dy))+'px';});
+ H.addEventListener('pointerup',e=>{if(!dg)return;const m=dg.m;dg=null;
+  if(m){ls('ptbXY',JSON.stringify({x:parseFloat(T.style.left),y:parseFloat(T.style.top)}));$('ptH').textContent='✥ مثبّت · دبل كبسة بترجّعو';toast('📌 ثبّتنا الشريط هون');return;}
+  const n=Date.now();if(n-lt<400){try{localStorage.removeItem('ptbXY');}catch(x){}ptbFix();ptbPos();if(PTW)ptbShowWire(PTW);toast('↩️ رجع الشريط أوتوماتيك');}lt=n;});})();
 function ptbPos(){
+ if(!$('ptb').hidden&&ptbFix())return;
  if(PTW){return;}// wire toolbar positioned at tap, no reposition needed
  if(!PTC||$('ptb').hidden)return;const g=svg.querySelector(`[data-c="${PTC.id}"]`);if(!g){ptbHide();return;}const r=g.getBoundingClientRect(),T=$('ptb');
- let x=r.left+r.width/2,y=r.top-10;const w=T.offsetWidth||260;x=Math.max(w/2+8,Math.min(innerWidth-w/2-8,x));if(y<150)y=Math.min(innerHeight-120,r.bottom+10+(T.offsetHeight||80));T.style.left=x+'px';T.style.top=y+'px';}
+ let x=r.left+r.width/2,y=r.top-10;const w=T.offsetWidth||260;x=Math.max(w/2+8,Math.min(innerWidth-w/2-8,x));const th=T.offsetHeight||300;if(y-th<8)y=r.bottom+10+th;if(y>innerHeight-8)y=Math.max(th+8,innerHeight-8);T.style.left=x+'px';T.style.top=y+'px';}
 $('ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pt],[data-ptw]');if(!b)return;
  if(b.dataset.pt&&PTC){const c=PTC,a=b.dataset.pt;
   if(a==='mv'){moveId=moveId===c.id?null:c.id;if(moveId)toast('✋ اسحب القطعة لمحلّها، وبعدين «✔ خلص»');draw();ptbShowComp(c);return;}
@@ -560,7 +573,7 @@ svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set
   if(drag.moved){const c=drag.c,d=P[c.type];c.x=snap(p.x-drag.dx);c.y=p.y-drag.dy;
    const g=svg.querySelector(`[data-c="${c.id}"]`);if(g)g.setAttribute('transform',ptf(c));ptbPos();drawWiresOnly();}}
  else if(drag.t==='link'){if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>8){drag.moved=true;const a=tpos(drag.from);const rub=$('rub');const n=nearT(p,drag.from);const b=n?tpos(n):p;rub.setAttribute('d',`M${a.x} ${a.y}L${a.x} ${b.y}L${b.x} ${b.y}`);
-  svg.querySelectorAll('.tp.hot').forEach(x=>x.classList.remove('hot'));if(n){const el=svg.querySelector(`[data-t="${n}"]`);if(el)el.classList.add('hot');}}}
+  svg.querySelectorAll('.tp.hot,.tpv.hot').forEach(x=>x.classList.remove('hot'));if(n){const el=svg.querySelector(`[data-t="${n}"]`);if(el)el.classList.add('hot');const v=svg.querySelector(`[data-v="${n}"]`);if(v)v.classList.add('hot');}}}
  else if(drag.t==='wh'){drag.w.my=snap(drag.my0+(p.y-drag.y0));drawWiresOnly();}});
 function endPtr(e){ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;if(drag&&drag.t==='part'&&FAST){FAST=false;draw();}drag=null;return;}if(!drag)return;const d=drag;drag=null;const p=wpt(e);
  if(d.t==='act'){control(d.c,d.a,false);return;}
