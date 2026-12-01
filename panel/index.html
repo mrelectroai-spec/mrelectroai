@@ -376,7 +376,7 @@ function applyCam(){svg.setAttribute('viewBox',`${cam.x} ${cam.y} ${cam.w} ${cam
 function fit(anim){const r=svg.getBoundingClientRect();const vw=r.width||innerWidth,vh=r.height||innerHeight;
  const top=(innerWidth<700?78:84)+ (PJ&&!$('task').classList.contains('min')&&!$('task').hidden?$('task').offsetHeight+8:0),bot=86;
  let x0=0,y0=0,x1=W,y1=H;
- if(B.comps.length){x0=1e9;y0=1e9;x1=-1e9;y1=-1e9;for(const c of B.comps){const d=P[c.type];x0=Math.min(x0,c.x-30);y0=Math.min(y0,c.y-40);x1=Math.max(x1,c.x+pw(c)+30);y1=Math.max(y1,c.y+d.h+40);}
+ if(B.comps.length){x0=1e9;y0=1e9;x1=-1e9;y1=-1e9;for(const c of B.comps){const d=P[c.type];x0=Math.min(x0,c.x-30);y0=Math.min(y0,c.y-40);x1=Math.max(x1,c.x+pw(c)*SC(c)+30);y1=Math.max(y1,c.y+d.h*SC(c)+40);}
   const mw=Math.max(x1-x0,500),mh=Math.max(y1-y0,400);const cx=(x0+x1)/2,cy=(y0+y1)/2;x0=cx-mw/2;x1=cx+mw/2;y0=cy-mh/2;y1=cy+mh/2;}
  const aw=vw,ah=Math.max(120,vh-top-bot);const k=Math.max((x1-x0)/aw,(y1-y0)/ah);
  const w=vw*k,h=vh*k;const t={x:(x0+x1)/2-w/2,y:(y0+y1)/2-(ah/2+top)*k,w,h};if(anim)animCam(t);else{cam=t;applyCam();}}
@@ -554,7 +554,8 @@ svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.cli
  // الكبسات والقواطع أهم من الشريط اللي مارق فوقها
  const stack=document.elementsFromPoint(e.clientX,e.clientY);const pick=sel=>{for(const el of stack){const m=el.closest&&el.closest(sel);if(m&&svg.contains(m))return m;}return null;};
  const RUN=B.on&&tool!=='probe';const tp=RUN?null:tg.closest('[data-t]'),wh=RUN?null:tg.closest('[data-wh]'),act=tp||wh?null:pick('[data-act]'),wr=act?null:tg.closest('[data-w]'),pt=act?act.closest('[data-c]'):tg.closest('[data-c]');
- if(tp&&tool==='wire'){/* الأطراف قراب من بعض: منختار الأقرب لمحل الإصبع، مش الدائرة يلي فوق */drag={t:'link',from:nearT(p)||tp.dataset.t,p0:p,moved:false};return;}
+ // وضع الشريط: الطرف الأقرب للإصبع بيربح، حتى لو في شريط مارق فوقو. والدقّ عالشريط هون ما بيفتح شي
+ if(tool==='wire'&&!RUN){const tk=nearT(p)||(pick('[data-t]')||{dataset:{}}).dataset.t;if(tk){drag={t:'link',from:tk,p0:p,moved:false};return;}if(wr&&!pt){drag={t:'pan',sx:e.clientX,sy:e.clientY,cam:{...cam},moved:false};return;}}
  if(tp&&tool==='probe'){probe(nearT(p)||tp.dataset.t);return;}
  if(act&&pt){tapFx(e);control(pt.dataset.c,act.dataset.act,true);drag={t:'act',c:pt.dataset.c,a:act.dataset.act};return;}
  if(wh){const w=B.wires.find(x=>x.id===wh.dataset.wh);push();drag={t:'wh',w,y0:p.y,my0:wpath(w).my};return;}
