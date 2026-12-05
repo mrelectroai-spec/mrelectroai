@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="../appgate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MrElectroAI</title>
 <meta name="description" content="تطبيق MrElectroAI: المختبر، الكتب، الكورسات، أدوات الفنيين، ومساعد AI.">
@@ -258,6 +259,14 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 <script src="path.js?v=1126"></script>
 </head>
 <body>
+<input type="file" id="qrIn" accept="image/*" capture="environment" hidden><input type="file" id="qrPick" accept="image/*" hidden>
+<div id="qrM" hidden style="position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column">
+ <div style="position:relative;flex:1;overflow:hidden"><video id="qrV" playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+  <div style="position:absolute;left:50%;top:45%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.55);border:3px solid #22C79B"></div>
+  <p id="qrS" style="position:absolute;left:16px;right:16px;top:max(18px,env(safe-area-inset-top));text-align:center;color:#fff;font-weight:700;font-size:16px;text-shadow:0 1px 4px #000">📷 وجّه الكاميرا عالـQR بالكتاب</p></div>
+ <div style="display:flex;gap:8px;padding:12px 14px max(14px,env(safe-area-inset-bottom));background:#070F0D">
+  <button type="button" id="qrPh" class="btn alt" style="flex:1;margin:0">📸 صوّر</button><button type="button" id="qrGa" class="btn alt" style="flex:1;margin:0">🖼️ من الصور</button><button type="button" id="qrX" class="btn" style="flex:0 0 auto;margin:0;width:auto;padding:0 18px">✕</button></div></div>
+
 <div id="boot" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(80% 50% at 50% 40%,#0f3a2e,#070F0D 70%);transition:opacity .35s">
  <style>#boot .bl{position:relative;width:96px;height:96px}#boot .bl img{width:96px;height:96px;border-radius:24px;animation:bP 1.4s ease-in-out infinite}#boot .bl:before{content:'';position:absolute;inset:-14px;border-radius:34px;border:2.5px solid transparent;border-top-color:#22C79B;border-right-color:#22C79B66;animation:bS 1s linear infinite}#boot .bz{display:flex;gap:6px}#boot .bz i{width:7px;height:7px;border-radius:50%;background:#22C79B;animation:bD 1s ease-in-out infinite}#boot .bz i:nth-child(2){animation-delay:.15s}#boot .bz i:nth-child(3){animation-delay:.3s}
  @keyframes bP{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px #22C79B88)}}@keyframes bS{to{transform:rotate(360deg)}}@keyframes bD{50%{transform:translateY(-7px);opacity:.4}}</style>
@@ -322,7 +331,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 <div class="mdl2">نسخة PDF</div><div class="chp" id="grP"><button type="button" data-v="1" class="on">📄 مع PDF</button><button type="button" data-v="0">📕 ورقي بس</button></div>
 <div class="mdl2">💵 قدّيش دفع؟ ($)</div><input id="grPr" type="number" inputmode="decimal" min="0" step="0.5" placeholder="مثلاً 10 (اختياري)" style="width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 12px;font:inherit;font-size:16px"><div id="grE" class="mde"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="grGo">✅ فعّل</button><button type="button" class="btn alt" data-close>سكّر</button></div></div></div>
 <div id="wlM" hidden class="mdl"><div class="set mdb" style="width:min(480px,100%)"><div class="mdt">💰 محفظتي</div><p class="mds">خاصة فيك بس. السعر بتكتبو إنت لكل شخص، والطباعة بتزيدها تحت.</p>
-<div class="chp" id="wlR"><button type="button" data-v="m" class="on">📅 هالشهر</button><button type="button" data-v="a">♾️ من الأوّل</button></div>
+<div class="chp" id="wlR"><button type="button" data-v="a" class="on">♾️ من الأوّل</button><button type="button" data-v="m">📅 هالشهر</button><button type="button" data-v="p">⏮️ الشهر الماضي</button></div>
 <div id="wlS" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0"></div>
 <div style="max-height:56vh;overflow:auto">
 <div class="chp" id="wlT" style="margin-bottom:8px"><button type="button" data-v="s" class="on">💵 المبيعات</button><button type="button" data-v="p">🖨️ الطباعة</button></div>
@@ -348,7 +357,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 <header class="top">
   <img src="icon-192.png" alt="MrElectroAI" id="logo">
   <div><h1>MrElectro<b>AI</b></h1><p class="byl">أنور الجاسم <svg class="vb" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="موثّق"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="1.2" stroke-linejoin="round" d="M12.00 1.00 L13.89 2.49 L16.21 1.84 L17.39 3.93 L19.78 4.22 L20.07 6.61 L22.16 7.79 L21.51 10.11 L23.00 12.00 L21.51 13.89 L22.16 16.21 L20.07 17.39 L19.78 19.78 L17.39 20.07 L16.21 22.16 L13.89 21.51 L12.00 23.00 L10.11 21.51 L7.79 22.16 L6.61 20.07 L4.22 19.78 L3.93 17.39 L1.84 16.21 L2.49 13.89 L1.00 12.00 L2.49 10.11 L1.84 7.79 L3.93 6.61 L4.22 4.22 L6.61 3.93 L7.79 1.84 L10.11 2.49Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg></p></div>
-  <div class="tops"><div id="langSlot"></div><label class="gear" id="qrBtn" aria-label="امسح QR الكتاب" title="امسح QR الكتاب" style="display:grid;place-items:center;cursor:pointer"><input type="file" id="qrIn" accept="image/*" capture="environment" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></label><button class="gear" type="button" id="gear" aria-label="الإعدادات">⚙️</button></div>
+  <div class="tops"><div id="langSlot"></div><button type="button" class="gear" id="qrBtn" aria-label="امسح QR الكتاب" title="امسح QR الكتاب" style="display:grid;place-items:center;cursor:pointer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button><button class="gear" type="button" id="gear" aria-label="الإعدادات">⚙️</button></div>
 </header>
 <div id="tchBar" hidden>
  <div class="tbh"><b>🎓 وضع الأستاذ</b><span style="display:flex;gap:6px"><button type="button" id="tbHelp" class="tbx" aria-label="شو هيدا">💡</button><button type="button" id="tchBadge" class="tbx" aria-label="طلاع من وضع الأستاذ">✕ طلاع</button></span></div>
@@ -460,7 +469,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.01c";
+var APPV="2026.12.05a";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -673,16 +682,16 @@ $('kMake').onclick=function(){var n=$('kN').value.trim(),ph=$('kP').value.trim()
  .catch(function(){$('kMake').disabled=false;$('kErr').textContent='ما في إنترنت.';});};
 
 /* ===== إدارة المفاتيح: تشوف، تدوّر، تزيد كتاب، تمدّد، توقف، تفكّ الجهاز ===== */
-var KL=[],KE=null;
+var KL=[],KE=null,KRJ={};
 function kExp(L){if(!L.expires)return '💎 مدى الحياة';var t=new Date().toISOString().slice(0,10);return (L.expires<t?'⛔ خلص ':'⏳ لحد ')+L.expires;}
 function klRender(){var q=$('klQ').value.trim().toLowerCase();var L=KL.filter(function(x){return !q||[x.name,x.phone,x.code].join(' ').toLowerCase().indexOf(q)>=0;});
  $('klS').textContent=L.length+' مفتاح'+(q?' (من '+KL.length+')':'');
  $('klL').innerHTML=L.slice(0,150).map(function(x,i){return '<button type="button" class="kli'+(x.active?'':' off')+'" data-k="'+KL.indexOf(x)+'"><b></b><code>'+x.code+'</code><small></small></button>';}).join('');
  [].forEach.call($('klL').querySelectorAll('.kli'),function(el){var x=KL[+el.dataset.k];el.querySelector('b').textContent=x.name||'بلا اسم';
-  el.querySelector('small').textContent=(kNames(x.tools).map(function(n){return n.split(' ')[0];}).join(' ')||'—')+' · '+kExp(x)+(x.phone?' · '+x.phone:'')+(x.active?'':' · موقوف')+(x.pdf?' · 📄':'')+(x.device?' · 📱 مربوط':'');});}
+  el.querySelector('small').textContent=(kNames(x.tools).map(function(n){return n.split(' ')[0];}).join(' ')||'—')+' · '+kExp(x)+(x.phone?' · '+x.phone:'')+(x.active?'':' · موقوف')+(x.pdf?' · 📄':'')+(x.device?' · 📱 مربوط':'')+(KRJ[x.code]?' · ⚠️ انرفض عتلفون تاني '+KRJ[x.code]+' مرة':'');});}
 function klLoad(){$('klS').textContent='عم نجيب المفاتيح…';$('klL').innerHTML='';
  return admin().then(function(a){return fetch(SBU+'/rest/v1/licenses?select=code,name,phone,tools,expires,active,pdf,price,device,uses,last_seen,created_at,note&order=created_at.desc&limit=500',{headers:{apikey:SBK,Authorization:'Bearer '+a}});})
- .then(function(r){if(r.status===401){ls('meaAdm','');throw new Error('خلص الدخول، سكّر وافتح كمان مرة');}return r.json();}).then(function(j){KL=Array.isArray(j)?j:[];klRender();})
+ .then(function(r){if(r.status===401){ls('meaAdm','');throw new Error('خلص الدخول، سكّر وافتح كمان مرة');}return r.json();}).then(function(j){KL=Array.isArray(j)?j:[];klRender();return admin().then(function(a){return fetch(SBU+'/rest/v1/license_rejects?select=code&at=gte.'+new Date(Date.now()-14*864e5).toISOString(),{headers:{apikey:SBK,Authorization:'Bearer '+a}});}).then(function(r){return r.json();}).then(function(R2){KRJ={};(Array.isArray(R2)?R2:[]).forEach(function(x){KRJ[x.code]=(KRJ[x.code]||0)+1;});klRender();}).catch(function(){});})
  .catch(function(e){$('klS').textContent='ما زبط: '+(e.message||'ما في إنترنت');});}
 $('klBtn').onclick=function(){$('klM').hidden=false;klLoad();};
 /* رفع ملفات الكتب (للأستاذ) */
@@ -734,20 +743,20 @@ $('grGo').onclick=function(){if(!GRP)return;var tl=vals('grB');if(!tl.length){$(
   $('grM').hidden=true;toast('✅ انفعّل لـ'+(GRP.name||'')+' · '+nm);$('ppBtn').onclick();})
  .catch(function(){bt.disabled=false;$('grE').textContent='تأكد من الإنترنت.';});};
 /* 💰 المحفظة */
-var WL={L:[],E:[]},wlR='m';chp('wlR');
+var WL={L:[],E:[]},wlR='a';chp('wlR');
 function money(n){n=Math.round((+n||0)*100)/100;return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US');}
-function inR(d){if(wlR==='a')return true;var t=new Date(d),n=new Date();return t.getFullYear()===n.getFullYear()&&t.getMonth()===n.getMonth();}
+function inR(d){if(wlR==='a')return true;var t=new Date(d),n=new Date();if(wlR==='p')n=new Date(n.getFullYear(),n.getMonth()-1,1);return t.getFullYear()===n.getFullYear()&&t.getMonth()===n.getMonth();}
 function wlDraw(){var L=WL.L.filter(function(x){return inR(x.created_at);}),E=WL.E.filter(function(x){return inR(x.at);});
  var sale=L.reduce(function(a,x){return a+(+x.price||0);},0),cost=E.reduce(function(a,x){return a+(+x.amount||0);},0),cnt=L.filter(function(x){return +x.price>0;}).reduce(function(a,x){return a+(String(x.tools).indexOf('all')>=0?3:String(x.tools).split(',').filter(function(t){return /^book/.test(t);}).length);},0);
  var bx=function(t,v,c){return '<div style="text-align:center;padding:10px 4px;border-radius:14px;background:'+c+'"><small style="font-size:12px">'+t+'</small><b style="display:block;font-size:19px;direction:ltr">'+v+'</b></div>';};
  $('wlS').innerHTML=bx('💵 المبيعات ('+cnt+' كتاب)',money(sale),'rgba(34,199,155,.18)')+bx('🖨️ الطباعة',money(cost),'rgba(255,176,32,.18)')+bx('✅ الربح',money(sale-cost),'rgba(29,155,240,.18)');
  var BN={book:'1',book2:'2',book3:'3',all:'🧰'};
- $('wlL').innerHTML=L.length?L.map(function(x){return '<div class="pli" style="gap:8px"><div style="flex:1;min-width:0"><b>'+esc(x.name||'بلا اسم')+'</b><small>📚 '+String(x.tools||'').split(',').map(function(t){return BN[t]||t;}).join('،')+(x.pdf?' · 📄':' · 📕')+' · '+String(x.created_at).slice(0,10)+'</small></div><input data-pr="'+esc(x.code)+'" type="number" inputmode="decimal" min="0" step="0.5" value="'+(x.price==null?'':x.price)+'" placeholder="$" style="width:78px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 8px;font:inherit;font-weight:700;direction:ltr"></div>';}).join(''):'<p class="mds">ما في مبيعات بهالفترة.</p>';
+ $('wlL').innerHTML=L.length?L.map(function(x){return '<div class="pli" style="gap:8px"><div style="flex:1;min-width:0"><b>'+esc(x.name||'بلا اسم')+'</b><small>📚 '+String(x.tools||'').split(',').map(function(t){return BN[t]||t;}).join('،')+(x.pdf?' · 📄':' · 📕')+' · '+String(x.created_at).slice(0,10)+'</small></div><input data-pr="'+esc(x.code)+'" type="number" inputmode="decimal" min="0" step="0.5" value="'+(x.price==null?'':x.price)+'" placeholder="$" style="width:78px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 8px;font:inherit;font-weight:700;direction:ltr"></div>';}).join(''):'<p class="mds">ما في مبيعات بهالفترة. جرّب «♾️ من الأوّل».</p>';
  $('exL').innerHTML=E.map(function(x){return '<div class="pli"><div style="flex:1"><b>'+esc(x.title)+'</b><small>'+(x.qty?x.qty+' نسخة · ':'')+x.at+'</small></div><b style="direction:ltr">'+money(x.amount)+'</b><button type="button" data-exd="'+x.id+'" aria-label="احذف">✕</button></div>';}).join('');}
 function wlLoad(){$('wlE').textContent='⏳';admin().then(function(a){var H={apikey:SBK,Authorization:'Bearer '+a};
  return Promise.all([fetch(SBU+'/rest/v1/licenses?select=code,name,tools,pdf,price,created_at,note&order=created_at.desc&note=not.ilike.*بلاك نوفمبر*&note=not.ilike.*شخصي*',{headers:H}).then(function(r){return r.json();}),
   fetch(SBU+'/rest/v1/expenses?select=*&order=at.desc,id.desc',{headers:H}).then(function(r){return r.json();})]);})
- .then(function(R2){WL.L=Array.isArray(R2[0])?R2[0]:[];WL.E=Array.isArray(R2[1])?R2[1]:[];$('wlE').textContent='';wlDraw();}).catch(function(){$('wlE').textContent='ما زبط. تأكد من الإنترنت.';});}
+ .then(function(R2){if(!Array.isArray(R2[0])){ls('meaAdm','');throw 0;}WL.L=R2[0];WL.E=Array.isArray(R2[1])?R2[1]:[];$('wlE').textContent='';wlDraw();}).catch(function(){$('wlE').innerHTML='ما زبط التحميل. <a href="#" id="wlRe" style="color:var(--volt)">🔄 جرّب كمان مرة</a>';var r=$('wlRe');if(r)r.onclick=function(e){e.preventDefault();wlLoad();};});}
 chp('wlT');$('wlT').addEventListener('click',function(){setTimeout(function(){var p=val('wlT')==='p';$('wlSec').hidden=p;$('wlPrint').hidden=!p;},0);});
 $('wlBtn').onclick=function(){$('wlM').hidden=false;wlLoad();};
 $('wlR').addEventListener('click',function(){setTimeout(function(){wlR=val('wlR');wlDraw();},0);});
@@ -941,18 +950,39 @@ function labHTML(LB,name,wp){if(!LB||!LB.length)return '<div class="pli" style="
    +(x.board?'<a class="btn alt" style="display:block;text-align:center;margin:8px 0 0;padding:10px" href="../panel/?v='+((Date.now()/3e5)|0)+'#view='+x.id+'&chk">👀 افتح التابلو تبعو متل ما وصّلو</a>':'<small style="display:block;opacity:.7;margin-top:6px">👀 التابلو تبعو بيبيّن بس يفحص مرة من بعد التحديث</small>')
    +(wp?'<a class="btn" style="display:block;text-align:center;margin:8px 0 0;padding:10px;background:#25D366;color:#fff" href="https://api.whatsapp.com/send?phone='+wp+'&text='+encodeURIComponent(labMsg(x,name))+'">'+(x.done_at?'👏 ابعتلو برافو':'🛠️ ابعتلو أغلاطو والتصحيح')+'</a>':'')+'</div>';}).join('')+'</div>';}
 /* 📷 مسح QR الكتاب من جوّا التطبيق: هيك بيضلّ المفتاح شغّال (الكاميرا برّا بتفتح المتصفّح، والمفتاح مربوط بالتطبيق) */
-function qrLib(){return new Promise(function(ok,no){if(window.jsQR)return ok();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
+function qrLib(){return new Promise(function(ok,no){if(window.jsQR)return ok();var sc=document.createElement('script');sc.src='jsQR.js';sc.onload=ok;sc.onerror=function(){var s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';s2.onload=ok;s2.onerror=no;document.head.appendChild(s2);};document.head.appendChild(sc);});}
+function qrCanvas(src,sw,sh,crop,max){var cw=sw*crop,ch=sh*crop,sc=Math.min(1,max/Math.max(cw,ch)),w=Math.max(1,Math.round(cw*sc)),h=Math.max(1,Math.round(ch*sc)),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,w,h);return x.getImageData(0,0,w,h);}
+function qrJs(src,sw,sh,tries){for(var k=0;k<tries.length;k++){var d=qrCanvas(src,sw,sh,tries[k][0],tries[k][1]),r=window.jsQR&&jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)return r.data;}return null;}
+var QBD=null;try{if('BarcodeDetector' in window)QBD=new BarcodeDetector({formats:['qr_code']});}catch(e){QBD=null;}
 function qrRead(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){
-  var tries=[1600,1000,700];function go(k){if(k>=tries.length){URL.revokeObjectURL(u);return ok(null);}var sc=Math.min(1,tries[k]/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
-   var d=x.getImageData(0,0,w,h),r=window.jsQR&&jsQR(d.data,w,h,{inversionAttempts:'attemptBoth'});if(r&&r.data){URL.revokeObjectURL(u);return ok(r.data);}go(k+1);}
-  if('BarcodeDetector' in window){try{new BarcodeDetector({formats:['qr_code']}).detect(im).then(function(L){if(L&&L[0]){URL.revokeObjectURL(u);ok(L[0].rawValue);}else qrLib().then(function(){go(0);},function(){ok(null);});}).catch(function(){qrLib().then(function(){go(0);},function(){ok(null);});});return;}catch(e){}}
-  qrLib().then(function(){go(0);},function(){ok(null);});};im.onerror=function(){no();};im.src=u;});}
-$('qrIn').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;toast('⏳ عم إقرا الـQR…');
- qrRead(f).then(function(t){if(!t){toast('ما قدرت إقرا الـQR. قرّب أكتر وخلّي الضو منيح وجرّب كمان مرة 📷');return;}t=String(t).trim();
+  var js=function(){qrLib().then(function(){var t=qrJs(im,im.width,im.height,[[1,1600],[0.6,1200],[1,1000],[0.4,900],[1,700]]);URL.revokeObjectURL(u);ok(t);},function(){URL.revokeObjectURL(u);ok(null);});};
+  if(QBD){QBD.detect(im).then(function(L){if(L&&L[0]){URL.revokeObjectURL(u);ok(L[0].rawValue);}else js();}).catch(js);}else js();};im.onerror=function(){URL.revokeObjectURL(u);no();};im.src=u;});}
+/* 📷 الماسح جوّا التطبيق: كاميرا مباشرة. إذا الكاميرا مش مسموحة، منصوّر صورة أو منختار من الصور */
+var QST=null,QTM=null;
+function qrStop(){if(QTM){clearTimeout(QTM);QTM=null;}if(QST){QST.getTracks().forEach(function(t){t.stop();});QST=null;}$('qrV').srcObject=null;}
+function qrClose(){qrStop();$('qrM').hidden=true;}
+function qrOpen(){$('qrM').hidden=false;$('qrS').textContent='📷 وجّه الكاميرا عالـQR بالكتاب';qrLib().catch(function(){});
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('qrS').textContent='📸 اكبس «صوّر» وصوّر الـQR';return;}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){if($('qrM').hidden){st.getTracks().forEach(function(t){t.stop();});return;}QST=st;var v=$('qrV');v.srcObject=st;v.play().catch(function(){});qrLoop();})
+ .catch(function(){$('qrS').textContent='📸 الكاميرا المباشرة مش مسموحة. اكبس «صوّر» تحت وصوّر الـQR';});}
+function qrLoop(){if(!QST)return;var v=$('qrV');var next=function(){if(QST)QTM=setTimeout(qrLoop,180);};
+ if(!v.videoWidth){return next();}
+ var done=function(t){if(t){try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}qrClose();qrGo(t);return true;}return false;};
+ if(QBD){QBD.detect(v).then(function(L){if(!(L&&L[0]&&done(L[0].rawValue)))jsTry();}).catch(jsTry);}else jsTry();
+ function jsTry(){if(window.jsQR&&done(qrJs(v,v.videoWidth,v.videoHeight,[[0.7,640]])))return;next();}}
+function qrGo(t){t=String(t).trim();
   var m=t.match(/^https?:\/\/mrelectroai-spec\.github\.io\/mrelectroai\/(.*)$/i);
   if(m){try{window.meaTrack&&meaTrack('qr_scan');}catch(e){}location.href='https://mrelectroai-spec.github.io/mrelectroai/'+m[1];return;}
+  var k=t.replace(/\s/g,'').toUpperCase().match(/MEA-[A-Z0-9]{4}-?[A-Z0-9]{4}/);if(k){location.href='https://mrelectroai-spec.github.io/mrelectroai/app/?key='+encodeURIComponent(k[0])+'#books';return;}
   if(/^https?:\/\//i.test(t)){toast('هالـQR مش من كتب MrElectroAI');setTimeout(function(){window.open(t,'_blank');},900);return;}
-  toast('الـQR مكتوب فيه: '+t.slice(0,60));}).catch(function(){toast('ما زبط، جرّب كمان مرة');});});
+  toast('الـQR مكتوب فيه: '+t.slice(0,60));}
+$('qrBtn').addEventListener('click',qrOpen);
+$('qrX').onclick=qrClose;
+var QPICK=0;$('qrPh').onclick=function(){QPICK=1;qrStop();$('qrIn').click();};
+$('qrGa').onclick=function(){QPICK=1;qrStop();$('qrPick').click();};
+['qrIn','qrPick'].forEach(function(id){$(id).addEventListener('change',function(){QPICK=0;var f=this.files&&this.files[0];this.value='';if(!f){if(!$('qrM').hidden)qrOpen();return;}$('qrS').textContent='⏳ عم إقرا الـQR…';toast('⏳ عم إقرا الـQR…');
+ qrRead(f).then(function(t){if(!t){$('qrS').textContent='ما قدرت إقرا الـQR. قرّب أكتر، خلّي الضو منيح، وجرّب كمان مرة 📷';toast('ما قدرت إقرا الـQR. قرّب أكتر وجرّب كمان مرة 📷');return;}qrClose();qrGo(t);}).catch(function(){toast('ما زبط، جرّب كمان مرة');});});});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&QST)qrStop();else if(!document.hidden&&!$('qrM').hidden&&!QST&&!QPICK)qrOpen();});
 var HUB=null;chp('ppF');
 var CRS={electro:'⚡ الكهربا',classic:'⚙️ الكلاسيك',solar:'☀️ الشمسية'};
 function needs(p){return (p.buy&&!p.buy.sent_at)||(p.gift&&p.gift.s==='wait')||(p.certs||[]).some(function(c){return c.s==='wait';})||(p.elig&&p.elig.length);}

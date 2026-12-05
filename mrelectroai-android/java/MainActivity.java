@@ -88,7 +88,12 @@ public class MainActivity extends BridgeActivity {
         if (d != null && "mrelectroai".equals(d.getScheme())) {
             i.setData(null);
             String key = d.getQueryParameter("key");
-            String go = "https://" + HOST + "/mrelectroai/app/" + (key != null && !key.isEmpty() ? "?key=" + Uri.encode(key) + "#books" : "");
+            String path = d.getQueryParameter("go");
+            String go;
+            if (key != null && !key.isEmpty()) go = "https://" + HOST + "/mrelectroai/app/?key=" + Uri.encode(key) + "#books";
+            // صفحة انفتحت بالمتصفّح (QR الكتاب): منفتحها هون جوّا التطبيق
+            else if (path != null && path.matches("[\\w\\-/.?#=&%+]*") && !path.contains("..")) go = "https://" + HOST + "/mrelectroai/" + path.replaceFirst("^/+", "");
+            else go = "https://" + HOST + "/mrelectroai/app/";
             final WebView w0 = getBridge().getWebView();
             w0.postDelayed(() -> w0.loadUrl(go), 400);
             return;

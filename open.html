@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>افتح بالتطبيق | MrElectroAI</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070F0D">
+<link rel="icon" href="app/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;font-family:'Readex Pro',system-ui,sans-serif;color:#eafff7;
+ background:radial-gradient(120% 70% at 50% 0%,#145c49 0%,#0a231c 45%,#070F0D 100%)}
+.w{width:min(100%,420px);text-align:center}
+img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgba(34,199,155,.35)}
+h1{font-size:22px;margin:16px 0 6px}
+p{font-size:15px;line-height:1.9;opacity:.88}
+a.b{display:block;margin-top:14px;padding:15px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none}
+.g{background:#22C79B;color:#03140f;box-shadow:0 8px 24px rgba(34,199,155,.35)}
+.o{background:rgba(255,255,255,.08);color:#eafff7;border:1px solid rgba(255,255,255,.18)}
+.n{font-size:13px;opacity:.7;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="w">
+ <img src="app/icon-192.png" alt="">
+ <h1>📲 هالمحتوى بينفتح بالتطبيق بس</h1>
+ <p>كتب MrElectroAI ومختبراتها شغّالة جوّا تطبيق <b>MrElectroAI</b>. افتح التطبيق وامسح الـQR من زر 📷 فوق.</p>
+ <a class="b g" id="go" href="#">✅ افتح بالتطبيق</a>
+ <a class="b o" id="pl" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app">⬇️ نزّل التطبيق من Google Play</a>
+ <p class="n">مفتاح الكتاب بيشتغل جوّا التطبيق بس، وعلى تلفون واحد.</p>
+</div>
+<script>
+(function(){var q=new URLSearchParams(location.search),go=(q.get('go')||'app/').replace(/^\/+/,'');
+ if(!/^[\w\-\/.?#=&%+]*$/.test(go))go='app/';
+ var play='https://play.google.com/store/apps/details?id=com.mrelectroai.app';
+ var it='intent://open?go='+encodeURIComponent(go)+'#Intent;scheme=mrelectroai;package=com.mrelectroai.app;S.browser_fallback_url='+encodeURIComponent(play)+';end';
+ document.getElementById('go').href=/Android/i.test(navigator.userAgent)?it:('/mrelectroai/'+go);
+})();
+</script>
+</body>
+</html>
