@@ -251,6 +251,19 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 .tg{font-size:12px;font-weight:700;padding:4px 9px;border-radius:10px;background:var(--g-chip);border:1px solid var(--g-edge2);color:inherit;text-decoration:none}
 .pli .mini,.mini{width:auto;height:auto;padding:5px 10px;border-radius:10px;font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--g-edge2);background:var(--g-chip);color:inherit}
 .pli .mini.ok,.mini.ok{background:#22C79B;color:#03140f;border-color:transparent}.pli .mini.no,.mini.no{background:rgba(229,72,77,.15);color:#e5484d}
+#fCall{position:fixed;z-index:20;left:14px;bottom:calc(166px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:none;place-items:center;font-size:26px;border:1px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25);color:inherit}
+body:not(.tmode) #fCall{display:grid}body.onc:not(.tmode) #fCall{bottom:calc(306px + env(safe-area-inset-bottom))}
+#xs{position:fixed;inset:0;z-index:58;background:rgba(3,10,8,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;animation:fin .2s}#xs[hidden]{display:none}
+.xsg{width:44px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 12px}
+.cjp{font-size:14px;line-height:1.85;color:var(--text)}
+.cjc{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px 14px;margin-top:10px;display:flex;flex-direction:column;gap:3px}.cjc.on{border-color:var(--volt);background:rgba(34,199,155,.1)}.cjc.off{opacity:.55}.cjc small{color:var(--muted);font-size:12.5px}
+.cji{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 12px;font:inherit;font-size:16px;box-sizing:border-box}
+.cjd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cjd button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;border:2px solid transparent;font:inherit;color:inherit;font-size:12px}.cjd b{font-size:12px}.cjd small{font-size:11px;opacity:.85}
+.cjd .ok{background:rgba(34,199,155,.25)}.cjd .one{background:rgba(255,196,0,.3)}.cjd .full{background:rgba(229,72,77,.3)}.cjd .off{background:rgba(128,128,128,.2);opacity:.6}.cjd .sel{border-color:var(--text)}
+.cjl{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);margin:8px 2px}.cjl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}.cjl .ok{background:#22C79B}.cjl .one{background:#ffc400}.cjl .full{background:#e5484d}.cjl .off{background:#888}
+.cjv{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px;margin-top:8px}.cjv.bd{border:2px solid #1D9BF0;background:rgba(29,155,240,.1)}.cjv img{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--panel2)}.cjv.bd img{width:74px;height:74px}.cjv>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.cjv small{color:var(--muted);font-size:12.5px}.cjv button{margin-top:6px;align-self:flex-start;padding:7px 12px;border-radius:11px;border:0;background:#25D366;color:#fff;font:700 13px 'Readex Pro',sans-serif}
+.cjc>.btn,#xsIn>.btn,#cjB>.btn,#stB>.btn,#jbL .btn{flex:none;height:46px;min-height:46px}
+.cvp{display:flex;gap:10px;align-items:center;margin-top:6px}.cvp img{width:72px;height:72px;border-radius:16px;object-fit:cover}
 </style>
 <link rel="stylesheet" href="../glass.css">
 <script src="../glass.js"></script>
@@ -373,7 +386,8 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
   <button type="button" id="wlBtn"><i>💰</i>المحفظة</button>
  </div>
 </div>
-<a id="fQuiz" href="../quiz.html" aria-label="مش عارف من وين تبلّش؟">🎯</a><button type="button" id="fHb" aria-label="لوحة الشرف">🏆</button>
+<a id="fQuiz" href="../quiz.html" aria-label="مش عارف من وين تبلّش؟">🎯</a><button type="button" id="fHb" aria-label="لوحة الشرف">🏆</button><button type="button" id="fCall" aria-label="احجز مكالمة مع أنور">📞</button>
+<div id="xs" hidden role="dialog" aria-modal="true"><div class="sheet2" id="xsIn"></div></div>
 <button type="button" id="nb" aria-label="الجديد" hidden><i>🔔</i><b id="nbN" hidden></b></button>
 <div id="nbl" hidden><div class="lst" id="nbList"></div></div>
 
@@ -469,7 +483,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.05a";
+var APPV="2026.12.07a";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1433,6 +1447,196 @@ function onb(){var P={},step=0,lead=null;try{lead=JSON.parse(ls('mea_lead')||'nu
 
 /* ---------- أوّل فتحة ---------- */
 if(!fromHash()){var s=ls(K);show(s&&$('t-'+s)?s:'lab');}
+/* ================== 📞 حجز مكالمة + 💼 فرص العمل والـCV ================== */
+var CJ={WA:'96179434479'};
+function cjId(){var v=ls('mea_vid')||ls('meaCid');if(!v){v='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls('meaCid',v);}return v;}
+function cjLead(){try{return JSON.parse(ls('mea_lead')||'null')||{};}catch(e){return {};}}
+function cjRpc(fn,b){return fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
+function cjSub(){try{uid16(cjId()).then(function(u){return nat('sub',{topic:'u_'+u});}).catch(function(){});}catch(e){}}
+function cjWa(ph,t){var p=String(ph||'').replace(/[^\d]/g,'');if(p.indexOf('00')===0)p=p.slice(2);else if(p.length&&p.length<=8)p='961'+p.replace(/^0/,'');location.href='https://wa.me/'+(p||CJ.WA)+'?text='+encodeURIComponent(t);}
+function cjOpen(h){$('xsIn').innerHTML='<div class="xsg"></div>'+h;$('xs').hidden=false;$('xsIn').scrollTop=0;}
+function cjClose(){$('xs').hidden=true;$('xsIn').innerHTML='';}
+$('xs').addEventListener('click',function(e){if(e.target.id==='xs'||e.target.closest('[data-xsx]'))cjClose();});
+function cjDay(d){return new Date(d+'T12:00:00').toLocaleDateString('ar-LB',{weekday:'long',day:'numeric',month:'numeric'});}
+function cjTime(at){return new Date(at).toLocaleTimeString('ar-LB',{hour:'numeric',minute:'2-digit'});}
+function cjWhen(at){var d=new Date(at);return d.toLocaleDateString('ar-LB',{weekday:'long',day:'numeric',month:'numeric'})+' · '+cjTime(at);}
+var CJT=['📘 الكتب','🧪 المختبر والمشاريع','🎓 الكورسات والشهادة','🏫 الكورس الحضوري','💼 شغلي وفرص العمل','⚡ سؤال تقني بشغلي','✍️ غير شي'];
+var CJINTRO='<div class="mdt">📞 مكالمة فيديو مع أنور · 15 دقيقة</div><p class="cjp">أهلا فيك 👋 هالمكالمة لتتعرّف عليّ وأتعرّف عليك، ونشوف سوا كيف فيك تستفيد أكتر.</p><p class="cjp" style="margin-top:6px">عادةً منحكي عن:<br>📘 الكتب: أي كتاب بيناسب مستواك ومن وين تبلّش<br>🧪 المختبر والمشاريع: كيف تستفيد منهن عالأرض<br>🎓 الكورسات والشهادة<br>🏫 الكورس الحضوري<br>💼 شغلك وفرص العمل</p><p class="cjp" style="margin-top:6px">⏰ المواعيد الفاضية قليلة، فاحجز بكّير 😉</p>';
+
+/* ---------- 📞 الطالب ---------- */
+var CJS=null;
+function callOpen(){cjOpen(CJINTRO+'<div id="cjB"><p class="mds">⏳</p></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">سكّر</button>');
+ cjRpc('call_slots',{p_vid:cjId()}).then(function(R){CJS=R;callDraw();}).catch(function(){$('cjB').innerHTML='<p class="mds">ما زبط التحميل، تأكد من النت وجرّب كمان مرة.</p>';});}
+function callMsg(at,topic,q){var l=cjLead();return 'مرحبا أستاذ أنور 👋 أنا '+(l.name||'')+'\nحاجز مكالمة 15 دقيقة: '+cjWhen(at)+'\nالموضوع: '+(topic||'')+(q?'\nسؤالي: '+q:'');}
+function callDraw(){var R=CJS,B=$('cjB');if(!B)return;
+ if(R.mine){var m=R.mine,soon=new Date(m.at)-Date.now()<20*60000;
+  B.innerHTML='<div class="cjc on"><b>✅ عندك مكالمة</b><div style="font-size:17px;font-weight:700;margin:6px 0">'+esc(cjWhen(m.at))+'</div><small>'+esc(m.topic||'')+'</small></div>'
+   +'<button type="button" class="btn" id="cjWa" style="width:100%;margin-top:10px;background:#25D366;color:#fff">📲 '+(soon?'افتح الواتساب للمكالمة':'ابعت تأكيد لأنور عالواتس')+'</button>'
+   +'<p class="mds" style="margin-top:8px">رح يوصلك إشعار قبل الموعد بـ10 دقايق.</p><button type="button" class="btn alt" id="cjX" style="width:100%;margin-top:4px">إلغاء الحجز</button>';
+  $('cjWa').onclick=function(){cjWa(CJ.WA,soon?'مرحبا أستاذ أنور 👋 أنا '+(cjLead().name||'')+'، جاهز للمكالمة ('+cjTime(m.at)+')':callMsg(m.at,m.topic,''));};
+  $('cjX').onclick=function(){var b=this;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='أكيد بدك تلغي؟';return;}b.disabled=true;cjRpc('call_cancel',{p_vid:cjId(),p_id:m.id}).then(function(){toast('انلغى الحجز');callOpen();});};return;}
+ var D=(R.days||[]).map(function(d){var fr=d.closed?0:(d.slots||[]).filter(function(s){return s.free;}).length;return {d:d.day,c:d.closed,fr:fr,s:d.slots||[]};});
+ var nx=null;D.some(function(d){if(d.c)return false;var s=d.s.filter(function(x){return x.free;})[0];if(s){nx={d:d.d,s:s};return true;}return false;});
+ var h='';
+ if(nx)h+='<div class="cjc on"><b>⭐ أقرب موعد فاضي</b><div style="font-size:17px;font-weight:700;margin:4px 0">'+esc(cjWhen(nx.s.at))+'</div><button type="button" class="btn" data-pk="'+nx.d+'|'+nx.s.slot+'" style="width:100%;margin-top:6px">احجزو</button></div>';
+ else h+='<div class="cjc"><b>المواعيد مليانة هالأسبوع 🙏</b><small>بتنفتح مواعيد جديدة كل يوم، جرّب بكرا.</small></div>';
+ h+='<div class="mdl2">📅 اختار يوم</div><div class="cjd">'+D.map(function(d){var cl=d.c?'off':d.fr===0?'full':d.fr===1?'one':'ok';return '<button type="button" class="'+cl+'" data-dy="'+d.d+'"><b>'+esc(cjDay(d.d).split('،')[0].split(' ')[0])+'</b><small>'+esc(new Date(d.d+'T12:00:00').toLocaleDateString('ar-LB',{day:'numeric',month:'numeric'}))+'</small></button>';}).join('')+'</div>'
+ +'<div class="cjl"><span><i class="ok"></i>فاضي</span><span><i class="one"></i>باقي موعد</span><span><i class="full"></i>محجوز</span><span><i class="off"></i>مسكّر</span></div><div id="cjS"></div>';
+ if(R.badge)h+='<p class="mds">🔵 لأنك عندك الشارة الزرقاء، فيك تحجز لأسبوعين لقدّام.</p>';
+ B.innerHTML=h;
+ B.querySelectorAll('[data-dy]').forEach(function(b){b.onclick=function(){B.querySelectorAll('[data-dy]').forEach(function(x){x.classList.toggle('sel',x===b);});var d=D.filter(function(x){return x.d===b.dataset.dy;})[0],S=$('cjS');
+  if(d.c||d.fr===0){S.innerHTML='<div class="cjc"><b>'+(d.c?'هاليوم مش متاح':'هاليوم محجوز')+'</b>'+(nx?'<small>أقرب موعد فاضي: '+esc(cjWhen(nx.s.at))+'</small><button type="button" class="btn" data-pk="'+nx.d+'|'+nx.s.slot+'" style="width:100%;margin-top:8px">احجزو</button>':'')+'</div>';}
+  else S.innerHTML='<div class="mdl2">⏰ '+esc(cjDay(d.d))+'</div><div class="chp">'+d.s.map(function(s){return s.free?'<button type="button" data-pk="'+d.d+'|'+s.slot+'">'+esc(cjTime(s.at))+'</button>':'<button type="button" disabled style="opacity:.45;text-decoration:line-through">'+esc(cjTime(s.at))+' محجوز</button>';}).join('')+'</div>';
+  S.querySelectorAll('[data-pk]').forEach(callPick);};});
+ B.querySelectorAll('[data-pk]').forEach(callPick);}
+function callPick(b){b.onclick=function(){var p=b.dataset.pk.split('|'),d=CJS.days.filter(function(x){return x.day===p[0];})[0],s=d.slots.filter(function(x){return String(x.slot)===p[1];})[0],l=cjLead(),tp=null;
+ $('cjB').innerHTML='<div class="cjc on"><b>📞 '+esc(cjWhen(s.at))+'</b></div>'
+  +'<label class="mdl2">اسمك</label><input id="cjN" class="cji" value="'+esc(l.name||'')+'" autocomplete="name">'
+  +'<label class="mdl2">رقم الواتساب تبعك</label><input id="cjP" class="cji" type="tel" inputmode="tel" dir="ltr" value="'+esc(l.phone||'')+'">'
+  +'<div class="mdl2">عن شو بدك نحكي؟</div><div class="chp" id="cjT">'+CJT.map(function(t){return '<button type="button">'+t+'</button>';}).join('')+'</div>'
+  +'<label class="mdl2">اكتب سؤالك باختصار</label><textarea id="cjQ" class="cji" rows="3" style="height:auto;padding:10px 12px"></textarea>'
+  +'<div id="cjE" class="mde"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="cjGo">✅ احجز</button><button type="button" class="btn alt" id="cjBk">رجوع</button></div>';
+ $('cjT').querySelectorAll('button').forEach(function(x){x.onclick=function(){$('cjT').querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===x);});tp=x.textContent;};});
+ $('cjBk').onclick=callDraw;
+ $('cjGo').onclick=function(){var n=$('cjN').value.trim(),ph=$('cjP').value.trim(),q=$('cjQ').value.trim(),E=$('cjE');
+  if(n.length<2){E.textContent='اكتب اسمك';return;}if(ph.replace(/\D/g,'').length<7){E.textContent='اكتب رقم الواتساب';return;}if(!tp){E.textContent='اختار الموضوع';return;}
+  var g=this;g.disabled=true;g.textContent='⏳';if(!l.name||!l.phone){ls('mea_lead',JSON.stringify({name:n,phone:ph}));try{window.meaLead&&window.meaLead({name:n,phone:ph});}catch(x){}}
+  cjRpc('call_book',{p_vid:cjId(),p_name:n,p_phone:ph,p_day:p[0],p_slot:+p[1],p_topic:tp,p_q:q}).then(function(r){
+   if(!r.ok){E.textContent=r.msg||'ما زبط';g.disabled=false;g.textContent='✅ احجز';if(r.taken||r.have)setTimeout(callOpen,1200);return;}
+   cjSub();toast('✅ انحجزت المكالمة');
+   $('cjB').innerHTML='<div class="cjc on"><b>✅ انحجزت المكالمة</b><div style="font-size:17px;font-weight:700;margin:6px 0">'+esc(cjWhen(r.at))+'</div><small>آخر خطوة: ابعت التأكيد لأنور عالواتس 👇</small></div><button type="button" class="btn" id="cjWa" style="width:100%;margin-top:10px;background:#25D366;color:#fff">📲 ابعت التأكيد عالواتس</button>';
+   $('cjWa').onclick=function(){cjWa(CJ.WA,callMsg(r.at,tp,q));};
+  }).catch(function(){E.textContent='ما زبط، تأكد من النت';g.disabled=false;g.textContent='✅ احجز';});};};}
+
+/* ---------- 💼 الطالب: الفرص، الكهربجية، الـCV ---------- */
+var CJSP=['كهربا بيوت','كلاسيك كنترول','طاقة شمسية','كاميرات مراقبة','إنذار حريق','إنذار سرقة','هوم أوتوميشن','تابلوهات صناعية','صيانة'];
+var CJCO=['لبنان','سوريا','السعودية','الإمارات','الكويت','قطر','العراق','الأردن','أي بلد'];
+var CJLV=['مساعد','شغّيل','معلّم'];
+function cjBadge(){return '<svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px"><path fill="#1D9BF0" d="M12 1l1.9 1.5 2.3-.7 1.2 2.1 2.4.3.3 2.4 2.1 1.2-.7 2.3L23 12l-1.5 1.9.7 2.3-2.1 1.2-.3 2.4-2.4.3-1.2 2.1-2.3-.7L12 23l-1.9-1.5-2.3.7-1.2-2.1-2.4-.3-.3-2.4-2.1-1.2.7-2.3L1 12l1.5-1.9-.7-2.3 2.1-1.2.3-2.4 2.4-.3 1.2-2.1 2.3.7z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg>';}
+var CJME=null;
+function jobsMine(){return cjRpc('cv_mine',{p_vid:cjId()}).then(function(r){CJME=r||null;jobsCard();return CJME;}).catch(function(){return CJME;});}
+function jobsCard(){var c=$('jbCard');if(!c)return;var m=CJME,st=!m?'<small>ما عملت CV لسّا</small>':m.status==='approved'?'<small style="color:var(--volt)">✅ مقبول'+(m.badge_until&&new Date(m.badge_until)>=new Date(new Date().toDateString())?' · 🔵':'')+'</small>':m.status==='rejected'?'<small style="color:#e5484d">📝 بدّو تعديل</small>':'<small>⏳ عم يراجعو أنور</small>';
+ c.innerHTML='<div class="sec2">💼 فرص العمل</div><div class="grid" style="margin-bottom:6px"><button type="button" class="card" data-jb="jobs"><div class="ic">📋</div><div><b>فرص الشغل</b><span>قدّم عالفرص الجديدة</span></div></button><button type="button" class="card" data-jb="ppl"><div class="ic">👷</div><div><b>الكهربجية</b><span>الموافق عليهم من أنور</span></div></button><button type="button" class="card" data-jb="cv"><div class="ic">📝</div><div><b>الـCV تبعي</b><span>'+st+'</span></div></button></div>';
+ c.querySelectorAll('[data-jb]').forEach(function(b){b.onclick=function(){var k=b.dataset.jb;if(k==='jobs')jobsOpen();else if(k==='ppl')pplOpen();else cvOpen();};});}
+function jobsOpen(){cjOpen('<div class="mdt">📋 فرص الشغل</div><p class="mds">بتقدّم بكبسة، وأنور بيوصل الـCV تبعك لصاحب الشغل.</p><div id="jbL"><p class="mds">⏳</p></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">سكّر</button>');
+ cjRpc('jobs_list',{p_vid:cjId()}).then(function(L){L=L||[];var B=$('jbL');if(!B)return;
+  B.innerHTML=L.length?L.map(function(j){return '<div class="cjc"><b>'+esc(j.title)+'</b><small>'+[j.spec,j.area,j.level,j.pay].filter(Boolean).map(esc).join(' · ')+'</small>'+(j.details?'<p class="cjp" style="margin-top:6px">'+esc(j.details).replace(/\n/g,'<br>')+'</p>':'')+'<button type="button" class="btn'+(j.applied?' alt':'')+'" data-ap="'+j.id+'" style="width:100%;margin-top:8px">'+(j.applied?'✔ قدّمت · ابعت لأنور كمان مرة':'📲 قدّم عالواتس')+'</button></div>';}).join(''):'<div class="cjc"><b>ما في فرص هلّق</b><small>بس تنزل فرصة بتناسب الـCV تبعك، بيوصلك إشعار 🔔</small></div>';
+  B.querySelectorAll('[data-ap]').forEach(function(b){b.onclick=function(){var j=L.filter(function(x){return String(x.id)===b.dataset.ap;})[0];b.disabled=true;
+   cjRpc('job_apply',{p_vid:cjId(),p_job:j.id}).then(function(r){b.disabled=false;
+    if(!r.ok){if(r.need==='cv'){toast('اعمل الـCV تبعك أول 📝');cvOpen();}else if(r.need==='pending')toast('⏳ الـCV تبعك عم يراجعو أنور، بس ينقبل فيك تقدّم');else if(r.need==='rejected'){toast('📝 الـCV تبعك بدّو تعديل أول');cvOpen();}else toast(r.msg||'ما زبط');return;}
+    var m=CJME||{};cjWa(CJ.WA,'مرحبا أستاذ أنور 👋 بدّي قدّم على فرصة: '+j.title+'\nالاسم: '+(m.name||'')+'\n'+(m.level||'')+' · '+(m.specs||[]).join('، ')+' · '+(m.years||0)+' سنين خبرة\nالمنطقة: '+(m.area||'')+'\nبقبل إشتغل: '+(m.country||''));
+   }).catch(function(){b.disabled=false;toast('ما زبط، تأكد من النت');});};});
+ }).catch(function(){var B=$('jbL');if(B)B.innerHTML='<p class="mds">ما زبط التحميل.</p>';});}
+function pplOpen(){var F='';cjOpen('<div class="mdt">👷 الكهربجية</div><p class="mds">كل اسم هون أنور شاف الـCV تبعو ووافق عليه.</p><div class="chp" id="ppS" style="margin-bottom:8px"><button type="button" class="on" data-s="">الكل</button>'+CJSP.map(function(s){return '<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div><div id="ppL"><p class="mds">⏳</p></div>'
+  +'<div class="cjc" style="margin-top:12px;border-color:rgba(29,155,240,.55)"><b>'+cjBadge()+' بدك اسمك فوق؟</b><small>راسل أنور لتعرف مميزات الشارة الزرقاء.</small><button type="button" class="btn" id="ppBd" style="width:100%;margin-top:8px;background:#1D9BF0;color:#fff">📲 راسل أنور</button></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">سكّر</button>');
+ $('ppBd').onclick=function(){cjWa(CJ.WA,'مرحبا أستاذ أنور 👋 بدّي إعرف أكتر عن الشارة الزرقاء ومميزاتها');};
+ cjRpc('cv_list',{}).then(function(L){L=L||[];function draw(){var A=L.filter(function(x){return !F||(x.specs||[]).indexOf(F)>=0;}),B=$('ppL');if(!B)return;
+   var top=A.filter(function(x){return x.badge;}).slice(0,10),rest=A.filter(function(x){return top.indexOf(x)<0;});
+   function card(x){return '<div class="cjv'+(x.badge?' bd':'')+'"><img src="'+esc(x.photo||'')+'" alt=""><div><b>'+esc(x.name)+' '+(x.badge?cjBadge():'')+'</b><small>'+esc(x.level)+' · '+esc((x.specs||[]).join('، '))+'</small><small>📍 '+esc(x.area)+' · '+esc(x.years)+' سنين · '+(x.drawings?'بيقرا خرايط ✔':'')+'</small>'+(x.creds?'<small>🎓 '+esc(x.creds)+'</small>':'')+(x.badge&&x.about?'<p class="cjp">'+esc(x.about)+'</p>':'')+'<button type="button" data-want="'+esc(x.k)+'">📲 بدّي هالكهربجي</button></div></div>';}
+   B.innerHTML=A.length?(top.length?'<div class="mdl2">⭐ المميّزين</div>'+top.map(card).join(''):'')+(rest.length?(top.length?'<div class="mdl2">الكل</div>':'')+rest.map(card).join(''):''):'<p class="mds">ما في أسامي هون لسّا.</p>';
+   B.querySelectorAll('[data-want]').forEach(function(b){b.onclick=function(){var x=L.filter(function(y){return y.k===b.dataset.want;})[0];cjWa(CJ.WA,'مرحبا أستاذ أنور 👋 شفت بالتطبيق الكهربجي '+x.name+' ('+x.level+' · '+(x.specs||[]).join('، ')+' · '+x.area+')، بدّي إتواصل معو لشغل.');};});}
+  $('ppS').querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){$('ppS').querySelectorAll('[data-s]').forEach(function(y){y.classList.toggle('on',y===b);});F=b.dataset.s;draw();};});draw();
+ }).catch(function(){var B=$('ppL');if(B)B.innerHTML='<p class="mds">ما زبط التحميل.</p>';});}
+function cjCreds(){var o=[],M=window.MEAPATH,nm={course:'الكهربا',classic:'الكلاسيك',solar:'الطاقة الشمسية'},PJ={course:['room','flat','load'],classic:['dol','rev','yd','ats','fire'],solar:['s1','s2','s3','s4','s5','s6']},n=0;
+ try{Object.keys(nm).forEach(function(k){var st=M&&M.status(k);if(st&&st.finished)o.push('خلّص كورس أسئلة كتاب '+nm[k]);PJ[k].forEach(function(x){if(ls((k==='solar'?'solarDone_':'panelDone_')+x)==='1')n++;});});}catch(e){}
+ if(n)o.push('خلّص '+n+' مشاريع بالمختبر');return o.join(' · ');}
+function cvOpen(){var m=CJME||{},l=cjLead(),S={specs:(m.specs||[]).slice(),level:m.level||'',country:(m.country||'').split('، ').filter(Boolean),drawings:m.drawings===true?1:m.drawings===false?0:null,photo:m.photo||''};
+ var st=!m.status?'':m.status==='approved'?'<div class="cjc on"><b>✅ الـCV تبعك مقبول</b><small>اسمك بلستة الكهربجية. إذا عدّلت شي، بيرجع لأنور يراجعو.</small></div>':m.status==='rejected'?'<div class="cjc" style="border-color:#e5484d"><b>📝 الـCV بدّو تعديل</b><small>'+esc(m.reason||'')+'</small></div>':'<div class="cjc"><b>⏳ عم يراجعو أنور</b><small>بيوصلك إشعار بس يخلص.</small></div>';
+ function chips(id,L,sel,multi){return '<div class="chp" id="'+id+'">'+L.map(function(x){return '<button type="button"'+((multi?sel.indexOf(x)>=0:sel===x)?' class="on"':'')+'>'+esc(x)+'</button>';}).join('')+'</div>';}
+ cjOpen('<div class="mdt">📝 الـCV تبعي</div><p class="mds">كل الخانات لازم تتعبّى. أنور بيراجع الـCV، وإذا انقبل بيطلع اسمك بلستة الكهربجية.</p>'+st
+  +'<div class="cvp"><img id="cvI" src="'+esc(S.photo)+'" alt=""'+(S.photo?'':' hidden')+'><label class="btn alt" style="flex:1;cursor:pointer">📷 '+(S.photo?'غيّر الصورة':'حطّ صورتك')+'<input type="file" id="cvF" accept="image/*" hidden></label></div>'
+  +'<label class="mdl2">الاسم الكامل</label><input id="cvN" class="cji" value="'+esc(m.name||l.name||'')+'">'
+  +'<label class="mdl2">رقم الواتساب</label><input id="cvP" class="cji" type="tel" dir="ltr" value="'+esc(m.phone||l.phone||'')+'">'
+  +'<label class="mdl2">المنطقة (وين ساكن)</label><input id="cvA" class="cji" value="'+esc(m.area||'')+'" placeholder="مثلاً: طرابلس، عكار، بيروت…">'
+  +'<div class="mdl2">الاختصاص (فيك تختار أكتر من واحد)</div>'+chips('cvS',CJSP,S.specs,1)
+  +'<div class="mdl2">المستوى</div>'+chips('cvL',CJLV,S.level,0)
+  +'<label class="mdl2">سنين الخبرة</label><input id="cvY" class="cji" type="number" inputmode="numeric" min="0" max="60" value="'+(m.years!=null?esc(m.years):'')+'">'
+  +'<div class="mdl2">بتعرف تقرا خرايط كهربا؟</div>'+chips('cvD',['إيه','لأ'],S.drawings===1?'إيه':S.drawings===0?'لأ':'',0)
+  +'<div class="mdl2">البلدان اللي بتقبل تشتغل فيها</div>'+chips('cvC',CJCO,S.country,1)
+  +'<label class="mdl2">عرّف عن حالك وشو الشغل اللي عملتو</label><textarea id="cvB" class="cji" rows="4" style="height:auto;padding:10px 12px">'+esc(m.about||'')+'</textarea>'
+  +'<p class="mds">🎓 بينضاف لحالو: '+esc(cjCreds()||'الكتب والمشاريع اللي بتخلّصها بالتطبيق')+'</p>'
+  +'<div id="cvE" class="mde"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="cvGo">📤 ابعت لأنور</button><button type="button" class="btn alt" data-xsx>سكّر</button></div>');
+ function tog(id,key,multi){$(id).querySelectorAll('button').forEach(function(b){b.onclick=function(){var v=b.textContent;if(multi){var i=S[key].indexOf(v);if(i>=0)S[key].splice(i,1);else S[key].push(v);b.classList.toggle('on',i<0);}else{S[key]=key==='drawings'?(v==='إيه'?1:0):v;$(id).querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===b);});}};});}
+ tog('cvS','specs',1);tog('cvL','level',0);tog('cvD','drawings',0);tog('cvC','country',1);
+ $('cvF').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.78);URL.revokeObjectURL(u);$('cvI').src=S.photo;$('cvI').hidden=false;};im.src=u;};
+ $('cvGo').onclick=function(){var E=$('cvE'),p={name:$('cvN').value.trim(),phone:$('cvP').value.trim(),area:$('cvA').value.trim(),specs:S.specs,level:S.level,years:$('cvY').value,drawings:S.drawings===null?null:!!S.drawings,country:S.country.join('، '),about:$('cvB').value.trim(),photo:S.photo,creds:cjCreds()};
+  var miss=!p.photo?'حطّ صورتك':p.name.length<3?'اكتب اسمك الكامل':p.phone.replace(/\D/g,'').length<7?'اكتب رقم الواتساب':!p.area?'اكتب منطقتك':!p.specs.length?'اختار اختصاصك':!p.level?'اختار مستواك':p.years===''?'اكتب سنين الخبرة':p.drawings===null?'جاوب إذا بتعرف تقرا خرايط':!p.country?'اختار البلدان':p.about.length<10?'عرّف عن حالك شوي (أكتر من 10 أحرف)':'';
+  if(miss){E.textContent='⚠️ '+miss;return;}p.years=parseInt(p.years,10)||0;var g=this;g.disabled=true;g.textContent='⏳';
+  cjRpc('cv_submit',{p_vid:cjId(),p:p}).then(function(r){if(!r.ok){E.textContent=r.msg||'ما زبط';g.disabled=false;g.textContent='📤 ابعت لأنور';return;}cjSub();toast('📤 وصل الـCV لأنور');cjClose();jobsMine();})
+  .catch(function(){E.textContent='ما زبط، تأكد من النت';g.disabled=false;g.textContent='📤 ابعت لأنور';});};}
+
+/* ---------- 👨‍🏫 الأستاذ: المكالمات ---------- */
+function tCalls(){$('stT').textContent='📞 المكالمات';$('stM').hidden=false;$('stB').innerHTML='<p class="mds">⏳</p>';
+ var since=new Date(Date.now()-60*60000).toISOString();
+ Promise.all([admGet('call_bookings?select=*&status=eq.booked&starts_at=gte.'+since+'&order=starts_at'),admGet('call_closed?select=day')]).then(function(R){var L=R[0]||[],C=(R[1]||[]).map(function(x){return x.day;});
+  var h='<div class="mdl2">📋 الحجوزات الجاية</div>'+(L.length?L.map(function(x){return '<div class="cjc"><b>'+esc(x.name||'')+'</b><small>🕕 '+esc(new Date(x.starts_at).toLocaleString('ar-LB',{weekday:'long',day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Beirut'}))+'</small><small>'+esc(x.topic||'')+'</small>'+(x.question?'<p class="cjp" style="margin-top:4px">'+esc(x.question)+'</p>':'')
+   +'<div class="row" style="margin-top:8px;gap:6px"><button type="button" class="btn" data-cw="'+x.id+'" style="background:#25D366;color:#fff">📲 واتساب</button><button type="button" class="btn alt" data-cd="'+x.id+'">✅ خلصت</button><button type="button" class="btn alt" data-cx="'+x.id+'">❌</button></div></div>';}).join(''):'<p class="mds">ما في حجوزات.</p>');
+  var t=new Date();h+='<div class="mdl2">📅 الأيام (دقّ لتسكّر يوم)</div><div class="chp" id="tcD">';
+  for(var i=0;i<14;i++){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),off=C.indexOf(ds)>=0;h+='<button type="button" data-dc="'+ds+'"'+(off?' style="opacity:.5;text-decoration:line-through"':' class="on"')+'>'+esc(d.toLocaleDateString('ar-LB',{weekday:'short',day:'numeric'}))+'</button>';}
+  h+='</div><p class="mds">الأخضر = مفتوح للحجز. المشطوب = مسكّر.</p>';$('stB').innerHTML=h;
+  $('stB').querySelectorAll('[data-cw]').forEach(function(b){b.onclick=function(){var x=L.filter(function(y){return String(y.id)===b.dataset.cw;})[0];cjWa(x.phone,'مرحبا '+(x.name||'')+' 👋 معك أنور من MrElectroAI، جاهز لمكالمتنا؟');};});
+  function setSt(b,s){b.onclick=function(){b.disabled=true;admin().then(function(a){return fetch(SBU+'/rest/v1/call_bookings?id=eq.'+(b.dataset.cd||b.dataset.cx),{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify({status:s})});}).then(tCalls).catch(function(){b.disabled=false;});};}
+  $('stB').querySelectorAll('[data-cd]').forEach(function(b){setSt(b,'done');});$('stB').querySelectorAll('[data-cx]').forEach(function(b){setSt(b,'cancel');});
+  $('tcD').querySelectorAll('[data-dc]').forEach(function(b){b.onclick=function(){var d=b.dataset.dc,off=C.indexOf(d)>=0;b.disabled=true;admin().then(function(a){return off?fetch(SBU+'/rest/v1/call_closed?day=eq.'+d,{method:'DELETE',headers:{apikey:SBK,Authorization:'Bearer '+a}}):fetch(SBU+'/rest/v1/call_closed',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify({day:d})});}).then(tCalls).catch(function(){b.disabled=false;});};});
+ }).catch(function(){$('stB').innerHTML='<p class="mds">🔐 فوت كأدمن أول.</p>';});}
+
+/* ---------- 👨‍🏫 الأستاذ: الـCV والفرص ---------- */
+var TCV={f:'pending'};
+function tCvs(){$('stT').textContent='💼 الـCV والفرص';$('stM').hidden=false;$('stB').innerHTML='<p class="mds">⏳</p>';
+ admGet('cv_profiles?select=vid,name,phone,photo,area,country,specs,level,years,drawings,about,creds,status,reason,badge_until,updated_at&order=updated_at.desc&limit=300').then(function(L){L=L||[];TCV.L=L;var today=new Date(new Date().toDateString());
+  var cnt=function(s){return L.filter(function(x){return x.status===s;}).length;},nb=L.filter(function(x){return x.badge_until&&new Date(x.badge_until)>=today;}).length;
+  var h='<button type="button" class="btn" id="tjNew" style="width:100%;margin-bottom:6px">➕ نزّل فرصة عمل</button><button type="button" class="btn alt" id="tjList" style="width:100%;margin-bottom:10px">📋 الفرص والمقدّمين</button>'
+   +'<div class="chp" id="tcvF">'+[['pending','⏳ بدّن مراجعة'],['approved','✅ مقبولين'],['rejected','📝 مرفوضين']].map(function(t){return '<button type="button" data-f="'+t[0]+'"'+(TCV.f===t[0]?' class="on"':'')+'>'+t[1]+' ('+cnt(t[0])+')</button>';}).join('')+'</div><p class="mds">🔵 شارات فعّالة: '+nb+'/10</p>'
+   +'<div class="tnl">'+L.filter(function(x){return x.status===TCV.f;}).map(function(x){var bd=x.badge_until&&new Date(x.badge_until)>=today;return '<button type="button" data-cv="'+esc(x.vid)+'"><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>'+esc(x.name)+(bd?' 🔵':'')+'</b><small style="font-weight:600">'+esc(x.level)+' · '+esc((x.specs||[]).join('، '))+'</small></span><small>📍 '+esc(x.area)+'</small></button>';}).join('')+'</div>';
+  $('stB').innerHTML=h;$('tjNew').onclick=tJobNew;$('tjList').onclick=tJobs;
+  $('tcvF').querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){TCV.f=b.dataset.f;tCvs();};});
+  $('stB').querySelectorAll('[data-cv]').forEach(function(b){b.onclick=function(){tCv(b.dataset.cv);};});
+ }).catch(function(){$('stB').innerHTML='<p class="mds">🔐 فوت كأدمن أول.</p>';});}
+function tCv(vid){var x=TCV.L.filter(function(y){return y.vid===vid;})[0],today=new Date(new Date().toDateString()),bd=x.badge_until&&new Date(x.badge_until)>=today;
+ $('stT').textContent='📝 '+x.name;
+ $('stB').innerHTML='<div class="cjv"><img src="'+esc(x.photo||'')+'" alt=""><div><b>'+esc(x.name)+(bd?' '+cjBadge():'')+'</b><small dir="ltr" style="text-align:right">'+esc(x.phone)+'</small><small>'+esc(x.level)+' · '+esc(x.years)+' سنين خبرة</small><small>'+esc((x.specs||[]).join('، '))+'</small><small>📍 '+esc(x.area)+' · بيقبل: '+esc(x.country)+'</small><small>'+(x.drawings?'✔ بيقرا خرايط':'✖ ما بيقرا خرايط')+'</small>'+(x.creds?'<small>🎓 '+esc(x.creds)+'</small>':'')+'<p class="cjp">'+esc(x.about||'')+'</p>'+(bd?'<small>🔵 الشارة لحدّ '+esc(x.badge_until)+'</small>':'')+(x.reason?'<small style="color:#e5484d">سبب الرفض: '+esc(x.reason)+'</small>':'')+'</div></div>'
+  +'<div class="row" style="margin-top:10px;gap:6px"><button type="button" class="btn" id="tvOk">✅ موافق</button><button type="button" class="btn alt" id="tvNo">❌ رفض</button></div>'
+  +'<div id="tvR" hidden><div class="mdl2">سبب الرفض (بيوصلو)</div><div class="chp" id="tvQ">'+['حاطط حالك معلّم وما بتعرف تقرا خرايط','الصورة مش واضحة، حطّ صورة لوجّك','عرّف عن حالك أكتر: شو الشغل اللي عملتو','سنين الخبرة ما بتناسب المستوى'].map(function(t){return '<button type="button">'+t+'</button>';}).join('')+'</div><textarea id="tvT" class="cji" rows="3" style="height:auto;padding:10px 12px;margin-top:6px"></textarea><button type="button" class="btn" id="tvSend" style="width:100%;margin-top:6px">ابعت الرفض</button></div>'
+  +'<button type="button" class="btn alt" id="tvBd" style="width:100%;margin-top:8px">'+(bd?'شيل الشارة الزرقاء':'🔵 أعطيه الشارة الزرقاء (شهر)')+'</button>'
+  +'<button type="button" class="btn alt" id="tvWa" style="width:100%;margin-top:8px">📲 واتساب</button><button type="button" class="btn alt" id="tvBk" style="width:100%;margin-top:8px">رجوع</button>';
+ function rv(ok,why){prRpc('cv_review',{p_vid:vid,p_ok:ok,p_reason:why||null}).then(function(){toast(ok?'✅ انقبل وبعتنالو إشعار':'📝 انرفض وبعتنالو السبب');tCvs();}).catch(function(){toast('ما زبط');});}
+ $('tvOk').onclick=function(){this.disabled=true;rv(true);};
+ $('tvNo').onclick=function(){$('tvR').hidden=false;};
+ $('tvQ').querySelectorAll('button').forEach(function(b){b.onclick=function(){$('tvT').value=b.textContent;};});
+ $('tvSend').onclick=function(){var t=$('tvT').value.trim();if(!t){toast('اكتب السبب');return;}this.disabled=true;rv(false,t);};
+ $('tvBd').onclick=function(){var b=this;b.disabled=true;prRpc('cv_set_badge',{p_vid:vid,p_on:!bd}).then(function(r){if(r&&r.ok===false){toast(r.msg||'ما زبط');b.disabled=false;return;}toast(bd?'شلنا الشارة':'🔵 صار عندو الشارة لشهر');tCvs();}).catch(function(){b.disabled=false;});};
+ $('tvWa').onclick=function(){cjWa(x.phone,'مرحبا '+x.name+' 👋 معك أنور من MrElectroAI بخصوص الـCV تبعك');};
+ $('tvBk').onclick=tCvs;}
+function tJobNew(){var sp='',lv='';$('stT').textContent='➕ فرصة عمل';
+ $('stB').innerHTML='<label class="mdl2">العنوان</label><input id="tjT" class="cji" placeholder="مثلاً: معلّم طاقة شمسية لمشروع بعكار">'
+  +'<div class="mdl2">الاختصاص (بيوصل إشعار بس للي عندو هالاختصاص)</div><div class="chp" id="tjS">'+CJSP.map(function(s){return '<button type="button">'+esc(s)+'</button>';}).join('')+'</div>'
+  +'<div class="mdl2">المستوى</div><div class="chp" id="tjL">'+CJLV.concat(['أي مستوى']).map(function(s){return '<button type="button">'+esc(s)+'</button>';}).join('')+'</div>'
+  +'<label class="mdl2">المنطقة / البلد</label><input id="tjA" class="cji"><label class="mdl2">الأجر (اختياري)</label><input id="tjP" class="cji"><label class="mdl2">التفاصيل</label><textarea id="tjD" class="cji" rows="4" style="height:auto;padding:10px 12px"></textarea>'
+  +'<div id="tjE" class="mde"></div><button type="button" class="btn" id="tjGo" style="width:100%;margin-top:10px">📣 نزّلها وابعت إشعار</button><button type="button" class="btn alt" id="tjBk" style="width:100%;margin-top:8px">رجوع</button>';
+ ['tjS','tjL'].forEach(function(id){$(id).querySelectorAll('button').forEach(function(b){b.onclick=function(){$(id).querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===b);});if(id==='tjS')sp=b.textContent;else lv=b.textContent;};});});
+ $('tjBk').onclick=tCvs;
+ $('tjGo').onclick=function(){var t=$('tjT').value.trim(),E=$('tjE');if(!t){E.textContent='اكتب العنوان';return;}if(!sp){E.textContent='اختار الاختصاص';return;}var g=this;g.disabled=true;g.textContent='⏳';
+  prRpc('job_post',{p:{title:t,spec:sp,level:lv==='أي مستوى'?'':lv,area:$('tjA').value.trim(),pay:$('tjP').value.trim(),details:$('tjD').value.trim()}}).then(function(r){toast('📣 نزلت الفرصة'+(r&&r.early?' · '+r.early+' 🔵 وصلهن هلّق':'')+'، والباقي بعد ساعة');tJobs();}).catch(function(){g.disabled=false;g.textContent='📣 نزّلها وابعت إشعار';E.textContent='ما زبط';});};}
+function tJobs(){$('stT').textContent='📋 الفرص والمقدّمين';$('stB').innerHTML='<p class="mds">⏳</p>';
+ Promise.all([admGet('jobs?select=*&order=created_at.desc&limit=60'),admGet('job_applies?select=job_id,vid,created_at&order=created_at.desc&limit=500'),admGet('cv_profiles?select=vid,name,phone,level,specs,area')]).then(function(R){var J=R[0]||[],A=R[1]||[],C={};(R[2]||[]).forEach(function(x){C[x.vid]=x;});
+  $('stB').innerHTML=(J.length?J.map(function(j){var ap=A.filter(function(a){return a.job_id===j.id;});return '<div class="cjc'+(j.active?'':' off')+'"><b>'+esc(j.title)+'</b><small>'+[j.spec,j.area,j.level,j.pay].filter(Boolean).map(esc).join(' · ')+'</small><small>👥 '+ap.length+' مقدّم</small>'
+   +ap.map(function(a){var c=C[a.vid]||{};return '<button type="button" class="btn alt" data-aw="'+esc(a.vid)+'" data-j="'+esc(j.title)+'" style="width:100%;margin-top:6px;justify-content:space-between"><span>'+esc(c.name||'؟')+' · '+esc(c.level||'')+'</span><span>📲</span></button>';}).join('')
+   +'<button type="button" class="btn alt" data-ja="'+j.id+'" data-on="'+(j.active?0:1)+'" style="width:100%;margin-top:6px">'+(j.active?'🔒 سكّر الفرصة':'🔓 رجّع افتحها')+'</button></div>';}).join(''):'<p class="mds">ما نزّلت فرص لسّا.</p>')+'<button type="button" class="btn alt" id="tjBk" style="width:100%;margin-top:8px">رجوع</button>';
+  $('tjBk').onclick=tCvs;
+  $('stB').querySelectorAll('[data-aw]').forEach(function(b){b.onclick=function(){var c=C[b.dataset.aw]||{};cjWa(c.phone,'مرحبا '+(c.name||'')+' 👋 معك أنور من MrElectroAI بخصوص تقديمك على: '+b.dataset.j);};});
+  $('stB').querySelectorAll('[data-ja]').forEach(function(b){b.onclick=function(){b.disabled=true;admin().then(function(a){return fetch(SBU+'/rest/v1/jobs?id=eq.'+b.dataset.ja,{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify({active:b.dataset.on==='1'})});}).then(tJobs).catch(function(){b.disabled=false;});};});
+ }).catch(function(){$('stB').innerHTML='<p class="mds">🔐 فوت كأدمن أول.</p>';});}
+
+/* ---------- الربط ---------- */
+$('fCall').onclick=callOpen;
+(function(){var T=$('t-tools');if(T){var d=document.createElement('div');d.id='jbCard';var p=T.querySelector('.sub');(p||T.firstElementChild).insertAdjacentElement('afterend',d);jobsCard();}
+ var M=$('tmG');if(M)M.insertAdjacentHTML('afterbegin','<button type="button" id="tmCall" class="pri"><i>📞</i>المكالمات</button><button type="button" id="tmCv" class="pri"><i>💼</i>الـCV والفرص</button>');
+ if($('tmCall'))$('tmCall').onclick=tCalls;if($('tmCv'))$('tmCv').onclick=tCvs;
+ setTimeout(jobsMine,1500);if(ls('meaCid')||ls('mea_vid'))setTimeout(cjSub,4000);})();
+function cjHash(){var h=location.hash.slice(1);if(!/^(call|calls|cvs|cv|jobs)$/.test(h))return;history.replaceState(null,'',location.pathname+location.search);
+ if(TM()){if(h==='calls'||h==='call')tCalls();else if(h==='cvs'||h==='cv')tCvs();else tJobs();}else{if(h==='call'||h==='calls')callOpen();else{show('tools');jobsMine().then(function(){if(h==='cv')cvOpen();else jobsOpen();});}}}
+window.addEventListener('hashchange',cjHash);setTimeout(cjHash,900);
+
 if(!ls('meaOnb'))setTimeout(onb,450);
 })();
 </script>
