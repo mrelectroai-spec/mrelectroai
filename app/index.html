@@ -483,7 +483,7 @@ body:not(.tmode) #fCall{display:grid}body.onc:not(.tmode) #fCall{bottom:calc(306
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.08f";
+var APPV="2026.12.08g";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1618,7 +1618,7 @@ function tJobNew(){var sp=[],lv=[];$('stT').textContent='➕ فرصة عمل';
  $('tjL').querySelectorAll('button').forEach(function(b){b.onclick=function(){var v=b.textContent;if(v==='أي مستوى')lv=lv.length===1&&lv[0]===v?[]:[v];else{lv=lv.filter(function(x){return x!=='أي مستوى';});var i=lv.indexOf(v);if(i>=0)lv.splice(i,1);else lv.push(v);}$('tjL').querySelectorAll('button').forEach(function(y){y.classList.toggle('on',lv.indexOf(y.textContent)>=0);});};});
  $('tjBk').onclick=tCvs;
  $('tjGo').onclick=function(){var t=$('tjT').value.trim(),E=$('tjE');if(!t){E.textContent='اكتب العنوان';return;}if(!sp.length){E.textContent='اختار الاختصاص';return;}var g=this;g.disabled=true;g.textContent='⏳';
-  prRpc('job_post',{p:{title:t,spec:sp.indexOf('أي اختصاص')>=0?'أي اختصاص':CJSP.filter(function(x){return sp.indexOf(x)>=0;}).join('، '),level:lv.indexOf('أي مستوى')>=0?'':CJLV.filter(function(x){return lv.indexOf(x)>=0;}).join(' و'),area:$('tjA').value.trim(),pay:$('tjP').value.trim(),details:$('tjD').value.trim(),wa:$('tjW').value.trim()}}).then(function(r){if(r&&r.ok===false){g.disabled=false;g.textContent='📣 نزّلها وابعت إشعار';E.textContent=r.msg||'ما زبط';return;}toast('📣 نزلت الفرصة'+(r&&r.early?' · '+r.early+' 🔵 وصلهن هلّق':'')+'، والباقي بعد ساعة');tJobs();}).catch(function(){g.disabled=false;g.textContent='📣 نزّلها وابعت إشعار';E.textContent='ما زبط';});};}
+  prRpc('job_post',{p:{title:t,spec:sp.indexOf('أي اختصاص')>=0?'أي اختصاص':CJSP.filter(function(x){return sp.indexOf(x)>=0;}).join('، '),level:lv.indexOf('أي مستوى')>=0?'':CJLV.filter(function(x){return lv.indexOf(x)>=0;}).join(' و'),area:$('tjA').value.trim(),pay:$('tjP').value.trim(),details:$('tjD').value.trim(),wa:$('tjW').value.trim()}}).then(function(r){if(r&&r.ok===false){g.disabled=false;g.textContent='📣 نزّلها وابعت إشعار';E.textContent=r.msg||'ما زبط';return;}toast(r&&r.early?'📣 نزلت الفرصة · '+r.early+' 🔵 وصلهن هلّق، والباقي بعد ساعة':'📣 نزلت الفرصة ووصلت للكل هلّق');tJobs();}).catch(function(){g.disabled=false;g.textContent='📣 نزّلها وابعت إشعار';E.textContent='ما زبط';});};}
 function tJobs(){$('stT').textContent='📋 الفرص والمقدّمين';$('stB').innerHTML='<p class="mds">⏳</p>';
  Promise.all([admGet('jobs?select=*&order=created_at.desc&limit=60'),admGet('job_applies?select=job_id,vid,created_at&order=created_at.desc&limit=500'),admGet('cv_profiles?select=vid,name,phone,level,specs,area')]).then(function(R){var J=R[0]||[],A=R[1]||[],C={};(R[2]||[]).forEach(function(x){C[x.vid]=x;});
   $('stB').innerHTML=(J.length?J.map(function(j){var ap=A.filter(function(a){return a.job_id===j.id;});return '<div class="cjc'+(j.active?'':' off')+'"><b>'+esc(j.title)+'</b><small>'+[j.spec,j.area,j.level,j.pay].filter(Boolean).map(esc).join(' · ')+'</small>'+(j.wa?'<small>📲 التقديم على: '+esc(j.wa)+'</small>':'')+'<small>👥 '+ap.length+' مقدّم</small>'
