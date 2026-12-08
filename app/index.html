@@ -483,7 +483,7 @@ body:not(.tmode) #fCall{display:grid}body.onc:not(.tmode) #fCall{bottom:calc(306
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.08a";
+var APPV="2026.12.08b";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1524,7 +1524,7 @@ function jobsOpen(){cjOpen('<div class="mdt">📋 فرص الشغل</div><p clas
   B.querySelectorAll('[data-ap]').forEach(function(b){b.onclick=function(){var j=L.filter(function(x){return String(x.id)===b.dataset.ap;})[0];b.disabled=true;
    cjRpc('job_apply',{p_vid:cjId(),p_job:j.id}).then(function(r){b.disabled=false;
     if(!r.ok){if(r.need==='cv'){toast('اعمل الـCV تبعك أول 📝');cvOpen();}else if(r.need==='pending')toast('⏳ الـCV تبعك عم يراجعو أنور، بس ينقبل فيك تقدّم');else if(r.need==='rejected'){toast('📝 الـCV تبعك بدّو تعديل أول');cvOpen();}else toast(r.msg||'ما زبط');return;}
-    var m=CJME||{},cv='\nالاسم: '+(m.name||'')+'\nالواتساب: '+(m.phone||'')+'\n'+(m.level||'')+' · '+(m.specs||[]).join('، ')+' · '+(m.years||0)+' سنين خبرة'+(m.drawings?' · بيقرا خرايط':'')+'\nالمنطقة: '+(m.area||'')+'\nبقبل إشتغل: '+(m.country||'')+(m.creds?'\n'+m.creds:'')+(m.about?'\nعنّي: '+m.about:'');cjWa(j.wa||CJ.WA,j.wa?'مرحبا 👋 شفت إعلانكن بتطبيق MrElectroAI وبدّي قدّم على: '+j.title+cv:'مرحبا أستاذ أنور 👋 بدّي قدّم على فرصة: '+j.title+cv);
+    var m=CJME||{},cv='\nالاسم: '+(m.name||'')+'\nالواتساب: '+(m.phone||'')+'\n'+(m.level||'')+' · '+(m.specs||[]).join('، ')+' · '+(m.years||0)+' سنين خبرة'+(m.drawings?' · بيقرا خرايط':'')+'\nالمنطقة: '+(m.area||'')+'\nبقبل إشتغل: '+(m.country||'')+(m.creds?'\n'+m.creds:'')+(m.about?'\nعنّي: '+m.about:'');cjWa(j.wa||CJ.WA,j.wa?'مرحبا 👋 أنا جاي من قبل MrElectroAI ✅ (الـCV تبعي مقبول عندهن)\nبدّي قدّم على: '+j.title+cv:'مرحبا أستاذ أنور 👋 بدّي قدّم على فرصة: '+j.title+cv);
    }).catch(function(){b.disabled=false;toast('ما زبط، تأكد من النت');});};});
  }).catch(function(){var B=$('jbL');if(B)B.innerHTML='<p class="mds">ما زبط التحميل.</p>';});}
 function pplOpen(){var F='';cjOpen('<div class="mdt">👷 الكهربجية</div><p class="mds">كل اسم هون أنور شاف الـCV تبعو ووافق عليه.</p><div class="chp" id="ppS" style="margin-bottom:8px"><button type="button" class="on" data-s="">الكل</button>'+CJSP.map(function(s){return '<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div><div id="ppL"><p class="mds">⏳</p></div>'
