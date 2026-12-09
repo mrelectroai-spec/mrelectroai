@@ -141,7 +141,7 @@ body.kb .nav{display:none}body.kb .comp{bottom:0}
 @keyframes rnp{0%{box-shadow:0 0 0 0 rgba(34,199,155,.55)}70%{box-shadow:0 0 0 12px rgba(34,199,155,0)}100%{box-shadow:0 0 0 0 rgba(34,199,155,0)}}
 #fQuiz,#fHb{position:fixed;z-index:20;left:14px;width:58px;height:58px;border-radius:50%;display:none;place-items:center;font-size:26px;border:1px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;color:inherit;cursor:pointer}
 #fQuiz{bottom:calc(166px + env(safe-area-inset-bottom))}#fHb{bottom:calc(236px + env(safe-area-inset-bottom))}#fQuiz small,#fHb small{position:absolute;left:64px;white-space:nowrap;font:700 11.5px 'Readex Pro',sans-serif;padding:3px 8px;border-radius:9px;background:var(--g-chip);border:1px solid var(--g-edge2);opacity:.9}
-body.onc:not(.tmode) #fQuiz,body.onc:not(.tmode) #fHb{display:grid}
+body:not(.tmode) #fQuiz,body:not(.tmode) #fHb{display:grid}body.kb #fQuiz,body.kb #fHb,body.kb #fCall{display:none!important}
 #nb{position:fixed;z-index:20;left:14px;bottom:calc(96px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:25px;cursor:pointer;
  background:linear-gradient(160deg,var(--g-top),var(--g-bot));border:1px solid var(--g-edge);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
  box-shadow:inset 0 1px 0 var(--g-hi),0 10px 30px rgba(0,0,0,.3),0 0 0 0 rgba(34,199,155,.5);transition:transform .2s cubic-bezier(.2,.9,.2,1)}
@@ -252,7 +252,7 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 .pli .mini,.mini{width:auto;height:auto;padding:5px 10px;border-radius:10px;font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--g-edge2);background:var(--g-chip);color:inherit}
 .pli .mini.ok,.mini.ok{background:#22C79B;color:#03140f;border-color:transparent}.pli .mini.no,.mini.no{background:rgba(229,72,77,.15);color:#e5484d}
 #fCall{position:fixed;z-index:20;left:14px;bottom:calc(166px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:none;place-items:center;font-size:26px;border:1px solid var(--g-edge2);background:var(--g-chip);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.25);color:inherit}
-body:not(.tmode) #fCall{display:grid}body.onc:not(.tmode) #fCall{bottom:calc(306px + env(safe-area-inset-bottom))}
+body:not(.tmode) #fCall{display:grid;bottom:calc(306px + env(safe-area-inset-bottom))}
 #xs{position:fixed;inset:0;z-index:58;background:rgba(3,10,8,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;animation:fin .2s}#xs[hidden]{display:none}
 .xsg{width:44px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 12px}
 .cjp{font-size:14px;line-height:1.85;color:var(--text)}
@@ -483,7 +483,7 @@ body:not(.tmode) #fCall{display:grid}body.onc:not(.tmode) #fCall{bottom:calc(306
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.09m";
+var APPV="2026.12.09n";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
