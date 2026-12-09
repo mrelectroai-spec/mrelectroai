@@ -8,22 +8,30 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
-const BOOKS: Record<string, string> = { book: "electricity", book2: "classic-control", book3: "solar" };
+const BOOKS: Record<string, string> = { book: "electricity", book2: "classic-control", book3: "solar", book4: "home-automation-knx" };
 const ENC = "https://raw.githubusercontent.com/mrelectroai-spec/mrelectroai/main/enc/";
 
-// الكتب الأصلية: إذا مش مرفوعة بالـ storage، منجيبها مشفّرة من GitHub ومنفكّها بمفتاح BOOKS_KEY (بـ app_secrets)
 async function importBook(url: string, H: Record<string, string>, book: string): Promise<Uint8Array | null> {
   const k = await fetch(url + "/rest/v1/app_secrets?name=eq.BOOKS_KEY&select=value", { headers: H });
   const row = (await k.json())[0];
   if (!row) return null;
-  const e = await fetch(ENC + book + ".bin");
+  const e = await fetch(ENC + book + ".bin", { cache: "no-store" });
   if (!e.ok) return null;
   const buf = new Uint8Array(await e.arrayBuffer());
   const raw = Uint8Array.from(row.value.match(/../g).map((h: string) => parseInt(h, 16)));
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
   const pdf = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12)));
-  await fetch(url + "/storage/v1/object/books/" + book + ".pdf", { method: "POST", headers: { ...H, "Content-Type": "application/pdf", "x-upsert": "true" }, body: pdf });
+  const up = await fetch(url + "/storage/v1/object/books/" + book + ".pdf", { method: "POST", headers: { ...H, "Content-Type": "application/pdf", "x-upsert": "true" }, body: pdf });
+  if (!up.ok) return null;
   return pdf;
+}
+
+async function clearStamped(url: string, H: Record<string, string>) {
+  const l = await fetch(url + "/storage/v1/object/list/books", { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ prefix: "stamped/", limit: 1000 }) });
+  const items = l.ok ? await l.json() : [];
+  const p = (items || []).map((x: { name: string }) => "stamped/" + x.name);
+  if (p.length) await fetch(url + "/storage/v1/object/books", { method: "DELETE", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: p }) });
+  return p.length;
 }
 
 Deno.serve(async (req) => {
@@ -31,15 +39,19 @@ Deno.serve(async (req) => {
   try {
     const url = Deno.env.get("SUPABASE_URL")!, srk = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const H = { apikey: srk, Authorization: "Bearer " + srk };
-    const { code, device, book, importAll } = await req.json();
+    const { code, device, book, importAll, replace } = await req.json();
     if (importAll) {
       const out: Record<string, unknown> = {};
+      // replace: من باتش النسخ الجديدة (بس إذا مفتاح BOOKS_KEY موجود، وبينمحى بعدها)
       for (const b of Object.keys(BOOKS)) {
-        const has = await fetch(url + "/storage/v1/object/info/books/" + b + ".pdf", { headers: H });
-        if (has.ok) { out[b] = "exists"; continue; }
+        if (!replace) {
+          const has = await fetch(url + "/storage/v1/object/info/books/" + b + ".pdf", { headers: H });
+          if (has.ok) { out[b] = "exists"; continue; }
+        }
         const p = await importBook(url, H, b);
         out[b] = p ? p.length : "failed";
       }
+      if (replace) out.stamped_cleared = await clearStamped(url, H);
       return json({ ok: true, out });
     }
     if (!BOOKS[book]) return json({ ok: false, msg: "كتاب غلط" }, 400);
@@ -58,7 +70,6 @@ Deno.serve(async (req) => {
     const exists = await fetch(url + "/storage/v1/object/info/books/" + stampedPath, { headers: H });
     let path = stampedPath;
     if (!exists.ok) {
-      // أول مرة: منطبع النسخة ومنحفظها
       const src = await fetch(url + "/storage/v1/object/books/" + book + ".pdf", { headers: H });
       const bytes = src.ok ? new Uint8Array(await src.arrayBuffer()) : await importBook(url, H, book);
       if (!bytes) return json({ ok: false, msg: "ملف الكتاب لسّا ما انرفع. احكي أنور" }, 404);
@@ -78,7 +89,7 @@ Deno.serve(async (req) => {
         const up = await fetch(url + "/storage/v1/object/books/" + stampedPath, { method: "POST", headers: { ...H, "Content-Type": "application/pdf", "x-upsert": "true" }, body: out });
         if (!up.ok) path = book + ".pdf";
       } catch (_) {
-        path = book + ".pdf"; // إذا الطبع ما زبط منعطي الأصلي
+        path = book + ".pdf";
       }
     }
     const s = await fetch(url + "/storage/v1/object/sign/books/" + path, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 600 }) });

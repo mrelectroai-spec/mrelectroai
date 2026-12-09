@@ -5,7 +5,8 @@
 const C={
  course:{tool:'book',q:180,price:'10$',key:'electro-course-v1',book:'الكهرباء بالمختصر المفيد',title:'كورس الكهربا',icon:'⚡',url:'course/',proj:'panel/',projN:3,total:18},
  classic:{tool:'book2',q:250,price:'',key:'classic-course-v1',book:'الكلاسيك كنترول بالمختصر المفيد',title:'كورس الكلاسيك كنترول',icon:'🎛️',url:'classic/',proj:'panel/',projN:5,total:25},
- solar:{tool:'book3',q:320,price:'',key:'solar-course-v1',book:'الطاقة الشمسية بالمختصر المفيد',title:'كورس الطاقة الشمسية',icon:'☀️',url:'solar/',proj:'sim/#projects',projN:6,total:32}};
+ solar:{tool:'book3',q:320,price:'',key:'solar-course-v1',book:'الطاقة الشمسية بالمختصر المفيد',title:'كورس الطاقة الشمسية',icon:'☀️',url:'solar/',proj:'sim/#projects',projN:6,total:32},
+ knx:{tool:'book4',q:0,price:'29$',key:'knx-course-v1',book:'الأوتوميشن و KNX بالمختصر المفيد',title:'كتاب KNX',icon:'🏠',url:'knx/',proj:'',projN:0,total:18,noCourse:true}};
 const MAX_MISTAKES=15; // المشاريع بتنفتح بس يخلّص الكورس بـ15 غلطة أو أقل
 const CERT_MAX=5; // الشهادة من أنور: 5 غلطات أو أقل
 const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
@@ -70,7 +71,7 @@ let RULES=null;
 function rules(){if(RULES)return Promise.resolve(RULES);const base=(document.querySelector('script[src*="path.js"]')||{}).src||'';const u=base.replace(/path\.js.*$/,'rules.json');
  return fetch(u).then(r=>r.json()).then(j=>RULES=j).catch(()=>({}));}
 const QS={};
-function questions(id){if(QS[id])return Promise.resolve(QS[id]);const base=(document.querySelector('script[src*="path.js"]')||{}).src||'';const u=base.replace(/app\/path\.js.*$/,'')+C[id].url+'questions.js';
+function questions(id){if(C[id]&&C[id].noCourse)return Promise.resolve([]);if(QS[id])return Promise.resolve(QS[id]);const base=(document.querySelector('script[src*="path.js"]')||{}).src||'';const u=base.replace(/app\/path\.js.*$/,'')+C[id].url+'questions.js';
  return fetch(u).then(r=>r.text()).then(t=>{let R=[];try{R=new Function(t+';return RULES;')();}catch(e){}return QS[id]=R;}).catch(()=>[]);}
 // قفل بصفحة المشاريع: بيرجّع HTML إذا مقفول، أو null إذا مفتوح
 function lockHTML(id,root){const s=status(id);if(s.unlocked)return null;root=root||'../';
@@ -78,7 +79,7 @@ function lockHTML(id,root){const s=status(id);if(s.unlocked)return null;root=roo
  return `<div class="lockc"><div style="font-size:40px">🔒</div><b>المشاريع بتنفتح بس تكون جاهز</b><p>${s.c.title}: ${step}.</p><a href="${root}app/#path">شوف مسارك ←</a></div>`;}
 /* إذا خلّص الكورس قبل (محاولة قديمة أو تلفون تاني) بنعرف من السيرفر ومنفتحلو المشاريع */
 function srvUnl(){const v=get('mea_vid')||'';let ph='';try{ph=(JSON.parse(get('mea_lead')||'{}')||{}).phone||'';}catch(e){}if(!v&&!ph)return;const CC={course:'electro',classic:'classic',solar:'solar'};
- Object.keys(C).forEach(id=>{const s=status(id);if(s.unlocked||!s.owned)return;
+ Object.keys(C).forEach(id=>{if(!CC[id])return;const s=status(id);if(s.unlocked||!s.owned)return;
   fetch(SB+'/rest/v1/rpc/course_passed',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v,p_course:CC[id],p_phone:ph})}).then(r=>r.json()).then(ok=>{if(ok===true){set('meaUnl_'+id,'1');try{window.dispatchEvent(new Event('mea-unl'));}catch(e){}}}).catch(()=>{});});}
 setTimeout(srvUnl,800);
 window.MEAPATH={C,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};

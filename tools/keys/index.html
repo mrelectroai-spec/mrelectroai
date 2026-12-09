@@ -141,6 +141,7 @@ input:focus,select:focus{border-color:var(--volt)}
         <option value="book">📘 كتاب 1: الكهرباء</option>
         <option value="book2">📗 كتاب 2: الكلاسيك كنترول</option>
         <option value="book3">📙 كتاب 3: الطاقة الشمسية</option>
+        <option value="book4">🏠 كتاب 4: الأوتوميشن و KNX</option>
       </select></div>
     <label class="lbl">الباقة</label>
     <div class="pkgs" id="pkgs"></div>
@@ -184,8 +185,8 @@ const SB_URL="https://utjpvjnhffapbwpbkkuc.supabase.co";
 const SB_KEY="sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK";
 const WA="96179434479";
 const TOOLS={all:'كل الأدوات',roof:'قياس السطح',transformer:'المحوّلات',
-  inverters:'الإنفرترات',load:'حساب المنظومة',wirephase:'توزيع الفازات',book:'📘 كتاب 1: الكهرباء',book2:'📗 كتاب 2: الكلاسيك كنترول',book3:'📙 كتاب 3: الطاقة الشمسية'};
-const BOOKS={book:['الكهرباء بالمختصر المفيد','📘'],book2:['الكلاسيك كنترول بالمختصر المفيد','📗'],book3:['الطاقة الشمسية بالمختصر المفيد','📙']};
+  inverters:'الإنفرترات',load:'حساب المنظومة',wirephase:'توزيع الفازات',book:'📘 كتاب 1: الكهرباء',book2:'📗 كتاب 2: الكلاسيك كنترول',book3:'📙 كتاب 3: الطاقة الشمسية',book4:'🏠 كتاب 4: الأوتوميشن و KNX'};
+const BOOKS={book:['الكهرباء بالمختصر المفيد','📘'],book2:['الكلاسيك كنترول بالمختصر المفيد','📗'],book3:['الطاقة الشمسية بالمختصر المفيد','📙'],book4:['الأوتوميشن و KNX بالمختصر المفيد','🏠']};
 /* سعر الكتاب: 10$، وخصم الإطلاق 9$ لحد ليل 1 تشرين التاني 2026 */
 const BOOK_PRICE=(new Date()<new Date('2026-11-01T23:59:59+02:00'))?9:10;
 const COURSE_URL='https://mrelectroai-spec.github.io/mrelectroai/course/';
@@ -194,7 +195,7 @@ const PRICE={
   inverters:{m:8,q:20,y:60,L:150}, transformer:{m:8,q:20,y:60,L:150},
   wirephase:{m:5,q:12,y:35,L:90}, all:{m:25,q:60,y:180,L:450},
   book:{m:BOOK_PRICE,q:BOOK_PRICE,y:BOOK_PRICE,L:BOOK_PRICE},
-  book2:{m:10,q:10,y:10,L:10}, book3:{m:10,q:10,y:10,L:10}
+  book2:{m:10,q:10,y:10,L:10}, book3:{m:10,q:10,y:10,L:10}, book4:{m:29,q:29,y:29,L:29}
 };
 const PKG={m:['شهر',30],q:['3 شهور',90],y:['سنة',365],L:['مدى الحياة',0]};
 
