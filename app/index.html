@@ -264,6 +264,22 @@ body:not(.tmode) #fCall{display:grid;bottom:calc(306px + env(safe-area-inset-bot
 .cjv{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px;margin-top:8px}.cjv.bd{border:2px solid #1D9BF0;background:rgba(29,155,240,.1)}.cjv img{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--panel2)}.cjv.bd img{width:74px;height:74px}.cjv>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.cjv small{color:var(--muted);font-size:12.5px}.cjv button{margin-top:6px;align-self:flex-start;padding:7px 12px;border-radius:11px;border:0;background:#25D366;color:#fff;font:700 13px 'Readex Pro',sans-serif}
 .cjc>.btn,#xsIn>.btn,#cjB>.btn,#stB>.btn,#jbL .btn{flex:none;height:46px;min-height:46px}
 .cvp{display:flex;gap:10px;align-items:center;margin-top:6px}.cvp img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+
+/* دبوس الاختصارات: كبسة وحدة بتفتح المكالمة ولوحة الشرف والاستبيان */
+#fMain{position:fixed;z-index:22;left:14px;bottom:calc(166px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);background:linear-gradient(160deg,#2be0ae,#0f8f6c);color:#03140f;box-shadow:0 8px 22px rgba(15,143,108,.45),inset 0 1px 0 rgba(255,255,255,.4);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s}
+#fMain svg{width:26px;height:26px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+body.fabo #fMain svg{transform:rotate(135deg)}body.fabo #fMain{box-shadow:0 10px 30px rgba(15,143,108,.6)}
+#fMain:active{transform:scale(.92)}
+#fBg{position:fixed;inset:0;z-index:19;background:rgba(3,10,8,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .25s}
+body.fabo #fBg{opacity:1;pointer-events:auto}
+body:not(.tmode) #fQuiz,body:not(.tmode) #fHb,body:not(.tmode) #fCall{display:grid!important;z-index:21;bottom:calc(166px + env(safe-area-inset-bottom))!important;opacity:0;transform:translateY(18px) scale(.5);pointer-events:none;transition:opacity .22s,transform .32s cubic-bezier(.3,1.4,.5,1),bottom .32s cubic-bezier(.3,1.3,.5,1)}
+body.fabo:not(.tmode) #fQuiz,body.fabo:not(.tmode) #fHb,body.fabo:not(.tmode) #fCall{opacity:1;transform:none;pointer-events:auto}
+body.fabo:not(.tmode) #fCall{bottom:calc(236px + env(safe-area-inset-bottom))!important;transition-delay:0s}
+body.fabo:not(.tmode) #fHb{bottom:calc(306px + env(safe-area-inset-bottom))!important;transition-delay:.04s}
+body.fabo:not(.tmode) #fQuiz{bottom:calc(376px + env(safe-area-inset-bottom))!important;transition-delay:.08s}
+#fCall small{position:absolute;left:64px;white-space:nowrap;font:700 11.5px 'Readex Pro',sans-serif;padding:3px 8px;border-radius:9px;background:var(--g-chip);border:1px solid var(--g-edge2)}
+#fQuiz small,#fHb small,#fCall small{font-size:12.5px;padding:5px 11px;opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.2);color:inherit}
+body.tmode #fMain,body.tmode #fBg,body.kb #fMain{display:none!important}
 </style>
 <link rel="stylesheet" href="../glass.css">
 <script src="../glass.js"></script>
@@ -386,7 +402,7 @@ body:not(.tmode) #fCall{display:grid;bottom:calc(306px + env(safe-area-inset-bot
   <button type="button" id="wlBtn"><i>💰</i>المحفظة</button>
  </div>
 </div>
-<a id="fQuiz" href="../quiz.html" aria-label="مش عارف من وين تبلّش؟">🎯</a><button type="button" id="fHb" aria-label="لوحة الشرف">🏆</button><button type="button" id="fCall" aria-label="احجز مكالمة مع أنور">📞</button>
+<a id="fQuiz" href="../quiz.html" aria-label="مش عارف من وين تبلّش؟">🎯</a><button type="button" id="fHb" aria-label="لوحة الشرف">🏆</button><button type="button" id="fCall" aria-label="احجز مكالمة مع أنور">📞</button><div id="fBg"></div><button type="button" id="fMain" aria-label="اختصارات" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div id="xs" hidden role="dialog" aria-modal="true"><div class="sheet2" id="xsIn"></div></div>
 <button type="button" id="nb" aria-label="الجديد" hidden><i>🔔</i><b id="nbN" hidden></b></button>
 <div id="nbl" hidden><div class="lst" id="nbList"></div></div>
@@ -483,7 +499,7 @@ body:not(.tmode) #fCall{display:grid;bottom:calc(306px + env(safe-area-inset-bot
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.09n";
+var APPV="2026.12.09p";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1636,6 +1652,13 @@ function tJobs(){$('stT').textContent='📋 الفرص والمقدّمين';$('
 
 /* ---------- الربط ---------- */
 $('fCall').onclick=callOpen;
+(function(){var B=document.body,m=$('fMain'),bg=$('fBg');if(!m)return;
+ [['fCall','احجز مكالمة مع أنور'],['fHb','لوحة الشرف'],['fQuiz','مش عارف من وين تبلّش؟']].forEach(function(x){var e=$(x[0]);if(e&&!e.querySelector('small'))e.insertAdjacentHTML('beforeend','<small>'+x[1]+'</small>');});
+ function set(o){B.classList.toggle('fabo',o);m.setAttribute('aria-expanded',o?'true':'false');}
+ m.onclick=function(){set(!B.classList.contains('fabo'));};bg.onclick=function(){set(false);};
+ ['fCall','fHb','fQuiz'].forEach(function(id){var e=$(id);if(e)e.addEventListener('click',function(){set(false);});});
+ addEventListener('hashchange',function(){set(false);});})();
+
 (function(){var T=$('t-tools');if(T){var d=document.createElement('div');d.id='jbCard';var p=T.querySelector('.sub');(p||T.firstElementChild).insertAdjacentElement('afterend',d);jobsCard();}
  var M=$('tmG');if(M)M.insertAdjacentHTML('afterbegin','<button type="button" id="tmCall" class="pri"><i>📞</i>المكالمات</button><button type="button" id="tmCv" class="pri"><i>💼</i>الـCV والفرص</button>');
  if($('tmCall'))$('tmCall').onclick=tCalls;if($('tmCv'))$('tmCv').onclick=tCvs;
