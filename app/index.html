@@ -725,7 +725,7 @@ function klLoad(){$('klS').textContent='عم نجيب المفاتيح…';$('kl
  .catch(function(e){$('klS').textContent='ما زبط: '+(e.message||'ما في إنترنت');});}
 $('klBtn').onclick=function(){$('klM').hidden=false;klLoad();};
 /* رفع ملفات الكتب (للأستاذ) */
-var PB=[['book','📘 كتاب 1'],['book2','📗 كتاب 2'],['book3','📙 كتاب 3'],['book4','🏠 كتاب 4: KNX']];
+var PB=[];[['book','📘 كتاب 1'],['book2','📗 كتاب 2'],['book3','📙 كتاب 3'],['book4','🏠 كتاب 4: KNX']].forEach(function(x){[['','عربي'],['_en','English'],['_fr','Français']].forEach(function(l){PB.push([x[0]+l[0],x[1]+' · '+l[1]]);});});
 function pdfLoad(){$('pdfE').textContent='عم نشوف شو مرفوع…';$('pdfL').innerHTML=PB.map(function(b){return '<div class="pli"><div><b>'+b[1]+'</b><small id="ps_'+b[0]+'">…</small></div><label class="btn alt" style="margin:0;padding:8px 12px;cursor:pointer">⬆️ ارفع<input type="file" accept="application/pdf" data-up="'+b[0]+'" hidden></label></div>';}).join('');
  admin().then(function(a){return fetch(SBU+'/storage/v1/object/list/books',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify({prefix:'',limit:100})});})
  .then(function(r){return r.json();}).then(function(L){$('pdfE').textContent='';PB.forEach(function(b){var f=(Array.isArray(L)?L:[]).filter(function(x){return x.name===b[0]+'.pdf';})[0];$('ps_'+b[0]).textContent=f?'✅ مرفوع · '+Math.round(((f.metadata||{}).size||0)/1048576*10)/10+' MB':'❌ لسّا ما انرفع';});})
