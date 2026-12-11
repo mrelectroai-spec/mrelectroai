@@ -6,7 +6,7 @@ const C={
  course:{tool:'book',q:180,price:'10$',key:'electro-course-v1',book:'الكهرباء بالمختصر المفيد',title:'كورس الكهربا',icon:'⚡',url:'course/',proj:'panel/',projN:3,total:18},
  classic:{tool:'book2',q:250,price:'',key:'classic-course-v1',book:'الكلاسيك كنترول بالمختصر المفيد',title:'كورس الكلاسيك كنترول',icon:'🎛️',url:'classic/',proj:'panel/',projN:5,total:25},
  solar:{tool:'book3',q:320,price:'',key:'solar-course-v1',book:'الطاقة الشمسية بالمختصر المفيد',title:'كورس الطاقة الشمسية',icon:'☀️',url:'solar/',proj:'sim/#projects',projN:6,total:32},
- knx:{tool:'book4',q:0,price:'29$',key:'knx-course-v1',book:'الأوتوميشن و KNX بالمختصر المفيد',title:'كتاب KNX',icon:'🏠',url:'knx/',proj:'',projN:0,total:18,noCourse:true}};
+ knx:{tool:'book4',q:0,price:'29$',key:'knx-course-v1',book:'الأوتوميشن و KNX بالمختصر المفيد',title:'كتاب KNX',icon:'🏠',url:'knx/',proj:'',projN:0,total:22,noCourse:true}};
 const MAX_MISTAKES=15; // المشاريع بتنفتح بس يخلّص الكورس بـ15 غلطة أو أقل
 const CERT_MAX=5; // الشهادة من أنور: 5 غلطات أو أقل
 const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
@@ -62,8 +62,8 @@ async function recheck(force){const out=[];for(const id of Object.keys(C)){const
  return out;}
 function hasPdf(id){return okVal(get('meaBook_'+id))&&!!get('meaKey_'+id)&&get('meaPdf_'+id)==='1';}
 // رابط تنزيل الـPDF (مؤقت، عليه اسم ورقم الشاري)
-async function pdf(id){const code=get('meaKey_'+id);if(!code)return{ok:false,msg:'لازم تحط مفتاح الكتاب أوّل.'};
- try{const res=await fetch(SB+'/functions/v1/mea-book',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({code,device:await fp(),book:C[id].tool})});
+async function pdf(id,lang){const code=get('meaKey_'+id);if(!code)return{ok:false,msg:'لازم تحط مفتاح الكتاب أوّل.'};
+ try{const res=await fetch(SB+'/functions/v1/mea-book',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({code,device:await fp(),book:C[id].tool,lang:lang||'ar'})});
   const j=await res.json();if(j&&j.ok)return j;return{ok:false,msg:(j&&j.msg)||'ما زبط التنزيل.'};}
  catch(e){return{ok:false,msg:'ما قدرنا نوصل. تأكد من الإنترنت.'};}}
 function markRead(id,v){set('meaRead_'+id,v?'1':'0');}

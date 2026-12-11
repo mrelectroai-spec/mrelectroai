@@ -1172,7 +1172,7 @@ var BOOKD={
  solar:{n:3,t:'الطاقة الشمسية بالمختصر المفيد',cv:'../solar/cover.jpg?v=1121b',lv:'لفنيي التركيب',price:'',rules:32,q:320,sample:'../sample/#solar',
   proj:{n:6,t:'مختبر الطاقة الشمسية',u:'../sim/#projects'},parts:[['pv','اللوح الشمسي',1],['mc4','وصلة MC4'],['gpv','فيوز الـgPV'],['dciso','عازل الـDC'],['dcspd','الـSPD'],['lfp','بطارية الليثيوم'],['hybrid','الانفرتر الهايبرد']],
   tools:[['حساب المنظومة','../tools/load/'],['عرض السعر للزبون','../tools/quote/']]},
- knx:{n:4,t:'الأوتوميشن و KNX بالمختصر المفيد',cv:'../knx/cover.jpg?v=1209',lv:'للكهربجي يلي بدو يركّب KNX',price:'29$',rules:18,q:0,sample:'../sample/#knx',noCourse:1,
+ knx:{n:4,t:'الأوتوميشن و KNX بالمختصر المفيد',cv:'../knx/cover.jpg?v=1211',lv:'للكهربجي يلي بدو يركّب KNX',price:'29$',rules:22,q:0,sample:'../sample/#knx',noCourse:1,
   proj:{n:0,t:'',u:''},parts:[],tools:[]}};
 var BORD=['course','classic','solar','knx'];
 function own(id){return window.MEAPATH?window.MEAPATH.owned(id):false;}
@@ -1219,6 +1219,7 @@ function renderBooks(){var h='';$('promo').innerHTML=promoOn()?giftH():'';BORD.f
  h+='<div class="card bk"'+(b.noCourse?' data-bk="'+id+'"':'')+' style="width:100%;align-items:center"><img class="cv" src="'+b.cv+'" alt=""><div style="flex:1;min-width:0"><b>'+b.t+'</b><span>الكتاب '+b.n+(o?' · ✅ عندك':(b.noCourse?' · 🆕 جديد':''))+'</span></div>'
   +(o||PLAY?'<button type="button" class="btn" data-dl="'+id+'" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px">⬇️ نزّل</button>'
    :'<a class="btn" href="'+buyU(b)+'" data-buy="'+id+'" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px">⬇️ نزّل</a>')+'</div>';});
+ h='<a class="card bk smp" href="../sample/books-sample.pdf" download="MrElectroAI - Books Sample.pdf" style="width:100%;align-items:center"><span style="font-size:34px;flex:0 0 auto">📄</span><div style="flex:1;min-width:0"><b>عيّنة الكتب الأربعة</b><span>العناوين وشو بتتعلّم بكل كتاب · مجانية</span></div><span class="btn" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px;color:#fff">📖 افتح</span></a>'+h;
  $('bookList').innerHTML=h;renderBookTools();}
 function openDl(id){var b=BOOKD[id];
  var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt=""><div><b>'+b.t+'</b><span>الكتاب '+b.n+'</span></div></div>'
@@ -1226,15 +1227,22 @@ function openDl(id){var b=BOOKD[id];
  $('bksIn').innerHTML=h;$('bks').hidden=false;document.documentElement.style.overflow='hidden';
  $('kGo').onclick=function(){var kg=$('kGo');kg.disabled=true;$('kEr').textContent='عم نتحقق…';window.MEAPATH.activateAll($('kIn').value).then(function(r){kg.disabled=false;
   if(!r.ok){$('kEr').textContent=r.msg;return;}renderBooks();paths();if(r.books.indexOf(id)<0){$('kEr').textContent='✅ انفتح: '+r.books.map(function(x){return BOOKD[x].t;}).join('، ')+'. بس هالمفتاح ما بيشمل هالكتاب.';return;}closeBook();dlBook(id);});};}
+/* اختيار لغة الكتاب قبل التنزيل */
+function pickLang(cb){var d=document.createElement('div');d.className='mdl';d.style.zIndex=90;
+ d.innerHTML='<div class="set mdb" style="text-align:center"><div class="mdt">🌐 بأيّا لغة بدك الكتاب؟</div><p class="mds">نفس الكتاب، بتختار اللغة يلي بتريحك.</p>'
+  +[['ar','🇱🇧 العربي'],['en','🇬🇧 English'],['fr','🇫🇷 Français']].map(function(x){return '<button type="button" class="btn" data-lg="'+x[0]+'" style="width:100%;margin:6px 0">'+x[1]+'</button>';}).join('')
+  +'<button type="button" class="btn alt" data-lg="" style="width:100%;margin-top:6px">سكّر</button></div>';
+ document.body.appendChild(d);d.onclick=function(e){var b=e.target.closest('[data-lg]');if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.lg)cb(b.dataset.lg);};}
 function dlBook(id){if(!own(id))return openDl(id);if(!window.MEAPATH.hasPdf(id)){toast('📕 كتابك مطبوع. إذا بدك نسخة PDF احكي أنور');return;}
- toast('⏳ عم نجهّز الكتاب…');window.MEAPATH.pdf(id).then(function(r){if(r.ok){toast('📥 عم ينزل الكتاب');location.href=r.url;}else toast(r.msg);});}
+ pickLang(function(lg){dlBookL(id,lg);});}
+function dlBookL(id,lg){toast('⏳ عم نجهّز الكتاب…');window.MEAPATH.pdf(id,lg).then(function(r){if(r.ok){toast('📥 عم ينزل الكتاب');location.href=r.url;}else toast(r.msg);});}
 function ri(icon,t,sub,st,href,cls){return (href?'<a class="ri '+(cls||'')+'" href="'+href+'">':'<div class="ri '+(cls||'')+'" data-lk="1">')+'<i>'+icon+'</i><div class="t">'+t+(sub?'<small>'+sub+'</small>':'')+'</div><span class="st">'+st+'</span>'+(href?'</a>':'</div>');}
 function openBook(id){var b=BOOKD[id],o=own(id),L='🔒';
  var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt=""><div><b>'+b.t+'</b><span>الكتاب '+b.n+' · '+b.rules+' قاعدة · '+b.lv+'</span>'+(o?'<span class="own1">✅ الكتاب عندك: كل شي مفتوح</span>':'')+'</div></div>';
  if(!o&&id==='course'&&promoOn())h+=giftH();
  if(!o)h+='<div class="row">'+buyBtns(id,b)+'<button type="button" class="btn'+(PLAY?'':' alt')+'" id="haveKey">🔑 عندي مفتاح</button></div>'+paperBtn(id,b)+'<div class="kbx" id="kbx" hidden><input id="kIn" placeholder="MEA-XXXX-XXXX" dir="ltr" autocomplete="off" spellcheck="false"><div class="er" id="kEr"></div><button type="button" class="btn" id="kGo" style="width:100%">فعّل</button></div>';
  h+='<div class="sec2">'+(o?'كل شي معك':'شو في بقلبو')+'</div>';
- if(o&&window.MEAPATH.hasPdf(id))h+='<button type="button" class="ri pdf" id="pdfGo" style="width:100%;text-align:start"><i>📥</i><div class="t">نزّل الكتاب PDF<small>نسختك الخاصة، عليها رقم مفتاحك</small></div><span class="st">نزّل ←</span></button>';
+ if(o&&window.MEAPATH.hasPdf(id))h+='<button type="button" class="ri pdf" id="pdfGo" style="width:100%;text-align:start"><i>📥</i><div class="t">نزّل الكتاب PDF<small>عربي، إنجليزي أو فرنسي · نسختك عليها رقم مفتاحك</small></div><span class="st">نزّل ←</span></button>';
  if(b.sample)h+=ri('📄','العيّنة المجانية','اقرا أول صفحات الكتاب','مفتوحة ←',b.sample,'fr');
  if(b.noCourse){h+=ri('🔜','كورس الأسئلة والمشاريع','قيد التحضير، بينزلوا قريباً','قريباً','','');$('bksIn').innerHTML=h;$('bks').hidden=false;document.documentElement.style.overflow='hidden';$('bksIn').scrollTop=0;bkWire(id);return;}
  h+=ri('🎯','كورس الأسئلة',b.rules+' قاعدة · '+b.q+' سؤال',o?'افتح ←':L,o?'../'+window.MEAPATH.C[id].url:'',o?'':'lk');
@@ -1251,8 +1259,8 @@ function bkWire(id){
  var hk=$('haveKey');if(hk)hk.onclick=function(){$('kbx').hidden=false;$('kIn').focus();};
  var kg=$('kGo');if(kg)kg.onclick=function(){kg.disabled=true;$('kEr').textContent='عم نتحقق…';window.MEAPATH.activateAll($('kIn').value).then(function(r){kg.disabled=false;
   if(r.ok){renderBooks();paths();if(r.books.indexOf(id)<0){$('kEr').textContent='✅ انفتح: '+r.books.map(function(x){return BOOKD[x].t;}).join('، ')+'. بس هالمفتاح ما بيشمل هالكتاب.';return;}$('kEr').textContent='';openBook(id);}else $('kEr').textContent=r.msg;});};
- var pg=$('pdfGo');if(pg)pg.onclick=function(){var st=pg.querySelector('.st');st.textContent='عم نجهّز…';pg.disabled=true;
-  window.MEAPATH.pdf(id).then(function(r){pg.disabled=false;st.textContent='نزّل ←';if(r.ok){toast('📥 عم ينزل الكتاب');location.href=r.url;}else toast(r.msg);});};}
+ var pg=$('pdfGo');if(pg)pg.onclick=function(){pickLang(function(lg){var st=pg.querySelector('.st');st.textContent='عم نجهّز…';pg.disabled=true;
+  window.MEAPATH.pdf(id,lg).then(function(r){pg.disabled=false;st.textContent='نزّل ←';if(r.ok){toast('📥 عم ينزل الكتاب');location.href=r.url;}else toast(r.msg);});});};}
 function closeBook(){$('bks').hidden=true;document.documentElement.style.overflow='';if(window.__onbBack){window.__onbBack.style.display='';window.__onbBack=null;}}
 $('bks').addEventListener('click',function(e){if(e.target.id==='bks'){closeBook();return;}
  if(e.target.closest('[data-lk]')){var k=$('kbx');if(k){k.hidden=false;k.scrollIntoView({block:'center',behavior:'smooth'});$('kIn').focus();}return;}

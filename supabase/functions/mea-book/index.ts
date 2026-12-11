@@ -9,6 +9,8 @@ const CORS = {
 };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const BOOKS: Record<string, string> = { book: "electricity", book2: "classic-control", book3: "solar", book4: "home-automation-knx" };
+const LANGS = ["ar", "en", "fr"];
+const fileOf = (book: string, lang: string) => book + (lang && lang !== "ar" ? "_" + lang : "");
 const ENC = "https://raw.githubusercontent.com/mrelectroai-spec/mrelectroai/main/enc/";
 
 async function importBook(url: string, H: Record<string, string>, book: string): Promise<Uint8Array | null> {
@@ -39,11 +41,13 @@ Deno.serve(async (req) => {
   try {
     const url = Deno.env.get("SUPABASE_URL")!, srk = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const H = { apikey: srk, Authorization: "Bearer " + srk };
-    const { code, device, book, importAll, replace } = await req.json();
+    const { code, device, book, importAll, replace, lang } = await req.json();
+    const lg = LANGS.includes(lang) ? lang : "ar";
+    const fb = fileOf(book, lg);
     if (importAll) {
       const out: Record<string, unknown> = {};
       // replace: من باتش النسخ الجديدة (بس إذا مفتاح BOOKS_KEY موجود، وبينمحى بعدها)
-      for (const b of Object.keys(BOOKS)) {
+      for (const b of Object.keys(BOOKS).flatMap((x) => LANGS.map((l) => fileOf(x, l)))) {
         if (!replace) {
           const has = await fetch(url + "/storage/v1/object/info/books/" + b + ".pdf", { headers: H });
           if (has.ok) { out[b] = "exists"; continue; }
@@ -66,12 +70,12 @@ Deno.serve(async (req) => {
     if (!L.pdf) return json({ ok: false, msg: "هالمفتاح بلا PDF. احكي أنور" }, 403);
     if (!L.device || L.device !== device) return json({ ok: false, msg: "المفتاح مفعّل على تلفون تاني" }, 403);
 
-    const stampedPath = `stamped/${c}-${book}.pdf`;
+    const stampedPath = `stamped/${c}-${fb}.pdf`;
     const exists = await fetch(url + "/storage/v1/object/info/books/" + stampedPath, { headers: H });
     let path = stampedPath;
     if (!exists.ok) {
-      const src = await fetch(url + "/storage/v1/object/books/" + book + ".pdf", { headers: H });
-      const bytes = src.ok ? new Uint8Array(await src.arrayBuffer()) : await importBook(url, H, book);
+      const src = await fetch(url + "/storage/v1/object/books/" + fb + ".pdf", { headers: H });
+      const bytes = src.ok ? new Uint8Array(await src.arrayBuffer()) : await importBook(url, H, fb);
       if (!bytes) return json({ ok: false, msg: "ملف الكتاب لسّا ما انرفع. احكي أنور" }, 404);
       try {
         const doc = await PDFDocument.load(bytes, { updateMetadata: false });
@@ -87,15 +91,15 @@ Deno.serve(async (req) => {
         doc.setTitle(`${BOOKS[book]} - ${c}`);
         const out = await doc.save({ useObjectStreams: true });
         const up = await fetch(url + "/storage/v1/object/books/" + stampedPath, { method: "POST", headers: { ...H, "Content-Type": "application/pdf", "x-upsert": "true" }, body: out });
-        if (!up.ok) path = book + ".pdf";
+        if (!up.ok) path = fb + ".pdf";
       } catch (_) {
-        path = book + ".pdf";
+        path = fb + ".pdf";
       }
     }
     const s = await fetch(url + "/storage/v1/object/sign/books/" + path, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 600 }) });
     const sj = await s.json();
     if (!sj.signedURL) return json({ ok: false, msg: "ما قدرنا نجهّز الرابط" }, 500);
-    const name = `MrElectroAI-${BOOKS[book]}.pdf`;
+    const name = `MrElectroAI-${BOOKS[book]}${lg === "ar" ? "" : "-" + lg}.pdf`;
     return json({ ok: true, url: url + "/storage/v1" + sj.signedURL + "&download=" + encodeURIComponent(name) });
   } catch (e) {
     return json({ ok: false, msg: String(e) }, 500);
