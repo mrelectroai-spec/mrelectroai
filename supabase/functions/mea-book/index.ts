@@ -22,7 +22,8 @@ async function importBook(url: string, H: Record<string, string>, book: string):
   const buf = new Uint8Array(await e.arrayBuffer());
   const raw = Uint8Array.from(row.value.match(/../g).map((h: string) => parseInt(h, 16)));
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-  const pdf = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12)));
+  let pdf: Uint8Array;
+  try { pdf = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12))); } catch (_) { return null; }
   const up = await fetch(url + "/storage/v1/object/books/" + book + ".pdf", { method: "POST", headers: { ...H, "Content-Type": "application/pdf", "x-upsert": "true" }, body: pdf });
   if (!up.ok) return null;
   return pdf;
