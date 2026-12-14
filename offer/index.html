@@ -39,6 +39,16 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 .msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--gold)}
 .bundle{font-size:14px;line-height:1.9}
 .bundle b{color:var(--gold)}
+.gifts h3{font-size:17px;margin-bottom:4px}
+.gifts p{color:var(--mut);font-size:13px;margin-bottom:12px}
+.gl{display:flex;flex-direction:column;gap:8px}
+.g{display:flex;align-items:center;justify-content:space-between;background:#0a1512;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:14px}
+.g span:last-child{font-size:12px;color:var(--gold)}
+.g.w{border-style:solid;border-color:var(--line);opacity:.55}
+.g.w span:last-child{color:var(--mut)}
+.win{display:none;background:linear-gradient(135deg,#3a2a05,#1a1200);border:2px solid var(--gold);border-radius:16px;padding:18px;margin-top:12px}
+.win h2{color:var(--gold);font-size:22px;margin-bottom:6px}
+.win p{font-size:14px;line-height:1.8}
 .foot{color:var(--mut);font-size:12px;margin-top:18px}
 </style>
 </head>
@@ -58,10 +68,25 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
     <div class="note">كل ما حدا يطلب نسختو، بتنقص نسخة من العرض</div>
   </div>
 
+  <div class="box gifts">
+    <h3>🎁 3 أرقام محظوظة مخبّاية بين الـ30</h3>
+    <p>إذا كان رقم طلبك واحد منهن، بتربح كتاب كامل هدية فوق كتاب KNX</p>
+    <div class="gl" id="gl">
+      <div class="g"><span>📘 الكهرباء بالمختصر المفيد</span><span>لسّا ما حدا ربحو</span></div>
+      <div class="g"><span>📗 الكلاسيك كنترول</span><span>لسّا ما حدا ربحو</span></div>
+      <div class="g"><span>📙 الطاقة الشمسية</span><span>لسّا ما حدا ربحو</span></div>
+    </div>
+  </div>
+
   <div class="timer" id="timerWrap">العرض بيخلص بعد <b id="timer">--</b></div>
 
   <button class="btn" id="go">اطلب نسختك بـ 19$ ع الواتساب</button>
   <div class="msg" id="msg"></div>
+  <div class="win" id="win">
+    <h2>🎉 مبروك! رقمك محظوظ</h2>
+    <p>طلبك رقم <b id="wpos"></b> ربح كتاب <b id="wbook"></b> هدية.<br>بعتلنا ع الواتساب لنستلّم طلبك وهديتك.</p>
+    <button class="btn" id="wbtn" style="margin-top:12px">استلم هديتي ع الواتساب</button>
+  </div>
 
   <div class="box bundle" style="margin-top:14px">
     🎁 عندك كتاب من كتبي قبل؟ إلك الكتاب بـ <b>19$</b> طول أسبوع العرض<br>
@@ -117,6 +142,20 @@ async function load(){
     if(!o.active&&!over)finish("العرض متوقف حالياً");
   }catch(e){$("left").textContent=total}
 }
+const ICONS=["📘","📗","📙"];
+async function gifts(){
+  try{
+    const r=await fetch(SB+"/rest/v1/rpc/launch_offer_prize_board",{method:"POST",headers:H,body:JSON.stringify({p_offer:OFFER})});
+    const a=await r.json();if(!Array.isArray(a)||!a.length)return;
+    const gl=$("gl");gl.innerHTML="";
+    a.forEach((p,i)=>{
+      const d=document.createElement("div");d.className="g"+(p.won?" w":"");
+      const s1=document.createElement("span");s1.textContent=(ICONS[i]||"🎁")+" "+p.book;
+      const s2=document.createElement("span");s2.textContent=p.won?"✓ ربحها حدا":"لسّا ما حدا ربحو";
+      d.append(s1,s2);gl.appendChild(d);
+    });
+  }catch(e){}
+}
 function openWA(text){location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(text)}
 $("go").onclick=async()=>{
   if(over){openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بالمختصر المفيد");return}
@@ -125,16 +164,23 @@ $("go").onclick=async()=>{
     const r=await fetch(SB+"/rest/v1/rpc/claim_launch_offer",{method:"POST",headers:H,body:JSON.stringify({p_offer:OFFER,p_device:dev()})});
     const j=await r.json();
     if(j.ok){
-      draw(j.left);
-      openWA("مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب الأوتوميشن و KNX بـ 19$");
+      draw(j.left);gifts();
       b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
+      if(j.prize){
+        $("wpos").textContent=j.pos;$("wbook").textContent=j.prize;$("win").style.display="block";
+        const t="مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب KNX بـ 19$\nرقم طلبي "+j.pos+" وربحت كتاب «"+j.prize+"» هدية 🎁";
+        $("wbtn").onclick=()=>openWA(t);
+        $("win").scrollIntoView({behavior:"smooth"});
+      }else{
+        openWA("مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب الأوتوميشن و KNX بـ 19$\nرقم طلبي "+j.pos);
+      }
     }else{draw(j.left)}
   }catch(e){
     openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بعرض الإطلاق 19$");
     b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
   }
 };
-load();setInterval(tick,1000);setInterval(load,15000);
+load();gifts();setInterval(tick,1000);setInterval(()=>{load();gifts()},15000);
 </script>
 </body>
 </html>
