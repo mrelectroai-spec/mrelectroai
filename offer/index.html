@@ -26,9 +26,6 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:16px}
 .cnt{font-size:16px;margin-bottom:12px}
 .cnt b{font-size:34px;color:var(--acc);display:inline-block;min-width:44px}
-.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:10px}
-.s{aspect-ratio:1;border-radius:4px;background:var(--acc);transition:.4s}
-.s.t{background:#2a3632}
 .bar{height:8px;background:#1b2925;border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3d27e);width:0;transition:width .6s}
 .note{color:var(--mut);font-size:12px;margin-top:8px}
@@ -54,7 +51,15 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 </head>
 <body>
 <div class="w">
-  <div class="brand">MrElectro<b>AI</b></div><br>
+  <div class="brand" id="brand">MrElectro<b>AI</b></div><br>
+
+  <div class="login" id="login">
+    <input id="em" type="email" placeholder="email">
+    <input id="pw" type="password" placeholder="password">
+    <button class="btn" id="lg" style="font-size:16px;padding:12px">دخول المدير</button>
+  </div>
+  <div class="adm-bar" id="admbar">🔧 وضع المدير: كبس على أي رقم محجوز لتلغيه · ⭐ = رقم محظوظ<br><button id="out">طلاع من وضع المدير</button></div>
+
   <div class="tag">🔥 عرض الإطلاق</div>
   <h1>الأوتوميشن و KNX<br>بالمختصر المفيد</h1>
   <img class="cover" src="../knx/cover.jpg" alt="غلاف الكتاب">
@@ -62,13 +67,14 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 
   <div class="box">
     <div class="cnt">بقي <b id="left">…</b> من <span id="total">30</span> نسخة</div>
+    <p class="note" style="margin:0 0 12px;font-size:14px;color:var(--txt)">👇 اختار رقمك</p>
     <div class="grid" id="grid"></div>
     <div class="bar"><i id="bar"></i></div>
   </div>
 
   <div class="box gifts">
-    <h3>🎁 3 طلبات بتربح كتاب ببلاش</h3>
-    <p>إذا طلع رقمك محظوظ، بتختار كتاب هدية من كتبي</p>
+    <h3>🎁 3 أرقام بتربح كتاب ببلاش</h3>
+    <p>إذا اخترت رقم محظوظ، بتختار كتاب هدية من كتبي</p>
     <div class="gl" id="gl">
       <div class="g"><span>🎁 هدية 1</span><span>متاحة</span></div>
       <div class="g"><span>🎁 هدية 2</span><span>متاحة</span></div>
@@ -78,11 +84,11 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 
   <div class="timer" id="timerWrap">بيخلص بعد <b id="timer">--</b></div>
 
-  <button class="btn" id="go">اطلب نسختك بـ 19$</button>
+  <button class="btn" id="go">اختار رقمك فوق 👆</button>
   <div class="msg" id="msg"></div>
   <div class="win" id="win">
     <h2>🎉 مبروك! ربحت كتاب ببلاش</h2>
-    <p>رقم طلبك <b id="wpos"></b><span id="wbook" hidden></span><br>اختار هديتك:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية</p>
+    <p>رقمك <b id="wpos"></b><br>اختار هديتك:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية</p>
     <button class="btn" id="wbtn" style="margin-top:12px">استلم هديتي</button>
   </div>
 
@@ -90,7 +96,8 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
     📚 الأربع كتب سوا: <b>69$</b> بدل 82$<br>
     🎁 عندك كتاب مني؟ KNX إلك بـ <b>19$</b> كل الأسبوع
   </div>
-  <p class="foot">PDF أو ورقي (الورقي بلبنان بس)</p>
+  <p class="foot">نسخة PDF · بتنفتح كمان بتطبيق MrElectroAI</p>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener">▶️ نزّل تطبيق MrElectroAI من Google Play</a>
 </div>
 
 <script>
@@ -99,29 +106,41 @@ const KEY="sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK";
 const OFFER="knx-launch";
 const WA="96179434479";
 const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+const TK="mea_admin_session";
 const $=id=>document.getElementById(id);
-let total=30,ends=null,over=false;
+let total=30,ends=null,over=false,taken=[],sel=null,mine=null,adm=false,lucky=[];
 
-function dev(){
-  let d=null;
-  try{d=localStorage.getItem("mea_dev")}catch(e){}
-  if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem("mea_dev",d)}catch(e){}}
-  return d;
-}
-function draw(left){
-  left=Math.max(0,left);
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function dev(){let d=ls("mea_dev");if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);ls("mea_dev",d)}return d}
+mine=parseInt(ls("mea_offer_"+OFFER))||null;
+
+function draw(){
+  const left=Math.max(0,total-taken.length);
   $("left").textContent=left;$("total").textContent=total;
   const g=$("grid");
-  if(g.children.length!==total){g.innerHTML="";for(let i=0;i<total;i++){const s=document.createElement("div");s.className="s";g.appendChild(s)}}
-  [...g.children].forEach((s,i)=>s.classList.toggle("t",i>=left));
-  $("bar").style.width=((total-left)/total*100)+"%";
-  if(left<=0)finish("خلصت نسخ العرض 🙏");
+  if(g.children.length!==total){
+    g.innerHTML="";
+    for(let i=1;i<=total;i++){const s=document.createElement("div");s.className="s";s.textContent=i;s.onclick=()=>pick(i);g.appendChild(s)}
+  }
+  [...g.children].forEach((s,k)=>{const n=k+1,t=taken.includes(n);
+    s.classList.toggle("t",t&&n!==mine);s.classList.toggle("mine",t&&n===mine);
+    s.classList.toggle("sel",!t&&n===sel);s.classList.toggle("lk",adm&&lucky.includes(n))});
+  $("bar").style.width=(taken.length/total*100)+"%";
+  if(sel&&taken.includes(sel)){sel=null;btn()}
+  if(left<=0&&!over)finish("خلصت نسخ العرض 🙏");
 }
-function finish(t){
-  over=true;
-  const b=$("go");b.textContent="اطلب الكتاب بـ 29$";b.disabled=false;
-  $("msg").textContent=t;
+function btn(){
+  const b=$("go");if(over)return;
+  b.disabled=false;
+  b.textContent=sel?"احجز رقم "+sel+" بـ 19$":"اختار رقمك فوق 👆";
 }
+function pick(n){
+  if(adm){if(taken.includes(n))cancel(n);return}
+  if(over)return;
+  if(taken.includes(n)){$("msg").textContent=n===mine?"هيدا رقمك ✓":"رقم "+n+" محجوز، اختار غيرو";return}
+  sel=n;$("msg").textContent="";draw();btn();
+}
+function finish(t){over=true;const b=$("go");b.textContent="اطلب الكتاب بـ 29$";b.disabled=false;$("msg").textContent=t}
 function tick(){
   if(!ends)return;
   const ms=ends-Date.now();
@@ -129,22 +148,22 @@ function tick(){
   const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
   $("timer").textContent=(d?d+" يوم ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
+async function rpc(fn,body,h){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:h||H,body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
 async function load(){
   try{
-    const r=await fetch(SB+"/rest/v1/launch_offers?id=eq."+OFFER+"&select=total,taken,ends_at,active",{headers:H});
-    const [o]=await r.json();
-    if(!o)return;
+    const r=await fetch(SB+"/rest/v1/launch_offers?id=eq."+OFFER+"&select=total,ends_at,active",{headers:H});
+    const [o]=await r.json();if(!o)return;
     total=o.total;ends=o.ends_at?new Date(o.ends_at).getTime():null;
     if(!ends)$("timerWrap").style.display="none";
-    draw(o.total-o.taken);tick();
+    const t=await rpc("launch_offer_taken",{p_offer:OFFER});taken=Array.isArray(t)?t:[];
+    if(mine&&!taken.includes(mine)){mine=null;ls("mea_offer_"+OFFER,"")}
+    draw();tick();
     if(!o.active&&!over)finish("العرض متوقف حالياً");
-  }catch(e){$("left").textContent=total}
+  }catch(e){draw()}
 }
-const GN=["الأولى","التانية","التالتة"];
 async function gifts(){
   try{
-    const r=await fetch(SB+"/rest/v1/rpc/launch_offer_prize_board",{method:"POST",headers:H,body:JSON.stringify({p_offer:OFFER})});
-    const a=await r.json();if(!Array.isArray(a)||!a.length)return;
+    const a=await rpc("launch_offer_prize_board",{p_offer:OFFER});if(!Array.isArray(a)||!a.length)return;
     const gl=$("gl");gl.innerHTML="";
     a.forEach((p,i)=>{
       const d=document.createElement("div");d.className="g"+(p.won?" w":"");
@@ -155,30 +174,73 @@ async function gifts(){
   }catch(e){}
 }
 function openWA(text){location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(text)}
+function done(j){
+  mine=j.pos;ls("mea_offer_"+OFFER,String(j.pos));sel=null;
+  if(!taken.includes(j.pos))taken.push(j.pos);
+  draw();btn();gifts();
+  if(j.prize){
+    $("wpos").textContent=j.pos;$("win").style.display="block";
+    const t="مرحبا، حجزت رقم "+j.pos+" بعرض كتاب KNX بـ 19$ 🔥\nوربحت كتاب هدية 🎁 بدي كتاب: ";
+    $("wbtn").onclick=()=>openWA(t);
+    $("win").scrollIntoView({behavior:"smooth"});
+  }else openWA("مرحبا، حجزت رقم "+j.pos+" بعرض كتاب الأوتوميشن و KNX بـ 19$ 🔥");
+}
 $("go").onclick=async()=>{
   if(over){openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بالمختصر المفيد");return}
+  if(!sel){$("msg").textContent="👆 اختار رقم من المربعات، في أرقام عليها هدايا";$("grid").scrollIntoView({behavior:"smooth",block:"center"});return}
   const b=$("go");b.disabled=true;b.textContent="لحظة…";
   try{
-    const r=await fetch(SB+"/rest/v1/rpc/claim_launch_offer",{method:"POST",headers:H,body:JSON.stringify({p_offer:OFFER,p_device:dev()})});
-    const j=await r.json();
-    if(j.ok){
-      draw(j.left);gifts();
-      b.disabled=false;b.textContent="اطلب نسختك بـ 19$";
-      if(j.prize){
-        $("wpos").textContent=j.pos;$("wbook").textContent=j.prize;$("win").style.display="block";
-        const t="مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب KNX بـ 19$\nرقم طلبي "+j.pos+" وربحت كتاب هدية من اختياري 🎁 بدي كتاب: ";
-        $("wbtn").onclick=()=>openWA(t);
-        $("win").scrollIntoView({behavior:"smooth"});
-      }else{
-        openWA("مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب الأوتوميشن و KNX بـ 19$\nرقم طلبي "+j.pos);
-      }
-    }else{draw(j.left)}
-  }catch(e){
-    openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بعرض الإطلاق 19$");
-    b.disabled=false;b.textContent="اطلب نسختك بـ 19$";
-  }
+    const j=await rpc("claim_launch_offer",{p_offer:OFFER,p_device:dev(),p_pos:sel});
+    if(j.ok){if(j.dup)$("msg").textContent="إنت حاجز رقم "+j.pos+" من قبل";done(j)}
+    else if(j.err==="taken"){$("msg").textContent="سبقك حدا ع رقم "+sel+"، اختار غيرو";sel=null;await load();btn()}
+    else if(j.err==="ended"){finish("خلص العرض 🙏")}
+    else{btn()}
+  }catch(e){$("msg").textContent="صار في مشكلة، جرّب كمان مرة";btn()}
 };
-load();gifts();setInterval(tick,1000);setInterval(()=>{load();gifts()},15000);
+
+/* ---- وضع المدير: 5 كبسات ع اللوغو ---- */
+let taps=0,tt=null;
+$("brand").onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openAdmin()}};
+function sess(){try{return JSON.parse(ls(TK)||"null")}catch(e){return null}}
+async function token(){
+  let T=sess();if(!T||!T.at)return null;
+  if(Date.now()>(T.exp||0)-60000&&T.rt){
+    const r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:T.rt})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)return null;
+    T={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};ls(TK,JSON.stringify(T));
+  }
+  return T.at;
+}
+async function AH(){const t=await token();return t?{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"}:null}
+async function openAdmin(){
+  const h=await AH();
+  if(!h){$("login").style.display="block";$("em").focus();return}
+  try{
+    const j=await rpc("admin_launch_claims",{p_offer:OFFER},h);
+    lucky=j.lucky||[];taken=(j.claims||[]).map(c=>c.pos);
+    adm=true;document.body.classList.add("adm");$("login").style.display="none";draw();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(e){$("login").style.display="block";$("msg").textContent="لازم تفوت بحساب المدير"}
+}
+$("lg").onclick=async()=>{
+  try{
+    const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw 0;
+    ls(TK,JSON.stringify({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}));
+    try{localStorage.setItem("mea_owner","1")}catch(e){}
+    $("pw").value="";openAdmin();
+  }catch(e){$("msg").textContent="الإيميل أو الباسورد غلط"}
+};
+async function cancel(n){
+  if(!confirm("إلغاء رقم "+n+"؟ بيرجع متاح للناس"))return;
+  try{
+    const h=await AH();await rpc("admin_cancel_launch_claim",{p_offer:OFFER,p_pos:n},h);
+    taken=taken.filter(x=>x!==n);draw();gifts();$("msg").textContent="✓ انلغى رقم "+n;
+  }catch(e){$("msg").textContent="ما زبط الإلغاء"}
+}
+$("out").onclick=()=>{adm=false;document.body.classList.remove("adm");draw()};
+
+load();gifts();setInterval(tick,1000);setInterval(()=>{if(!adm){load();gifts()}},15000);
 </script>
 </body>
 </html>
