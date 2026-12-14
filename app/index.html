@@ -594,7 +594,7 @@ $('nbl').onclick=function(e){if(!e.target.closest('a'))$('nbl').hidden=true;};
 
 /* ---------- جوّا التطبيق؟ ---------- */
 var CAP=window.Capacitor&&typeof window.Capacitor.nativePromise==='function';
-var INAPP=CAP||/MrElectroAIApp/.test(navigator.userAgent);
+var INAPP=CAP||/MrElectroAIApp/.test(navigator.userAgent);if(INAPP){var _ga=document.getElementById('getApk');if(_ga)_ga.remove();}
 function nat(m,o){return CAP?window.Capacitor.nativePromise('AppPrefs',m,o||{}):Promise.reject('web');}
 
 /* ---------- الإعدادات ---------- */
@@ -612,7 +612,7 @@ $('accKey').onclick=function(){var c=prompt('🔑 حط مفتاحك (متل MEA-
  window.MEAPATH.activateAll(c).then(function(r){if(r.ok){renderBooks();paths();accPaint();toast('✅ انفتح: '+r.books.map(function(x){return 'كتاب '+BOOKD[x].n;}).join(' و'));}else alert('🔑 '+r.msg);});};
 function loadSet(){accPaint();$('ver').textContent='MrElectroAI · تحديث '+APPV;
  if(CAP){$('nfSw').disabled=false;nat('get').then(function(r){paintNotif(r);$('ver').textContent='MrElectroAI · '+T.ver+(r.version||'')+' · تحديث '+APPV;}).catch(function(){});}
- else{$('nfSw').disabled=true;$('nfSw').setAttribute('aria-checked','false');$('nfTxt').textContent=T.notIn;$('ver').textContent='MrElectroAI · '+T.appOnly;$('getApk').hidden=INAPP;}
+ else{$('nfSw').disabled=true;$('nfSw').setAttribute('aria-checked','false');$('nfTxt').textContent=T.notIn;$('ver').textContent='MrElectroAI · '+T.appOnly;if($('getApk'))$('getApk').hidden=INAPP;}
  var th=ls('siteTheme')||'auto';document.querySelectorAll('#segTheme button').forEach(function(b){b.classList.toggle('on',b.dataset.v===th);});
  document.querySelectorAll('#segLang button').forEach(function(b){b.classList.toggle('on',b.dataset.v===(EN?'en':'ar'));});}
 $('nfSw').onclick=function(){if(!CAP)return;var on=$('nfSw').getAttribute('aria-checked')!=='true';nat('setNotif',{on:on}).then(paintNotif).catch(function(){});};

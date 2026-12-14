@@ -51,7 +51,11 @@ public class MainActivity extends BridgeActivity {
         });
         ViewCompat.requestApplyInsets(wv);
         // ملفات PDF وغيرها: بتنفتح برّا التطبيق لتنزل عالتلفون
-        wv.setDownloadListener((url, ua, cd, mime, len) -> openOutside(url));
+        // سياسة Google Play: التطبيق ما بينزّل ولا بيفتح أي ملف APK (تطبيقات من برّا المتجر)
+        wv.setDownloadListener((url, ua, cd, mime, len) -> {
+            if (isApk(url, mime, cd)) return;
+            openOutside(url);
+        });
         handle(getIntent());
     }
 
@@ -107,7 +111,17 @@ public class MainActivity extends BridgeActivity {
         wv.postDelayed(() -> wv.loadUrl(u), 400);
     }
 
+    static boolean isApk(String url, String mime, String cd) {
+        String u = url == null ? "" : url.toLowerCase();
+        int q = u.indexOf('?'); if (q >= 0) u = u.substring(0, q);
+        int h = u.indexOf('#'); if (h >= 0) u = u.substring(0, h);
+        if (u.endsWith(".apk") || u.endsWith(".xapk") || u.endsWith(".apks")) return true;
+        if (mime != null && mime.toLowerCase().contains("android.package-archive")) return true;
+        return cd != null && cd.toLowerCase().contains(".apk");
+    }
+
     private void openOutside(String url) {
+        if (isApk(url, null, null)) return;
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { }
     }
 }
