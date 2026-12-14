@@ -49,7 +49,7 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
  <!-- البداية -->
  <div class="card fade" id="s0">
   <h1>⚡ اختبار المستوى بالكهربا</h1>
-  <p class="sub">16 سؤال قصير، بياخدو 3 دقايق تقريباً.<br>بآخر الاختبار بتعرف مستواك، وشو الكتاب اللي بيناسبك، ووين لازم تقوّي حالك.<br>إذا ما بتعرف الجواب، اختار «ما بعرف» أحسن ما تحزر 🙏</p>
+  <p class="sub">21 سؤال قصير، بياخدو 4 دقايق تقريباً.<br>بآخر الاختبار بتعرف مستواك، وشو الكتاب اللي بيناسبك، ووين لازم تقوّي حالك.<br>إذا ما بتعرف الجواب، اختار «ما بعرف» أحسن ما تحزر 🙏</p>
   <label for="nm">الاسم</label><input id="nm" autocomplete="name" placeholder="اسمك الكامل">
   <label for="ar">المنطقة / البلد</label><input id="ar" placeholder="مثلاً: طرابلس، لبنان">
   <label>خبرتك بالكهربا</label>
@@ -78,8 +78,8 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
 <script>
 var PHONE='96179434479';
 var EXP=['مبتدئ من الصفر','بعرف شغلات بسيطة','بشتغل أقل من سنتين','بشتغل من 2 لـ 5 سنين','بشتغل أكتر من 5 سنين (معلّم)'];
-var SEC={b:'أساسيات الكهربا',c:'الكلاسيك كنترول',s:'الطاقة الشمسية'};
-var BOOK={b:'كتاب «الكهرباء بالمختصر المفيد» (الكتاب الأول)',c:'كتاب «الكلاسيك كنترول» (الكتاب التاني)',s:'كتاب «الطاقة الشمسية» (الكتاب التالت)'};
+var SEC={b:'أساسيات الكهربا',c:'الكلاسيك كنترول',s:'الطاقة الشمسية',k:'الأوتوميشن و KNX'};
+var BOOK={b:'كتاب «الكهرباء بالمختصر المفيد» (الكتاب الأول)',c:'كتاب «الكلاسيك كنترول» (الكتاب التاني)',s:'كتاب «الطاقة الشمسية» (الكتاب التالت)',k:'كتاب «الأوتوميشن و KNX بالمختصر المفيد» (الكتاب الرابع)'};
 // كل سؤال: القسم، الموضوع (بيطلع بنقاط الضعف)، السؤال، الخيارات، رقم الجواب الصح
 var Q=[
  {s:'b',t:'الجهد والتيار',q:'شو بيقيس الأمبير <span class="en">(A)</span>؟',o:['شدّة التيار','الجهد','القدرة','المقاومة'],a:0},
@@ -98,6 +98,12 @@ var Q=[
  {s:'s',t:'منظّم الشحن <span class="en">(MPPT)</span>',q:'شو وظيفة الـ<span class="en">MPPT</span>؟',o:['بيطلّع أعلى قدرة ممكنة من الألواح','بيحمي من الصواعق','بيحوّل <span class="en">DC</span> لـ<span class="en">AC</span>','بيقيس حرارة البطارية'],a:0},
  {s:'s',t:'حساب طاقة البطارية <span class="en">(kWh)</span>',q:'بطارية <span class="en">48V</span> بسعة <span class="en">100Ah</span>، قدّيش الطاقة اللي فيها تقريباً؟',o:['<span class="en">4.8kWh</span>','<span class="en">480Wh</span>','<span class="en">48kWh</span>','<span class="en">148Wh</span>'],a:0},
  {s:'s',t:'حماية خط الألواح <span class="en">(DC)</span>',q:'على خط الألواح <span class="en">(DC)</span>، شو القاطع اللي لازم نستعملو؟',o:['قاطع <span class="en">DC</span> مخصّص لجهد الألواح','أي قاطع <span class="en">AC</span> عادي','ما بدّو قاطع','ديفرنسيال <span class="en">(RCD)</span>'],a:0}
+,
+ {s:'k',t:'شو هو KNX',q:'شو هو <span class="en">KNX</span>؟',o:['معيار دولي مفتوح لأتمتة البيوت والبنايات، قطعو من ماركات كتير بتحكي مع بعض','ماركة شركة وحدة','نوع إنترنت لاسلكي','تطبيق عالتلفون'],a:0},
+ {s:'k',t:'كابل KNX <span class="en">(Bus)</span>',q:'قدّيش الجهد تقريباً على كابل الـ <span class="en">KNX</span> <span class="en">(Bus)</span>؟',o:['<span class="en">30V DC</span>','<span class="en">220V AC</span>','<span class="en">12V AC</span>','<span class="en">380V AC</span>'],a:0},
+ {s:'k',t:'الأكتيوتر <span class="en">(Actuator)</span>',q:'بنظام <span class="en">KNX</span>، شو بيعمل الـ <span class="en">Actuator</span>؟',o:['بينفّذ الأمر: بيوصل أو بيقطع الكهربا عن الحمل','بيبعت الأمر لما تكبس الكبسة','بيبرمج القطع','بيحمي من الماس الكهربائي'],a:0},
+ {s:'k',t:'عنوان الغروب <span class="en">(Group Address)</span>',q:'شو هو عنوان الغروب <span class="en">(Group Address)</span>؟',o:['العنوان اللي بيربط الكبسة بالحمل اللي بتشغّلو','عنوان خاص بكل قطعة لحالها','عنوان الـ <span class="en">IP</span> تبع الراوتر','رقم القاطع بالتابلو'],a:0},
+ {s:'k',t:'برنامج <span class="en">ETS</span>',q:'شو البرنامج الرسمي اللي بتتبرمج فيه قطع <span class="en">KNX</span>؟',o:['<span class="en">ETS</span>','<span class="en">AutoCAD</span>','<span class="en">TIA Portal</span>','<span class="en">Excel</span>'],a:0}
 ];
 var $=function(i){return document.getElementById(i);};
 var plain=function(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;};
@@ -127,26 +133,26 @@ function draw(){var q=Q[st.i],B=$('qb');
  B.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){st.ans[st.i]=+b.dataset.k;b.classList.add('sel');setTimeout(function(){if(st.i<Q.length-1){st.i++;draw();window.scrollTo(0,0);}else result();},220);};});}
 $('bk').onclick=function(){if(st.i>0){st.i--;draw();}};
 
-function result(){var R={b:[0,0],c:[0,0],s:[0,0]},W={b:[],c:[],s:[]};
+function result(){var R={b:[0,0],c:[0,0],s:[0,0],k:[0,0]},W={b:[],c:[],s:[],k:[]};
  Q.forEach(function(q,k){R[q.s][1]++;if(st.ans[k]===q.a)R[q.s][0]++;else W[q.s].push(q.t);});
  var pass=function(s){return R[s][0]/R[s][1]>=0.7;},rec=null;
- ['b','c','s'].some(function(s){if(!pass(s)){rec=s;return true;}return false;});
- var total=R.b[0]+R.c[0]+R.s[0];
+ ['b','c','s','k'].some(function(s){if(!pass(s)){rec=s;return true;}return false;});
+ var total=R.b[0]+R.c[0]+R.s[0]+R.k[0];
  var cls=function(s){var p=R[s][0]/R[s][1];return p>=0.7?'ok':p>=0.4?'mid':'no';};
- var recTxt=rec?BOOK[rec]:'مستواك عالي بالأقسام التلاتة 👏 بيناسبك الكورس الحضوري أو الكتب التلاتة كمراجعة';
- var h=['b','c','s'].map(function(s){return '<div class="row"><span>'+SEC[s]+'</span><b dir="ltr" class="'+cls(s)+'">'+R[s][0]+' / '+R[s][1]+'</b></div>';}).join('')
+ var recTxt=rec?BOOK[rec]:'مستواك عالي بالأقسام الأربعة 👏 بيناسبك الكورس الحضوري أو الكتب الأربعة كمراجعة';
+ var h=['b','c','s','k'].map(function(s){return '<div class="row"><span>'+SEC[s]+'</span><b dir="ltr" class="'+cls(s)+'">'+R[s][0]+' / '+R[s][1]+'</b></div>';}).join('')
   +'<div class="row"><span>المجموع</span><b dir="ltr">'+total+' / '+Q.length+'</b></div>'
   +'<div class="rec"><small>✅ اللي بيناسبك تبلّش فيه:</small><strong>'+recTxt+'</strong></div>';
- var wk=['b','c','s'].filter(function(s){return W[s].length;});
+ var wk=['b','c','s','k'].filter(function(s){return W[s].length;});
  if(wk.length)h+='<div class="weak">⚠️ <b>لازم تقوّي حالك بـ:</b><br>'+wk.map(function(s){return '• '+W[s].join('، ');}).join('<br>')+'</div>';
  $('res').innerHTML=h;
  var msg='مرحبا 👋 عملت اختبار المستوى بالكهربا\n'
   +'الاسم: '+st.n+'\nالمنطقة: '+st.a+'\nالخبرة: '+EXP[st.exp]+'\n\n'
   +'📊 النتيجة: '+total+'/'+Q.length+'\n'
-  +['b','c','s'].map(function(s){return (cls(s)==='ok'?'✅ ':cls(s)==='mid'?'🟡 ':'❌ ')+SEC[s]+': '+R[s][0]+'/'+R[s][1];}).join('\n')+'\n\n'
+  +['b','c','s','k'].map(function(s){return (cls(s)==='ok'?'✅ ':cls(s)==='mid'?'🟡 ':'❌ ')+SEC[s]+': '+R[s][0]+'/'+R[s][1];}).join('\n')+'\n\n'
   +'📘 اللي بيناسبني: '+plain(recTxt)+'\n'
   +(wk.length?'\n⚠️ نقاط الضعف:\n'+wk.map(function(s){return '• '+plain(W[s].join('، '));}).join('\n')+'\n':'')
-  +'\n#اختبار_المستوى '+(rec?'#كتاب'+({b:1,c:2,s:3})[rec]:'#مستوى_عالي');
+  +'\n#اختبار_المستوى '+(rec?'#كتاب'+({b:1,c:2,s:3,k:4})[rec]:'#مستوى_عالي');
  $('send').href='https://api.whatsapp.com/send?phone='+PHONE+'&text='+encodeURIComponent(msg);
  $('bar').style.width='100%';$('s1').hidden=true;$('s2').hidden=false;window.scrollTo(0,0);}
 </script>
