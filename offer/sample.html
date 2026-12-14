@@ -77,9 +77,11 @@ figcaption div b{display:block;color:var(--txt)}
 .bar .info s{color:var(--mut)}
 .bar .btn{padding:11px;font-size:16px}
 .prog{position:fixed;top:0;right:0;height:3px;background:var(--acc);width:0;z-index:60}
+body.inapp .buy{display:none!important}body.inapp{padding-bottom:20px}.inapp-only{display:none}body.inapp .inapp-only{display:block;margin-top:8px}
 </style>
 </head>
 <body>
+<script>if(/MrElectroAIApp/.test(navigator.userAgent)||window.Capacitor)document.body.classList.add("inapp");</script>
 <div class="prog" id="prog"></div>
 <div class="w">
 
@@ -202,8 +204,8 @@ figcaption div b{display:block;color:var(--txt)}
   </section>
 
   <div class="mid">
-    <p>هون خلصت العيّنة. والقاعدة 2 كانت أسهل وحدة بالكتاب 😉</p>
-    <a class="btn" href="./">احجز نسختك بـ 19$ بدل 29$</a>
+    <p>هون خلصت العيّنة. والقاعدة 2 كانت أسهل وحدة بالكتاب 😉</p><p class="inapp-only">عندك مفتاح الكتاب؟ فعّلو من صفحة الكتب بالتطبيق.</p>
+    <a class="btn buy" href="./">احجز نسختك بـ 19$ بدل 29$</a>
   </div>
 
   <h3 style="margin-top:10px">شو بيستنّاك بالكتاب الكامل 🔒</h3>
@@ -273,12 +275,12 @@ figcaption div b{display:block;color:var(--txt)}
 
   <div class="mid">
     <p>41 صفحة · 18 قاعدة · صور حقيقية · نسخة PDF<br>🌍 متوفّر بـ 3 لغات: العربي، الإنجليزي، والفرنسي<br>وبينفتح كمان بتطبيق MrElectroAI</p>
-    <a class="btn" href="./">🔥 اختار رقمك بعرض الإطلاق</a>
-    <a class="btn alt" href="https://wa.me/96179434479?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D9%82%D8%B1%D9%8A%D8%AA%20%D8%B9%D9%8A%D9%91%D9%86%D8%A9%20%D9%83%D8%AA%D8%A7%D8%A8%20KNX%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84">💬 عندك سؤال؟ احكينا ع الواتساب</a>
+    <a class="btn buy" href="./">🔥 اختار رقمك بعرض الإطلاق</a>
+    <a class="btn alt buy" href="https://wa.me/96179434479?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D9%82%D8%B1%D9%8A%D8%AA%20%D8%B9%D9%8A%D9%91%D9%86%D8%A9%20%D9%83%D8%AA%D8%A7%D8%A8%20KNX%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84">💬 عندك سؤال؟ احكينا ع الواتساب</a>
   </div>
 </div>
 
-<div class="bar"><div class="in">
+<div class="bar buy"><div class="in">
   <div class="info"><b>19$</b> <s>29$</s><br><span id="leftT">أول 30 نسخة</span></div>
   <a class="btn" href="./">احجز رقمك</a>
 </div></div>
