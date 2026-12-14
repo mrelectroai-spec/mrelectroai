@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيّنة مجانية – الأوتوميشن و KNX بالمختصر المفيد</title>
+<meta property="og:title" content="اقرأ أول قاعدتين من كتاب KNX ببلاش">
+<meta property="og:description" content="الزبون بيقلّك: بدي بيتي ذكي. شو بتجاوبو؟ – MrElectroAI">
+<meta property="og:image" content="https://mrelectroai-spec.github.io/mrelectroai/knx/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070F0D;--acc:#22C79B;--gold:#E8B54A;--card:#0E1B17;--line:#1D332C;--txt:#EAF4F0;--mut:#93A9A1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Readex Pro',sans-serif;line-height:1.9;padding-bottom:96px}
+.w{max-width:560px;margin:0 auto;padding:22px 16px}
+.brand{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-weight:600;font-size:13px}
+.brand b{color:var(--acc)}
+.top{text-align:center;margin-bottom:22px}
+.free{display:inline-block;margin-top:12px;background:#10302a;border:1px solid var(--acc);color:var(--acc);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+h1{font-size:27px;line-height:1.45;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mut);font-size:15px}
+.cover{display:block;width:46%;max-width:200px;margin:18px auto 0;border-radius:8px;box-shadow:0 12px 40px #000b}
+.gets{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:22px 0;font-size:15px}
+.gets b{display:block;margin-bottom:6px;color:var(--gold)}
+.gets li{list-style:none;padding-right:22px;position:relative}
+.gets li::before{content:"⚡";position:absolute;right:0;top:0}
+.money{background:linear-gradient(135deg,#2a2105,#141003);border:1px solid #6b5a1e;border-radius:16px;padding:14px 16px;font-size:15px;margin-bottom:26px}
+.money b{color:var(--gold)}
+.rule{margin:30px 0}
+.rh{display:flex;align-items:center;justify-content:space-between;background:#000;border-bottom:3px solid var(--acc);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.rh h2{font-size:21px;line-height:1.4}
+.rh span{background:#fff;color:#000;border-radius:8px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+h3{font-size:17px;margin:18px 0 8px;padding-right:10px;border-right:4px solid var(--acc);line-height:1.4}
+.an{background:#13201c;border-right:4px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15.5px}
+p{font-size:15.5px;margin-bottom:8px}
+ul.t{padding-right:18px;font-size:15.5px}
+ul.t li{margin-bottom:6px}
+sup{color:var(--acc);font-weight:700;font-size:11px}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:600}
+figure{margin:12px 0}
+figure img{width:100%;border-radius:12px;display:block;background:#fff}
+figcaption{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:13px}
+figcaption div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;color:var(--mut)}
+figcaption div b{display:block;color:var(--txt)}
+.sec{border:1.5px dashed #3a4f48;border-radius:14px;padding:12px 14px;font-size:15px}
+.sec p{margin-bottom:10px}
+.sec p:last-child{margin-bottom:0}
+.zb{background:#000;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.zb u{color:var(--acc);text-decoration:none;font-weight:700}
+.fn{border-top:1px solid var(--line);margin-top:14px;padding-top:8px;font-size:12.5px;color:var(--mut);line-height:1.8}
+.fn b{color:var(--txt)}
+.mid{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:30px 0}
+.mid p{color:var(--mut);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:700 18px 'Readex Pro',sans-serif;background:var(--acc);color:#04110d;text-decoration:none;text-align:center;cursor:pointer}
+.btn.alt{background:transparent;color:var(--txt);border:1px solid var(--line);font-size:15px;margin-top:8px}
+.lock{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;overflow:hidden}
+.lock .n{font-size:12px;color:var(--acc);font-weight:600}
+.lock h4{font-size:17px;line-height:1.5;margin:2px 0 8px}
+.lock .q{font-size:15px;color:var(--gold);margin-bottom:10px}
+.blur{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none}
+.blur i{display:block;height:10px;border-radius:6px;background:#3d5650;margin:9px 0}
+.lock .pad{position:absolute;left:12px;bottom:12px;background:#000c;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:26px 0}
+.toc h3{border:0;padding:0;margin:0 0 8px}
+.toc li{list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px dotted #2a3d37}
+.toc li:last-child{border:0}
+.toc .ok{color:var(--acc)}
+.toc .x{color:var(--mut)}
+.sp{font-size:13px;color:var(--gold);font-weight:700;margin:12px 0 4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#050b09f2;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:50;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .info{font-size:13px;line-height:1.5;white-space:nowrap}
+.bar .info b{color:var(--gold);font-size:18px}
+.bar .info s{color:var(--mut)}
+.bar .btn{padding:11px;font-size:16px}
+.prog{position:fixed;top:0;right:0;height:3px;background:var(--acc);width:0;z-index:60}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="w">
+
+  <div class="top">
+    <div class="brand">MrElectro<b>AI</b></div><br>
+    <span class="free">📖 عيّنة مجانية</span> <span class="free" style="border-color:var(--gold);color:var(--gold);background:#2a2105">🌍 عربي · English · Français</span>
+    <h1>الزبون بيقلّك: <em>«بدي بيتي ذكي»</em><br>شو بتجاوبو؟</h1>
+    <p class="lead">كتاب كتبو كهربجي بـ 13 سنة شغل، على <b>شقة حقيقية</b> اشتغل فيها وحوّلها لـ KNX. هون أول قاعدتين كاملين، اقراهن ببلاش.</p>
+    <img class="cover" src="../knx/cover.jpg" alt="غلاف كتاب الأوتوميشن و KNX بالمختصر المفيد">
+  </div>
+
+  <div class="money">💰 من خبرة أنور: شغل الأوتوميشن عادةً بيتسعّر <b>تقريباً دبل</b> التمديد العادي، والكهربجية اللي بيفهموه منيح <b>قلال</b>. هيدا الكتاب بيحطّك بينهن.</div>
+
+  <div class="gets">
+    <b>بآخر الكتاب بتعرف:</b>
+    <ul>
+      <li>كيف بتحوّل شقة عادية لـ KNX، خطوة بخطوة</li>
+      <li>شو في بالتابلو الذكي، ووين بيروح كل سلك</li>
+      <li>كيف بيمشي الأمر من الكبسة لحد ما يضوي الضو</li>
+      <li>شو بيعمل المبرمج، وكيف تحكي معو بلغتو</li>
+    </ul>
+  </div>
+
+  <!-- ===== القاعدة 1 ===== -->
+  <section class="rule">
+    <div class="rh"><h2>البيت العادي والبيت الذكي</h2><span>القاعدة 1</span></div>
+
+    <h3>التشبيه</h3>
+    <div class="an">تخيّل بناية فيها ناطور شاطر. بتفوت عالبناية، بيضويلك الدرج. بتطلع الصبح، بيطفي الضو وراك وبيسكّر الباب. وإذا بلّش الشتي، بيسكّرلك الشبابيك قبل ما تتصل فيه. <b>البيت العادي</b> متل بناية بلا ناطور: كل شي بإيدك، وكل زر بيعمل شغلة وحدة بس. <b>البيت الذكي</b> هو البيت يلي فيه هالناطور.</div>
+
+    <h3>الشقة يلي رح نمشي عليها</h3>
+    <p>كل هالكتاب مشروح على شقة حقيقية اشتغلنا فيها، رح نسمّيها <b>«شقة أبو كريم»</b>. كانت شقة قديمة بتمديد عادي، وحوّلناها لـ KNX. فيها 4 غرف نوم، صالون كبير، صالة، مطبخ، ومدخل.</p>
+    <ul class="t">
+      <li>قطع KNX: كلها <span class="en">ABB</span></li>
+      <li>إنارة عادية وإنارة <span class="en">Dimmable</span></li>
+      <li>برادي عالموتور</li>
+      <li>تكييف عن طريق <span class="en">Interface</span></li>
+      <li>تدفئة عليها تحكم</li>
+      <li>المدخل: فيديوفون وبصمة <span class="en">Bticino</span> (نظام لحالو، مش KNX)</li>
+    </ul>
+
+    <h3>الشرح التقني</h3>
+    <p>بالتمديد العادي، الزر هو يلي بيقطع الـ 220 فولت عن الضو. الخط بيطلع من التابلو، بيمرق عالزر، وبعدين بيروح عالضو. يعني الزر هو «الأمر» و«الكهربا» بنفس الوقت.</p>
+    <p>بالأوتوميشن<sup>1</sup> منفصل الأمر عن الكهربا:</p>
+    <ul class="t">
+      <li><b>الكهربا:</b> بتطلع من التابلو لعند الضو، وبتمرق على قطعة بالتابلو اسمها <span class="en">Actuator</span><sup>2</sup>.</li>
+      <li><b>الأمر:</b> الزر صار <span class="en">Sensor</span><sup>3</sup>، وما فيه 220 أبداً. لما تكبسه، بيبعت رسالة صغيرة على كابل اسمه <span class="en">Bus</span><sup>4</sup>، والـ <span class="en">Actuator</span> بيسمعها وبيضوي الضو.</li>
+    </ul>
+    <p>كل نظام أوتوميشن بالدنيا مبني على 3 شغلات: شي <b>بيحسّ</b>، طريق <b>بيمشي</b> عليه الأمر، وشي <b>بينفّذ</b>.</p>
+
+    <h3>الصورة</h3>
+    <figure>
+      <img src="switch.jpg" alt="زر عادي وكيباد KNX" loading="lazy">
+      <figcaption>
+        <div><b>اليمين: كيباد KNX</b>ما فيه 220 · بيبعت أمر عالكابل الأخضر · كل زر إلو شغلة</div>
+        <div><b>الشمال: الزر العادي</b>فيه 220 · بيقطع الكهربا عن الضو بنفسه · زر واحد لشغلة وحدة</div>
+      </figcaption>
+    </figure>
+
+    <h3>أسرار الورشة</h3>
+    <div class="sec">
+      <p>◆ الزبون بيفكّر إنو البيت الذكي يعني تطبيق عالتلفون. التطبيق إضافة، مش الأساس. الأساس إنو البيت يشتغل من الكيبادات حتى لو الإنترنت مقطوع. بـ KNX هيدا مضمون، لأنو ما في شي بيحتاج إنترنت ليضوي ضو.</p>
+      <p>◆ أول سؤال بيسألو أي زبون: «إذا خربت الأوتوميشن، بضل بالعتمة؟». قلّو إنو بأغلب الـ <span class="en">Actuators</span> في كبسة يدوية عالقطعة نفسها بالتابلو، بتضوي فيها الخط لحتى لو البرمجة مش جاهزة.</p>
+    </div>
+    <div class="zb"><u>الزبدة:</u> بالبيت العادي، الزر بيقطع الكهربا. بالبيت الذكي، الزر بيبعت أمر، والتابلو بينفّذ.</div>
+
+    <div class="fn">
+      <b>1 Automation:</b> الأجهزة بتشتغل لحالها حسب أوامر أو شروط، بدون ما تدخّل إيدك كل مرة.<br>
+      <b>2 Actuator:</b> القطعة يلي بتنفّذ الأمر: بتوصل الكهربا عن الحمل، أو بتقطعها، أو بتخفّفها.<br>
+      <b>3 Sensor:</b> أي قطعة بتعطي أمر أو معلومة: زر، كيباد، حساس حركة، ترموستات.<br>
+      <b>4 Bus:</b> كابل الإشارات يلي بتحكي عليه كل القطع مع بعض.
+    </div>
+  </section>
+
+  <div class="mid">
+    <p>عجبك؟ القاعدة الجاية هي اللي بتفرّقك عن أي كهربجي تاني 👇</p>
+  </div>
+
+  <!-- ===== القاعدة 2 ===== -->
+  <section class="rule">
+    <div class="rh"><h2>شو هو KNX؟</h2><span>القاعدة 2</span></div>
+
+    <h3>التشبيه</h3>
+    <div class="an">الشاحن الأصلي <span class="en">USB-C</span> بيركب على أي تلفون، لأنو كل الشركات اتفقت على نفس المواصفة. بس نفس الشركات بتبيع كمان شواحن خاصة فيها، ما بتركب إلا على أجهزتها. <span class="en">KNX</span><sup>1</sup> هيك بالزبط: <b>مش ماركة، هو لغة</b>. القطعة يلي عليها لوغو KNX الرسمي بتتبرمج مع أي قطعة KNX من ماركة تانية. بس مش كل شي بتبيعو شركات الـ KNX هو KNX.</div>
+
+    <h3>الشرح التقني</h3>
+    <ul class="t">
+      <li>KNX معيار دولي مفتوح، مسجّل بالمعيار الدولي <span class="en">ISO/IEC 14543-3</span> وبالمعيار الأوروبي <span class="en">EN 50090</span>. وراه جمعية اسمها <span class="en">KNX Association</span> ببلجيكا، هي يلي بتفحص القطع وبتعطيها الشهادة.</li>
+      <li>النظام <span class="en">Decentralized</span><sup>2</sup>: ما في «دماغ» واحد بالنص. كل قطعة فيها معالج صغير خاص فيها، وبتعرف شو لازم تعمل. إذا خربت قطعة، الباقي بيضل شغّال.</li>
+      <li>القطع بتحكي مع بعض على كابل اسمه <span class="en">TP</span><sup>3</sup>، فيه حوالي 30 فولت <span class="en">DC</span> بس. الأوامر والتغذية بيمشوا على نفس الشريطين، والجهد واطي وآمن.</li>
+      <li>في كمان KNX لاسلكي (<span class="en">RF</span>) وعلى شبكة الإنترنت (<span class="en">IP</span>)، بس بالبيوت عنا الأساس هو الكابل.</li>
+      <li><b>انتبه:</b> نفس الشركات عندها أنظمة خاصة مش KNX، متل <span class="en">Bticino MyHome</span> والفيديوفون. هول ما بيحكوا مع KNX إلا بقطعة وسيطة اسمها <span class="en">Gateway</span><sup>4</sup>.</li>
+      <li>كل قطع KNX بتتبرمج ببرنامج واحد رسمي اسمه <span class="en">ETS</span><sup>5</sup>. بالكتاب ما رح نبرمج، بس رح نفهم شو بيعمل المبرمج.</li>
+    </ul>
+
+    <h3>ليش KNX بالذات؟</h3>
+    <ul class="t">
+      <li><b>مش رهينة شركة وحدة:</b> إذا ماركة وقفت أو غليت، القطع الأساسية بتلاقيلها بديل KNX من ماركة تانية.</li>
+      <li><b>بلا إنترنت:</b> كل شي جوّا البيت بيشتغل محلياً.</li>
+    </ul>
+
+    <h3>الصورة: قطعة Gateway</h3>
+    <figure><img src="gateway.jpg" alt="قطعة Gateway على سكة DIN" loading="lazy"></figure>
+
+    <h3>أسرار الورشة</h3>
+    <div class="sec">
+      <p>◆ بشقة أبو كريم، كل قطع KNX كانت ABB. والفيديوفون والبصمة كانوا Bticino، نظام لحالو بكابلاتو. <b>انتبه:</b> مش كل شي بالبيت الذكي هو KNX. قبل ما تبلّش، اعمل لستة: شو رح يكون على KNX، وشو نظام لحالو.</p>
+      <p>◆ قبل ما تشتري أي قطعة، دوّر على لوغو KNX عليها أو بالداتاشيت. قطعة بتقول «بتشتغل مع KNX» وما عليها اللوغو، ما في شي بيضمنها.</p>
+      <p>◆ الـ 30 فولت عالكابل الأخضر ما بتعني تستخفّ فيه: كابل الـ KNX ما بيلمس كابل 220 بنفس الفيشة أبداً.</p>
+    </div>
+    <div class="zb"><u>الزبدة:</u> KNX مش ماركة، هو لغة. اشتري على اللوغو مش على الاسم، وأي نظام خاص بدو <span class="en">Gateway</span> ليحكي معو.</div>
+
+    <div class="fn">
+      <b>1 KNX:</b> معيار عالمي مفتوح للتحكم بالبيوت والبنايات.<br>
+      <b>2 Decentralized:</b> لا مركزي، يعني كل قطعة إلها دماغها وما في جهاز واحد إذا وقف بيوقف كل شي.<br>
+      <b>3 TP (Twisted Pair):</b> كابل شريطين مبرومين على بعض، هو الكابل الأخضر تبع KNX.<br>
+      <b>4 Gateway:</b> قطعة بتترجم بين نظامين مختلفين.<br>
+      <b>5 ETS:</b> البرنامج الرسمي يلي بيبرمج فيه المبرمج كل قطع KNX.
+    </div>
+  </section>
+
+  <div class="mid">
+    <p>هون خلصت العيّنة. والقاعدة 2 كانت أسهل وحدة بالكتاب 😉</p>
+    <a class="btn" href="./">احجز نسختك بـ 19$ بدل 29$</a>
+  </div>
+
+  <h3 style="margin-top:10px">شو بيستنّاك بالكتاب الكامل 🔒</h3>
+
+  <div class="lock">
+    <div class="n">القاعدة 5 · الكابل الأخضر وقواعد التمديد</div>
+    <h4>غلطة وحدة بالتمديد بتخرّب نظام بآلاف الدولارات</h4>
+    <div class="q">وين ممنوع يمشي الكابل الأخضر؟ وشو الغلطة يلي بيوقع فيها أغلب الكهربجية بأول شغلة KNX؟</div>
+    <div class="blur"><i style="width:94%"></i><i style="width:78%"></i><i style="width:88%"></i></div>
+    <span class="pad">🔒 بالكتاب الكامل</span>
+  </div>
+
+  <div class="lock">
+    <div class="n">القاعدة 7 · كيف بتحوّل شقة عادية لـ KNX</div>
+    <h4>السلك اللي كان رايح عالزر… لوين صار لازم يروح؟</h4>
+    <div class="q">خطوة بخطوة على شقة أبو كريم: من التابلو للكيباد.</div>
+    <div class="blur"><i style="width:90%"></i><i style="width:82%"></i><i style="width:70%"></i></div>
+    <span class="pad">🔒 بالكتاب الكامل</span>
+  </div>
+
+  <div class="lock">
+    <div class="n">القاعدة 12 · رحلة الأمر: من الكبسة للضو</div>
+    <h4>شو بيصير بالظبط بأقل من ثانية لما تكبس الزر؟</h4>
+    <div class="q">لما بتفهم هالرحلة، بتعرف من وين تبلّش تفتّش إذا صار عطل.</div>
+    <div class="blur"><i style="width:86%"></i><i style="width:92%"></i><i style="width:74%"></i></div>
+    <span class="pad">🔒 بالكتاب الكامل</span>
+  </div>
+
+  <div class="lock">
+    <div class="n">القاعدة 16 · شو بيعمل المبرمج بـ ETS</div>
+    <h4>كيف تحكي مع المبرمج بلغتو، بلا ما يستخفّ فيك</h4>
+    <div class="q">العنوان الفيزيائي، عنوان الغروب، والحالة… الكلمات اللي بيعرفوها المحترفين بس.</div>
+    <div class="blur"><i style="width:80%"></i><i style="width:93%"></i><i style="width:76%"></i></div>
+    <span class="pad">🔒 بالكتاب الكامل</span>
+  </div>
+
+  <div class="toc">
+    <h3>فهرس الكتاب الكامل · 18 قاعدة</h3>
+    <div class="sp">القسم 1: الفكرة</div>
+    <ul>
+      <li><span>1. البيت العادي والبيت الذكي</span><span class="ok">✓ قريتها</span></li>
+      <li><span>2. شو هو KNX؟</span><span class="ok">✓ قريتها</span></li>
+      <li><span>3. KNX ولا غيره؟</span><span class="x">🔒</span></li>
+      <li><span>4. فريق KNX: مين بيعمل شو</span><span class="x">🔒</span></li>
+      <li><span>5. الكابل الأخضر وقواعد التمديد</span><span class="x">🔒</span></li>
+    </ul>
+    <div class="sp">القسم 2: التمديد والتابلو</div>
+    <ul>
+      <li><span>6. التابلو الذكي: ترتيب المودولات</span><span class="x">🔒</span></li>
+      <li><span>7. كيف بتحوّل شقة عادية لـ KNX</span><span class="x">🔒</span></li>
+      <li><span>8. الإنارة: عادي، ديمر، و DALI</span><span class="x">🔒</span></li>
+      <li><span>9. البرادي والستائر</span><span class="x">🔒</span></li>
+      <li><span>10. التكييف والتدفئة</span><span class="x">🔒</span></li>
+      <li><span>11. الحساسات: حركة، وجود، طقس</span><span class="x">🔒</span></li>
+    </ul>
+    <div class="sp">القسم 3: كيف بيشتغل النظام من جوّا</div>
+    <ul>
+      <li><span>12. رحلة الأمر: من الكبسة للضو</span><span class="x">🔒</span></li>
+      <li><span>13. العنوان الفيزيائي Physical Address</span><span class="x">🔒</span></li>
+      <li><span>14. عنوان الغروب Group Address</span><span class="x">🔒</span></li>
+      <li><span>15. الأوامر رايحة وجاية: الحالة</span><span class="x">🔒</span></li>
+      <li><span>16. شو بيعمل المبرمج بـ ETS</span><span class="x">🔒</span></li>
+      <li><span>17. السينات والتايمرات واللوجيك</span><span class="x">🔒</span></li>
+      <li><span>18. التطبيق، التحكم من برّا، والتسليم</span><span class="x">🔒</span></li>
+    </ul>
+  </div>
+
+  <div class="mid">
+    <p>41 صفحة · 18 قاعدة · صور حقيقية · نسخة PDF<br>🌍 متوفّر بـ 3 لغات: العربي، الإنجليزي، والفرنسي<br>وبينفتح كمان بتطبيق MrElectroAI</p>
+    <a class="btn" href="./">🔥 اختار رقمك بعرض الإطلاق</a>
+    <a class="btn alt" href="https://wa.me/96179434479?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D9%82%D8%B1%D9%8A%D8%AA%20%D8%B9%D9%8A%D9%91%D9%86%D8%A9%20%D9%83%D8%AA%D8%A7%D8%A8%20KNX%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84">💬 عندك سؤال؟ احكينا ع الواتساب</a>
+  </div>
+</div>
+
+<div class="bar"><div class="in">
+  <div class="info"><b>19$</b> <s>29$</s><br><span id="leftT">أول 30 نسخة</span></div>
+  <a class="btn" href="./">احجز رقمك</a>
+</div></div>
+
+<script>
+(function(){
+  var p=document.getElementById('prog');
+  addEventListener('scroll',function(){var h=document.documentElement;p.style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+  var SB="https://utjpvjnhffapbwpbkkuc.supabase.co",K="sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK";
+  fetch(SB+"/rest/v1/rpc/launch_offer_taken",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:'{"p_offer":"knx-launch"}'})
+   .then(function(r){return r.json();}).then(function(a){if(!Array.isArray(a))return;var left=Math.max(0,30-a.length);
+     document.getElementById('leftT').textContent=left>0?('بقي '+left+' نسخة بس ⏳'):'خلصت نسخ العرض';}).catch(function(){});
+})();
+</script>
+</body>
+</html>

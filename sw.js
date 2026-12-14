@@ -2,7 +2,7 @@
    - مع الإنترنت: دايماً بيجيب آخر نسخة من الموقع (وبيحفظها).
    - بلا إنترنت: بيفتح آخر نسخة محفوظة.
    - ما منحفظ ملفات APK ولا فيديوهات ولا طلبات قاعدة البيانات. */
-const V = 'mea-offline-v1';
+const V = 'mea-offline-v2';
 const BASE = '/mrelectroai/';
 const PRE = [
   'app/', 'app/path.js', 'app/jsQR.js', 'app/icon-192.png', 'app/apple-touch-icon.png', 'app/manifest.webmanifest', 'app/rules.json',
@@ -12,7 +12,7 @@ const PRE = [
   'course/', 'course/style.css', 'course/app.js', 'course/questions.js',
   'classic/', 'classic/style.css', 'classic/app.js', 'classic/figs.js', 'classic/questions.js',
   'solar/', 'solar/style.css', 'solar/app.js', 'solar/figs.js', 'solar/questions.js',
-  'offer/', 'knx/cover.jpg'
+  'offer/', 'offer/sample.html', 'offer/switch.jpg', 'offer/gateway.jpg', 'knx/cover.jpg'
 ].map(p => BASE + p);
 const SKIP = /\.(apk|aab|mp4|webm|zip)(\?|$)/i;
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
