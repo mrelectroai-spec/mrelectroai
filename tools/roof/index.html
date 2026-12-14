@@ -705,6 +705,8 @@ $('goBtn').onclick = async () => {
 $('results').onclick = e => { const b = e.target.closest('[data-la]'); if(!b||!map) return;
   map.setView([+b.dataset.la,+b.dataset.lo],20); $('results').innerHTML='';
   fetchElev(+b.dataset.la,+b.dataset.lo); go(2); };
+/* جوّا التطبيق ما منطلب الموقع (سياسة Google Play): بتكتب المنطقة أو بتحرّك الخريطة */
+if(/MrElectroAIApp/.test(navigator.userAgent)&&$('meBtn'))$('meBtn').style.display='none';
 $('meBtn').onclick = () => {
   if(!navigator.geolocation||!map) return say('ما بيدعم تحديد الموقع');
   say('عم نحدّد موقعك...');
