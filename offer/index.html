@@ -57,42 +57,40 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
   <div class="brand">MrElectro<b>AI</b></div><br>
   <div class="tag">🔥 عرض الإطلاق</div>
   <h1>الأوتوميشن و KNX<br>بالمختصر المفيد</h1>
-  <p class="sub">دليلك العملي لأنظمة الأتمتة الذكية من الصفر للاحتراف</p>
   <img class="cover" src="../knx/cover.jpg" alt="غلاف الكتاب">
   <div class="price"><span class="new">19$</span><span class="old">29$</span></div>
 
   <div class="box">
-    <div class="cnt">بقي <b id="left">…</b> نسخة من أصل <span id="total">30</span></div>
+    <div class="cnt">بقي <b id="left">…</b> من <span id="total">30</span> نسخة</div>
     <div class="grid" id="grid"></div>
     <div class="bar"><i id="bar"></i></div>
-    <div class="note">كل ما حدا يطلب نسختو، بتنقص نسخة من العرض</div>
   </div>
 
   <div class="box gifts">
-    <h3>🎁 3 أرقام محظوظة مخبّاية بين الـ30</h3>
-    <p>إذا كان رقم طلبك واحد منهن، بتربح كتاب هدية <b style="color:var(--gold)">بتختارو إنت</b> من كتبي فوق كتاب KNX</p>
+    <h3>🎁 3 طلبات بتربح كتاب ببلاش</h3>
+    <p>إذا طلع رقمك محظوظ، بتختار كتاب هدية من كتبي</p>
     <div class="gl" id="gl">
-      <div class="g"><span>🎁 الهدية الأولى</span><span>لسّا ما حدا ربحو</span></div>
-      <div class="g"><span>🎁 الهدية التانية</span><span>لسّا ما حدا ربحو</span></div>
-      <div class="g"><span>🎁 الهدية التالتة</span><span>لسّا ما حدا ربحو</span></div>
+      <div class="g"><span>🎁 هدية 1</span><span>متاحة</span></div>
+      <div class="g"><span>🎁 هدية 2</span><span>متاحة</span></div>
+      <div class="g"><span>🎁 هدية 3</span><span>متاحة</span></div>
     </div>
   </div>
 
-  <div class="timer" id="timerWrap">العرض بيخلص بعد <b id="timer">--</b></div>
+  <div class="timer" id="timerWrap">بيخلص بعد <b id="timer">--</b></div>
 
-  <button class="btn" id="go">اطلب نسختك بـ 19$ ع الواتساب</button>
+  <button class="btn" id="go">اطلب نسختك بـ 19$</button>
   <div class="msg" id="msg"></div>
   <div class="win" id="win">
-    <h2>🎉 مبروك! رقمك محظوظ</h2>
-    <p>طلبك رقم <b id="wpos"></b> ربح <b>كتاب هدية من اختيارك</b><span id="wbook" hidden></span>:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية<br>بعتلنا ع الواتساب وقلّنا شو بتختار.</p>
-    <button class="btn" id="wbtn" style="margin-top:12px">استلم هديتي ع الواتساب</button>
+    <h2>🎉 مبروك! ربحت كتاب ببلاش</h2>
+    <p>رقم طلبك <b id="wpos"></b><span id="wbook" hidden></span><br>اختار هديتك:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية</p>
+    <button class="btn" id="wbtn" style="margin-top:12px">استلم هديتي</button>
   </div>
 
   <div class="box bundle" style="margin-top:14px">
-    🎁 عندك كتاب من كتبي قبل؟ إلك الكتاب بـ <b>19$</b> طول أسبوع العرض<br>
-    📚 باقة الأربع كتب بـ <b>69$</b> بدل 82$ لآخر الأسبوع
+    📚 الأربع كتب سوا: <b>69$</b> بدل 82$<br>
+    🎁 عندك كتاب مني؟ KNX إلك بـ <b>19$</b> كل الأسبوع
   </div>
-  <p class="foot">PDF أو نسخة ورقية (الورقي داخل لبنان) · المحتوى بينفتح كمان بتطبيق MrElectroAI</p>
+  <p class="foot">PDF أو ورقي (الورقي بلبنان بس)</p>
 </div>
 
 <script>
@@ -117,11 +115,11 @@ function draw(left){
   if(g.children.length!==total){g.innerHTML="";for(let i=0;i<total;i++){const s=document.createElement("div");s.className="s";g.appendChild(s)}}
   [...g.children].forEach((s,i)=>s.classList.toggle("t",i>=left));
   $("bar").style.width=((total-left)/total*100)+"%";
-  if(left<=0)finish("خلصت نسخ العرض 🙏 فيك تطلب الكتاب بسعره العادي");
+  if(left<=0)finish("خلصت نسخ العرض 🙏");
 }
 function finish(t){
   over=true;
-  const b=$("go");b.textContent="اطلب الكتاب بسعره العادي 29$";b.disabled=false;
+  const b=$("go");b.textContent="اطلب الكتاب بـ 29$";b.disabled=false;
   $("msg").textContent=t;
 }
 function tick(){
@@ -150,8 +148,8 @@ async function gifts(){
     const gl=$("gl");gl.innerHTML="";
     a.forEach((p,i)=>{
       const d=document.createElement("div");d.className="g"+(p.won?" w":"");
-      const s1=document.createElement("span");s1.textContent="🎁 الهدية "+(GN[i]||(i+1));
-      const s2=document.createElement("span");s2.textContent=p.won?"✓ ربحها حدا":"لسّا ما حدا ربحو";
+      const s1=document.createElement("span");s1.textContent="🎁 هدية "+(i+1);
+      const s2=document.createElement("span");s2.textContent=p.won?"✓ انربحت":"متاحة";
       d.append(s1,s2);gl.appendChild(d);
     });
   }catch(e){}
@@ -165,7 +163,7 @@ $("go").onclick=async()=>{
     const j=await r.json();
     if(j.ok){
       draw(j.left);gifts();
-      b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
+      b.disabled=false;b.textContent="اطلب نسختك بـ 19$";
       if(j.prize){
         $("wpos").textContent=j.pos;$("wbook").textContent=j.prize;$("win").style.display="block";
         const t="مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب KNX بـ 19$\nرقم طلبي "+j.pos+" وربحت كتاب هدية من اختياري 🎁 بدي كتاب: ";
@@ -177,7 +175,7 @@ $("go").onclick=async()=>{
     }else{draw(j.left)}
   }catch(e){
     openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بعرض الإطلاق 19$");
-    b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
+    b.disabled=false;b.textContent="اطلب نسختك بـ 19$";
   }
 };
 load();gifts();setInterval(tick,1000);setInterval(()=>{load();gifts()},15000);
