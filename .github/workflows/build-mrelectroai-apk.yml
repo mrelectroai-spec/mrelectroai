@@ -115,24 +115,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete app-latest -y --cleanup-tag || true
-          gh release create app-latest MrElectroAI.apk MrElectroAI.aab --title "MrElectroAI (APK)" --notes "نسخة 1.${{ github.run_number }}. التحديث بينزل فوق القديم." --latest=false
-
-      - name: 8. Put APK on the site + redeploy Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
-          cp MrElectroAI.apk app/MrElectroAI.apk
-          git add app/MrElectroAI.apk
-          git commit -m "app: update APK 1.${{ github.run_number }}" && git push || echo "no change"
-          gh api -X POST repos/${{ github.repository }}/pages/builds || echo "pages rebuild request failed"
+          gh release create app-latest MrElectroAI.aab --title "MrElectroAI (AAB لـ Google Play)" --notes "نسخة 1.${{ github.run_number }}. للرفع على Google Play بس." --latest=false
 
       - name: 9. Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: MrElectroAI-APK
           path: |
-            MrElectroAI.apk
             MrElectroAI.aab

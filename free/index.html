@@ -55,15 +55,11 @@ h1{font-size:23px;line-height:1.4;margin-top:8px}h1 span{color:#22C79B}
 
   <!-- أندرويد -->
   <section id="and" hidden>
-    <div class="step mea-glass" id="a1"><div class="n">1</div><div>
-      <b>انضمّ للمجموعة</b><small>اكبس «الانضمام إلى المجموعة»</small>
-      <a class="btn" id="g1" href="https://groups.google.com/g/mrelectroai-testers" target="_blank" rel="noopener">👥 انضمّ</a>
+    <div class="step mea-glass" id="a2"><div class="n">1</div><div>
+      <b>نزّل التطبيق</b><small>من Google Play، اكبس «تثبيت»</small>
+      <a class="btn" id="g2" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener">📲 نزّل من غوغل بلاي</a>
     </div></div>
-    <div class="step mea-glass" id="a2"><div class="n">2</div><div>
-      <b>نزّل التطبيق</b><small>اكبس <span class="en">Become a tester</span>، بعدها <span class="en">Download it on Google Play</span>، بعدها «تثبيت»</small>
-      <a class="btn" id="g2" href="https://play.google.com/apps/testing/com.mrelectroai.app" target="_blank" rel="noopener">📲 نزّل من غوغل بلاي</a>
-    </div></div>
-    <div class="step mea-glass"><div class="n">3</div><div>
+    <div class="step mea-glass"><div class="n">2</div><div>
       <b>افتح التطبيق واكبس 🎁</b><small>الكتب ← «الكتاب الأول ببلاش» ← ابعت الرسالة. وبيوصلك إشعار لما ينفتحلك.</small>
     </div></div>
   </section>
@@ -92,8 +88,7 @@ function pick(os){document.querySelectorAll('[data-os]').forEach(function(b){b.c
  document.getElementById('and').hidden=os!=='and';document.getElementById('ios').hidden=os!=='ios';set('meaFreeOS',os);
  if(window.meaTrack)try{meaTrack(os);}catch(e){}}
 document.querySelector('.pick').onclick=function(e){var b=e.target.closest('[data-os]');if(b){pick(b.dataset.os);document.getElementById(b.dataset.os).scrollIntoView({behavior:'smooth',block:'start'});}};
-function paint(){['1','2'].forEach(function(i){document.getElementById('a'+i).classList.toggle('done',get('meaFree'+i)==='1');});}
-document.getElementById('g1').addEventListener('click',function(){set('meaFree1','1');setTimeout(paint,500);});
+function paint(){['2'].forEach(function(i){document.getElementById('a'+i).classList.toggle('done',get('meaFree'+i)==='1');});}
 document.getElementById('g2').addEventListener('click',function(){set('meaFree2','1');setTimeout(paint,500);});
 var qo=(location.search.match(/os=(and|ios)/)||[])[1];var saved=qo||get('meaFreeOS');if(saved)pick(saved);paint();
 })();

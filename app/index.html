@@ -483,7 +483,7 @@ body.tmode #fMain,body.tmode #fBg,body.kb #fMain{display:none!important}
     <a class="si" href="privacy.html"><i>🔒</i><div class="t">سياسة الخصوصية</div><span class="go">←</span></a>
     <a class="si" href="https://wa.me/96179434479"><i>💬</i><div class="t">تواصل مع أنور<small>واتساب: <span dir="ltr">+961 79 434 479</span></small></div><span class="go">←</span></a>
     <button type="button" class="si" id="share"><i>📤</i><div class="t">شارك التطبيق مع رفقاتك</div><span class="go">←</span></button>
-    <a class="si" id="getApk" href="MrElectroAI.apk" hidden><i>⬇️</i><div class="t">نزّل التطبيق عأندرويد<small>ملف APK</small></div><span class="go">←</span></a>
+    <a class="si" id="getApk" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener" hidden><i>⬇️</i><div class="t">نزّل التطبيق عأندرويد<small>من Google Play</small></div><span class="go">←</span></a>
   </div>
   <p class="ver" id="ver">MrElectroAI</p>
 </section>
@@ -649,7 +649,7 @@ $('tbHelp').onclick=function(){alert('🔑 مفتاح جديد: لشاري ال�
  var box=$('inst');
  box.innerHTML='<button type="button" class="x" aria-label="سكّر">×</button><img src="icon-192.png" alt=""><div style="flex:1"><b>نزّل تطبيق MrElectroAI 📲</b><p>'+(ios?'زيدو عالشاشة الرئيسية، بيفتح أسرع متل أي تطبيق، وبيضل محفوظ تقدّمك ومفاتيحك.':'بالتطبيق بتوصلك الإشعارات بكل جديد، وبيفتح أسرع، وبيضل محفوظ تقدّمك ومفاتيحك.')+'</p>'
   +(ios?'<p style="color:var(--text);margin:0 0 8px">بـ Safari: اكبس زر المشاركة ⬆️ تحت ← «إضافة إلى الشاشة الرئيسية»</p><div class="row"><button type="button" class="btn alt" id="instL">بعدين</button></div>'
-       :'<div class="row"><a class="btn" href="MrElectroAI.apk" download>نزّل التطبيق</a><button type="button" class="btn alt" id="instL">بعدين</button></div>')+'</div>';
+       :'<div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener">نزّل من Google Play</a><button type="button" class="btn alt" id="instL">بعدين</button></div>')+'</div>';
  setTimeout(function(){box.hidden=false;},2500);
  function later(){ls('meaInstLater',String(Date.now()));box.hidden=true;}
  box.addEventListener('click',function(e){if(e.target.closest('.x,#instL'))later();});})();
@@ -691,7 +691,7 @@ var KT={book:['📘','كتاب «الكهرباء بالمختصر المفيد�
 var KD={'3':'تجربة 3 أيام','30':'شهر','365':'سنة','0':'مدى الحياة'};
 function kNames(tools){return String(tools||'').split(',').filter(function(x){return KT[x];}).map(function(x){return KT[x][0]+' '+KT[x][1];});}
 /* روابط التنزيل: لما ينزل التطبيق عغوغل بلاي للكل، منحط AND_LIVE=true و AND_DL رابط المتجر */
-var SITE='https://mrelectroai-spec.github.io/mrelectroai/',AND_GRP='https://groups.google.com/g/mrelectroai-testers',AND_DL='https://play.google.com/apps/testing/com.mrelectroai.app',AND_LIVE=false;
+var SITE='https://mrelectroai-spec.github.io/mrelectroai/',AND_GRP='https://groups.google.com/g/mrelectroai-testers',AND_DL='https://play.google.com/store/apps/details?id=com.mrelectroai.app',AND_LIVE=true;
 function kMsg(L){var nm=kNames(L.tools);var m=(nm.length>1?'*'+nm.join('\n')+'*':'*'+nm[0]+'*')+'\n━━━━━━━━━━━━━━━\nأهلا '+L.name+' 👋\n\n🔑 *مفتاحك:* '+L.code+'\n⏳ المدة: '+(KD[L.d]||'')+(L.exp?' (لحد '+L.exp+')':'')+(L.pdf?'\n📄 معك نسخة PDF من الكتاب جوّا التطبيق':'')+'\n\n';
  var kl=SITE+'app/k.html?c='+encodeURIComponent(L.code);
  m+='📲 *نزّل التطبيق:*\n🤖 *أندرويد:*\n'+(AND_LIVE?'👉 '+AND_DL+'\n':'1️⃣ انضمّ للمجموعة: '+AND_GRP+'\n2️⃣ نزّل من غوغل بلاي: '+AND_DL+'\n')+'🍎 *آيفون:* افتح رابط التفعيل تحت بـ *Safari*، وزيدو عالشاشة الرئيسية (زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»)\n\n';
