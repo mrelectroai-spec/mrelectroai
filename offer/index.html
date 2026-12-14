@@ -70,11 +70,11 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 
   <div class="box gifts">
     <h3>🎁 3 أرقام محظوظة مخبّاية بين الـ30</h3>
-    <p>إذا كان رقم طلبك واحد منهن، بتربح كتاب كامل هدية فوق كتاب KNX</p>
+    <p>إذا كان رقم طلبك واحد منهن، بتربح كتاب هدية <b style="color:var(--gold)">بتختارو إنت</b> من كتبي فوق كتاب KNX</p>
     <div class="gl" id="gl">
-      <div class="g"><span>📘 الكهرباء بالمختصر المفيد</span><span>لسّا ما حدا ربحو</span></div>
-      <div class="g"><span>📗 الكلاسيك كنترول</span><span>لسّا ما حدا ربحو</span></div>
-      <div class="g"><span>📙 الطاقة الشمسية</span><span>لسّا ما حدا ربحو</span></div>
+      <div class="g"><span>🎁 الهدية الأولى</span><span>لسّا ما حدا ربحو</span></div>
+      <div class="g"><span>🎁 الهدية التانية</span><span>لسّا ما حدا ربحو</span></div>
+      <div class="g"><span>🎁 الهدية التالتة</span><span>لسّا ما حدا ربحو</span></div>
     </div>
   </div>
 
@@ -84,7 +84,7 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
   <div class="msg" id="msg"></div>
   <div class="win" id="win">
     <h2>🎉 مبروك! رقمك محظوظ</h2>
-    <p>طلبك رقم <b id="wpos"></b> ربح كتاب <b id="wbook"></b> هدية.<br>بعتلنا ع الواتساب لنستلّم طلبك وهديتك.</p>
+    <p>طلبك رقم <b id="wpos"></b> ربح <b>كتاب هدية من اختيارك</b><span id="wbook" hidden></span>:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية<br>بعتلنا ع الواتساب وقلّنا شو بتختار.</p>
     <button class="btn" id="wbtn" style="margin-top:12px">استلم هديتي ع الواتساب</button>
   </div>
 
@@ -142,7 +142,7 @@ async function load(){
     if(!o.active&&!over)finish("العرض متوقف حالياً");
   }catch(e){$("left").textContent=total}
 }
-const ICONS=["📘","📗","📙"];
+const GN=["الأولى","التانية","التالتة"];
 async function gifts(){
   try{
     const r=await fetch(SB+"/rest/v1/rpc/launch_offer_prize_board",{method:"POST",headers:H,body:JSON.stringify({p_offer:OFFER})});
@@ -150,7 +150,7 @@ async function gifts(){
     const gl=$("gl");gl.innerHTML="";
     a.forEach((p,i)=>{
       const d=document.createElement("div");d.className="g"+(p.won?" w":"");
-      const s1=document.createElement("span");s1.textContent=(ICONS[i]||"🎁")+" "+p.book;
+      const s1=document.createElement("span");s1.textContent="🎁 الهدية "+(GN[i]||(i+1));
       const s2=document.createElement("span");s2.textContent=p.won?"✓ ربحها حدا":"لسّا ما حدا ربحو";
       d.append(s1,s2);gl.appendChild(d);
     });
@@ -168,7 +168,7 @@ $("go").onclick=async()=>{
       b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
       if(j.prize){
         $("wpos").textContent=j.pos;$("wbook").textContent=j.prize;$("win").style.display="block";
-        const t="مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب KNX بـ 19$\nرقم طلبي "+j.pos+" وربحت كتاب «"+j.prize+"» هدية 🎁";
+        const t="مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب KNX بـ 19$\nرقم طلبي "+j.pos+" وربحت كتاب هدية من اختياري 🎁 بدي كتاب: ";
         $("wbtn").onclick=()=>openWA(t);
         $("win").scrollIntoView({behavior:"smooth"});
       }else{
