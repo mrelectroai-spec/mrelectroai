@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض الإطلاق – كتاب الأوتوميشن و KNX</title>
+<meta property="og:title" content="عرض الإطلاق – أول 30 نسخة بـ 19$">
+<meta property="og:description" content="كتاب الأوتوميشن و KNX بالمختصر المفيد – MrElectroAI">
+<meta property="og:image" content="https://mrelectroai-spec.github.io/mrelectroai/knx/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070F0D;--acc:#22C79B;--gold:#E8B54A;--card:#0E1B17;--line:#1D332C;--txt:#EAF4F0;--mut:#93A9A1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Readex Pro',sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
+.w{width:100%;max-width:460px;text-align:center}
+.brand{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:6px 16px;font-weight:600;font-size:14px;margin-bottom:14px}
+.brand b{color:var(--acc)}
+.tag{display:inline-block;background:var(--gold);color:#1a1200;font-weight:700;border-radius:8px;padding:5px 12px;font-size:14px;margin-bottom:12px}
+h1{font-size:24px;line-height:1.5;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.cover{width:62%;max-width:260px;border-radius:10px;box-shadow:0 10px 40px #000a;margin-bottom:18px}
+.price{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-bottom:18px}
+.price .new{font-size:44px;font-weight:700;color:var(--gold)}
+.price .old{font-size:22px;color:var(--mut);text-decoration:line-through}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:16px}
+.cnt{font-size:16px;margin-bottom:12px}
+.cnt b{font-size:34px;color:var(--acc);display:inline-block;min-width:44px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:10px}
+.s{aspect-ratio:1;border-radius:4px;background:var(--acc);transition:.4s}
+.s.t{background:#2a3632}
+.bar{height:8px;background:#1b2925;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3d27e);width:0;transition:width .6s}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+.timer{font-size:14px;color:var(--mut);margin-bottom:16px}
+.timer b{color:var(--txt);font-family:monospace;font-size:16px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 19px 'Readex Pro',sans-serif;background:var(--acc);color:#04110d;cursor:pointer;box-shadow:0 6px 24px #22c79b44}
+.btn:disabled{background:#33403c;color:#8a9a95;box-shadow:none;cursor:default}
+.msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--gold)}
+.bundle{font-size:14px;line-height:1.9}
+.bundle b{color:var(--gold)}
+.foot{color:var(--mut);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="brand">MrElectro<b>AI</b></div><br>
+  <div class="tag">🔥 عرض الإطلاق</div>
+  <h1>الأوتوميشن و KNX<br>بالمختصر المفيد</h1>
+  <p class="sub">دليلك العملي لأنظمة الأتمتة الذكية من الصفر للاحتراف</p>
+  <img class="cover" src="../knx/cover.jpg" alt="غلاف الكتاب">
+  <div class="price"><span class="new">19$</span><span class="old">29$</span></div>
+
+  <div class="box">
+    <div class="cnt">بقي <b id="left">…</b> نسخة من أصل <span id="total">30</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="note">كل ما حدا يطلب نسختو، بتنقص نسخة من العرض</div>
+  </div>
+
+  <div class="timer" id="timerWrap">العرض بيخلص بعد <b id="timer">--</b></div>
+
+  <button class="btn" id="go">اطلب نسختك بـ 19$ ع الواتساب</button>
+  <div class="msg" id="msg"></div>
+
+  <div class="box bundle" style="margin-top:14px">
+    🎁 عندك كتاب من كتبي قبل؟ إلك الكتاب بـ <b>19$</b> طول أسبوع العرض<br>
+    📚 باقة الأربع كتب بـ <b>69$</b> بدل 82$ لآخر الأسبوع
+  </div>
+  <p class="foot">PDF أو نسخة ورقية (الورقي داخل لبنان) · المحتوى بينفتح كمان بتطبيق MrElectroAI</p>
+</div>
+
+<script>
+const SB="https://utjpvjnhffapbwpbkkuc.supabase.co";
+const KEY="sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK";
+const OFFER="knx-launch";
+const WA="96179434479";
+const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+const $=id=>document.getElementById(id);
+let total=30,ends=null,over=false;
+
+function dev(){
+  let d=null;
+  try{d=localStorage.getItem("mea_dev")}catch(e){}
+  if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem("mea_dev",d)}catch(e){}}
+  return d;
+}
+function draw(left){
+  left=Math.max(0,left);
+  $("left").textContent=left;$("total").textContent=total;
+  const g=$("grid");
+  if(g.children.length!==total){g.innerHTML="";for(let i=0;i<total;i++){const s=document.createElement("div");s.className="s";g.appendChild(s)}}
+  [...g.children].forEach((s,i)=>s.classList.toggle("t",i>=left));
+  $("bar").style.width=((total-left)/total*100)+"%";
+  if(left<=0)finish("خلصت نسخ العرض 🙏 فيك تطلب الكتاب بسعره العادي");
+}
+function finish(t){
+  over=true;
+  const b=$("go");b.textContent="اطلب الكتاب بسعره العادي 29$";b.disabled=false;
+  $("msg").textContent=t;
+}
+function tick(){
+  if(!ends)return;
+  const ms=ends-Date.now();
+  if(ms<=0){$("timer").textContent="خلص";if(!over)finish("خلص وقت العرض 🙏");return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+  $("timer").textContent=(d?d+" يوم ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+async function load(){
+  try{
+    const r=await fetch(SB+"/rest/v1/launch_offers?id=eq."+OFFER+"&select=total,taken,ends_at,active",{headers:H});
+    const [o]=await r.json();
+    if(!o)return;
+    total=o.total;ends=o.ends_at?new Date(o.ends_at).getTime():null;
+    if(!ends)$("timerWrap").style.display="none";
+    draw(o.total-o.taken);tick();
+    if(!o.active&&!over)finish("العرض متوقف حالياً");
+  }catch(e){$("left").textContent=total}
+}
+function openWA(text){location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(text)}
+$("go").onclick=async()=>{
+  if(over){openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بالمختصر المفيد");return}
+  const b=$("go");b.disabled=true;b.textContent="لحظة…";
+  try{
+    const r=await fetch(SB+"/rest/v1/rpc/claim_launch_offer",{method:"POST",headers:H,body:JSON.stringify({p_offer:OFFER,p_device:dev()})});
+    const j=await r.json();
+    if(j.ok){
+      draw(j.left);
+      openWA("مرحبا، حجزت نسخة من عرض الإطلاق 🔥 كتاب الأوتوميشن و KNX بـ 19$");
+      b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
+    }else{draw(j.left)}
+  }catch(e){
+    openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بعرض الإطلاق 19$");
+    b.disabled=false;b.textContent="اطلب نسختك بـ 19$ ع الواتساب";
+  }
+};
+load();setInterval(tick,1000);setInterval(load,15000);
+</script>
+</body>
+</html>
