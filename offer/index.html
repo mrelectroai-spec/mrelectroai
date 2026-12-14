@@ -47,6 +47,19 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 .win h2{color:var(--gold);font-size:22px;margin-bottom:6px}
 .win p{font-size:14px;line-height:1.8}
 .foot{color:var(--mut);font-size:12px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:10px}
+.s{aspect-ratio:1;border-radius:9px;background:#10302a;border:1.5px solid var(--acc);color:var(--txt);font:700 16px 'Readex Pro',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.2s}
+.s.t{background:#1f2826;border-color:#2c3835;color:#56635f;cursor:default;text-decoration:line-through}
+.s.sel{background:var(--gold);border-color:var(--gold);color:#1a1200;transform:scale(1.08)}
+.s.mine{background:var(--acc);color:#04110d;text-decoration:none}
+.s.lk::after{content:"⭐";position:absolute;top:-6px;left:-4px;font-size:11px}
+body.adm .s.t{cursor:pointer;border-color:#e05555;color:#e88}
+.adm-bar{display:none;background:#2a0f0f;border:1px solid #e05555;border-radius:12px;padding:10px;font-size:13px;margin-bottom:12px}
+body.adm .adm-bar{display:block}
+.adm-bar button{background:none;border:1px solid #e88;color:#e88;border-radius:8px;padding:4px 10px;font:inherit;margin-top:6px}
+.login{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.login input{width:100%;padding:11px;margin-bottom:8px;border-radius:9px;border:1px solid var(--line);background:#0a1512;color:var(--txt);font:inherit;direction:ltr}
+.play{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#111;text-decoration:none;border-radius:12px;padding:12px;font-weight:700;font-size:15px;margin-top:14px}
 </style>
 </head>
 <body>
