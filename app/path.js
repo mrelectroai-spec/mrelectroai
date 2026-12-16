@@ -3,12 +3,12 @@
 'use strict';
 (function(){
 const C={
- course:{tool:'book',q:180,price:'10$',key:'electro-course-v1',book:'الكهرباء بالمختصر المفيد',title:'كورس الكهربا',icon:'⚡',url:'course/',proj:'panel/',projN:3,total:18},
- classic:{tool:'book2',q:250,price:'',key:'classic-course-v1',book:'الكلاسيك كنترول بالمختصر المفيد',title:'كورس الكلاسيك كنترول',icon:'🎛️',url:'classic/',proj:'panel/',projN:5,total:25},
- solar:{tool:'book3',q:320,price:'',key:'solar-course-v1',book:'الطاقة الشمسية بالمختصر المفيد',title:'كورس الطاقة الشمسية',icon:'☀️',url:'solar/',proj:'sim/#projects',projN:6,total:32},
- knx:{tool:'book4',q:0,price:'29$',key:'knx-course-v1',book:'الأوتوميشن و KNX بالمختصر المفيد',title:'كتاب KNX',icon:'🏠',url:'knx/',proj:'',projN:0,total:22,noCourse:true}};
-const MAX_MISTAKES=15; // المشاريع بتنفتح بس يخلّص الكورس بـ15 غلطة أو أقل
-const CERT_MAX=5; // الشهادة من أنور: 5 غلطات أو أقل
+ course:{tool:'book',q:180,price:'10$',key:'electro-course-v1',book:'الكهرباء بالمختصر المفيد',title:'دورة الكهرباء',icon:'⚡',url:'course/',proj:'panel/',projN:3,total:18},
+ classic:{tool:'book2',q:250,price:'',key:'classic-course-v1',book:'Classic Control بالمختصر المفيد',title:'دورة Classic Control',icon:'🎛️',url:'classic/',proj:'panel/',projN:5,total:25},
+ solar:{tool:'book3',q:320,price:'',key:'solar-course-v1',book:'الطاقة الشمسية بالمختصر المفيد',title:'دورة الطاقة الشمسية',icon:'☀️',url:'solar/',proj:'sim/#projects',projN:6,total:32},
+ knx:{tool:'book4',q:0,price:'29$',key:'knx-course-v1',book:'Home Automation و KNX بالمختصر المفيد',title:'كتاب KNX',icon:'🏠',url:'knx/',proj:'',projN:0,total:22,noCourse:true}};
+const MAX_MISTAKES=15; // تُفتح المشاريع عند إنهاء الدورة بـ15 خطأً أو أقل
+const CERT_MAX=5; // الشهادة من أنور: 5 أخطاء أو أقل
 const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const set=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 // فتح المشاريع للأستاذ (للتجربة): ?teacher=mea بأي صفحة
@@ -41,19 +41,19 @@ function keep(id,code,r){set('meaBook_'+id,r.expires?'until:'+r.expires:'1');set
 function drop(id){['meaBook_','meaKey_','meaPdf_','meaChk_'].forEach(k=>{try{localStorage.removeItem(k+id);}catch(e){}});}
 const clean=c=>String(c||'').trim().toUpperCase().replace(/\s+/g,'');
 // تفعيل مفتاح كتاب: بيرجّع {ok,msg}
-async function unlock(id,code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كامل.'};
+async function unlock(id,code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
  let r;try{r=await verify(code,C[id].tool);}
- catch(e){return{ok:false,msg:'ما قدرنا نتحقق. تأكد من الإنترنت وجرّب كمان مرة.'};}
- if(r&&r.ok){keep(id,code,r);return{ok:true,name:r.name,expires:r.expires,pdf:!!r.pdf};}return{ok:false,msg:(r&&r.msg)||'المفتاح غلط.'};}
+ catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
+ if(r&&r.ok){keep(id,code,r);return{ok:true,name:r.name,expires:r.expires,pdf:!!r.pdf};}return{ok:false,msg:(r&&r.msg)||'المفتاح غير صحيح.'};}
 // مفتاح واحد بيفتح كل الكتب يلي فيه: بيرجّع {ok,books:[ids],name,msg}
-async function activateAll(code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كامل.'};
- const ids=Object.keys(C);let first;try{first=await verify(code,C[ids[0]].tool);}catch(e){return{ok:false,msg:'ما قدرنا نتحقق. تأكد من الإنترنت وجرّب كمان مرة.'};}
+async function activateAll(code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
+ const ids=Object.keys(C);let first;try{first=await verify(code,C[ids[0]].tool);}catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
  const got=[];let r0=first;
  if(first&&first.ok){keep(ids[0],code,first);got.push(ids[0]);}
  const tl=String((first&&first.tools)||'').replace(/\s/g,'').split(',');
  for(const id of ids.slice(1)){if(first&&first.ok&&!tl.includes(C[id].tool))continue;
   try{const r=await verify(code,C[id].tool);if(r&&r.ok){keep(id,code,r);got.push(id);r0=r;}else if(!(first&&first.ok))r0=r;}catch(e){}}
- if(!got.length)return{ok:false,msg:(r0&&r0.msg)||(first&&first.msg)||'المفتاح غلط.'};
+ if(!got.length)return{ok:false,msg:(r0&&r0.msg)||(first&&first.msg)||'المفتاح غير صحيح.'};
  return{ok:true,books:got,name:(r0&&r0.name)||(first&&first.name)};}
 // كل يوم منتأكد إنو المفتاح بعدو شغّال عهالتلفون. إذا أنور وقّفو أو انفتح عتلفون تاني، بيتسكّر الكتاب.
 async function recheck(force){const out=[];for(const id of Object.keys(C)){const code=get('meaKey_'+id);if(!code)continue;
@@ -62,10 +62,10 @@ async function recheck(force){const out=[];for(const id of Object.keys(C)){const
  return out;}
 function hasPdf(id){return okVal(get('meaBook_'+id))&&!!get('meaKey_'+id)&&get('meaPdf_'+id)==='1';}
 // رابط تنزيل الـPDF (مؤقت، عليه اسم ورقم الشاري)
-async function pdf(id,lang){const code=get('meaKey_'+id);if(!code)return{ok:false,msg:'لازم تحط مفتاح الكتاب أوّل.'};
+async function pdf(id,lang){const code=get('meaKey_'+id);if(!code)return{ok:false,msg:'يجب إدخال مفتاح الكتاب أولاً.'};
  try{const res=await fetch(SB+'/functions/v1/mea-book',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({code,device:await fp(),book:C[id].tool,lang:lang||'ar'})});
-  const j=await res.json();if(j&&j.ok)return j;return{ok:false,msg:(j&&j.msg)||'ما زبط التنزيل.'};}
- catch(e){return{ok:false,msg:'ما قدرنا نوصل. تأكد من الإنترنت.'};}}
+  const j=await res.json();if(j&&j.ok)return j;return{ok:false,msg:(j&&j.msg)||'تعذّر التحميل.'};}
+ catch(e){return{ok:false,msg:'تعذّر الاتصال. تأكد من اتصال الإنترنت.'};}}
 function markRead(id,v){set('meaRead_'+id,v?'1':'0');}
 let RULES=null;
 function rules(){if(RULES)return Promise.resolve(RULES);const base=(document.querySelector('script[src*="path.js"]')||{}).src||'';const u=base.replace(/path\.js.*$/,'rules.json');
@@ -75,8 +75,8 @@ function questions(id){if(C[id]&&C[id].noCourse)return Promise.resolve([]);if(QS
  return fetch(u).then(r=>r.text()).then(t=>{let R=[];try{R=new Function(t+';return RULES;')();}catch(e){}return QS[id]=R;}).catch(()=>[]);}
 // قفل بصفحة المشاريع: بيرجّع HTML إذا مقفول، أو null إذا مفتوح
 function lockHTML(id,root){const s=status(id);if(s.unlocked)return null;root=root||'../';
- const step=!s.owned?(/MrElectroAIApp/.test(navigator.userAgent)?'🔑 حط مفتاح الكتاب':'🔑 اشتري الكتاب وحط المفتاح'):!s.read?'📖 خلّص قراية الكتاب':!s.finished?`🎯 خلّص كورس الأسئلة (${s.passed}/${s.total} قاعدة)`:`📊 نتيجتك ${s.mistakes} غلطات: لازم ${MAX_MISTAKES} أو أقل`;
- return `<div class="lockc"><div style="font-size:40px">🔒</div><b>المشاريع بتنفتح بس تكون جاهز</b><p>${s.c.title}: ${step}.</p><a href="${root}app/#path">شوف مسارك ←</a></div>`;}
+ const step=!s.owned?(/MrElectroAIApp/.test(navigator.userAgent)?'🔑 أدخل مفتاح الكتاب':'🔑 احصل على الكتاب وأدخل المفتاح'):!s.read?'📖 أنهِ قراءة الكتاب':!s.finished?`🎯 أنهِ دورة الأسئلة (${s.passed}/${s.total} قاعدة)`:`📊 نتيجتك ${s.mistakes} أخطاء: يجب أن تكون ${MAX_MISTAKES} أو أقل`;
+ return `<div class="lockc"><div style="font-size:40px">🔒</div><b>تُفتح المشاريع عندما تكون جاهزاً</b><p>${s.c.title}: ${step}.</p><a href="${root}app/#path">اعرض مسارك ←</a></div>`;}
 /* إذا خلّص الكورس قبل (محاولة قديمة أو تلفون تاني) بنعرف من السيرفر ومنفتحلو المشاريع */
 function srvUnl(){const v=get('mea_vid')||'';let ph='';try{ph=(JSON.parse(get('mea_lead')||'{}')||{}).phone||'';}catch(e){}if(!v&&!ph)return;const CC={course:'electro',classic:'classic',solar:'solar'};
  Object.keys(C).forEach(id=>{if(!CC[id])return;const s=status(id);if(s.unlocked||!s.owned)return;
