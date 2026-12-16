@@ -4,6 +4,7 @@
   'use strict';
   const LEAD = (() => { try { return JSON.parse(localStorage.getItem('mea_lead') || 'null') || {}; } catch (e) { return {}; } })();
 
+  const INAPP = /MrElectroAIApp/.test(navigator.userAgent);   // داخل التطبيق: لا أسعار ولا شراء (Google Play)
   const WA_NUMBER = '96179434479';           // رقم أنور (واتساب)
   const WA_DISPLAY = '+961 79 434 479';
   const CFG = window.COURSE_CONFIG || {};
@@ -152,21 +153,21 @@
   function welcome() {
     $app.innerHTML = `
       <img class="cover" src="cover.jpg?v=1121b" alt="غلاف كتاب الكهرباء بالمختصر المفيد">
-      <h1>بصّم الكتاب قاعدة قاعدة</h1>
+      <h1>أتقِن الكتاب قاعدةً قاعدة</h1>
       ${CFG.banner ? `<p class="err">${CFG.banner}</p>` : ''}
-      <p>رح نسألك ${RULES[0].q.length} أسئلة على كل قاعدة من الـ ${TOTAL}. كل سؤال بتغلط فيه بيرجعلك لحتى تجاوبو صح${STREAK_TARGET ? `، وبالآخر لازم تجاوب ${STREAK_TARGET} أسئلة صح ورا بعض` : ''}. ما بتنفتحلك القاعدة يلي بعدها إلا بس تكون باصم يلي قبلها.</p>
-      <div class="challenge"><b>🎁 التحدّي:</b> خلّص الـ ${RULES.length * RULES[0].q.length} سؤال بـ ${CHALLENGE_MAX} غلطات أو أقل، وخود كتاب «الكهرباء بالمختصر المفيد» بخصم 30%: <b>${CHALLENGE_PRICE}$</b> بدل ${BOOK_FULL}$.</div>
-      <p class="muted">بآخر الكورس بتبعت ملخص شغلك لأنور عالواتساب، وإذا خلّصت بـ5 غلطات أو أقل، أنور بيبعتلك شهادة باسمك 🎓</p>
+      <p>سنسألك ${RULES[0].q.length} أسئلة عن كل قاعدة من القواعد الـ${TOTAL}. كل سؤال تخطئ فيه يعود إليك حتى تجيب عنه بشكل صحيح${STREAK_TARGET ? `، وفي النهاية يجب أن تجيب عن ${STREAK_TARGET} أسئلة صحيحة متتالية` : ''}. لا تُفتح القاعدة التالية إلا بعد أن تتقن التي قبلها.</p>
+      ${INAPP ? `<div class="challenge"><b>${RULES.length * RULES[0].q.length} سؤالًا</b> من الأساس حتى إيجاد العطل.</div>` : `<div class="challenge"><b>🎁 التحدّي:</b> أنهِ الأسئلة الـ${RULES.length * RULES[0].q.length} بـ${CHALLENGE_MAX} أخطاء أو أقل، واحصل على كتاب «الكهرباء بالمختصر المفيد» بخصم 30%: <b>${CHALLENGE_PRICE}$</b> بدلًا من ${BOOK_FULL}$.</div>`}
+      <p class="muted">في نهاية الدورة ترسل ملخص عملك إلى أنور عبر واتساب، وإذا أنهيتها بـ5 أخطاء أو أقل، يرسل لك أنور شهادة باسمك 🎓</p>
       <form id="f" novalidate>
         <label for="nm">اسمك الكامل</label>
-        <input id="nm" type="text" autocomplete="name" placeholder="مثلاً: محمد علي" required value="${esc(LEAD.name || '')}">
-        <label for="ph">رقم تلفونك (واتساب)</label>
-        <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً: 70 123 456" dir="ltr" required value="${esc(LEAD.phone || '')}">
-        <div class="hint">الاسم بينكتب عالشهادة متل ما بتكتبو هون.</div>
+        <input id="nm" type="text" autocomplete="name" placeholder="مثلًا: محمد علي" required value="${esc(LEAD.name || '')}">
+        <label for="ph">رقم هاتفك (واتساب)</label>
+        <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلًا: 70 123 456" dir="ltr" required value="${esc(LEAD.phone || '')}">
+        <div class="hint">يُكتب الاسم على الشهادة كما تكتبه هنا.</div>
         ${NEED_KEY && !owned() ? keyField() : ''}
         <div class="err" id="err" role="alert"></div>
-        <p class="muted" style="font-size:14px;margin:6px 0 10px">اسمك ورقمك ونتيجتك بيوصلو لأنور لحالو، ليتابع معك. ما حدا غيرو بيشوفهن.</p>
-        <button class="btn volt" type="submit">ابدأ الكورس</button>
+        <p class="muted" style="font-size:14px;margin:6px 0 10px">يصل اسمك ورقمك ونتيجتك إلى أنور وحده ليتابع معك، ولا يراها أحد غيره.</p>
+        <button class="btn volt" type="submit">ابدأ الدورة</button>
       </form>
       ${NEED_KEY && !owned() ? buyHint() : ''}`;
     document.getElementById('f').addEventListener('submit', (e) => {
@@ -175,8 +176,8 @@
       const phone = document.getElementById('ph').value.trim();
       const digits = phone.replace(/\D/g, '');
       const err = document.getElementById('err');
-      if (name.length < 3) { err.textContent = 'اكتب اسمك الكامل (3 حروف عالأقل).'; return; }
-      if (digits.length < 7) { err.textContent = 'اكتب رقم تلفونك كامل.'; return; }
+      if (name.length < 3) { err.textContent = 'اكتب اسمك الكامل (3 أحرف على الأقل).'; return; }
+      if (digits.length < 7) { err.textContent = 'اكتب رقم هاتفك كاملًا.'; return; }
       if (!NEED_KEY || owned()) { S = fresh(name, phone); save(); report(); view = 'board'; render(); top(); return; }
       activate(e.submitter || document.querySelector('#f button[type=submit]'), (code) => {
         S = fresh(name, phone); S.key = code; save(); report(); view = 'board'; render(); top();
@@ -186,23 +187,23 @@
 
   // ---------- مفتاح الكتاب ----------
   function keyField() {
-    return `<label for="ky">مفتاح الكورس</label>
+    return `<label for="ky">مفتاح الدورة</label>
         <input id="ky" type="text" autocomplete="off" spellcheck="false" placeholder="MEA-XXXX-XXXX" dir="ltr" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;letter-spacing:2px">
-        <div class="hint">${/MrElectroAIApp/.test(navigator.userAgent) ? 'المفتاح بيجي مع الكتاب.' : 'المفتاح بيوصلك عالواتساب مع الكتاب.'}</div>`;
+        <div class="hint">${/MrElectroAIApp/.test(navigator.userAgent) ? 'المفتاح يأتي مع الكتاب.' : 'يصلك المفتاح عبر واتساب مع الكتاب.'}</div>`;
   }
   function buyHint() {
     if (/MrElectroAIApp/.test(navigator.userAgent)) return ''; // جوّا التطبيق: ما في شرا برّا Google Play
-    return `<p class="muted" style="text-align:center;margin-top:18px">ما عندك مفتاح؟ <a href="https://wa.me/96179434479" style="color:var(--volt);font-weight:600">اشتري الكتاب عالواتساب</a> وبيوصلك معو.</p>`;
+    return `<p class="muted" style="text-align:center;margin-top:18px">ليس لديك مفتاح؟ <a href="https://wa.me/96179434479" style="color:var(--volt);font-weight:600">اطلب الكتاب عبر واتساب</a> ويصلك المفتاح معه.</p>`;
   }
   // طالب بلّش قبل ما ينحط المفتاح: منطلب المفتاح بس، وتقدّمو بيضل
   function keyOnly() {
     $app.innerHTML = `
-      <h1>حط مفتاح الكورس</h1>
-      <p>أهلا ${esc(S.name.split(' ')[0])}. الكورس صار للي اشتروا الكتاب، وتقدّمك محفوظ متل ما هو.</p>
+      <h1>أدخل مفتاح الدورة</h1>
+      <p>أهلًا ${esc(S.name.split(' ')[0])}. أصبحت الدورة لمن لديهم الكتاب، وتقدّمك محفوظ كما هو.</p>
       <form id="f" novalidate>
         ${keyField()}
         <div class="err" id="err" role="alert"></div>
-        <button class="btn volt" type="submit">كمّل الكورس</button>
+        <button class="btn volt" type="submit">تابِع الدورة</button>
       </form>
       ${buyHint()}`;
     document.getElementById('f').addEventListener('submit', (e) => {
@@ -213,8 +214,8 @@
   async function activate(btn, onOk) {
     const err = document.getElementById('err');
     const code = (document.getElementById('ky').value || '').trim().toUpperCase().replace(/\s+/g, '');
-    if (code.length < 8) { err.textContent = 'اكتب مفتاح الكورس كامل.'; return; }
-    const label = btn.textContent; btn.disabled = true; btn.textContent = 'عم نتحقق من المفتاح…';
+    if (code.length < 8) { err.textContent = 'اكتب مفتاح الدورة كاملًا.'; return; }
+    const label = btn.textContent; btn.disabled = true; btn.textContent = 'جارٍ التحقق من المفتاح…';
     const r = await verifyKey(code);
     btn.disabled = false; btn.textContent = label;
     if (!r.ok) { err.textContent = r.msg; return; }
@@ -240,9 +241,9 @@
     const fp = await fingerprint();
     let r;
     try { r = await sb('rpc/verify_license', { method: 'POST', body: JSON.stringify({ p_code: code, p_device: fp, p_tool: BOOK_TOOL }) }); }
-    catch (e) { return { ok: false, msg: 'ما قدرنا نتحقق من المفتاح. تأكد إنك متصل بالإنترنت وجرّب مرة تانية.' }; }
+    catch (e) { return { ok: false, msg: 'تعذّر التحقق من المفتاح. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.' }; }
     if (r && r.ok) return { ok: true, expires: r.expires || null, pdf: !!r.pdf };
-    return { ok: false, revoked: !!(r && r.revoked), msg: (r && r.msg) || 'المفتاح غلط. تأكد منو بالرسالة يلي وصلتك.' };
+    return { ok: false, revoked: !!(r && r.revoked), msg: (r && r.msg) || 'المفتاح غير صحيح. تحقق منه في الرسالة التي وصلتك.' };
   }
 
   // ---------- the board (18 breakers) ----------
@@ -250,26 +251,26 @@
     const done = Object.values(S.rules).filter((r) => r.passed).length;
     const mods = RULES.map((r) => {
       const st = R(r.n).passed ? 'done' : r.n === S.current ? 'now' : 'locked';
-      const label = st === 'done' ? 'مبصومة' : st === 'now' ? 'هلّق' : 'مسكّرة';
+      const label = st === 'done' ? 'مُتقَنة' : st === 'now' ? 'الحالية' : 'مقفلة';
       return `<div class="mod ${st}" ${st === 'now' ? 'role="button" tabindex="0" data-go' : ''} aria-label="القاعدة ${r.n}: ${esc(r.title)} — ${label}">
         <span class="lever"></span><span class="num">${r.n}</span><span class="lbl">${esc(r.title)}</span></div>`;
     }).join('');
     const cur = rule(S.current);
     $app.innerHTML = `
-      <h1>${done === 0 ? 'أهلا ' + esc(S.name.split(' ')[0]) : 'كمّل من وين وقفت'}</h1>
-      <p class="muted">هيدا التابلو تبعك: كل قاعدة بتبصمها بيرتفع الديجنتير تبعها.</p>
+      <h1>${done === 0 ? 'أهلًا ' + esc(S.name.split(' ')[0]) : 'تابِع من حيث توقفت'}</h1>
+      <p class="muted">هذه لوحتك: كل قاعدة تتقنها يُرفع الـMCB الخاص بها.</p>
       <section class="board">
-        <div class="board-title"><span>التابلو تبعك</span><span>${done} من ${TOTAL}</span></div>
+        <div class="board-title"><span>لوحتك</span><span>${done} من ${TOTAL}</span></div>
         <div class="rail">${mods}</div>
       </section>
       <button class="btn volt" id="go">ابدأ القاعدة ${cur.n}: ${esc(cur.title)}</button>
-      <button class="btn ghost" id="reset">مش إنت ${esc(S.name.split(' ')[0])}؟ بلّش من جديد</button>`;
+      <button class="btn ghost" id="reset">لست ${esc(S.name.split(' ')[0])}؟ ابدأ من جديد</button>`;
     const go = () => { view = 'quiz'; render(); top(); };
     document.getElementById('go').addEventListener('click', go);
     const now = $app.querySelector('[data-go]');
     if (now) { now.addEventListener('click', go); now.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
     document.getElementById('reset').addEventListener('click', () => {
-      if (confirm('أكيد؟ كل التقدم يلي على هالتلفون رح ينمحى.')) { try { localStorage.removeItem(KEY); } catch (e) {} S = null; render(); top(); }
+      if (confirm('هل أنت متأكد؟ سيُحذف كل التقدم المحفوظ على هذا الهاتف.')) { try { localStorage.removeItem(KEY); } catch (e) {} S = null; render(); top(); }
     });
   }
 
@@ -298,9 +299,9 @@
     const learned = QN - st.queue.length;
     const progHtml = st.phase === 'learn'
       ? `<div class="meter" aria-hidden="true">${[...Array(QN)].map((_, i) => `<i class="${i < learned ? 'on' : ''}"></i>`).join('')}</div>
-         <div class="phase">${learned} من ${QN} أسئلة جاوبتها صح</div>`
+         <div class="phase">أجبت عن ${learned} من ${QN} أسئلة بشكل صحيح</div>`
       : `<div class="lamps" aria-hidden="true">${[...Array(STREAK_TARGET)].map((_, i) => `<i class="${i < st.streak ? 'on' : ''}"></i>`).join('')}</div>
-         <div class="phase">اختبار البصم: ${st.streak} من ${STREAK_TARGET} صح ورا بعض. غلطة وحدة بتطفّي اللمبات.</div>`;
+         <div class="phase">اختبار الإتقان: ${st.streak} من ${STREAK_TARGET} إجابات صحيحة متتالية. خطأ واحد يطفئ المصابيح.</div>`;
 
     $app.innerHTML = `
       <div class="rulehead">
@@ -308,7 +309,7 @@
         ${mistakeChip()}
         <h2>${GL.h(r.title)}</h2>
         ${progHtml}
-        ${TEACHER ? '<button class="btn ghost" id="tskip" style="margin-top:8px">⏭ تخطّى القاعدة (وضع الأستاذ)</button>' : ''}
+        ${TEACHER ? '<button class="btn ghost" id="tskip" style="margin-top:8px">⏭ تخطَّ القاعدة (وضع الأستاذ)</button>' : ''}
       </div>
       <div class="qcard">
         <div class="qtext">${GL.h(item.q)}</div>
@@ -344,12 +345,12 @@
       const fb = document.getElementById('fb');
       const enteringCheck = wasLearn && st.phase === 'check';
       fb.innerHTML = ok
-        ? `<div class="fb ok"><b>✔ صح.</b>${GL.h(item.why)}</div>`
-        : `<div class="fb no"><b>✘ خطأ.</b>${st.phase === 'learn' ? 'فكّر فيه منيح، هالسؤال رح يرجعلك بعد شوي.' : 'انطفت اللمبات. ركّز وبلّش العدّ من جديد.'}</div>`;
+        ? `<div class="fb ok"><b>✔ صحيح.</b>${GL.h(item.why)}</div>`
+        : `<div class="fb no"><b>✘ خطأ.</b>${st.phase === 'learn' ? 'فكّر فيه جيدًا، سيعود إليك هذا السؤال بعد قليل.' : 'انطفأت المصابيح. ركّز وابدأ العدّ من جديد.'}</div>`;
       const $gl = document.getElementById('gl'); if ($gl) $gl.innerHTML = GL.list(ok);
       const next = document.createElement('button');
       next.className = 'btn';
-      next.textContent = passedNow ? 'ارفع الديجنتير ⚡' : enteringCheck ? `جاوبت الـ ${r.q.length} صح. عاختبار البصم` : 'كمّل';
+      next.textContent = passedNow ? 'ارفع الـMCB ⚡' : enteringCheck ? `أجبت عن الأسئلة الـ${r.q.length} بشكل صحيح. إلى اختبار الإتقان` : 'متابعة';
       next.addEventListener('click', () => { passedNow ? rulePassed(n) : quiz(); top(); });
       fb.appendChild(next);
       next.focus({ preventScroll: true });
@@ -367,12 +368,12 @@
     $app.innerHTML = `
       <div class="switch-on">
         <div class="big-lever" aria-hidden="true"></div>
-        <h1>بصمت القاعدة ${n}</h1>
-        <p>${esc(r.title)}. غلطت فيها ${st.mistakes === 0 ? 'ولا مرة' : st.mistakes + ' ' + (st.mistakes === 1 ? 'مرة' : 'مرات')}.</p>
-        ${last ? '<p>هيدي كانت آخر قاعدة. خلّصت الكتاب كلو!</p>' : `<p class="muted">القاعدة ${n + 1} انفتحتلك: ${esc(rule(n + 1).title)}.</p>`}
+        <h1>أتقنت القاعدة ${n}</h1>
+        <p>${esc(r.title)}. ${st.mistakes === 0 ? 'لم تخطئ فيها أي مرة' : 'أخطأت فيها ' + st.mistakes + ' ' + (st.mistakes === 1 ? 'مرة' : 'مرات')}.</p>
+        ${last ? '<p>كانت هذه آخر قاعدة. أنهيت الكتاب كله!</p>' : `<p class="muted">فُتحت لك القاعدة ${n + 1}: ${esc(rule(n + 1).title)}.</p>`}
       </div>
-      <button class="btn volt" id="nx">${last ? 'شوف نتيجتك' : 'عالقاعدة ' + (n + 1)}</button>
-      ${last ? '' : '<button class="btn ghost" id="bd">شوف التابلو</button>'}`;
+      <button class="btn volt" id="nx">${last ? 'اعرض نتيجتك' : 'إلى القاعدة ' + (n + 1)}</button>
+      ${last ? '' : '<button class="btn ghost" id="bd">اعرض اللوحة</button>'}`;
     document.getElementById('nx').addEventListener('click', () => { view = 'quiz'; render(); top(); });
     const bd = document.getElementById('bd');
     if (bd) bd.addEventListener('click', () => { view = 'board'; render(); top(); });
@@ -388,8 +389,9 @@
   function challengeOk() { return totalMistakes() <= CHALLENGE_MAX; }
   function mistakeChip() {
     const m = totalMistakes();
-    if (m <= CHALLENGE_MAX) return `<div class="chip ${m >= CHALLENGE_MAX - 1 ? 'warn' : ''}">🎁 غلطاتك: ${m} من ${CHALLENGE_MAX}${m === CHALLENGE_MAX ? ' (ولا غلطة كمان!)' : ''}</div>`;
-    return `<div class="chip lost">غلطاتك: ${m}. راح خصم التحدّي، بس كمّل للآخر 💪</div>`;
+    if (INAPP) return `<div class="chip">أخطاؤك حتى الآن: ${m}</div>`;
+    if (m <= CHALLENGE_MAX) return `<div class="chip ${m >= CHALLENGE_MAX - 1 ? 'warn' : ''}">🎁 أخطاؤك: ${m} من ${CHALLENGE_MAX}${m === CHALLENGE_MAX ? ' (لا مزيد من الأخطاء!)' : ''}</div>`;
+    return `<div class="chip lost">أخطاؤك: ${m}. فاتك خصم التحدّي، لكن تابِع حتى النهاية 💪</div>`;
   }
 
   function totals() {
@@ -399,7 +401,7 @@
   }
   function waText() {
     const t = totals();
-    return `مرحبا أستاذ أنور، أنا ${S.name}، رقمي \u2066${S.phone}\u2069.\nخلّصت كورس «الكهرباء بالمختصر المفيد» كلو: ${TOTAL} قاعدة ✅\nمجموع الغلطات: ${t.mistakes} من أصل ${t.answers} جواب.\nبلّشت: ${fmtDate(S.startedAt)}\nخلّصت: ${fmtDate(S.finishedAt)}\n🎁 تحدّي الـ ${CHALLENGE_MAX} غلطات: ${challengeOk() ? 'نجحت ✅ (الكتاب بـ ' + CHALLENGE_PRICE + '$)' : 'ما نجحت'}\nرح ابعتلك ملخص PDF هلّق.\n\n${challengeOk() ? '#تحدي_ناجح' : '#تحدي'}`;
+    return `مرحبًا أستاذ أنور، أنا ${S.name}، ورقمي \u2066${S.phone}\u2069.\nأنهيت دورة «الكهرباء بالمختصر المفيد» كاملة: ${TOTAL} قاعدة ✅\nمجموع الأخطاء: ${t.mistakes} من أصل ${t.answers} إجابة.\nالبداية: ${fmtDate(S.startedAt)}\nالنهاية: ${fmtDate(S.finishedAt)}${INAPP ? '' : `\n🎁 تحدّي الـ${CHALLENGE_MAX} أخطاء: ${challengeOk() ? 'نجحت ✅ (الكتاب بـ' + CHALLENGE_PRICE + '$)' : 'لم أنجح'}`}\nسأرسل لك ملخص PDF الآن.\n\n${challengeOk() ? '#تحدي_ناجح' : '#تحدي'}`;
   }
 
   function finalScreen() {
@@ -408,16 +410,16 @@
     $app.innerHTML = `
       <div class="switch-on">
         <div class="big-lever" aria-hidden="true"></div>
-        <h1>مبروك ${esc(S.name.split(' ')[0])}! بصمت الكتاب كلو</h1>
-        <p>${TOTAL} قاعدة، ${t.mistakes} غلطة من أصل ${t.answers} جواب، بـ ${fmtDur(t.dur)}.</p>
+        <h1>مبروك يا ${esc(S.name.split(' ')[0])}! أتقنت الكتاب كله</h1>
+        <p>${TOTAL} قاعدة، و${t.mistakes} خطأ من أصل ${t.answers} إجابة، في ${fmtDur(t.dur)}.</p>
       </div>
       <div class="sendbox">
-        <h2>آخر خطوة: ابعت ملخصك لأنور</h2>
-        <p class="muted">بعد ما تبعت الملخص، أنور بيشوف نتيجتك. وإذا غلطاتك 5 أو أقل، بيبعتلك شهادة باسمك 🎓</p>
-        <a href="../panel/" style="display:block;margin-top:14px;padding:14px;border-radius:16px;border:1px solid #22c79b88;background:rgba(34,199,155,.1);color:inherit;text-decoration:none;line-height:1.7"><b style="color:#22C79B">🛠️ الخطوة الجاية: طبّق بإيدك</b><br>3 مشاريع بمختبر التابلو: غرفة، تابلو شقة، وحساب حمل.</a>
-        <button class="btn wa" id="s1">1. افتح محادثة أنور وابعت الرسالة</button>
-        <button class="btn wa" id="s2" ${step2 ? '' : 'disabled'}>2. ابعت ملف الملخص PDF</button>
-        <div class="status" id="st">${step2 ? '' : 'بلّش بالخطوة 1.'}</div>
+        <h2>الخطوة الأخيرة: أرسل ملخصك إلى أنور</h2>
+        <p class="muted">بعد أن ترسل الملخص، يطّلع أنور على نتيجتك. وإذا كانت أخطاؤك 5 أو أقل، يرسل لك شهادة باسمك 🎓</p>
+        <a href="../panel/" style="display:block;margin-top:14px;padding:14px;border-radius:16px;border:1px solid #22c79b88;background:rgba(34,199,155,.1);color:inherit;text-decoration:none;line-height:1.7"><b style="color:#22C79B">🛠️ الخطوة التالية: طبّق بيدك</b><br>3 مشاريع في مختبر اللوحات الكهربائية: غرفة، ولوحة توزيع شقة، وحساب الحمل.</a>
+        <button class="btn wa" id="s1">1. افتح محادثة أنور وأرسل الرسالة</button>
+        <button class="btn wa" id="s2" ${step2 ? '' : 'disabled'}>2. أرسل ملف الملخص PDF</button>
+        <div class="status" id="st">${step2 ? '' : 'ابدأ بالخطوة 1.'}</div>
         <div id="after"></div>
       </div>
       ${challengeBox(t)}`;
@@ -427,48 +429,49 @@
       window.open(`https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(waText())}`, '_blank');
       S.textSent = true; save();
       const s2 = document.getElementById('s2'); s2.disabled = false;
-      document.getElementById('st').textContent = 'بعتت الرسالة؟ هلّق اكبس الخطوة 2، واختار واتساب ← محادثة أنور (' + WA_DISPLAY + ').';
+      document.getElementById('st').textContent = 'هل أرسلت الرسالة؟ اضغط الآن الخطوة 2، واختر واتساب ← محادثة أنور (' + WA_DISPLAY + ').';
     });
     document.getElementById('s2').addEventListener('click', sendPdf);
 
     // نحضّر الـ PDF من هلّق لحتى زر المشاركة يشتغل دغري عالتلفون
-    buildPdf().then(() => { if (S.textSent) document.getElementById('st').textContent = 'الملخص جاهز. اكبس الخطوة 2.'; })
-      .catch(() => { document.getElementById('st').textContent = 'ما قدرنا نحضّر الملف. تأكد إنك متصل بالإنترنت وحدّث الصفحة.'; });
+    buildPdf().then(() => { if (S.textSent) document.getElementById('st').textContent = 'الملخص جاهز. اضغط الخطوة 2.'; })
+      .catch(() => { document.getElementById('st').textContent = 'تعذّر تجهيز الملف. تأكد من اتصالك بالإنترنت وحدّث الصفحة.'; });
   }
 
   function challengeBox(t) {
+    if (INAPP) return '';
     if (challengeOk()) {
-      const msg = `مرحبا أنور 👋\nأنا ${S.name}، رقمي \u2066${S.phone}\u2069.\nخلّصت الكورس بـ ${t.mistakes} ${t.mistakes === 1 ? 'غلطة' : 'غلطات'} بس، وربحت خصم التحدّي 🎁\nبدي كتاب «الكهرباء بالمختصر المفيد» بـ ${CHALLENGE_PRICE}$.\nكيف بدفع؟\n\n#تحدي_ناجح #طلب_شراء`;
+      const msg = `مرحبًا أنور 👋\nأنا ${S.name}، ورقمي \u2066${S.phone}\u2069.\nأنهيت الدورة بـ${t.mistakes} ${t.mistakes === 1 ? 'خطأ' : 'أخطاء'} فقط، وربحت خصم التحدّي 🎁\nأريد كتاب «الكهرباء بالمختصر المفيد» بـ${CHALLENGE_PRICE}$.\nكيف أدفع؟\n\n#تحدي_ناجح #طلب_شراء`;
       return `<div class="sendbox win">
         <h2>🎁 ربحت خصم التحدّي!</h2>
-        <p>خلّصت بـ ${t.mistakes} ${t.mistakes === 1 ? 'غلطة' : 'غلطات'} بس. الكتاب إلك بـ <b>${CHALLENGE_PRICE}$</b> بدل <s>${BOOK_FULL}$</s> (خصم 30%).</p>
-        <a class="btn volt" href="https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">اطلب الكتاب بـ ${CHALLENGE_PRICE}$</a>
-        <p class="muted" style="margin-top:10px">عندك الكتاب من قبل؟ ما عليك شي، نتيجتك محفوظة.</p>
+        <p>أنهيت بـ${t.mistakes} ${t.mistakes === 1 ? 'خطأ' : 'أخطاء'} فقط. الكتاب لك بـ<b>${CHALLENGE_PRICE}$</b> بدلًا من <s>${BOOK_FULL}$</s> (خصم 30%).</p>
+        <a class="btn volt" href="https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">اطلب الكتاب بـ${CHALLENGE_PRICE}$</a>
+        <p class="muted" style="margin-top:10px">لديك الكتاب مسبقًا؟ لا عليك، نتيجتك محفوظة.</p>
       </div>`;
     }
     return `<div class="sendbox">
-        <h2>قرّبت!</h2>
-        <p class="muted">غلطت ${t.mistakes} مرات، وخصم التحدّي للي بيغلط ${CHALLENGE_MAX} أو أقل. بس الكتاب لسا عليه خصم الإطلاق، وبيفيدك تثبّت يلي غلطت فيه.</p>
-        <a class="btn volt" href="../#books">شوف الكتاب</a>
+        <h2>اقتربت!</h2>
+        <p class="muted">أخطأت ${t.mistakes} مرات، وخصم التحدّي لمن يخطئ ${CHALLENGE_MAX} مرات أو أقل. والكتاب يفيدك في تثبيت ما أخطأت فيه.</p>
+        <a class="btn volt" href="../#books">اعرض الكتاب</a>
       </div>`;
   }
 
   async function sendPdf() {
     const st = document.getElementById('st');
-    if (!pdfBlob) { st.textContent = 'عم نحضّر الملخص، لحظة…'; try { await buildPdf(); } catch (e) { st.textContent = 'ما قدرنا نحضّر الملف. حدّث الصفحة وجرّب مرة تانية.'; return; } }
+    if (!pdfBlob) { st.textContent = 'جارٍ تجهيز الملخص، لحظة…'; try { await buildPdf(); } catch (e) { st.textContent = 'تعذّر تجهيز الملف. حدّث الصفحة وحاول مرة أخرى.'; return; } }
     const file = new File([pdfBlob], pdfName(), { type: 'application/pdf' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: 'ملخص الكورس', text: `ملخص ${S.name} — الكهرباء بالمختصر المفيد` });
+        await navigator.share({ files: [file], title: 'ملخص الدورة', text: `ملخص ${S.name} — الكهرباء بالمختصر المفيد` });
         S.pdfSent = true; save(); afterSent();
       } catch (e) {
-        st.textContent = 'ما انبعت الملف. اكبس الخطوة 2 مرة تانية واختار واتساب ← محادثة أنور.';
+        st.textContent = 'لم يُرسَل الملف. اضغط الخطوة 2 مرة أخرى واختر واتساب ← محادثة أنور.';
       }
     } else {
       // كمبيوتر أو متصفح ما بيدعم المشاركة: منزّل الملف ومنفتح المحادثة
       download(pdfBlob, pdfName());
       window.open(`https://wa.me/${WA_NUMBER}`, '_blank');
-      st.innerHTML = `نزل الملف عندك باسم «${esc(pdfName())}». بمحادثة أنور اكبس 📎 وارفقو.`;
+      st.innerHTML = `نُزّل الملف لديك باسم «${esc(pdfName())}». في محادثة أنور اضغط 📎 وأرفقه.`;
       S.pdfSent = true; save(); afterSent();
     }
   }
@@ -476,14 +479,14 @@
   function afterSent() {
     const box = document.getElementById('after');
     if (!box) return;
-    box.innerHTML = `<p class="status">✔ تمام، وصل الملخص لأنور (إذا ما وصل، كرّر الخطوة 2).</p>
+    box.innerHTML = `<p class="status">✔ تم، وصل الملخص إلى أنور (إن لم يصل، كرّر الخطوة 2).</p>
       <button class="btn volt" id="mine">نزّل ملخص نتيجتك</button>
       <div class="sendbox win" style="margin-top:14px">
-        <h2>⚡ كمّل عالكورس التاني</h2>
-        <p>خلّصت الأساس. هلّق فيك تكمّل عكورس «الكلاسيك كنترول بالمختصر المفيد»: 25 قاعدة على بناية وحدة، من الكونتاكتور لمضخة الحريق.</p>
-        <a class="btn volt" href="../classic/">كمّل عكورس الكلاسيك كنترول</a>
-        <p style="margin-top:12px">أو إذا شغلك بالسولار: كورس «الطاقة الشمسية بالمختصر المفيد»، 32 قاعدة من اللوح للانفرتر والبطارية والحسابات.</p>
-        <a class="btn ghost" href="../solar/">كمّل عكورس الطاقة الشمسية</a>
+        <h2>⚡ تابِع إلى الدورة الثانية</h2>
+        <p>أنهيت الأساس. يمكنك الآن متابعة دورة «Classic Control بالمختصر المفيد»: 25 قاعدة على مبنى واحد، من الـContactor حتى مضخة الحريق.</p>
+        <a class="btn volt" href="../classic/">تابِع إلى دورة Classic Control</a>
+        <p style="margin-top:12px">أو إن كان عملك في الطاقة الشمسية: دورة «الطاقة الشمسية بالمختصر المفيد»، 32 قاعدة من اللوح إلى الـInverter والبطارية والحسابات.</p>
+        <a class="btn ghost" href="../solar/">تابِع إلى دورة الطاقة الشمسية</a>
       </div>`;
     document.getElementById('mine').addEventListener('click', async () => { if (!pdfBlob) await buildPdf(); download(pdfBlob, pdfName()); });
   }
@@ -506,30 +509,30 @@
     RULES.forEach((r) => { const st = R(r.n); Object.entries(st.missed).forEach(([qi, c]) => weak.push({ n: r.n, c, q: r.q[qi] })); });
     weak.sort((a, b) => b.c - a.c);
     const weakHtml = weak.length
-      ? `<ol class="weak">${weak.slice(0, 14).map((w) => `<li><b>القاعدة ${w.n} — غلط ${w.c} ${w.c === 1 ? 'مرة' : 'مرات'}:</b> ${esc(w.q.q)}<br><span style="color:#0E8F6E">الجواب الصح: ${esc(w.q.a[0])}</span></li>`).join('')}</ol>`
-      : '<p>ولا غلطة بكل الكورس. شغل معلّم!</p>';
+      ? `<ol class="weak">${weak.slice(0, 14).map((w) => `<li><b>القاعدة ${w.n} — أخطأ ${w.c} ${w.c === 1 ? 'مرة' : 'مرات'}:</b> ${esc(w.q.q)}<br><span style="color:#0E8F6E">الإجابة الصحيحة: ${esc(w.q.a[0])}</span></li>`).join('')}</ol>`
+      : '<p>لا خطأ واحد في الدورة كلها. عمل احترافي!</p>';
     const foot = (p) => `<div class="foot"><span>الكهرباء بالمختصر المفيد — MrElectroAI</span><span>صفحة ${p} من 2</span></div>`;
     return `
       <div class="pg">
-        <h2>ملخص شغل الطالب</h2>
+        <h2>ملخص عمل الطالب</h2>
         <div class="facts">
           <div><b>الاسم:</b>${esc(S.name)}</div>
-          <div><b>التلفون:</b><bdi dir="ltr">${esc(S.phone)}</bdi></div>
-          <div><b>بلّش:</b>${fmtDate(S.startedAt)}</div>
-          <div><b>خلّص:</b>${fmtDate(S.finishedAt)}</div>
+          <div><b>الهاتف:</b><bdi dir="ltr">${esc(S.phone)}</bdi></div>
+          <div><b>البداية:</b>${fmtDate(S.startedAt)}</div>
+          <div><b>النهاية:</b>${fmtDate(S.finishedAt)}</div>
           <div><b>المدة الكاملة:</b>${fmtDur(t.dur)}</div>
-          <div><b>الغلطات:</b>${t.mistakes} من ${t.answers} جواب</div>
-          <div><b>تحدّي الخصم:</b>${challengeOk() ? 'نجح ✅ (' + CHALLENGE_MAX + ' غلطات أو أقل)' : 'ما نجح'}</div>
+          <div><b>الأخطاء:</b>${t.mistakes} من ${t.answers} إجابة</div>
+          <div><b>تحدّي الخصم:</b>${challengeOk() ? 'نجح ✅ (' + CHALLENGE_MAX + ' أخطاء أو أقل)' : 'لم ينجح'}</div>
         </div>
         <table>
-          <thead><tr><th>#</th><th>القاعدة</th><th>غلطات</th><th>أجوبة</th><th>الوقت</th></tr></thead>
+          <thead><tr><th>#</th><th>القاعدة</th><th>أخطاء</th><th>إجابات</th><th>الوقت</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-        <p style="font-size:13px;color:#5B6B7D;margin-top:10px">الصفوف الحمرا: قواعد غلط فيها 3 مرات أو أكتر. «الوقت» من أول سؤال لآخر سؤال بالقاعدة، ومنها الاستراحات.</p>
+        <p style="font-size:13px;color:#5B6B7D;margin-top:10px">الصفوف الحمراء: قواعد أخطأ فيها 3 مرات أو أكثر. «الوقت» من أول سؤال حتى آخر سؤال في القاعدة، ويشمل الاستراحات.</p>
         ${foot(1)}
       </div>
       <div class="pg">
-        <h2>نقاط الضعف: الأسئلة يلي غلط فيها أكتر شي</h2>
+        <h2>نقاط الضعف: الأسئلة التي أخطأ فيها أكثر من غيرها</h2>
         ${weakHtml}
         ${foot(2)}
       </div>`;
@@ -562,7 +565,7 @@
     const t = r.ok ? await r.json() : null; const at = t ? Date.parse(t) : 0;
     if (at && at > (S.startedAt || 0) && at > (S.resetSeen || 0)) {
       S = Object.assign(fresh(S.name, S.phone), { resetSeen: at }); save(); view = 'home'; render(); top();
-      alert('🔁 أنور فتحلك الكورس من جديد. بالتوفيق! 💪');
+      alert('🔁 فتح لك أنور الدورة من جديد. بالتوفيق! 💪');
     }
   } catch (e) {} })();
   if (S) report();
