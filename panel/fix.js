@@ -54,12 +54,12 @@ function apply(B,c){const b=clone(B);let n=0;
  return b;}
 
 function say(B,c){const L=k=>nm(B,k);
- if(c.k==='add')return `➕ ناقص شريط: ${L(c.add[0].a)} ↔ ${L(c.add[0].b)}`;
- if(c.k==='adds')return '➕ ناقصين شرايط: '+c.add.map(a=>L(a.a)+' ↔ '+L(a.b)).join(' · ');
- if(c.k==='del')return `✂️ شريط غلط، لازم ينشال: ${L(c.w.a)} ↔ ${L(c.w.b)}`;
- if(c.k==='dels')return '✂️ شرايط غلط: '+c.del.map(id=>{const w=B.wires.find(x=>x.id===id);return L(w.a)+' ↔ '+L(w.b);}).join(' · ');
- if(c.k==='move')return `🔁 الشريط ${L(c.w.a)} ↔ ${L(c.w.b)} بمحل غلط، لازم يكون ${L(c.add[0].a)} ↔ ${L(c.add[0].b)}`;
- if(c.k==='set'){const x=B.comps.find(y=>y.id===c.id);const n=x.label||P[x.type].name;return c.f==='rating'?`⚙️ ${n} حاطط ${c.old}A، لازم ${c.v}A`:`⚙️ ${n} مضبوط ${c.old}A، لازم حوالي ${c.v}A`;}
+ if(c.k==='add')return `➕ سلك ناقص: ${L(c.add[0].a)} ↔ ${L(c.add[0].b)}`;
+ if(c.k==='adds')return '➕ أسلاك ناقصة: '+c.add.map(a=>L(a.a)+' ↔ '+L(a.b)).join(' · ');
+ if(c.k==='del')return `✂️ سلك خاطئ يجب إزالته: ${L(c.w.a)} ↔ ${L(c.w.b)}`;
+ if(c.k==='dels')return '✂️ أسلاك خاطئة: '+c.del.map(id=>{const w=B.wires.find(x=>x.id===id);return L(w.a)+' ↔ '+L(w.b);}).join(' · ');
+ if(c.k==='move')return `🔁 السلك ${L(c.w.a)} ↔ ${L(c.w.b)} في مكان خاطئ، ويجب أن يكون ${L(c.add[0].a)} ↔ ${L(c.add[0].b)}`;
+ if(c.k==='set'){const x=B.comps.find(y=>y.id===c.id);const n=x.label||P[x.type].name;return c.f==='rating'?`⚙️ ${n} قيمته ${c.old}A، والمطلوب ${c.v}A`:`⚙️ ${n} مضبوط على ${c.old}A، والمطلوب نحو ${c.v}A`;}
  if(c.k==='mm'||c.k==='mms')return '🧵 كابل رفيع: '+c.mm.map(m=>`${L(m.w.a)} ↔ ${L(m.w.b)} (${m.old}mm² → ${m.v}mm²)`).join(' · ');
  return '';}
 function marks(c){return {add:(c.add||[]).map(a=>[a.a,a.b]),del:c.del||(c.mm?c.mm.map(m=>m.id):[])};}

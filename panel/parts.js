@@ -17,7 +17,7 @@ const P={
   terms:[T('L1',34,74,1,1),T('L2',86,74,1,1),T('L3',138,74,1,1),T('N',196,74,1),T('PE',252,74,1)],
   draw(c,S){const col={L1:'#d93636',L2:'#f2c21b',L3:'#2f6fd6',N:'#24272b',PE:'#3fae49'};
    return body(0,0,290,96,12,'url(#gDark)')+`<rect x="1" y="1" width="288" height="94" rx="11" fill="none" stroke="rgba(255,255,255,.12)"/>`+
-   `<text x="16" y="24" class="lt w b" style="text-anchor:start">شبكة 400V · 3 فاز</text><circle cx="270" cy="20" r="5" fill="${S.on?'#3dff8f':'#24452f'}" ${S.on?'filter="url(#fGlow)"':''}/>`+
+   `<text x="16" y="24" class="lt w b" style="text-anchor:start">شبكة 400V · Three Phase</text><circle cx="270" cy="20" r="5" fill="${S.on?'#3dff8f':'#24452f'}" ${S.on?'filter="url(#fGlow)"':''}/>`+
    this.terms.map(t=>`<rect x="${t.x-13}" y="40" width="26" height="12" rx="3" fill="${col[t.n]}"/>${t.n==='PE'?`<rect x="${t.x-13}" y="44" width="26" height="4" fill="#f2d33b"/>`:''}`).join('')+
    this.terms.map(t=>screw(t.x,t.y,'',false)+`<text x="${t.x}" y="36" class="lt w b">${t.n}</text>`).join('');},
   links:()=>[]},
@@ -42,20 +42,20 @@ const P={
    return s+terms(c);},
   links:c=>c.st.on&&!c.st.trip?[['1','2'],['3','4'],['5','6']]:[]},
 
- kc:{name:'كونتاكتور',cat:'تحكم',w:184,h:182,pre:'KM',
+ kc:{name:'Contactor',cat:'تحكم',w:184,h:182,pre:'KM',
   terms:[T('A1',14,15,-1),T('1',40,15,-1,1),T('3',64,15,-1,1),T('5',88,15,-1,1),T('13',112,15,-1),T('21',132,15,-1),T('31',152,15,-1),T('43',172,15,-1),
          T('A2',14,167,1),T('2',40,167,1,1),T('4',64,167,1,1),T('6',88,167,1,1),T('14',112,167,1),T('22',132,167,1),T('32',152,167,1),T('44',172,167,1)],
   draw(c,S){const e=c.st.e;
    return tag(c,184)+body(0,0,184,182,8,'url(#gPlast)')+body(100,4,82,174,6,'url(#gPlast2)')+
    body(4,32,94,118,6,'#d8dce0')+`<rect x="16" y="46" width="70" height="88" rx="6" fill="url(#gWin)" stroke="rgba(0,0,0,.18)"/>`+
    `<rect x="28" y="${e?72:60}" width="46" height="34" rx="4" fill="${e?'#3ccf83':'#f3f4f5'}" stroke="#9aa1a8"/><text x="51" y="${e?94:82}" class="lt b" fill="${e?'#08351f':'#5b636b'}">${e?'I':'O'}</text>`+
-   `<text x="51" y="146" class="lt">${c.st.burnt?'🔥 الكويل احترق':'230V AC'}</text>`+
+   `<text x="51" y="146" class="lt">${c.st.burnt?'🔥 احترق الـCoil':'230V AC'}</text>`+
    `<text x="112" y="70" class="lt s">NO</text><text x="132" y="70" class="lt s">NC</text><text x="152" y="70" class="lt s">NC</text><text x="172" y="70" class="lt s">NO</text>`+
    `<rect x="${e?106:106}" y="${e?92:84}" width="72" height="10" rx="3" fill="${e?'#3ccf83':'#aab2b9'}"/>`+terms(c);},
   links:c=>{const e=c.st.e;return e?[['1','2'],['3','4'],['5','6'],['13','14'],['43','44']]:[['21','22'],['31','32']];},
   coil:['A1','A2']},
 
- ol:{name:'أوفرلود',cat:'حماية',w:132,h:140,pre:'F',props:['setA'],def:{setA:10},
+ ol:{name:'Overload',cat:'حماية',w:132,h:140,pre:'F',props:['setA'],def:{setA:10},
   terms:[T('1',18,15,-1,1),T('3',42,15,-1,1),T('5',66,15,-1,1),T('95',94,15,-1),T('97',118,15,-1),
          T('2',18,125,1,1),T('4',42,125,1,1),T('6',66,125,1,1),T('96',94,125,1),T('98',118,125,1)],
   draw(c,S){const tr=c.st.trip,heat=Math.min(1,c.st.heat||0);
@@ -64,19 +64,19 @@ const P={
    `<text x="38" y="104" class="lt w b">${c.setA}A</text>`+
    `<rect x="72" y="50" width="22" height="16" rx="3" fill="#e53935" data-act="test" class="act"/><text x="83" y="61.5" class="lt s w" pointer-events="none">TEST</text>`+
    `<circle cx="112" cy="58" r="11" fill="#1e88e5" stroke="#0d47a1" data-act="reset" class="act"/><text x="112" y="61.5" class="lt s w" pointer-events="none">R</text>`+
-   `<rect x="74" y="78" width="48" height="16" rx="3" fill="${tr?'#ff9800':'#2b3036'}"/><text x="98" y="89.5" class="lt s ${tr?'':'w'}">${tr?'فصل':'OK'}</text>`+
+   `<rect x="74" y="78" width="48" height="16" rx="3" fill="${tr?'#ff9800':'#2b3036'}"/><text x="98" y="89.5" class="lt s ${tr?'':'w'}">${tr?'مفصول':'OK'}</text>`+
    (heat>0.05?`<rect x="72" y="100" width="${f(52*heat)}" height="4" rx="2" fill="#ff7043"/>`:'')+terms(c);},
   links:c=>{const L=[['1','2'],['3','4'],['5','6']];return L.concat(c.st.trip?[['97','98']]:[['95','96']]);}},
 
- pbg:{name:'كبسة تشغيل',cat:'كبسات',w:72,h:132,pre:'S',
+ pbg:{name:'زر تشغيل',cat:'كبسات',w:72,h:132,pre:'S',
   terms:[T('13',36,15,-1),T('14',36,117,1)],
   draw(c){return tag(c,72)+btnBody()+head(c.st.p,'#2fbf5b','#14692f','I')+terms(c);},
   links:c=>c.st.p?[['13','14']]:[]},
- pbr:{name:'كبسة توقيف',cat:'كبسات',w:72,h:132,pre:'S',
+ pbr:{name:'زر إيقاف',cat:'كبسات',w:72,h:132,pre:'S',
   terms:[T('11',36,15,-1),T('12',36,117,1)],
   draw(c){return tag(c,72)+btnBody()+head(c.st.p,'#e53935','#8e1a17','O')+terms(c);},
   links:c=>c.st.p?[]:[['11','12']]},
- es:{name:'كبسة طوارئ',cat:'كبسات',w:84,h:140,pre:'S',
+ es:{name:'زر طوارئ',cat:'كبسات',w:84,h:140,pre:'S',
   terms:[T('11',42,15,-1),T('12',42,125,1)],
   draw(c){const p=c.st.p;return tag(c,84)+body(6,0,72,140,8,'url(#gPlast)')+
    `<circle cx="42" cy="70" r="36" fill="#f6c915" stroke="#a88a06"/><text x="42" y="${p?44:42}" class="lt s">EMERGENCY</text>`+
@@ -84,7 +84,7 @@ const P={
    (p?`<text x="42" y="76" class="lt w b" pointer-events="none">↻</text>`:'')+terms(c);},
   links:c=>c.st.p?[]:[['11','12']]},
 
- lamp:{name:'لمبة إشارة',cat:'كبسات',w:72,h:124,pre:'H',props:['color'],def:{color:'g'},
+ lamp:{name:'مصباح إشارة',cat:'كبسات',w:72,h:124,pre:'H',props:['color'],def:{color:'g'},
   terms:[T('X1',36,15,-1),T('X2',36,109,1)],
   draw(c){const C={g:['#36e27a','#0f6b33'],r:['#ff4d4d','#7a1212'],y:['#ffc93c','#8a5d00'],w:['#ffffff','#7c858d']}[c.color]||['#36e27a','#0f6b33'];const on=c.st.on;
    return tag(c,72)+btnBody()+`<circle cx="36" cy="62" r="25" fill="url(#gRing)"/>`+
@@ -92,7 +92,7 @@ const P={
    (c.st.burnt?`<text x="36" y="66" class="lt w">🔥</text>`:'')+terms(c);},
   links:()=>[],load:['X1','X2']},
 
- tmr:{name:'تايمر',cat:'تحكم',w:62,h:182,pre:'KT',props:['sec'],def:{sec:5},
+ tmr:{name:'Timer',cat:'تحكم',w:62,h:182,pre:'KT',props:['sec'],def:{sec:5},
   terms:[T('A1',14,15,-1),T('15',46,15,-1),T('A2',12,167,1),T('16',31,167,1),T('18',50,167,1)],
   draw(c){const e=c.st.e,done=c.st.done;
    return tag(c,62)+body(0,0,62,182,6,'url(#gPlast)')+body(4,30,54,122,4,'#eef0f2')+
@@ -101,7 +101,7 @@ const P={
    `<text x="31" y="116" class="lt s">ON-DELAY</text><text x="31" y="130" class="lt s">${e&&!done?Math.max(0,c.sec-(c.st.t||0)).toFixed(1)+'s':''}</text>`+terms(c);},
   links:c=>c.st.done?[['15','18']]:[['15','16']],coil:['A1','A2']},
 
- motor:{name:'موتور 3 فاز',cat:'حمل',w:214,h:182,pre:'M',props:['kw'],def:{kw:7.5},
+ motor:{name:'محرك Three Phase',cat:'حمل',w:214,h:182,pre:'M',props:['kw'],def:{kw:7.5},
   terms:[T('U1',58,22,-1,1),T('V1',90,22,-1,1),T('W1',122,22,-1,1),T('PE',156,22,-1)],
   draw(c){const st=c.st.m||'off',I=c.st.I||0,dir=c.st.dir||1;
    let fins='';for(let i=0;i<9;i++)fins+=`<rect x="${34+i*15}" y="62" width="7" height="104" rx="3" fill="rgba(0,0,0,.18)"/>`;
@@ -111,22 +111,22 @@ const P={
    `<g transform="translate(200 114)"><g class="${st==='run'?(dir>0?'spin':'spinr'):(st==='hum'?'hum':'')}"><circle r="22" fill="none" stroke="rgba(255,255,255,.0)"/><path d="M0 -20L5 -6L-5 -6Z M17 10L4 5L9 -4Z M-17 10L-9 -4L-4 5Z" fill="#ffd54a"/></g></g>`+
    `<rect x="40" y="2" width="134" height="42" rx="6" fill="url(#gDark)"/><rect x="44" y="40" width="126" height="18" fill="#2a3036"/>`+
    `<rect x="60" y="120" width="92" height="34" rx="4" fill="#d9dde1"/><text x="106" y="134" class="lt s b">${c.kw}kW · 400V</text><text x="106" y="148" class="lt s">${motorI(c.kw).toFixed(1)}A</text>`+
-   (st==='run'?`<text x="106" y="194" class="lt b" fill="#3ccf83">${dir>0?'↻ شغّال':'↺ شغّال (عكسي)'}</text>`:st==='hum'?`<text x="106" y="194" class="lt b" fill="#ff9800">⚠ عم يزنّ: فاز ناقص</text>`:'')+
+   (st==='run'?`<text x="106" y="194" class="lt b" fill="#3ccf83">${dir>0?'↻ يعمل':'↺ يعمل (عكسي)'}</text>`:st==='hum'?`<text x="106" y="194" class="lt b" fill="#ff9800">⚠ يطنّ: Phase مفقود</text>`:'')+
    `<rect x="148" y="14" width="16" height="5" fill="#3fae49"/><rect x="148" y="16" width="16" height="1.6" fill="#f2d33b"/>`+terms(c);},
   links:()=>[],motor:true},
 
  src1:{name:'مصدر 230V',cat:'وصل',w:200,h:110,pre:'',props:['kind'],def:{kind:'grid'},
   terms:[T('L',40,88,1,1),T('N',100,88,1),T('PE',160,88,1)],
-  draw(c,S){const K={grid:['⚡ الدولة','#f5c542'],gen:['🛢️ الموتير','#ff8a3d'],inv:['🔋 الإنفرتر','#36c2ff']}[c.kind]||['230V','#fff'];const av=!c.st.off;
+  draw(c,S){const K={grid:['⚡ كهرباء الدولة','#f5c542'],gen:['🛢️ المولّد','#ff8a3d'],inv:['🔋 Inverter','#36c2ff']}[c.kind]||['230V','#fff'];const av=!c.st.off;
    return tag(c,200)+body(0,0,200,110,12,'url(#gDark)')+`<rect x="1" y="1" width="198" height="108" rx="11" fill="none" stroke="${K[1]}" stroke-opacity=".55" stroke-width="2"/>`+
    `<text x="16" y="25" class="lt w b" text-anchor="start" style="text-anchor:start">${K[0]}</text>`+
-   `<g data-act="avail" class="act"><rect x="120" y="10" width="70" height="24" rx="12" fill="${av?'#2fbf5b':'#5b2a2a'}"/><circle cx="${av?177:133}" cy="22" r="9" fill="#fff"/><text x="${av?143:166}" y="26" class="lt s w">${av?'فيه':'مقطوع'}</text></g>`+
+   `<g data-act="avail" class="act"><rect x="120" y="10" width="70" height="24" rx="12" fill="${av?'#2fbf5b':'#5b2a2a'}"/><circle cx="${av?177:133}" cy="22" r="9" fill="#fff"/><text x="${av?143:166}" y="26" class="lt s w">${av?'موجود':'مقطوع'}</text></g>`+
    `<rect x="27" y="52" width="26" height="12" rx="3" fill="#d93636"/><rect x="87" y="52" width="26" height="12" rx="3" fill="#24272b"/><rect x="147" y="52" width="26" height="12" rx="3" fill="#3fae49"/><rect x="147" y="56" width="26" height="4" fill="#f2d33b"/>`+
    `<text x="40" y="48" class="lt w">L</text><text x="100" y="48" class="lt w">N</text><text x="160" y="48" class="lt w">PE</text>`+
    this.terms.map(t=>screw(t.x,t.y,'',false)).join('');},
   links:()=>[]},
 
- relay:{name:'ريليه مساعد',cat:'تحكم',w:150,h:150,pre:'KA',
+ relay:{name:'Relay مساعد',cat:'تحكم',w:150,h:150,pre:'KA',
   terms:[T('A1',16,15,-1),T('11',52,15,-1),T('21',90,15,-1),T('31',128,15,-1),
          T('A2',16,135,1),T('12',42,135,1),T('14',62,135,1),T('22',80,135,1),T('24',100,135,1),T('32',118,135,1),T('34',138,135,1)],
   draw(c){const e=c.st.e;
@@ -135,24 +135,24 @@ const P={
    `<text x="75" y="104" class="lt s">3 × CO · 230V</text>`+terms(c);},
   links:c=>c.st.e?[['11','14'],['21','24'],['31','34']]:[['11','12'],['21','22'],['31','32']],coil:['A1','A2']},
 
- motor6:{name:'موتور ستار دلتا',cat:'حمل',w:230,h:190,pre:'M',props:['kw'],def:{kw:11},
+ motor6:{name:'محرك Star-Delta',cat:'حمل',w:230,h:190,pre:'M',props:['kw'],def:{kw:11},
   terms:[T('W2',62,16,-1,1),T('U2',100,16,-1,1),T('V2',138,16,-1,1),T('U1',62,52,-1,1),T('V1',100,52,-1,1),T('W1',138,52,-1,1),T('PE',176,34,-1)],
   draw(c){const st=c.st.m||'off',dir=c.st.dir||1;let fins='';for(let i=0;i<9;i++)fins+=`<rect x="${40+i*15}" y="80" width="7" height="96" rx="3" fill="rgba(0,0,0,.18)"/>`;
    return tag(c,230)+`<rect x="30" y="74" width="150" height="110" rx="22" fill="url(#gMotor)"/>`+fins+`<rect x="176" y="86" width="18" height="86" rx="6" fill="url(#gMotor)"/><rect x="192" y="120" width="20" height="16" rx="3" fill="url(#gMetal)"/>`+
    `<g transform="translate(212 128)"><g class="${st==='star'||st==='delta'?(dir>0?'spin':'spinr'):(st==='hum'?'hum':'')}"><path d="M0 -20L5 -6L-5 -6Z M17 10L4 5L9 -4Z M-17 10L-9 -4L-4 5Z" fill="#ffd54a"/></g></g>`+
    `<rect x="40" y="0" width="160" height="72" rx="8" fill="url(#gDark)"/>`+
    `<rect x="70" y="134" width="90" height="32" rx="4" fill="#d9dde1"/><text x="115" y="148" class="lt s b">${c.kw}kW · Δ400V</text><text x="115" y="161" class="lt s">${motorI(c.kw).toFixed(1)}A</text>`+
-   (st==='star'?`<text x="115" y="206" class="lt b" fill="#ffd54a">⭐ ستار</text>`:st==='delta'?`<text x="115" y="206" class="lt b" fill="#3ccf83">△ دلتا</text>`:st==='hum'?`<text x="115" y="206" class="lt b" fill="#ff9800">⚠ عم يزنّ</text>`:'')+terms(c);},
+   (st==='star'?`<text x="115" y="206" class="lt b" fill="#ffd54a">⭐ Star</text>`:st==='delta'?`<text x="115" y="206" class="lt b" fill="#3ccf83">△ Delta</text>`:st==='hum'?`<text x="115" y="206" class="lt b" fill="#ff9800">⚠ يطنّ</text>`:'')+terms(c);},
   links:()=>[],motor:true},
 
- smoke:{name:'حسّاس دخان',cat:'كبسات',w:110,h:110,pre:'B',
+ smoke:{name:'حساس دخان',cat:'كبسات',w:110,h:110,pre:'B',
   terms:[T('C',30,95,1),T('NO',80,95,1)],
   draw(c){const sm=c.st.smoke;
    return tag(c,110)+`<circle cx="55" cy="46" r="42" fill="url(#gPlast)" stroke="#b9c0c6"/><circle cx="55" cy="46" r="30" fill="none" stroke="#c7cdd2" stroke-dasharray="3 4"/>`+
    `<circle cx="55" cy="46" r="6" fill="${sm?'#ff3b30':'#5a2d2d'}" ${sm?'filter="url(#fGlow)"':''}/>`+
    (sm?`<g opacity=".8"><circle cx="30" cy="20" r="12" fill="#9aa"/><circle cx="48" cy="10" r="14" fill="#aab"/><circle cx="72" cy="16" r="12" fill="#99a"/></g>`:'')+
    `<rect x="10" y="78" width="90" height="30" rx="6" fill="url(#gPlast2)"/>`+
-   `<g data-act="smoke" class="act"><rect x="62" y="-16" width="60" height="22" rx="11" fill="${sm?'#ff3b30':'rgba(0,0,0,.45)'}"/><text x="92" y="-1" class="lt s w">${sm?'في دخان':'دخّن 💨'}</text></g>`+terms(c);},
+   `<g data-act="smoke" class="act"><rect x="62" y="-16" width="60" height="22" rx="11" fill="${sm?'#ff3b30':'rgba(0,0,0,.45)'}"/><text x="92" y="-1" class="lt s w">${sm?'يوجد دخان':'أطلق دخانًا 💨'}</text></g>`+terms(c);},
   links:c=>c.st.smoke?[['C','NO']]:[]},
 
  siren:{name:'جرس إنذار',cat:'كبسات',w:90,h:120,pre:'H',
@@ -163,34 +163,34 @@ const P={
 
  load:{name:'حمل',cat:'حمل',w:150,h:130,pre:'E',props:['kind','watt'],def:{kind:'heater',watt:3000},
   terms:[T('L',40,115,1,1),T('N',75,115,1,1),T('PE',110,115,1)],
-  draw(c){const on=c.st.on,K={heater:['🚿','سخّان'],ac:['❄️','مكيّف'],fan:['🌀','مروحة شفط'],house:['🏠','البيت'],socket:['🔌','بريز']}[c.kind]||['⚙️','حمل'];
+  draw(c){const on=c.st.on,K={heater:['🚿','سخان'],ac:['❄️','مكيّف'],fan:['🌀','مروحة شفط'],house:['🏠','المنزل'],socket:['🔌','مقبس']}[c.kind]||['⚙️','حمل'];
    return tag(c,150)+body(0,0,150,130,12,on?'rgba(60,207,131,.25)':'rgba(255,255,255,.12)')+`<rect x="0" y="0" width="150" height="130" rx="12" fill="none" stroke="${on?'#3ccf83':'rgba(255,255,255,.35)'}" stroke-width="2"/>`+
    `<text x="75" y="44" style="font-size:30px;text-anchor:middle" class="${on&&c.kind==='fan'?'':''}">${K[0]}</text><text x="75" y="70" class="lt w b">${K[1]}</text><text x="75" y="88" class="lt w s">${(c.watt/1000).toFixed(1)}kW · ${(c.watt/230).toFixed(1)}A</text>`+
-   (c.st.leak?`<text x="75" y="100" class="lt s" fill="#ff7043">⚠ تسريب أرضي</text>`:'')+
+   (c.st.leak?`<text x="75" y="100" class="lt s" fill="#ff7043">⚠ تسرّب أرضي</text>`:'')+
    `<g data-act="leak" class="act"><rect x="118" y="6" width="26" height="20" rx="6" fill="${c.st.leak?'#ff7043':'rgba(0,0,0,.35)'}"/><text x="131" y="20" class="lt s w">⏚</text></g>`+
    `<rect x="20" y="100" width="110" height="26" rx="5" fill="url(#gPlast2)"/>`+terms(c);},
   links:()=>[],load:['L','N']},
 
- bulb:{name:'لمبة سقف',cat:'كبسات',w:90,h:110,pre:'E',
+ bulb:{name:'مصباح سقف',cat:'كبسات',w:90,h:110,pre:'E',
   terms:[T('L',28,95,1),T('N',62,95,1)],
   draw(c){const on=c.st.on;return tag(c,90)+`<circle cx="45" cy="40" r="30" fill="${on?'#fff3b0':'#5b5f63'}" ${on?'filter="url(#fGlow)"':''}/><circle cx="45" cy="40" r="30" fill="url(#gLens)"/>`+
    `<rect x="12" y="76" width="66" height="32" rx="5" fill="url(#gPlast2)"/>`+terms(c);},
   links:()=>[],load:['L','N'],W:60},
 
- sw1:{name:'مفتاح ضو',cat:'كبسات',w:80,h:110,pre:'S',
+ sw1:{name:'مفتاح إنارة',cat:'كبسات',w:80,h:110,pre:'S',
   terms:[T('L',40,15,-1),T('1',40,95,1)],
   draw(c){const on=c.st.on;return tag(c,80)+body(4,0,72,110,10,'url(#gPlast)')+`<g data-act="toggle" class="act"><rect x="18" y="30" width="44" height="50" rx="6" fill="#fff" stroke="#c4cad0"/><rect x="22" y="${on?34:56}" width="36" height="20" rx="4" fill="${on?'#3ccf83':'#d0d5da'}"/></g>`+terms(c);},
   links:c=>c.st.on?[['L','1']]:[]},
- sw2:{name:'مفتاح درج',cat:'كبسات',w:96,h:110,pre:'S',
+ sw2:{name:'مفتاح Two-way',cat:'كبسات',w:96,h:110,pre:'S',
   terms:[T('C',48,15,-1),T('L1',28,95,1),T('L2',68,95,1)],
   draw(c){const on=c.st.on;return tag(c,96)+body(4,0,88,110,10,'url(#gPlast)')+`<g data-act="toggle" class="act"><rect x="20" y="30" width="56" height="50" rx="6" fill="#fff" stroke="#c4cad0"/><path d="M48 40 L${on?66:30} 70" stroke="#2d5ea8" stroke-width="5" stroke-linecap="round"/></g><text x="48" y="78" class="lt s">${on?'L2':'L1'}</text>`+terms(c);},
   links:c=>c.st.on?[['C','L2']]:[['C','L1']]},
- socket:{name:'بريز',cat:'كبسات',w:90,h:110,pre:'X',
+ socket:{name:'مقبس',cat:'كبسات',w:90,h:110,pre:'X',
   terms:[T('L',22,95,1),T('N',45,95,1),T('PE',68,95,1)],
   draw(c){const on=c.st.v;return tag(c,90)+body(4,0,82,110,12,'url(#gPlast)')+`<circle cx="45" cy="44" r="26" fill="#eef0f2" stroke="#c4cad0"/><circle cx="34" cy="44" r="4.5" fill="#2a2f34"/><circle cx="56" cy="44" r="4.5" fill="#2a2f34"/>`+
    `<rect x="41" y="20" width="8" height="5" rx="1" fill="#9aa1a8"/><rect x="41" y="63" width="8" height="5" rx="1" fill="#9aa1a8"/><circle cx="80" cy="12" r="4" fill="${on?'#3dff8f':'#2b4434'}"/>`+terms(c);},
   links:()=>[]},
- rcd:{name:'ديفرنسيال 30mA',cat:'حماية',w:84,h:172,pre:'Q',props:['rating'],def:{rating:40},
+ rcd:{name:'RCD 30mA',cat:'حماية',w:84,h:172,pre:'Q',props:['rating'],def:{rating:40},
   terms:[T('1',22,15,-1,1),T('N1',62,15,-1,1),T('2',22,157,1,1),T('N2',62,157,1,1)],
   draw(c){const on=c.st.on&&!c.st.trip;return tag(c,84)+body(0,0,84,172,5,'url(#gPlast)')+body(2,30,80,112,3,'#f6f7f8')+
    `<rect x="10" y="${on?52:80}" width="26" height="40" rx="4" fill="url(#gLever)" data-act="lever" class="act"/>`+
@@ -198,19 +198,19 @@ const P={
    `<text x="42" y="118" class="lt s b">${c.rating}A · 30mA</text><text x="23" y="${on?106:66}" class="lt s" fill="#1d6b47">${on?'ON':'OFF'}</text>`+(c.st.trip?`<rect x="30" y="134" width="24" height="4" rx="2" fill="#ff3b30"/>`:'')+terms(c);},
   links:c=>c.st.on&&!c.st.trip?[['1','2'],['N1','N2']]:[]},
 
- rail:{name:'سكّة DIN',cat:'تركيب',w:600,h:36,pre:'',props:['len'],def:{len:600},mount:1,
+ rail:{name:'DIN Rail',cat:'تركيب',w:600,h:36,pre:'',props:['len'],def:{len:600},mount:1,
   terms:[],
   draw(c){const L=c.len||600;let s=`<rect x="0" y="4" width="${L}" height="28" rx="3" fill="url(#gRail)"/><rect x="0" y="4" width="${L}" height="5" fill="rgba(255,255,255,.45)"/>`;
    for(let x=14;x<L-20;x+=40)s+=`<rect x="${x}" y="14" width="22" height="8" rx="3" fill="rgba(40,48,56,.6)"/>`;return s;},
   links:()=>[]},
- duct:{name:'مجرى شرايط',cat:'تركيب',w:600,h:60,pre:'',props:['len'],def:{len:600},mount:1,
+ duct:{name:'مجرى أسلاك',cat:'تركيب',w:600,h:60,pre:'',props:['len'],def:{len:600},mount:1,
   terms:[],
   draw(c){const L=c.len||600;let s=`<rect x="0" y="0" width="${L}" height="60" rx="4" fill="rgba(200,206,212,.55)" stroke="rgba(255,255,255,.4)"/>`;
    for(let x=8;x<L-8;x+=16)s+=`<rect x="${x}" y="0" width="8" height="12" fill="rgba(60,70,80,.35)"/><rect x="${x}" y="48" width="8" height="12" fill="rgba(60,70,80,.35)"/>`;
    return s+`<rect x="0" y="24" width="${L}" height="12" fill="rgba(255,255,255,.25)"/>`;},
   links:()=>[]},
 
- tb:{name:'ترمينال',cat:'وصل',w:28,h:92,pre:'X',
+ tb:{name:'Terminal Block',cat:'وصل',w:28,h:92,pre:'X',
   terms:[T('a',14,15,-1),T('b',14,77,1)],
   draw(c){return tag(c,28)+body(2,0,24,92,4,'url(#gPlast2)')+`<rect x="5" y="34" width="18" height="24" rx="3" fill="#fff"/><text x="14" y="50" class="lt s">${c.label||''}</text>`+terms(c);},
   links:()=>[['a','b']]},
