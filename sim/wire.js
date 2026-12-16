@@ -7,10 +7,10 @@ const PB=()=>(typeof PROJ!=='undefined'&&PROJ)?CAT.bat(PROJ.bat):CAT.bat('deyeg5
 const PN=()=>(typeof PROJ!=='undefined'&&PROJ&&PROJ.n)||1;
 const projKey=()=>PI().id+':'+PB().id+':'+PN();
 const KCOL={'+':'#d32f2f','-':'#1b1b1b','L':'#8a4b14','N':'#1f6fd1','PE':'#2e9d3a','CAN':'#8a96a0'};
-const KNAME={'+':'موجب DC','-':'سالب DC','L':'فاز','N':'نوترال','PE':'أرض','CAN':'كابل اتصال'};
+const KNAME={'+':'موجب DC','-':'سالب DC','L':'Phase','N':'Neutral','PE':'أرضي','CAN':'كابل اتصال'};
 const SINGLE={inv:1,bat:1,sup:1,house:1};
 const PFX={panel:'p',iso:'iso',bdc:'bdc',bac:'bac',eb:'eb'};
-const LIB=[['panel','☀ لوح 550W'],['iso','عازل DC'],['bdc','قاطع DC'],['bac','قاطع AC'],['inv','الإنفرتر'],['bat','البطارية'],['sup','عدّاد الدولة'],['house','تابلو البيت'],['eb','بار أرض']];
+const LIB=[['panel','☀ لوح 550W'],['iso','عازل DC'],['bdc','قاطع DC'],['bac','قاطع AC'],['inv','الـInverter'],['bat','البطارية'],['sup','عدّاد كهرباء الدولة'],['house','لوحة المنزل'],['eb','قضيب أرضي']];
 
 /* ---------- القطع ---------- */
 function invLayout(I){
@@ -46,7 +46,7 @@ function mk(o){const I=PI(),B=PB(),n=PN();let d;
   case 'eb':{const t={};for(let i=0;i<5;i++)t['e'+i]={rx:30+i*60,ry:0,k:'PE',d:-1,l:'PE'};d={w:300,h:24,t};break;}
  }
  return Object.assign({s:1},o,d);}
-const NAMES={panel:'لوح',iso:'عازل DC',bdc:'قاطع DC',bac:'قاطع AC',inv:'الإنفرتر',bat:'البطارية',sup:'عدّاد الدولة',house:'تابلو البيت',eb:'بار الأرض'};
+const NAMES={panel:'لوح',iso:'عازل DC',bdc:'قاطع DC',bac:'قاطع AC',inv:'الـInverter',bat:'البطارية',sup:'عدّاد كهرباء الدولة',house:'لوحة المنزل',eb:'قضيب الأرضي'};
 function nameOf(c){if(SINGLE[c.type])return NAMES[c.type];const m=c.id.match(/\d+$/);return NAMES[c.type]+(m?' '+m[0]:'');}
 function rebuildC(){for(const k in C)delete C[k];for(const o of st.comps){const c=mk(o);c.name=nameOf(c);C[o.id]=c;}}
 const byType=t=>Object.values(C).filter(c=>c.type===t);
@@ -77,7 +77,7 @@ function readyProject(id){const I=PI(),n=PN(),B=PB();const comps=[],W=[];const a
  a('inv.ll','bac2.iL');a('inv.ln','bac2.iN');a('bac2.oL','house.L');a('bac2.oN','house.N');
  a('inv.pe','eb1.e0');a('house.PE','eb1.e4');
  return {comps,wires:W};}
-const READY=()=>[['home','🏠 بيت: ألواح + بطارية + دولة'],['two',PI().nMppt<2?'☀ 8 ألواح عسترينغ واحد':'☀ 12 لوح عسترينغين'],['offgrid','⛰ بلا دولة'],['ups','🔋 بطارية بلا ألواح'],['empty','⬜ من الصفر']];
+const READY=()=>[['home','🏠 منزل: ألواح + بطارية + كهرباء الدولة'],['two',PI().nMppt<2?'☀ 8 ألواح على String واحد':'☀ 12 لوحًا على اثنين String'],['offgrid','⛰ دون كهرباء الدولة'],['ups','🔋 بطارية دون ألواح'],['empty','⬜ من الصفر']];
 
 /* ---------- الحالة ---------- */
 function freshSw(){const s={bsw:0,inv:0};if(PI().dcsw)s.idc=0;return s;}
@@ -153,16 +153,16 @@ function compute(){const op=analyze(st.sw),de=analyze(allOn());const I=PI();
 let fuseSaid=false;
 function tripFirst(type,test){for(const id of closedOf(type)){if(!test(analyze(without(id)))){st.sw[id]=0;return id;}}return null;}
 function hazards(say){let op=analyze(st.sw);const outN=PI().type==='offgrid'?'AC OUT':'LOAD';
- if(st.sw.bsw&&op.batShort){const t=tripFirst('bdc',x=>x.batShort);if(t)say('e',`💥 Short عالبطارية! ${C[t].name} فصل فوراً.`);else{st.sw.bsw=0;say('e','💥 Short عالبطارية وما في قاطع بالنص! حماية الـBMS فصلت البطارية. بلا BMS، الكابل بيحترق.');}op=analyze(st.sw);}
- if(st.sw.bsw&&op.batt==='rev'&&!st.dmg){st.dmg=1;say('e','💥 قطبية البطارية معكوسة عالإنفرتر! BAT+ عالسالب. انضرب الإنفرتر أو الفيوز الداخلي. صلّح وكبس «جهاز جديد».');}
- if(op.mix.includes('dcac')&&(st.sw.bsw||op.grid!=='none')&&!st.dmg){st.dmg=1;say('e','💥 خلطت DC مع AC: في شريط واصل البطارية أو الألواح على طرف AC. الإنفرتر انضرب.');}
- if(op.acShort){const t=tripFirst('bac',x=>x.acShort);if(t){say('e',`💥 Short بين الفاز والنوترال! ${C[t].name} فصل.`);fuseSaid=false;}
-  else if(!fuseSaid){fuseSaid=true;say('e','💥 Short بين فاز ونوترال الدولة وما في قاطع بالنص! فيوز العدّاد ضرب والدولة مقطوعة لحد ما تشيل الـShort.');}}
+ if(st.sw.bsw&&op.batShort){const t=tripFirst('bdc',x=>x.batShort);if(t)say('e',`💥 Short على البطارية! فصل ${C[t].name} فورًا.`);else{st.sw.bsw=0;say('e','💥 Short على البطارية ولا يوجد قاطع بينهما! فصلت حماية الـBMS البطارية. دون BMS يحترق الكابل.');}op=analyze(st.sw);}
+ if(st.sw.bsw&&op.batt==='rev'&&!st.dmg){st.dmg=1;say('e','💥 قطبية البطارية معكوسة على الـInverter! BAT+ على السالب. احترق الـInverter أو الفيوز الداخلي. أصلح الخطأ واضغط «Inverter جديد».');}
+ if(op.mix.includes('dcac')&&(st.sw.bsw||op.grid!=='none')&&!st.dmg){st.dmg=1;say('e','💥 خلطت DC مع AC: يوجد سلك يصل البطارية أو الألواح بطرف AC. احترق الـInverter.');}
+ if(op.acShort){const t=tripFirst('bac',x=>x.acShort);if(t){say('e',`💥 Short بين الـPhase والـNeutral! فصل ${C[t].name}.`);fuseSaid=false;}
+  else if(!fuseSaid){fuseSaid=true;say('e','💥 Short بين Phase وNeutral كهرباء الدولة ولا يوجد قاطع بينهما! احترق فيوز العدّاد وانقطعت كهرباء الدولة حتى تزيل الـShort.');}}
  else fuseSaid=false;
  op=analyze(st.sw);
- if(op.gridToLoad&&st.sw.inv&&!st.dmg&&!op.acShort){st.dmg=1;say('e',`💥 الدولة واصلة على مخرج ${outN}، والإنفرتر عم يطلّع كهربا عليه. التقى مصدرين: الإنفرتر انضرب.`);}
+ if(op.gridToLoad&&st.sw.inv&&!st.dmg&&!op.acShort){st.dmg=1;say('e',`💥 كهرباء الدولة موصولة على مخرج ${outN}، والـInverter يُخرج الكهرباء عليه. التقى مصدران: احترق الـInverter.`);}
  compute();
- if(op.loadShort&&WS.powered){const t=tripFirst('bac',x=>x.loadShort);if(t)say('e',`💥 Short عالمخرج! ${C[t].name} فصل.`);else{st.sw.inv=0;say('e','💥 Short عمخرج الإنفرتر وما في قاطع. حماية الإنفرتر طفّته.');}}
+ if(op.loadShort&&WS.powered){const t=tripFirst('bac',x=>x.loadShort);if(t)say('e',`💥 Short على المخرج! فصل ${C[t].name}.`);else{st.sw.inv=0;say('e','💥 Short على مخرج الـInverter ولا يوجد قاطع. أطفأته حماية الـInverter.');}}
 }
 
 /* ---------- الأحداث ---------- */
@@ -172,15 +172,15 @@ function onSwitch(id){st.sw[id]=st.sw[id]?0:1;const on=st.sw[id];
  if(on&&!st.sw[id]){saveW();render();if(typeof draw==='function')draw();return;}
  let {op}=compute();const c=C[id];
  if(on&&!(st.dmg&&!before)){
-  if(id==='bsw')say(op.batt==='ok'?'o':'w',op.batt==='ok'?`شغّلت البطارية (${PB().sw}): `+(op.comm?'مع كابل اتصال BMS.':(C.bat.t.can?'بلا كابل اتصال.':'هالبطارية ما فيها اتصال، الإنفرتر لازم يشتغل عالفولت.'))+(analyze(offTypes('bdc')).batt==='ok'?' ⚠ بلا قاطع DC بالنص.':''):`شغّلت البطارية (${PB().sw})، بس مش واصلة صح عالـBAT+ والـBAT−.`);
-  else if(id==='inv'){if(st.dmg)say('e','الإنفرتر مضروب. صلّح التوصيل وكبس «جهاز جديد».');else if(!WS.powered)say('w','كبست ON بس الإنفرتر ما قلع: بدّو بطارية شغّالة أو دولة. الشمس لحالها ما بتقلّعو.');else{say('o','الإنفرتر قلع ✓');UI.pg='main';UI.tab=0;UI.draft=null;}}
-  else if(id==='idc'||(c&&c.type==='iso')){say('o',id==='idc'?'فتحت الـDC SW تبع الإنفرتر.':`رفعت ${c.name}.`);op.pv.forEach((p,k)=>{const nm='PV'+(k+1);
-   if(p.short)say('e',`⚠ ${nm}: الموجب والسالب لازقين. الألواح بـShort والـMC4 ممكن تعمل قوس.`);
-   else if(p.rev)say('e',`⚠ ${nm}: قطبية الألواح معكوسة! صلّح قبل ما ترفع العازل.`);
-   else if(p.n){const v=pvV(p.n);say(v.voc>VMAX()?'e':'o',`${nm}: ${p.n} ألواح عالتسلسل. Voc بالبرد تقريباً ${v.voc.toFixed(0)}V`+(v.voc>VMAX()?` — فوق ${VMAX()}V، خطر عالإنفرتر!`:(v.vmp<VMIN()?`، وVmp بالحرّ ${v.vmp.toFixed(0)}V تحت مجال الـMPPT.`:' ✓')));}
-   else if(p.open)say('w',`${nm}: الـString مش مسكّر. في لوح أو شريط ناقص.`);});}
-  else if(c)say('o',`رفعت ${c.name}.`+(c.type==='bac'&&op.gridToLoad?' ⚠ الدولة واصلة على مخرج البيت! إذا شغّلت الإنفرتر رح ينضرب.':''));}
- if(!on)ev('o',id==='bsw'?'طفيت البطارية.':id==='inv'?'طفيت الإنفرتر.':id==='idc'?'سكّرت الـDC SW.':`نزّلت ${c?c.name:id}.`,'',0);
+  if(id==='bsw')say(op.batt==='ok'?'o':'w',op.batt==='ok'?`شغّلت البطارية (${PB().sw}): `+(op.comm?'مع كابل اتصال BMS.':(C.bat.t.can?'دون كابل اتصال.':'هذه البطارية ليس فيها اتصال، يجب أن يعمل الـInverter على الجهد.'))+(analyze(offTypes('bdc')).batt==='ok'?' ⚠ دون قاطع DC بينهما.':''):`شغّلت البطارية (${PB().sw})، لكنها غير موصولة بشكل صحيح على BAT+ وBAT−.`);
+  else if(id==='inv'){if(st.dmg)say('e','الـInverter محترق. أصلح التوصيل واضغط «Inverter جديد».');else if(!WS.powered)say('w','ضغطت ON لكن الـInverter لم يُقلع: يحتاج إلى بطارية تعمل أو كهرباء الدولة. الشمس وحدها لا تُقلعه.');else{say('o','أقلع الـInverter ✓');UI.pg='main';UI.tab=0;UI.draft=null;}}
+  else if(id==='idc'||(c&&c.type==='iso')){say('o',id==='idc'?'شغّلت الـDC SW الخاص بالـInverter.':`رفعت ${c.name}.`);op.pv.forEach((p,k)=>{const nm='PV'+(k+1);
+   if(p.short)say('e',`⚠ ${nm}: الموجب والسالب متلامسان. الألواح في حالة Short وقد يُحدث الـMC4 قوسًا كهربائيًا.`);
+   else if(p.rev)say('e',`⚠ ${nm}: قطبية الألواح معكوسة! أصلحها قبل رفع العازل.`);
+   else if(p.n){const v=pvV(p.n);say(v.voc>VMAX()?'e':'o',`${nm}: ${p.n} ألواح على التوالي. Voc في البرد تقريبًا ${v.voc.toFixed(0)}V`+(v.voc>VMAX()?` — فوق ${VMAX()}V، خطر على الـInverter!`:(v.vmp<VMIN()?`، وVmp في الحر ${v.vmp.toFixed(0)}V تحت مجال الـMPPT.`:' ✓')));}
+   else if(p.open)say('w',`${nm}: الـString غير مكتمل. يوجد لوح أو سلك ناقص.`);});}
+  else if(c)say('o',`رفعت ${c.name}.`+(c.type==='bac'&&op.gridToLoad?' ⚠ كهرباء الدولة موصولة على مخرج المنزل! إذا شغّلت الـInverter فسيحترق.':''));}
+ if(!on)ev('o',id==='bsw'?'أطفأت البطارية.':id==='inv'?'أطفأت الـInverter.':id==='idc'?'أطفأت الـDC SW.':`أنزلت ${c?c.name:id}.`,'',0);
  saveW();render();if(typeof draw==='function')draw();}
 function afterChange(){const say=(cls,t)=>{ev(cls,t,'',0);flash(t,cls);};hazards(say);saveW();compute();render();if(typeof draw==='function')draw();}
 let flashT;function flash(t,cls){const m=document.getElementById('wmsg');m.className='wmsg '+(cls||'');m.textContent=t;m.hidden=false;clearTimeout(flashT);flashT=setTimeout(()=>{m.hidden=true;},7000);}
@@ -268,7 +268,7 @@ function batBody(c){const B=PB(),n=PN(),{x,y,w,h}=c;const r=R_();const soc=r.soc
   <text x="${x+w/2}" y="${y+122}" class="bt" style="font-size:10px" fill="${bc?'#b8c8e0':'#5c6b74'}">51.2V ${B.ah}Ah${n>1?' × '+n:''}</text>${swG(x+w/2-15,y+150,34,bc?'#cfd8dd':'#33414a')}
   <rect x="${x+10}" y="${y+h-44}" width="${w-20}" height="36" rx="6" fill="${bc?'#132c52':'#dfe4e7'}"/>`;}
  for(const k in c.t){const T=c.t[k],tx=x+T.rx,ty=y+T.ry;g+=k==='can'?`<rect x="${tx-10}" y="${ty-8}" width="20" height="16" rx="2" fill="#2a3238"/><rect x="${tx-6}" y="${ty-4}" width="12" height="8" fill="#d9a441"/>`:`<circle cx="${tx}" cy="${ty}" r="11" fill="${k==='+'?'#c62828':'#202326'}" stroke="#d9a441" stroke-width="2"/>`;}
- if(n>1&&(c.look==='rack'||c.look==='box'))g+=`<text x="${x+w-6}" y="${y+h+12}" class="bt" style="text-anchor:end;font-size:10px" fill="#5c6b74">${n} × ${B.ah}Ah بالتوازي</text>`;
+ if(n>1&&(c.look==='rack'||c.look==='box'))g+=`<text x="${x+w-6}" y="${y+h+12}" class="bt" style="text-anchor:end;font-size:10px" fill="#5c6b74">${n} × ${B.ah}Ah على التوازي</text>`;
  return g;}
 
 function body(c){const {x,y,w,h}=c;let g='';
@@ -286,10 +286,10 @@ function body(c){const {x,y,w,h}=c;let g='';
   <g class="sw" data-sw="${c.id}"><rect x="${x+w/2-16}" y="${y+28}" width="32" height="60" rx="5" fill="#e6e9eb" stroke="#9aa5ab"/><rect x="${x+w/2-12}" y="${y+(on?32:58)}" width="24" height="26" rx="4" fill="${on?'#25b36e':'#e5533c'}"/></g>
   <text x="${x+w/2}" y="${y+22}" class="bt" fill="#33414a" style="font-size:11px">${c.rating}</text><text x="${x+w/2}" y="${y+104}" class="bt" fill="#33414a" style="font-size:11px">${on?'ON':'OFF'}</text><text x="${x+w/2}" y="${y+124}" class="cn" style="font-size:12px">${c.name}</text>`;}
  else if(c.type==='sup'){const r=R_();const live=typeof gridSched==='function'&&r.min!=null&&gridSched(r.min/60);g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#e9ecef" stroke="#b9bfc4" stroke-width="2"/><rect x="${x+18}" y="${y+22}" width="${w-36}" height="40" rx="4" fill="#cfe3d4"/><text x="${x+w/2}" y="${y+48}" class="bt" fill="#1f2a30" style="font-size:15px">00427 kWh</text>
-  <text x="${x+w/2}" y="${y+86}" class="bt" fill="#33414a" style="font-size:12px">230V · 50Hz</text><text x="${x+w/2}" y="${y+104}" class="bt" fill="${live?'#25b36e':'#e5533c'}" style="font-size:12px">${live?'● في كهربا':'● مقطوعة'}</text><text x="${x+w/2}" y="${y-8}" class="cn">${c.name}</text>`;}
+  <text x="${x+w/2}" y="${y+86}" class="bt" fill="#33414a" style="font-size:12px">230V · 50Hz</text><text x="${x+w/2}" y="${y+104}" class="bt" fill="${live?'#25b36e':'#e5533c'}" style="font-size:12px">${live?'● الكهرباء موجودة':'● مقطوعة'}</text><text x="${x+w/2}" y="${y-8}" class="cn">${c.name}</text>`;}
  else if(c.type==='house'){const r=R_();const lit=r.houseOn;g+=`<path d="M${x} ${y+60}L${x+w/2} ${y+12}L${x+w} ${y+60}V${y+h}H${x}Z" fill="#f0e6d6" stroke="#b9a88a" stroke-width="2"/>
   <circle cx="${x+w/2}" cy="${y+108}" r="22" fill="${lit?'#ffd84d':'#cfd4d6'}" ${lit?'style="filter:drop-shadow(0 0 14px #ffd84d)"':''}/><rect x="${x+w/2-8}" y="${y+128}" width="16" height="10" fill="#8a96a0"/>
-  <text x="${x+w/2}" y="${y+164}" class="cn" style="font-size:12px">${lit?Math.round(r.load)+'W':'عتمة'}</text><text x="${x+w/2}" y="${y+190}" class="cn" style="font-size:13px">تابلو البيت</text>`;}
+  <text x="${x+w/2}" y="${y+164}" class="cn" style="font-size:12px">${lit?Math.round(r.load)+'W':'مقطوعة'}</text><text x="${x+w/2}" y="${y+190}" class="cn" style="font-size:13px">لوحة المنزل</text>`;}
  else if(c.type==='eb'){g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#c58b2a" stroke="#8a5d14"/><line x1="${x+w/2}" y1="${y+h}" x2="${x+w/2}" y2="${y+h+16}" stroke="#2e9d3a" stroke-width="4"/>
   <path d="M${x+w/2-22} ${y+h+18}h44M${x+w/2-14} ${y+h+24}h28" stroke="#33414a" stroke-width="3"/><text x="${x+w/2-70}" y="${y+h+22}" class="cn" style="font-size:13px">${c.name}</text>`;}
  return g;}
@@ -325,13 +325,13 @@ function render(){const b=brd();if(!b)return;const {de}=compute();KZ=Math.min(2.
   // كرت صغير حدّ الشريط: احذف / رجّعو
   let best=1,bl=-1;for(let j=0;j<P.length-1;j++){const l=Math.hypot(P[j+1][0]-P[j][0],P[j+1][1]-P[j][1]);if(l>bl){bl=l;best=j;}}
   const cx=(P[best][0]+P[best+1][0])/2,cy=(P[best][1]+P[best+1][1])/2-42*K;
-  g+=chip(cx,cy,[['wdel','🗑 احذف'],...(w.c?[['wstraight','↺ رجّعو']]:[])],K);}
- if(editMode&&selC&&C[selC]){const c=C[selC],s=c.s||1;g+=chip(c.x+c.w*s/2,c.y-34*KZ,[['wsmall','－'],['wbig','＋'],['wdelc','🗑 شيلها']],KZ);}
- if(st.dmg&&C.inv){const c=C.inv,s=c.s||1;g+=chip(c.x+c.w*s/2,c.y+c.h*s*0.45,[['wnew','🔧 ركّب إنفرتر جديد']],KZ*1.2);}
+  g+=chip(cx,cy,[['wdel','🗑 احذف'],...(w.c?[['wstraight','↺ أعده']]:[])],K);}
+ if(editMode&&selC&&C[selC]){const c=C[selC],s=c.s||1;g+=chip(c.x+c.w*s/2,c.y-34*KZ,[['wsmall','－'],['wbig','＋'],['wdelc','🗑 أزلها']],KZ);}
+ if(st.dmg&&C.inv){const c=C.inv,s=c.s||1;g+=chip(c.x+c.w*s/2,c.y+c.h*s*0.45,[['wnew','🔧 ركّب Inverter جديد']],KZ*1.2);}
  g+='</svg>';b.innerHTML=g;
  const en=(id,v)=>{const e=document.getElementById(id);if(e)e.disabled=!v;};
  en('wdel',selW>=0);en('wstraight',selW>=0&&st.wires[selW]&&!!st.wires[selW].c);en('wbig',!!selC);en('wsmall',!!selC);en('wdelc',!!selC);
- const mv=document.getElementById('wmove');if(mv){mv.classList.toggle('on',editMode);mv.textContent=editMode?'✓ خلصت تعديل':'✋ عدّل القطع';}
+ const mv=document.getElementById('wmove');if(mv){mv.classList.toggle('on',editMode);mv.textContent=editMode?'✓ إنهاء التعديل':'✋ عدّل القطع';}
  const ed=document.getElementById('wedit');if(ed)ed.hidden=!editMode;
  libUI();checklist(de);}
 let liveSig='',busy=false,drag=null,KZ=1;
@@ -352,56 +352,56 @@ const ICON={panel:'<rect x="4" y="3" width="38" height="26" rx="2" fill="#163763
  sup:'<rect x="9" y="2" width="28" height="30" rx="3" fill="#e9ecef" stroke="#b9bfc4"/><rect x="13" y="6" width="20" height="9" rx="1" fill="#cfe3d4"/>',
  house:'<path d="M6 16L23 3L40 16V32H6Z" fill="#f0e6d6" stroke="#b9a88a"/><circle cx="23" cy="20" r="5" fill="#ffd84d"/>',
  eb:'<rect x="3" y="12" width="40" height="7" rx="2" fill="#c58b2a"/><path d="M23 19v6M15 26h16M18 29h10M21 32h4" stroke="#2e9d3a" stroke-width="2"/>'};
-const LIBG=[['الطاقة الشمسية',[['panel','لوح 550W'],['iso','عازل DC']]],['الأجهزة',[['inv','الإنفرتر'],['bat','البطارية']]],['الحماية والأرضي',[['bdc','قاطع DC'],['bac','قاطع AC'],['eb','بار أرض']]],['الدولة والبيت',[['sup','عدّاد الدولة'],['house','تابلو البيت']]]];
+const LIBG=[['الطاقة الشمسية',[['panel','لوح 550W'],['iso','عازل DC']]],['الأجهزة',[['inv','الـInverter'],['bat','البطارية']]],['الحماية والأرضي',[['bdc','قاطع DC'],['bac','قاطع AC'],['eb','قضيب أرضي']]],['كهرباء الدولة والمنزل',[['sup','عدّاد كهرباء الدولة'],['house','لوحة المنزل']]]];
 function libUI(){const L=document.getElementById('wlib');if(!L)return;
- L.className='tlib';L.innerHTML=LIBG.map(([g,items])=>`<div class="tgrp"><h5>${g}</h5><div class="tbtns">${items.map(([t,l])=>`<button type="button" class="lcard" data-add="${t}" ${SINGLE[t]&&C[t]?'disabled title="موجود عاللوحة"':''}><svg viewBox="0 0 46 34">${ICON[t]}</svg><span>${l}${SINGLE[t]&&C[t]?' ✓':''}</span></button>`).join('')}</div></div>`).join('');
+ L.className='tlib';L.innerHTML=LIBG.map(([g,items])=>`<div class="tgrp"><h5>${g}</h5><div class="tbtns">${items.map(([t,l])=>`<button type="button" class="lcard" data-add="${t}" ${SINGLE[t]&&C[t]?'disabled title="موجود على اللوحة"':''}><svg viewBox="0 0 46 34">${ICON[t]}</svg><span>${l}${SINGLE[t]&&C[t]?' ✓':''}</span></button>`).join('')}</div></div>`).join('');
  const Rd=document.getElementById('wready');if(Rd)Rd.innerHTML=READY().map(([id,l])=>`<button type="button" data-ready="${id}">${l}</button>`).join('');
  document.querySelectorAll('.qbar [data-q="edit"]').forEach(b=>b.classList.toggle('on',editMode));}
 function addPart(type){if(SINGLE[type]&&C[type])return;hist.push(snapH());const v=vb();
  let id=type;if(!SINGLE[type]){let i=1;while(C[PFX[type]+i])i++;id=PFX[type]+i;}
  const tmp=mk({type,id,x:0,y:0});const x=Math.round((v[0]+v[2]/2-tmp.w/2)/5)*5,y=Math.round((v[1]+v[3]/2-tmp.h/2)/5)*5;
- st.comps.push({id,type,x,y,s:1});st.empty=0;rebuildC();editMode=true;selC=id;sel=null;selW=-1;afterChange();flash(`زدت ${C[id].name}. اسحبها لمحلها، وكبّرها أو صغّرها من المربّع الأصفر.`,'');}
-function delPart(id){if(!C[id])return;hist.push(snapH());const nm=C[id].name;st.comps=st.comps.filter(o=>o.id!==id);st.wires=st.wires.filter(w=>!w.a.startsWith(id+'.')&&!w.b.startsWith(id+'.'));delete st.sw[id];selC=null;rebuildC();afterChange();flash(`شلت ${nm} والشرايط تبعها.`,'');}
+ st.comps.push({id,type,x,y,s:1});st.empty=0;rebuildC();editMode=true;selC=id;sel=null;selW=-1;afterChange();flash(`أضفت ${C[id].name}. اسحبها إلى مكانها، وكبّرها أو صغّرها من المربع الأصفر.`,'');}
+function delPart(id){if(!C[id])return;hist.push(snapH());const nm=C[id].name;st.comps=st.comps.filter(o=>o.id!==id);st.wires=st.wires.filter(w=>!w.a.startsWith(id+'.')&&!w.b.startsWith(id+'.'));delete st.sw[id];selC=null;rebuildC();afterChange();flash(`أزلت ${nm} وأسلاكها.`,'');}
 function scalePart(id,f){const c=C[id];if(!c)return;c.s=Math.max(0.4,Math.min(3,Math.round((c.s||1)*f*100)/100));syncComp(c);saveW();render();}
 
 /* ---------- التقييم ---------- */
 function checklist(de){const L=[];const add=(lvl,t)=>L.push({lvl,t});const I=PI(),B=PB();
- const need={inv:'الإنفرتر',bat:'البطارية',house:'تابلو البيت'};const miss=Object.keys(need).filter(k=>!C[k]);if(miss.length)add('todo','زيد من المكتبة: '+miss.map(k=>need[k]).join('، ')+'.');
- if(!byType('panel').length&&C.inv)add('warn','ما في ألواح: الإنفرتر بيشتغل عالبطارية والدولة بس.');
+ const need={inv:'الـInverter',bat:'البطارية',house:'لوحة المنزل'};const miss=Object.keys(need).filter(k=>!C[k]);if(miss.length)add('todo','أضف من المكتبة: '+miss.map(k=>need[k]).join('، ')+'.');
+ if(!byType('panel').length&&C.inv)add('warn','لا توجد ألواح: يعمل الـInverter على البطارية وكهرباء الدولة فقط.');
  de.pv.forEach((p,k)=>{if(!C.inv||!C.inv.t['pv'+(k+1)+'p'])return;const nm=I.nMppt<2?'PV':'PV'+(k+1);
-  if(p.short)add('bad',`${nm}: الموجب والسالب لازقين ببعض (Short).`);
-  else if(p.rev)add('bad',`${nm}: ${p.n} ألواح بس القطبية معكوسة. موجب الألواح لازم يروح عالـ${nm}+.`);
-  else if(p.n){const v=pvV(p.n);if(v.voc>VMAX())add('bad',`${nm}: ${p.n} ألواح، Voc بالبرد ≈ ${v.voc.toFixed(0)}V فوق ${VMAX()}V!`);else if(v.vmp<VMIN())add('warn',`${nm}: ${p.n} ألواح، Vmp بالحرّ ≈ ${v.vmp.toFixed(0)}V تحت مجال الـMPPT (${VMIN()}V). زيد ألواح عالتسلسل.`);else add('ok',`${nm}: ${p.n} ألواح عالتسلسل، Voc بالبرد ≈ ${v.voc.toFixed(0)}V ✓`);
-   if(p.par)add('warn',`${nm}: في ألواح على نفس النقطة (توازي) بلا تجميع.`);}
-  else if(p.open)add('warn',`${nm}: الـString مفتوح: في شريط ناقص.`);});
- const P=byType('panel');if(P.length){const used={};de.pv.forEach(p=>Object.assign(used,p.used||{}));const un=P.length-Object.keys(used).length;if(un>0&&un<P.length)add('warn',`في ${un} ألواح مش موصولين.`);
-  if(!de.pv.some(p=>p.n||p.rev||p.short||p.open))add('todo','وصّل الألواح عالتسلسل: سالب كل لوح على موجب يلّي بعدو، والطرفين عالإنفرتر.');}
- if(de.pv.some(p=>p.n&&!p.rev)){const x=analyze(offTypes('iso','bdc'));if(x.pv.some(p=>p.n&&!p.rev))add(I.dcsw?'ok':'warn',I.dcsw?'الألواح عالإنفرتر بلا عازل برّاني: الـDC SW جوّا الإنفرتر بيفصلها ✓':'الألواح عالإنفرتر بلا عازل DC: بتشتغل، بس ما فيك تفصلها إذا صار شي. المستحسن عازل بالنص.');else add('ok','عازل الـDC بين الألواح والإنفرتر ✓');}
- if(C.bat&&C.inv){if(de.batShort)add('bad','البطارية: الموجب والسالب لازقين (Short)!');
-  else if(de.batt==='ok'){const x=analyze(offTypes('bdc'));if(x.batt==='ok')add('warn',`البطارية واصلة بلا قاطع DC: بتشتغل، بس أي Short بالكابل ما في شي يفصلو غير الـBMS. المقترح ${CAT.brkBat(I)}.`);else add('ok','البطارية عالـBAT+ والـBAT− مع قاطع ✓');}
+  if(p.short)add('bad',`${nm}: الموجب والسالب متلامسان (Short).`);
+  else if(p.rev)add('bad',`${nm}: ${p.n} ألواح لكن القطبية معكوسة. يجب أن يذهب موجب الألواح إلى ${nm}+.`);
+  else if(p.n){const v=pvV(p.n);if(v.voc>VMAX())add('bad',`${nm}: ${p.n} ألواح، Voc في البرد ≈ ${v.voc.toFixed(0)}V فوق ${VMAX()}V!`);else if(v.vmp<VMIN())add('warn',`${nm}: ${p.n} ألواح، Vmp في الحر ≈ ${v.vmp.toFixed(0)}V تحت مجال الـMPPT (${VMIN()}V). أضف ألواحًا على التوالي.`);else add('ok',`${nm}: ${p.n} ألواح على التوالي، Voc في البرد ≈ ${v.voc.toFixed(0)}V ✓`);
+   if(p.par)add('warn',`${nm}: توجد ألواح على النقطة نفسها (توازي) دون تجميع.`);}
+  else if(p.open)add('warn',`${nm}: الـString مفتوح: يوجد سلك ناقص.`);});
+ const P=byType('panel');if(P.length){const used={};de.pv.forEach(p=>Object.assign(used,p.used||{}));const un=P.length-Object.keys(used).length;if(un>0&&un<P.length)add('warn',`يوجد ${un} ألواح غير موصولة.`);
+  if(!de.pv.some(p=>p.n||p.rev||p.short||p.open))add('todo','وصّل الألواح على التوالي: سالب كل لوح على موجب اللوح الذي يليه، والطرفان على الـInverter.');}
+ if(de.pv.some(p=>p.n&&!p.rev)){const x=analyze(offTypes('iso','bdc'));if(x.pv.some(p=>p.n&&!p.rev))add(I.dcsw?'ok':'warn',I.dcsw?'الألواح على الـInverter دون عازل خارجي: الـDC SW داخل الـInverter يفصلها ✓':'الألواح على الـInverter دون عازل DC: تعمل، لكن لا يمكنك فصلها عند حدوث مشكلة. يُستحسن وضع عازل بينهما.');else add('ok','عازل الـDC بين الألواح والـInverter ✓');}
+ if(C.bat&&C.inv){if(de.batShort)add('bad','البطارية: الموجب والسالب متلامسان (Short)!');
+  else if(de.batt==='ok'){const x=analyze(offTypes('bdc'));if(x.batt==='ok')add('warn',`البطارية موصولة دون قاطع DC: تعمل، لكن أي Short في الكابل لا يفصله سوى الـBMS. المقترح ${CAT.brkBat(I)}.`);else add('ok','البطارية على BAT+ وBAT− مع قاطع ✓');}
   else if(de.batt==='rev')add('bad','البطارية معكوسة: موجبها على BAT−!');
-  else if(de.batt==='half')add('warn','البطارية واصلة من طرف واحد بس.');
-  else add('todo','وصّل البطارية عالـBAT+ والـBAT− (مباشرة أو مع قاطع).');
+  else if(de.batt==='half')add('warn','البطارية موصولة من طرف واحد فقط.');
+  else add('todo','وصّل البطارية على BAT+ وBAT− (مباشرة أو مع قاطع).');
   const cp=CAT.compat(I,B);
-  if(!C.bat.t.can)add('ok',`البطارية ما فيها منفذ اتصال. اضبط الإنفرتر عالفولت: ${cp.set[0]}.`);
-  else add(de.comm?'ok':'todo',de.comm?`كابل الاتصال (${cp.port}) ✓ الإعداد: ${cp.set.slice(0,2).join('، ')}.`:`وصّل كابل الاتصال (${cp.port}) من البطارية لمنفذ BMS بالإنفرتر.`);}
- if(de.acShort)add('bad','الدولة: الفاز والنوترال لازقين (Short)!');
- if(de.gridToLoad)add('bad','الدولة واصلة على مخرج البيت! الدولة بتفوت عالـ'+(I.type==='offgrid'?'AC IN':'GRID')+' بس.');
- if(C.sup&&C.inv){if(de.grid==='ok'){const x=analyze(offTypes('bac'));if(x.grid==='ok')add('warn','الدولة واصلة بلا قاطع: بتشتغل، بس أي Short بيضرب فيوز العدّاد.');else add('ok','الدولة عالمدخل مع قاطع ✓');}
-  else if(de.grid==='swap')add('warn','الدولة واصلة بس الفاز والنوترال مقلوبين.');
-  else if(de.grid==='half')add('warn','الدولة واصلة من طرف واحد بس.');
-  else if(!de.gridToLoad)add('todo',`وصّل الدولة عالـ${I.type==='offgrid'?'AC IN':'GRID'} L وN.`);}
- if(C.house&&C.inv){if(de.house==='inv'){const x=analyze(offTypes('bac'));if(x.house==='inv')add('warn','البيت واصل عالمخرج بلا قاطع.');else add('ok','البيت على مخرج الإنفرتر مع قاطع ✓');}
-  else if(de.house==='invswap')add('warn','البيت عالمخرج بس الفاز والنوترال مقلوبين.');
-  else if(de.house==='grid')add('warn','البيت واصل عجهة الدولة مش عمخرج الإنفرتر: بالانقطاع رح يعتم.');
-  else if(de.house==='half')add('warn','البيت واصل من طرف واحد بس.');
-  else add('todo',`وصّل البيت على ${I.type==='offgrid'?'AC OUT':'LOAD'} L وN.`);}
- if(C.inv){if(!byType('eb').length)add('todo','زيد بار أرض من المكتبة ووصّل عليه PE.');else{add(de.invPE?'ok':'todo',de.invPE?'أرضي الإنفرتر (PE) عالبار ✓':'وصّل PE تبع الإنفرتر على بار الأرض.');
-  if(de.invPE){if(C.house&&!de.housePE)add('warn','أرضي تابلو البيت مش واصل عالبار.');if(C.sup&&!de.supPE)add('warn','أرضي الدولة مش واصل عالبار.');}}}
- const mx=new Set(de.mix);if(mx.has('dcac'))add('bad','في شريط واصل DC بـAC! هيدا بيضرب الإنفرتر.');if(mx.has('can'))add('bad','كابل الاتصال واصل على طرف قوّة!');if(mx.has('pe'))add('bad','الأرض واصلة على فاز أو نوترال أو DC!');if(mx.has('ln')&&!de.acShort)add('bad','في فاز ونوترال على نفس النقطة (Short).');
+  if(!C.bat.t.can)add('ok',`البطارية ليس فيها منفذ اتصال. اضبط الـInverter على الجهد: ${cp.set[0]}.`);
+  else add(de.comm?'ok':'todo',de.comm?`كابل الاتصال (${cp.port}) ✓ الإعداد: ${cp.set.slice(0,2).join('، ')}.`:`وصّل كابل الاتصال (${cp.port}) من البطارية إلى منفذ BMS في الـInverter.`);}
+ if(de.acShort)add('bad','كهرباء الدولة: الـPhase والـNeutral متلامسان (Short)!');
+ if(de.gridToLoad)add('bad','كهرباء الدولة موصولة على مخرج المنزل! تدخل كهرباء الدولة على '+(I.type==='offgrid'?'AC IN':'GRID')+' فقط.');
+ if(C.sup&&C.inv){if(de.grid==='ok'){const x=analyze(offTypes('bac'));if(x.grid==='ok')add('warn','كهرباء الدولة موصولة دون قاطع: تعمل، لكن أي Short يحرق فيوز العدّاد.');else add('ok','كهرباء الدولة على المدخل مع قاطع ✓');}
+  else if(de.grid==='swap')add('warn','كهرباء الدولة موصولة لكن الـPhase والـNeutral مقلوبان.');
+  else if(de.grid==='half')add('warn','كهرباء الدولة موصولة من طرف واحد فقط.');
+  else if(!de.gridToLoad)add('todo',`وصّل كهرباء الدولة على ${I.type==='offgrid'?'AC IN':'GRID'} L وN.`);}
+ if(C.house&&C.inv){if(de.house==='inv'){const x=analyze(offTypes('bac'));if(x.house==='inv')add('warn','المنزل موصول على المخرج دون قاطع.');else add('ok','المنزل على مخرج الـInverter مع قاطع ✓');}
+  else if(de.house==='invswap')add('warn','المنزل على المخرج لكن الـPhase والـNeutral مقلوبان.');
+  else if(de.house==='grid')add('warn','المنزل موصول على جهة كهرباء الدولة لا على مخرج الـInverter: ستنقطع عنه الكهرباء عند الانقطاع.');
+  else if(de.house==='half')add('warn','المنزل موصول من طرف واحد فقط.');
+  else add('todo',`وصّل المنزل على ${I.type==='offgrid'?'AC OUT':'LOAD'} L وN.`);}
+ if(C.inv){if(!byType('eb').length)add('todo','أضف قضيب أرضي من المكتبة ووصّل عليه PE.');else{add(de.invPE?'ok':'todo',de.invPE?'أرضي الـInverter (PE) على القضيب ✓':'وصّل PE الخاص بالـInverter على قضيب الأرضي.');
+  if(de.invPE){if(C.house&&!de.housePE)add('warn','أرضي لوحة المنزل غير موصول على القضيب.');if(C.sup&&!de.supPE)add('warn','أرضي كهرباء الدولة غير موصول على القضيب.');}}}
+ const mx=new Set(de.mix);if(mx.has('dcac'))add('bad','يوجد سلك يصل DC بـAC! هذا يحرق الـInverter.');if(mx.has('can'))add('bad','كابل الاتصال موصول على طرف قدرة!');if(mx.has('pe'))add('bad','الأرضي موصول على Phase أو Neutral أو DC!');if(mx.has('ln')&&!de.acShort)add('bad','يوجد Phase وNeutral على النقطة نفسها (Short).');
  const ic={ok:'✓',warn:'⚠',bad:'✗',todo:'○'};
  const nb=L.filter(x=>x.lvl==='bad').length,nt=L.filter(x=>x.lvl==='todo').length,nw=L.filter(x=>x.lvl==='warn').length;
- const head=nb?`<div class="wsum bad">في ${nb} غلطات خطيرة. صلّحهن قبل ما تشغّل.</div>`:(nt?`<div class="wsum">ضايل ${nt} خطوات.</div>`:(nw?`<div class="wsum warn">التوصيل بيشتغل، بس في ${nw} ملاحظات.</div>`:`<div class="wsum ok">التوصيل كامل وصحيح ✓ هلّق شغّل بالترتيب.</div>`));
+ const head=nb?`<div class="wsum bad">يوجد ${nb} أخطاء خطيرة. أصلحها قبل التشغيل.</div>`:(nt?`<div class="wsum">بقيت ${nt} خطوات.</div>`:(nw?`<div class="wsum warn">التوصيل يعمل، لكن توجد ${nw} ملاحظات.</div>`:`<div class="wsum ok">التوصيل كامل وصحيح ✓ الآن شغّل بالترتيب.</div>`));
  document.getElementById('wcheck').innerHTML=head+L.map(x=>`<div class="wc ${x.lvl}"><b>${ic[x.lvl]}</b><span>${x.t}</span></div>`).join('');}
 
 /* ---------- الكاميرا: زوم ونقل متل الأوتوكاد ---------- */
@@ -457,12 +457,12 @@ function onUp(e){ptrs.delete(e.pointerId);if(ptrs.size<2&&pinch){pinch=null;if(!
  if(pan){if(pan.moved)justDragged=Date.now();pan=null;busy=false;return;}
  if(!drag)return;const d=drag;drag=null;busy=false;
  if(d.t==='link'){if(!d.moved)return;justDragged=Date.now();const r=document.getElementById('rub');if(r)r.remove();
-  if(d.to)connect(d.from,d.to);else{flash('فلتّ الشريط بمحل فاضي. اسحب لحدّ ما توصل عالطرف التاني.','w');render();}return;}
+  if(d.to)connect(d.from,d.to);else{flash('أفلتّ السلك في مكان فارغ. اسحب حتى تصل إلى الطرف الآخر.','w');render();}return;}
  if(d.t==='pt'){justDragged=Date.now();const w=st.wires[d.wi];
   if(!d.moved&&d.seg!=null){// كبسة عقطعة بلا سحب: زيد زاويتين بنصّها
    const P=d.P,j=d.seg,k=segParam(P,j);const a=P[j],b=P[j+1];const hz=Math.abs(a[1]-b[1])<0.5;const m=snap(hz?(a[0]+b[0])/2:(a[1]+b[1])/2,5);
    if(k>=0)w.c.splice(k+1,0,m,w.c[k]);else if(j===0)w.c.unshift(m,a[0]);else w.c.push(a[0],m);
-   flash('زدت زاويتين ✓ اسحب القطعة الجديدة لتطلّعها أو تنزّلها.','');}
+   flash('أضفت زاويتين ✓ اسحب القطعة الجديدة لرفعها أو إنزالها.','');}
   else if(!d.moved){hist.pop();}
   else simplify(w);
   saveW();render();return;}
@@ -480,18 +480,18 @@ function onBoard(e){const act=e.target.closest('[data-act]');if(act){const b=doc
   else if(sel===k){sel=null;}
   else{connect(sel,k);return;}
   render();return;}
- const w=e.target.closest('[data-w]');if(w){selW=+w.dataset.w;sel=null;flash('اسحب المستطيلات البيض لتحرّك الشريط. كبسة عليها بتزيد زاوية.','');render();return;}
+ const w=e.target.closest('[data-w]');if(w){selW=+w.dataset.w;sel=null;flash('اسحب المستطيلات البيضاء لتحريك السلك. الضغط عليها يضيف زاوية.','');render();return;}
  if(sel||selW>=0){sel=null;selW=-1;render();}}
 function connect(a,b){const exists=st.wires.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a));sel=null;
  if(!exists&&a!==b){hist.push(snapH());const A=term(a),B=term(b);st.wires.push({a,b});selW=-1;
-  if(A.k!==B.k)flash(`⚠ وصلت ${KNAME[A.k]} (${A.l}) على ${KNAME[B.k]} (${B.l}). متأكّد؟`,'w');else flash(`وصلت ${A.l} ← ${B.l} ✓`,'');}
+  if(A.k!==B.k)flash(`⚠ وصلت ${KNAME[A.k]} (${A.l}) على ${KNAME[B.k]} (${B.l}). هل أنت متأكد؟`,'w');else flash(`وصلت ${A.l} ← ${B.l} ✓`,'');}
  afterChange();}
 function nearT(p,except){let best=null,bd=Math.max(26,22*pxToW());for(const id in C)for(const k in C[id].t){const key=keyOf(id,k);if(key===except)continue;const t=term(key);const d=Math.hypot(t.x-p[0],t.y-p[1]);if(d<bd){bd=d;best=key;}}return best;}
 function rubber(from,p,to){const s=document.getElementById('bsvg');if(!s)return;let r=document.getElementById('rub');
  if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','g');r.id='rub';r.setAttribute('pointer-events','none');s.appendChild(r);}
  const A=term(from),col=KCOL[A.k];const T=to?term(to):null;const ex=T?T.x:p[0],ey=T?T.y:p[1];const K=KZ;
  r.innerHTML=`<path d="M${A.x} ${A.y}L${A.x} ${(A.y+ey)/2}L${ex} ${(A.y+ey)/2}L${ex} ${ey}" stroke="${col}" stroke-width="${5*K}" fill="none" stroke-dasharray="${10*K} ${6*K}" opacity=".85"/>`+(T?`<circle cx="${T.x}" cy="${T.y}" r="${14*K}" fill="none" stroke="#ffb400" stroke-width="${4*K}"/>`:`<circle cx="${ex}" cy="${ey}" r="${7*K}" fill="${col}"/>`);}
-function tip(k){const [c,t]=k.split('.');const T=C[c].t[t];flash(`${T.l}: هلّق اكبس عالطرف التاني (أو اسحب إصبعك لعندو).`,'');}
+function tip(k){const [c,t]=k.split('.');const T=C[c].t[t];flash(`${T.l}: الآن اضغط على الطرف الآخر (أو اسحب إصبعك إليه).`,'');}
 function setZoom(){fit();}
 
 window.WIRE={render,setZoom,compute,updateLive,applyView,
@@ -507,12 +507,12 @@ window.WIRE={render,setZoom,compute,updateLive,applyView,
   on('wundo',()=>{if(!hist.length)return;restore(hist.pop());selW=-1;selC=null;afterChange();});
   on('wdel',()=>{if(selW<0)return;hist.push(snapH());st.wires.splice(selW,1);selW=-1;afterChange();});
   on('wstraight',()=>{if(selW<0)return;hist.push(snapH());delete st.wires[selW].c;saveW();render();});
-  on('wmove',()=>{editMode=!editMode;sel=null;selW=-1;selC=null;render();flash(editMode?'وضع التعديل: اسحب أي قطعة، كبس عليها لتنقّيها، وكبّرها أو صغّرها بالمربّع الأصفر أو بالأزرار. وزيد قطع من المكتبة.':'خلصت تعديل ✓','');});
+  on('wmove',()=>{editMode=!editMode;sel=null;selW=-1;selC=null;render();flash(editMode?'وضع التعديل: اسحب أي قطعة، واضغط عليها لتحديدها، وكبّرها أو صغّرها بالمربع الأصفر أو بالأزرار. وأضف قطعًا من المكتبة.':'انتهى التعديل ✓','');});
   on('wbig',()=>selC&&scalePart(selC,1.15));on('wsmall',()=>selC&&scalePart(selC,1/1.15));on('wdelc',()=>selC&&delPart(selC));
-  on('wclear',()=>{if(!st.wires.length)return;hist.push(snapH());st.wires=[];for(const k in st.sw)st.sw[k]=0;selW=-1;afterChange();flash('مسحت كل الشرايط ونزّلت كل القواطع. القطع بقيت.','');});
-  on('wnew',()=>{st.dmg=0;for(const k in st.sw)st.sw[k]=0;saveW();render();if(typeof draw==='function')draw();flash('ركّبت إنفرتر جديد. كل القواطع نازلة.','o');});
+  on('wclear',()=>{if(!st.wires.length)return;hist.push(snapH());st.wires=[];for(const k in st.sw)st.sw[k]=0;selW=-1;afterChange();flash('مسحت كل الأسلاك وأنزلت كل القواطع. بقيت القطع.','');});
+  on('wnew',()=>{st.dmg=0;for(const k in st.sw)st.sw[k]=0;saveW();render();if(typeof draw==='function')draw();flash('ركّبت Inverter جديدًا. كل القواطع منزلة.','o');});
   document.getElementById('wlib').addEventListener('click',e=>{const t=e.target.closest('[data-add]');if(t)addPart(t.dataset.add);});
   document.getElementById('wready').addEventListener('click',e=>{const t=e.target.closest('[data-ready]');if(!t)return;hist.push(snapH());const id=t.dataset.ready;loadReady(id);st.empty=id==='empty'?1:0;saveW();editMode=id==='empty';compute();fit();if(typeof draw==='function')draw();
-   flash(id==='empty'?'لوحة فاضية: زيد القطع من المكتبة وارسم مشروعك.':'حمّلت المشروع الجاهز موصول. شغّل بالترتيب، أو «امسح الشرايط» ووصّلو إنت.','o');});
+   flash(id==='empty'?'لوحة فارغة: أضف القطع من المكتبة وارسم مشروعك.':'حُمّل المشروع الجاهز موصولًا. شغّل بالترتيب، أو «امسح الأسلاك» ووصّل بنفسك.','o');});
   compute();fit();}};
 })();

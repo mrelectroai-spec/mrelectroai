@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070F0D">
 <title>مختبر الطاقة الشمسية · MrElectroAI</title>
-<meta name="description" content="محاكي إعدادات إنفرتر هايبرد 5kW متل Deye SUN-5K-SG03LP1: غيّر الإعدادات من الشاشة وشوف شو بيصير بالبيت، بالدولة، وبالبطارية خلال 24 ساعة.">
+<meta name="description" content="محاكي إعدادات Hybrid Inverter بقدرة 5kW مثل Deye SUN-5K-SG03LP1: غيّر الإعدادات من الشاشة وشاهد ما يحدث في المنزل وكهرباء الدولة والبطارية خلال 24 ساعة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
@@ -273,34 +273,34 @@ button:active:not(:disabled){transform:scale(.95)}
 <body>
 <div class="wrap">
   <div class="top"><a href="../">← MrElectroAI</a><button class="ib" id="theme" type="button">🌓</button></div>
-  <h1>مختبر الطاقة الشمسية: <b>وصّل، شغّل، وبرمج</b></h1>
-  <p class="lede">اختار الإنفرتر والبطارية، وصّل، شغّل، وبرمج. بس هيك.</p>
+  <h1>مختبر الطاقة الشمسية: <b>وصّل، وشغّل، وبرمج</b></h1>
+  <p class="lede">اختر الـInverter والبطارية، ثم وصّل وشغّل وبرمج. هذا كل شيء.</p>
 
   <div class="modes" id="modes"><button class="mode" data-m="wire" type="button">🔧 المشروع: وصّل وشغّل</button><button class="mode" data-m="free" type="button">🧪 المحاكي الحرّ والتحديات</button></div>
   <section id="wireSec">
     <div class="card">
-      <h2>وصّل المنظومة بإيدك</h2>
-      <p class="muted" style="font-size:14px">اسحب إصبعك من طرف لطرف ليمتدّ شريط. إصبعين للزوم.</p>
+      <h2>وصّل المنظومة بيدك</h2>
+      <p class="muted" style="font-size:14px">اسحب إصبعك من طرف إلى طرف ليمتد سلك. استخدم إصبعين للتكبير.</p>
       <div class="pjbar" id="pjbar"></div>
       <div class="tpanel">
         <div class="ttabs" role="tablist"><button type="button" role="tab" data-tt="proj" class="on">📂 مشاريع جاهزة</button><button type="button" role="tab" data-tt="lib">🧩 مكتبة القطع</button></div>
-        <div class="tbody" data-tb="proj"><div class="tgrp"><div class="tbtns" id="wready"></div></div><div class="tgrp"><div class="tbtns"><button type="button" onclick="document.getElementById('wclear').click()">🧹 امسح الشرايط ووصّل إنت</button></div></div></div>
+        <div class="tbody" data-tb="proj"><div class="tgrp"><div class="tbtns" id="wready"></div></div><div class="tgrp"><div class="tbtns"><button type="button" onclick="document.getElementById('wclear').click()">🧹 امسح الأسلاك ووصّل بنفسك</button></div></div></div>
         <div class="tbody" data-tb="lib" hidden><div id="wlib"></div></div>
         <div class="tbody" data-tb="tools" hidden style="display:none!important">
-          <div class="tgrp"><h5>العرض</h5><div class="tbtns"><button id="wzin" type="button">＋ قرّب</button><button id="wzout" type="button">－ بعّد</button><button id="wfit" type="button">⤢ كل الرسمة</button></div></div>
-          <div class="tgrp"><h5>الشرايط</h5><div class="tbtns"><button id="wundo" type="button">↶ تراجع</button><button id="wdel" type="button" disabled>🗑 احذف الشريط</button><button id="wstraight" type="button" disabled>〰 رجّع الشريط متل الأول</button><button id="wclear" type="button">امسح كل الشرايط</button></div></div>
-          <div class="tgrp"><h5>القطع</h5><div class="tbtns"><button id="wmove" type="button">✋ عدّل القطع</button><button id="wbig" type="button" disabled>➕ كبّر القطعة</button><button id="wsmall" type="button" disabled>➖ صغّر القطعة</button><button id="wdelc" type="button" disabled>🗑 شيل القطعة</button></div></div>
-          <div class="tgrp"><h5>الجهاز</h5><div class="tbtns"><button id="wnew" type="button">🔧 إنفرتر جديد (بعد ما ينضرب)</button></div></div>
+          <div class="tgrp"><h5>العرض</h5><div class="tbtns"><button id="wzin" type="button">＋ تكبير</button><button id="wzout" type="button">－ تصغير</button><button id="wfit" type="button">⤢ الرسم كاملًا</button></div></div>
+          <div class="tgrp"><h5>الأسلاك</h5><div class="tbtns"><button id="wundo" type="button">↶ تراجع</button><button id="wdel" type="button" disabled>🗑 احذف السلك</button><button id="wstraight" type="button" disabled>〰 أعد السلك كما كان</button><button id="wclear" type="button">امسح كل الأسلاك</button></div></div>
+          <div class="tgrp"><h5>القطع</h5><div class="tbtns"><button id="wmove" type="button">✋ عدّل القطع</button><button id="wbig" type="button" disabled>➕ كبّر القطعة</button><button id="wsmall" type="button" disabled>➖ صغّر القطعة</button><button id="wdelc" type="button" disabled>🗑 أزل القطعة</button></div></div>
+          <div class="tgrp"><h5>الجهاز</h5><div class="tbtns"><button id="wnew" type="button">🔧 Inverter جديد (بعد أن يحترق)</button></div></div>
         </div>
       </div>
       <div class="wmsg" id="wmsg" hidden></div>
-      <div class="bwrap"><div class="board" id="board"></div><button type="button" class="fsb" id="wfs" aria-label="شاشة كاملة">⛶</button><div class="qbar"><button type="button" data-q="in" aria-label="قرّب">＋</button><button type="button" data-q="out" aria-label="بعّد">－</button><button type="button" data-q="fit" aria-label="كل الرسمة">⤢</button><button type="button" data-q="undo" aria-label="تراجع">↶</button><button type="button" data-q="edit" aria-label="عدّل القطع">✋</button></div></div>
-      <div class="wlg"><span><i style="background:#d32f2f"></i>موجب DC</span><span><i style="background:#1b1b1b"></i>سالب DC</span><span><i style="background:#8a4b14"></i>فاز L</span><span><i style="background:#1f6fd1"></i>نوترال N</span><span><i style="background:linear-gradient(90deg,#2e9d3a 50%,#f2d03b 50%)"></i>أرض PE</span><span><i style="background:#8a96a0"></i>اتصال CAN</span></div>
+      <div class="bwrap"><div class="board" id="board"></div><button type="button" class="fsb" id="wfs" aria-label="شاشة كاملة">⛶</button><div class="qbar"><button type="button" data-q="in" aria-label="تكبير">＋</button><button type="button" data-q="out" aria-label="تصغير">－</button><button type="button" data-q="fit" aria-label="الرسم كاملًا">⤢</button><button type="button" data-q="undo" aria-label="تراجع">↶</button><button type="button" data-q="edit" aria-label="عدّل القطع">✋</button></div></div>
+      <div class="wlg"><span><i style="background:#d32f2f"></i>موجب DC</span><span><i style="background:#1b1b1b"></i>سالب DC</span><span><i style="background:#8a4b14"></i>Phase L</span><span><i style="background:#1f6fd1"></i>Neutral N</span><span><i style="background:linear-gradient(90deg,#2e9d3a 50%,#f2d03b 50%)"></i>أرضي PE</span><span><i style="background:#8a96a0"></i>اتصال CAN</span></div>
     </div>
     <div class="card" id="pjcat"></div>
     <div class="wgrid">
       <div class="card"><h2>فحص التوصيل</h2><div id="wcheck"></div></div>
-      <div class="card"><h2>ترتيب التشغيل</h2><ol class="steps"><li>كبسة البطارية نفسها ON (Breaker أو Power عالبطارية)</li><li>قاطع البطارية ON (إذا ركّبت)</li><li>كبسة ON/OFF عالإنفرتر</li><li>عازل الـDC أو DC SW تبع الإنفرتر (الألواح)</li><li>قاطع الدولة ON</li><li>قاطع البيت ON</li></ol><p class="muted" style="font-size:13.5px;margin-top:6px">وللإطفاء بالعكس: البيت، الدولة، العازل، الإنفرتر، وآخر شي البطارية.</p></div>
+      <div class="card"><h2>ترتيب التشغيل</h2><ol class="steps"><li>زر البطارية نفسها ON (Breaker أو Power على البطارية)</li><li>قاطع البطارية ON (إن كان مركّبًا)</li><li>زر ON/OFF على الـInverter</li><li>عازل الـDC أو DC SW الخاص بالـInverter (الألواح)</li><li>قاطع كهرباء الدولة ON</li><li>قاطع المنزل ON</li></ol><p class="muted" style="font-size:13.5px;margin-top:6px">وللإطفاء بالترتيب العكسي: المنزل، ثم كهرباء الدولة، ثم العازل، ثم الـInverter، وأخيرًا البطارية.</p></div>
     </div>
   </section>
 
@@ -312,46 +312,46 @@ button:active:not(:disabled){transform:scale(.95)}
         <div class="dev-b">
           <div class="leds"><div class="led" id="ledDC"><span></span>DC</div><div class="led" id="ledAC"><span></span>AC</div><div class="led" id="ledN"><span></span>NORMAL</div><div class="led red" id="ledA"><span></span>ALARM</div></div>
           <div class="keys"><div class="key" data-k="esc">ESC</div><div class="key" data-k="up">▲</div><div class="key" data-k="down">▼</div><div class="key" data-k="enter">ENTER</div></div>
-          <button class="zoom" id="zoomBtn" type="button">⛶ كبّر الشاشة</button>
+          <button class="zoom" id="zoomBtn" type="button">⛶ تكبير الشاشة</button>
         </div>
       </div>
       <div class="card" id="keyset"></div>
-      <div class="card help" id="help"><h3 id="hT">System</h3><p id="hP">اكبس على أي شي عالشاشة: الألواح، الدولة، البطارية، البيت، أو ⚙ لتفوت عالإعدادات.</p><p class="tip" id="hW" hidden></p></div>
-      <div class="card"><h2>شو عم يصير <span class="muted" style="font-size:12.5px;font-weight:400">آخر الأحداث فوق</span></h2><div class="log" id="log"></div></div>
+      <div class="card help" id="help"><h3 id="hT">System</h3><p id="hP">اضغط على أي عنصر في الشاشة: الألواح، أو كهرباء الدولة، أو البطارية، أو المنزل، أو ⚙ للدخول إلى الإعدادات.</p><p class="tip" id="hW" hidden></p></div>
+      <div class="card"><h2>ماذا يحدث <span class="muted" style="font-size:12.5px;font-weight:400">أحدث الأحداث في الأعلى</span></h2><div class="log" id="log"></div></div>
     </div>
 
     <div>
       <div class="card ctl">
         <h2>الوقت</h2>
         <div class="clock"><b id="clk">08:00</b>
-          <button class="btn" id="play" type="button">⏸ وقّف</button>
-          <button class="btn g" id="day" type="button">مرّق 24 ساعة</button>
+          <button class="btn" id="play" type="button">⏸ إيقاف</button>
+          <button class="btn g" id="day" type="button">تقديم 24 ساعة</button>
         </div>
         <label>السرعة</label>
-        <div class="chips" id="spd"><button class="chip" data-v="1">دقيقة بالثانية</button><button class="chip on" data-v="10">10 دقايق بالثانية</button><button class="chip" data-v="60">ساعة بالثانية</button></div>
+        <div class="chips" id="spd"><button class="chip" data-v="1">دقيقة في الثانية</button><button class="chip on" data-v="10">10 دقائق في الثانية</button><button class="chip" data-v="60">ساعة في الثانية</button></div>
       </div>
 
       <div class="card"><h2>التحديات</h2>
-        <p class="muted" style="font-size:13.5px;margin-bottom:8px">كل تحدّي فيه مشكلة حقيقية من الشغل. نقّي واحد، صلّح الإعدادات عالشاشة، وبعدين اكبس «جرّب الحل» ليمرّق يوم كامل.</p>
+        <p class="muted" style="font-size:13.5px;margin-bottom:8px">في كل تحدٍّ مشكلة حقيقية من العمل. اختر واحدًا، وأصلح الإعدادات على الشاشة، ثم اضغط «جرّب الحل» لتمرير يوم كامل.</p>
         <div id="chs"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="chRun" type="button" hidden>جرّب الحل</button><button class="btn g" id="chFree" type="button" hidden>رجوع للوضع الحرّ</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="chRun" type="button" hidden>جرّب الحل</button><button class="btn g" id="chFree" type="button" hidden>العودة إلى الوضع الحرّ</button></div>
         <div id="chRes"></div>
       </div>
 
       <div class="card ctl" id="envCard">
-        <h2>البيت والظروف</h2>
+        <h2>المنزل والظروف</h2>
         <label>الفصل والطقس</label>
-        <div class="chips" data-e="season"><button class="chip" data-v="summer">صيف</button><button class="chip" data-v="winter">شتي</button></div>
-        <div class="chips" data-e="weather" style="margin-top:6px"><button class="chip" data-v="clear">شمس</button><button class="chip" data-v="partly">غيم خفيف</button><button class="chip" data-v="overcast">غيم كامل</button></div>
+        <div class="chips" data-e="season"><button class="chip" data-v="summer">صيف</button><button class="chip" data-v="winter">شتاء</button></div>
+        <div class="chips" data-e="weather" style="margin-top:6px"><button class="chip" data-v="clear">مشمس</button><button class="chip" data-v="partly">غائم جزئيًا</button><button class="chip" data-v="overcast">غائم كليًا</button></div>
         <label>مدخل الـGRID</label>
-        <div class="chips" data-e="sched"><button class="chip" data-v="24">دولة 24 ساعة</button><button class="chip" data-v="sub">اشتراك 6 الصبح لـ12 بالليل</button><button class="chip" data-v="edl">دولة 4 ساعات</button><button class="chip" data-v="cut">بتقطع 8 لـ12 بالليل</button><button class="chip" data-v="none">ما في شي</button></div>
-        <label>قاطع الدخلة</label>
+        <div class="chips" data-e="sched"><button class="chip" data-v="24">كهرباء الدولة 24 ساعة</button><button class="chip" data-v="sub">اشتراك مولّد من 6 صباحًا حتى 12 ليلًا</button><button class="chip" data-v="edl">كهرباء الدولة 4 ساعات</button><button class="chip" data-v="cut">تنقطع من 8 حتى 12 ليلًا</button><button class="chip" data-v="none">لا يوجد شيء</button></div>
+        <label>قاطع المدخل</label>
         <div class="chips" data-e="brk"><button class="chip" data-v="5">5A</button><button class="chip" data-v="10">10A</button><button class="chip" data-v="15">15A</button><button class="chip" data-v="32">32A</button></div>
-        <div class="chips" data-e="gv" style="margin-top:6px"><button class="chip" data-v="230">فولت عادي 230V</button><button class="chip" data-v="270">بيطلع 270V بالليل</button></div>
-        <div id="envPV"><label>الألواح (550W، Voc 49.6V) عالـPV1</label>
+        <div class="chips" data-e="gv" style="margin-top:6px"><button class="chip" data-v="230">جهد عادي 230V</button><button class="chip" data-v="270">يرتفع إلى 270V ليلًا</button></div>
+        <div id="envPV"><label>الألواح (550W، Voc 49.6V) على الـPV1</label>
         <div class="chips" data-e="pn"><button class="chip" data-v="4">4</button><button class="chip" data-v="6">6</button><button class="chip" data-v="8">8</button><button class="chip" data-v="9">9</button><button class="chip" data-v="10">10</button></div></div>
         <div id="envBT"><label>البطارية</label>
-        <div class="chips" data-e="bt"><button class="chip" data-v="li">ليثيوم 100Ah مع كابل اتصال</button><button class="chip" data-v="li2">ليثيوم 200Ah مع كابل اتصال</button><button class="chip" data-v="linc">ليثيوم 100Ah بلا كابل</button><button class="chip" data-v="pb">رصاص 4×12V 200Ah</button></div></div>
+        <div class="chips" data-e="bt"><button class="chip" data-v="li">ليثيوم 100Ah مع كابل اتصال</button><button class="chip" data-v="li2">ليثيوم 200Ah مع كابل اتصال</button><button class="chip" data-v="linc">ليثيوم 100Ah دون كابل</button><button class="chip" data-v="pb">رصاص 4×12V 200Ah</button></div></div>
         <label>الأجهزة</label>
         <div class="chips" id="apps"></div>
       </div>
@@ -359,21 +359,21 @@ button:active:not(:disabled){transform:scale(.95)}
       <div class="card"><h2>اليوم</h2>
         <div class="stats">
           <div class="stat"><span>من الشمس</span><b id="sPV">0</b></div>
-          <div class="stat"><span>من الدولة</span><b id="sBuy">0</b></div>
-          <div class="stat"><span>للدولة</span><b id="sSell">0</b></div>
-          <div class="stat" id="stBl"><span>عتمة بالبيت</span><b id="sBl">0</b></div>
-          <div class="stat" id="stTr"><span>القاطع فصل</span><b id="sTr">0</b></div>
-          <div class="stat"><span>ضاع من الشمس</span><b id="sCur">0</b></div>
+          <div class="stat"><span>من كهرباء الدولة</span><b id="sBuy">0</b></div>
+          <div class="stat"><span>إلى كهرباء الدولة</span><b id="sSell">0</b></div>
+          <div class="stat" id="stBl"><span>انقطاع في المنزل</span><b id="sBl">0</b></div>
+          <div class="stat" id="stTr"><span>فصل القاطع</span><b id="sTr">0</b></div>
+          <div class="stat"><span>ضائع من الشمس</span><b id="sCur">0</b></div>
         </div>
         <div class="chart" style="margin-top:10px"><svg id="chart" viewBox="0 0 480 190"></svg>
-          <div class="legend"><span><i style="background:var(--sun)"></i>الشمس W</span><span><i style="background:var(--text)"></i>الأحمال W</span><span><i style="background:var(--blue)"></i>من الدولة W</span><span><i style="background:var(--volt)"></i>البطارية %</span></div>
+          <div class="legend"><span><i style="background:var(--sun)"></i>الشمس W</span><span><i style="background:var(--text)"></i>الأحمال W</span><span><i style="background:var(--blue)"></i>من كهرباء الدولة W</span><span><i style="background:var(--volt)"></i>البطارية %</span></div>
         </div>
       </div>
     </div>
   </div>
-  <p class="foot">محاكي تعليمي من MrElectroAI، مش تابع لأي شركة (Deye، Felicity، Growatt، Voltronic، Dyness، Blue Carbon) ولا معتمد منها. مواصفات الكتالوج من الـDatasheet الرسمية لكل موديل. الأسامي والقيم من الـManual الرسمي للموديل SUN-3.6/5/6K-SG03LP1-EU. الأرقام بالمحاكاة تقريبية للتعليم، وعالشغل الحقيقي ارجع دايماً لكتيّب الإنفرتر والبطارية.</p>
+  <p class="foot">محاكٍ تعليمي من MrElectroAI، غير تابع لأي شركة (Deye، Felicity، Growatt، Voltronic، Dyness، Blue Carbon) وغير معتمد منها. مواصفات الكتالوج من الـDatasheet الرسمية لكل طراز. الأسماء والقيم من الـManual الرسمي للطراز SUN-3.6/5/6K-SG03LP1-EU. أرقام المحاكاة تقريبية لغرض التعليم، وفي العمل الحقيقي ارجع دائمًا إلى دليل الـInverter والبطارية.</p>
 </div>
-<div class="zmwrap" id="zmwrap"></div><button class="zmclose" id="zmclose" type="button">✕ سكّر</button>
+<div class="zmwrap" id="zmwrap"></div><button class="zmclose" id="zmclose" type="button">✕ إغلاق</button>
 
 <script src="catalog.js"></script>
 <script>
@@ -410,8 +410,8 @@ function thr(s){const m=pctMode(s);if(m==='li')return{sh:s.liShut,lo:s.liLow,re:
 
 /* ============ ENVIRONMENT ============ */
 const APPS=[
- {k:'fridge',n:'برّاد 150W',w:150},{k:'light',n:'إنارة 120W',w:120},{k:'tv',n:'تلفزيون 100W',w:100},{k:'router',n:'راوتر 15W',w:15},
- {k:'wash',n:'غسّالة 500W',w:500},{k:'pump',n:'ترمبة مي 750W',w:750},{k:'ac',n:'مكيّف 1 طن 900W',w:900},{k:'heater',n:'سخّانة 2000W',w:2000}];
+ {k:'fridge',n:'براد 150W',w:150},{k:'light',n:'إنارة 120W',w:120},{k:'tv',n:'تلفاز 100W',w:100},{k:'router',n:'راوتر 15W',w:15},
+ {k:'wash',n:'غسالة 500W',w:500},{k:'pump',n:'مضخة ماء 750W',w:750},{k:'ac',n:'مكيّف 1 طن 900W',w:900},{k:'heater',n:'سخان 2000W',w:2000}];
 function envDefaults(){return {season:'summer',weather:'clear',sched:'edl',brk:15,gv:230,pn:8,bt:'li',apps:{fridge:1,light:1,tv:1,router:1,wash:1,pump:1,ac:0,heater:0}};}
 let E=envDefaults();
 try{const ev=JSON.parse(ls.get('simE')||'null');if(ev&&ev.apps)E=Object.assign(envDefaults(),ev);}catch(e){}
@@ -487,23 +487,23 @@ function step(){
   const faults=new Set();
   // --- battery availability
   let battOk=mode!=='n'&&(P.free||P.batt);
-  if(!P.free&&!P.batt&&mode!=='n'){faults.add('F56');ev('w','الإنفرتر مش شايف بطارية على BAT+ وBAT−. شيك القاطع والتوصيل، أو إذا ما في بطارية حطّ Batt Mode على No Batt.','nobatt',600);}
+  if(!P.free&&!P.batt&&mode!=='n'){faults.add('F56');ev('w','لا يرى الـInverter بطارية على BAT+ وBAT−. تحقّق من القاطع والتوصيل، أو إن لم تكن هناك بطارية فاضبط Batt Mode على No Batt.','nobatt',600);}
   let commFault=false;
   if(mode==='li'&&battOk){ if(!b.comm||b.chem!=='li'||S.liMode!==b.proto){commFault=true;battOk=false;}}
   if(commFault){faults.add('F58');R.day.f58++;
-    ev('e',b.chem==='pb'?'F58: Batt Mode على Lithium وبطارية الرصاص ما فيها BMS. الإنفرتر مش شايف البطارية. حطّ Use Batt V أو Use Batt %.':(!b.comm?(isDeye()?'F58: Batt Mode على Lithium بس ما في كابل اتصال مع الـBMS. يا بتركّب الكابل، يا بتشتغل Use Batt V.':`عطل اتصال BMS: Battery type على ${S.pBat} بس ما في كابل اتصال مع البطارية. يا بتركّب الكابل، يا بتحطّ USE.`):(isDeye()?`F58: رقم Lithium Mode (البروتوكول) مش مطابق للبطارية. البطارية بدها ${protoTxt(b.proto)}.`:`عطل اتصال BMS: البروتوكول المختار (${protoTxt(S.liMode)}) مش مطابق للبطارية. البطارية بدها ${protoTxt(b.proto)}.`)),'f58',600);}
+    ev('e',b.chem==='pb'?'F58: Batt Mode على Lithium، وبطارية الرصاص ليس فيها BMS. لا يرى الـInverter البطارية. اختر Use Batt V أو Use Batt %.':(!b.comm?(isDeye()?'F58: Batt Mode على Lithium لكن لا يوجد كابل اتصال مع الـBMS. إما أن تركّب الكابل، أو تعمل على Use Batt V.':`عطل اتصال BMS: Battery type على ${S.pBat} لكن لا يوجد كابل اتصال مع البطارية. إما أن تركّب الكابل، أو تختار USE.`):(isDeye()?`F58: رقم Lithium Mode (البروتوكول) غير مطابق للبطارية. البطارية تحتاج إلى ${protoTxt(b.proto)}.`:`عطل اتصال BMS: البروتوكول المختار (${protoTxt(S.liMode)}) غير مطابق للبطارية. البطارية تحتاج إلى ${protoTxt(b.proto)}.`)),'f58',600);}
   if(R.bmsTrip>0){R.bmsTrip--;battOk=false;}
   // --- grid
   const gv=gridVolt(h); const sched=gridSched(h)&&(P.free||P.grid);
-  if(R.trip>0){R.trip--; if(R.trip===0)ev('o','رجّعوا القاطع.','',0);}
+  if(R.trip>0){R.trip--; if(R.trip===0)ev('o','أُعيد تشغيل القاطع.','',0);}
   let gridPresent=sched&&R.trip===0;
   if(gridPresent){
-    if(gv>S.nHV||gv<S.nLV){ if(!R.vHigh){R.vHigh=true;ev('w',`فولت الدولة ${gv}V طلع برّا مجال الإنفرتر (${S.nLV}–${S.nHV}V). فصل عنها وكمّل عالبطارية.`,'ghv',240);addAlarm('—','Grid voltage out of range');} R.recon=0; R.day.ghv++;}
-    else if(R.vHigh){ if(gv<=S.rHV&&gv>=S.rLV){R.recon++; if(R.recon*60>=S.reconT){R.vHigh=false;R.recon=0;ev('o',`الفولت رجع منيح (${gv}V)، والإنفرتر رجع عالدولة بعد ${S.reconT} ثانية.`,'',0);}}}
+    if(gv>S.nHV||gv<S.nLV){ if(!R.vHigh){R.vHigh=true;ev('w',`جهد كهرباء الدولة ${gv}V خرج عن مجال الـInverter (${S.nLV}–${S.nHV}V). فانفصل عنها وتابع على البطارية.`,'ghv',240);addAlarm('—','Grid voltage out of range');} R.recon=0; R.day.ghv++;}
+    else if(R.vHigh){ if(gv<=S.rHV&&gv>=S.rLV){R.recon++; if(R.recon*60>=S.reconT){R.vHigh=false;R.recon=0;ev('o',`عاد الجهد طبيعيًا (${gv}V)، وعاد الـInverter إلى كهرباء الدولة بعد ${S.reconT} ثانية.`,'',0);}}}
     if(R.vHigh)gridPresent=false;
   } else {R.vHigh=false;}
-  if(!sched&&R.gridOk)ev('w','الدولة قطعت. الإنفرتر حوّل عالبطارية والشمس.','',0);
-  if(sched&&!R.gridOk&&R.trip===0&&!R.vHigh&&R.absMin>1)ev('o','إجت الكهربا عمدخل الـGRID.','',0);
+  if(!sched&&R.gridOk)ev('w','انقطعت كهرباء الدولة. حوّل الـInverter إلى البطارية والشمس.','',0);
+  if(sched&&!R.gridOk&&R.trip===0&&!R.vHigh&&R.absMin>1)ev('o','وصلت الكهرباء إلى مدخل الـGRID.','',0);
   R.gridOk=sched;
   if(!gridPresent&&!sched)faults.add('F35');
   // --- PV
@@ -511,9 +511,9 @@ function step(){
   let pv=0; R.pvS=[];
   strs.forEach((n,k)=>{let ps=0,vm=0;
     if(n>0&&ir>0.002){const vocT=n*PANEL.voc*(1+PANEL.kv*(Math.min(T,25)-25)), vmpT=n*PANEL.vmp*(1+PANEL.kv*(T-25));const nm='PV'+(k+1);
-      if(vocT>IV.maxVoc){ev('e',`خطر: فولت ${nm} ${vocT.toFixed(0)}V بالبرد (${n} ألواح عالتسلسل) فوق حدّ الإنفرتر ${IV.maxVoc}V. المدخل ممكن ينحرق! نقّص ألواح أو قسّمهن على PV1 وPV2.`,'pvov'+k,720);faults.add('PV');}
-      else if(vmpT<IV.startV){ev('w',`فولت ${nm} ${vmpT.toFixed(0)}V أقل من فولت الإقلاع ${IV.startV}V. ${n} ألواح عالتسلسل قليلين، الإنفرتر ما عم يقلع عليهن.`,'pvlow'+k,720);}
-      else{ps=n*PANEL.w*ir*(1+PANEL.kp*(T-25))*0.92; if(vmpT<IV.mppt[0]){ps*=0.8;ev('w',`فولت ${nm} ${vmpT.toFixed(0)}V تحت مجال الـMPPT (${IV.mppt[0]}–${IV.mppt[1]}V). عم يشتغل بس مش على أحسن نقطة.`,'mppt'+k,720);} ps=Math.min(ps,IV.imp*vmpT,IV.perMppt||1e9);vm=vmpT;}}
+      if(vocT>IV.maxVoc){ev('e',`خطر: جهد ${nm} ${vocT.toFixed(0)}V في البرد (${n} ألواح على التوالي) فوق حد الـInverter ${IV.maxVoc}V. قد يحترق المدخل! قلّل الألواح أو وزّعها على PV1 وPV2.`,'pvov'+k,720);faults.add('PV');}
+      else if(vmpT<IV.startV){ev('w',`جهد ${nm} ${vmpT.toFixed(0)}V أقل من جهد الإقلاع ${IV.startV}V. ${n} ألواح على التوالي عدد قليل، ولا يُقلع الـInverter عليها.`,'pvlow'+k,720);}
+      else{ps=n*PANEL.w*ir*(1+PANEL.kp*(T-25))*0.92; if(vmpT<IV.mppt[0]){ps*=0.8;ev('w',`جهد ${nm} ${vmpT.toFixed(0)}V تحت مجال الـMPPT (${IV.mppt[0]}–${IV.mppt[1]}V). يعمل لكن ليس على أفضل نقطة.`,'mppt'+k,720);} ps=Math.min(ps,IV.imp*vmpT,IV.perMppt||1e9);vm=vmpT;}}
     R.pvS[k]={v:vm,p:ps};pv+=ps;});
   pv=Math.min(pv,isDeye()?S.maxSolar:1e9,IV.maxPv);
   pv=Math.max(0,pv);
@@ -538,10 +538,10 @@ function step(){
   if(gridPresent){ gridFloor=th.lo; if(S.tou){const sl=slotAt(h);gridFloor=(mode==='v')?sl.v:sl.b; disHead=Math.min(disHead,sl.p);} }
   // off-grid latch
   if(gridPresent)R.offLatch=false;
-  if(!gridPresent&&battOk){ if(!R.offLatch&&meas<=th.sh){R.offLatch=true;ev('e',`البطارية وصلت لحدّ الـShutdown (${th.sh}${th.u}). الإنفرتر طفى الأحمال ليحمي البطارية. بترجع لما توصل ${th.re}${th.u}.`,'shut',120);} if(R.offLatch&&meas>=th.re){R.offLatch=false;ev('o',`البطارية وصلت لـ${th.re}${th.u} (Restart)، والأحمال رجعت.`,'',0);} }
+  if(!gridPresent&&battOk){ if(!R.offLatch&&meas<=th.sh){R.offLatch=true;ev('e',`وصلت البطارية إلى حد الـShutdown (${th.sh}${th.u}). أطفأ الـInverter الأحمال لحماية البطارية. تعود عندما تصل إلى ${th.re}${th.u}.`,'shut',120);} if(R.offLatch&&meas>=th.re){R.offLatch=false;ev('o',`وصلت البطارية إلى ${th.re}${th.u} (Restart)، وعادت الأحمال.`,'',0);} }
   if(!gridPresent&&battOk&&!R.offLatch&&meas<=th.lo)ev('w',`Low Batt: البطارية تحت ${th.lo}${th.u}.`,'lowb',240);
   // hardware empty
-  if(R.soc<=(b.chem==='li'?0.02:0.05)){ if(battOk){faults.add('F56');R.day.f56++; ev('e',b.chem==='li'?'الـBMS فصل البطارية لأنها فضيت عالآخر (F56).':'F56: فولت البطارية وقع كتير. البطارية فضيت لآخرها مع إنو الشاشة كانت عم تقول '+Math.round(R.est*100)+'%.','f56',300);} disHead=0; }
+  if(R.soc<=(b.chem==='li'?0.02:0.05)){ if(battOk){faults.add('F56');R.day.f56++; ev('e',b.chem==='li'?'فصل الـBMS البطارية لأنها فرغت تمامًا (F56).':'F56: انخفض جهد البطارية كثيرًا. فرغت البطارية تمامًا مع أن الشاشة كانت تعرض '+Math.round(R.est*100)+'%.','f56',300);} disHead=0; }
   // --- allocation
   let pvLoad=0,pvBatt=0,pvGrid=0,dis=0,gch=0,imp=0;
   const sellOK=gridPresent&&IV.sell&&S.workMode==='Selling First'&&S.solarSell;
@@ -553,7 +553,7 @@ function step(){
   let outOn=true;
   if(gridPresent){
     let canDis=battOk&&meas>gridFloor;
-    if(!isDeye()){ if(S.outPri==='SBU'&&battOk){ if(meas<=th.lo&&!R.onUtil){R.onUtil=true;ev('w',`البطارية وصلت لـBack to utility (${th.lo}${th.u}): الإنفرتر حوّل البيت عالدولة.`,'onutil',120);} if(R.onUtil&&meas>=th.re){R.onUtil=false;ev('o',`البطارية وصلت لـBack to battery (${th.re}${th.u}): البيت رجع عالشمس والبطارية.`,'',0);} canDis=!R.onUtil; } else canDis=false; }
+    if(!isDeye()){ if(S.outPri==='SBU'&&battOk){ if(meas<=th.lo&&!R.onUtil){R.onUtil=true;ev('w',`وصلت البطارية إلى Back to utility (${th.lo}${th.u}): حوّل الـInverter المنزل إلى كهرباء الدولة.`,'onutil',120);} if(R.onUtil&&meas>=th.re){R.onUtil=false;ev('o',`وصلت البطارية إلى Back to battery (${th.re}${th.u}): عاد المنزل إلى الشمس والبطارية.`,'',0);} canDis=!R.onUtil; } else canDis=false; }
     if(canDis)dis=Math.min(deficit,disHead);
     // grid charging
     let want=false; const startV=mode==='v'?S.gridStartV:S.gridStart;
@@ -569,28 +569,28 @@ function step(){
   } else {
     // off-grid
     const empty=R.soc<=(b.chem==='li'?0.02:0.05);
-    if(!battOk||empty){ outOn=pv>=load; if(!outOn&&load>0&&!empty)ev('e',mode==='n'?'ما في بطارية بالإعدادات (No Batt) وما في دولة. الشمس لحالها ما كفّت.':'ما في دولة والبطارية مش شغّالة، فالبيت عتم.','nobat',120); }
+    if(!battOk||empty){ outOn=pv>=load; if(!outOn&&load>0&&!empty)ev('e',mode==='n'?'لا توجد بطارية في الإعدادات (No Batt) ولا كهرباء دولة. لم تكفِ الشمس وحدها.':'لا توجد كهرباء دولة والبطارية لا تعمل، فانقطعت الكهرباء عن المنزل.','nobat',120); }
     else if(R.offLatch){outOn=false;}
-    else { dis=Math.min(deficit,disHead); if(deficit>disHead+1){outOn=false; R.day.ol++; ev('e',`الأحمال ${Math.round(load)}W أكبر من الشمس ${Math.round(pv)}W + أعلى تفريغ للبطارية (Max A Discharge ${disA}A ≈ ${Math.round(disHead)}W). الإنفرتر طفى (Overload).`,'olbat',60); addAlarm('—','Overload / Batt discharge limit');} }
-    if(load>IV.kw*1100&&outOn){outOn=false;R.day.ol++;ev('e',`Overload: الأحمال ${Math.round(load)}W فوق قدرة الإنفرتر ${IV.kw*1000}W.`,'ol5',60);addAlarm('—','Overload');}
+    else { dis=Math.min(deficit,disHead); if(deficit>disHead+1){outOn=false; R.day.ol++; ev('e',`الأحمال ${Math.round(load)}W أكبر من الشمس ${Math.round(pv)}W + أعلى تفريغ للبطارية (Max A Discharge ${disA}A ≈ ${Math.round(disHead)}W). انطفأ الـInverter (Overload).`,'olbat',60); addAlarm('—','Overload / Batt discharge limit');} }
+    if(load>IV.kw*1100&&outOn){outOn=false;R.day.ol++;ev('e',`Overload: الأحمال ${Math.round(load)}W فوق قدرة الـInverter ${IV.kw*1000}W.`,'ol5',60);addAlarm('—','Overload');}
     if(!outOn){pvBatt=Math.min(pv,chHead);pvLoad=0;dis=0;}
   }
-  if(gridPresent&&load>IV.kw*1100){ev('w',`الأحمال ${Math.round(load)}W فوق ${IV.kw}kW. عالدولة بيمرقها bypass، بس بالانقطاع بيطفي.`,'olg',240);}
+  if(gridPresent&&load>IV.kw*1100){ev('w',`الأحمال ${Math.round(load)}W فوق ${IV.kw}kW. على كهرباء الدولة يمرّرها bypass، لكنه ينطفئ عند الانقطاع.`,'olg',240);}
   // breaker
   if(gridPresent){
     const A=imp/gv;
     if(A>E.brk*1.13){R.overA++; if(R.overA>=2){R.trip=12;R.tripCnt++;R.day.trips++;R.overA=0;
-        ev('e',`القاطع ${E.brk}A فصل! سحبت ${A.toFixed(1)}A: أحمال ${Math.round(Math.max(0,load-pvLoad-dis))}W`+(gch>0?` + شحن البطارية من الدولة ${Math.round(gch)}W (Grid Charge ${S.gridA}A).`:'.'),'',0);addAlarm('—','Grid input breaker tripped');}}
+        ev('e',`فصل القاطع ${E.brk}A! سُحب ${A.toFixed(1)}A: أحمال ${Math.round(Math.max(0,load-pvLoad-dis))}W`+(gch>0?` + شحن البطارية من كهرباء الدولة ${Math.round(gch)}W (Grid Charge ${S.gridA}A).`:'.'),'',0);addAlarm('—','Grid input breaker tripped');}}
     else R.overA=0;
   }
   // --- battery update
   let battW=pvBatt+gch-dis; // + charge
   // BMS / chemistry protections
   const Ich=battW>0?battW/Vb:0;
-  if(battOk&&b.chem==='li'&&!b.comm&&Ich>b.chA*1.08){R.bmsTrip=40;R.day.bms++;ev('e',`الـBMS بالبطارية فصل: تيار الشحن ${Ich.toFixed(0)}A أكبر من المسموح ${b.chA}A (0.5C). بلا كابل اتصال، الإنفرتر ما بيعرف حدّ البطارية: لازم Max A Charge يكون ${b.chA}A أو أقل.`,'',0);addAlarm('—','Batt over current (BMS)');battW=0;}
-  if(battOk&&b.chem==='li'&&mode==='v'&&R.soc>0.985&&battW>0&&S.absV>57.0){R.bmsTrip=60;R.day.bms++;ev('e',`الـBMS فصل من فولت عالي: Absorption V ${S.absV}V كتير على ليثيوم 16 خلية (أكتر من 3.56V للخلية). خلّيها حوالي 56.0–56.8V حسب الـDatasheet.`,'',0);addAlarm('—','Batt over voltage (BMS)');battW=0;}
-  if(battOk&&b.chem==='pb'&&Ich>b.ah*0.25)ev('w',`تيار الشحن ${Ich.toFixed(0)}A كبير على رصاص ${b.ah}Ah (أكتر من 0.2C). البطارية بتسخن وعمرها بيقصر.`,'pbhi',600);
-  if(mode==='li'&&battOk&&S.maxCh>b.chA)ev('w',`Max A Charge ${S.maxCh}A أكبر من حدّ البطارية ${b.chA}A، بس الـBMS عم يحدّد التيار بالكابل، فما في خطر.`,'bmslim',720);
+  if(battOk&&b.chem==='li'&&!b.comm&&Ich>b.chA*1.08){R.bmsTrip=40;R.day.bms++;ev('e',`فصل الـBMS في البطارية: تيار الشحن ${Ich.toFixed(0)}A أكبر من المسموح ${b.chA}A (0.5C). دون كابل اتصال لا يعرف الـInverter حد البطارية: يجب أن يكون Max A Charge ${b.chA}A أو أقل.`,'',0);addAlarm('—','Batt over current (BMS)');battW=0;}
+  if(battOk&&b.chem==='li'&&mode==='v'&&R.soc>0.985&&battW>0&&S.absV>57.0){R.bmsTrip=60;R.day.bms++;ev('e',`فصل الـBMS بسبب جهد مرتفع: Absorption V ${S.absV}V مرتفع جدًا لليثيوم 16 خلية (أكثر من 3.56V للخلية). اجعله نحو 56.0–56.8V حسب الـDatasheet.`,'',0);addAlarm('—','Batt over voltage (BMS)');battW=0;}
+  if(battOk&&b.chem==='pb'&&Ich>b.ah*0.25)ev('w',`تيار الشحن ${Ich.toFixed(0)}A كبير على بطارية رصاص ${b.ah}Ah (أكثر من 0.2C). تسخن البطارية ويقصر عمرها.`,'pbhi',600);
+  if(mode==='li'&&battOk&&S.maxCh>b.chA)ev('w',`Max A Charge ${S.maxCh}A أكبر من حد البطارية ${b.chA}A، لكن الـBMS يحدّد التيار عبر الكابل، فلا خطر.`,'bmslim',720);
   const eff=0.95;
   const dE=(battW>0?battW*eff:battW/eff)/60/1000; // kWh
   R.soc=Math.min(1,Math.max(0,R.soc+dE/cap));
@@ -820,7 +820,7 @@ function keypad(v){const o=UI.ov;
  if(v!=='OK'){if(o.buf.length<9)o.buf+=v;o.bad=false;draw();return;}
  // OK
  if(o.pw){ if(o.pw==='grid'&&o.buf==='7777'){UI.gridUnlocked=true;UI.ov=null;toast('Grid Setting unlocked');return;}
-  if(o.pw==='reset'&&o.buf==='9999'){const keep={y:S.y,mo:S.mo,d:S.d};S=Object.assign(defaults(),keep);UI.draft=clone(S);save();UI.ov=null;ev('w','Factory Reset: رجعت كل الإعدادات لإعدادات المصنع.','',0);toast('Factory reset done');return;}
+  if(o.pw==='reset'&&o.buf==='9999'){const keep={y:S.y,mo:S.mo,d:S.d};S=Object.assign(defaults(),keep);UI.draft=clone(S);save();UI.ov=null;ev('w','Factory Reset: عادت كل الإعدادات إلى إعدادات المصنع.','',0);toast('Factory reset done');return;}
   if(o.pw==='lock'&&o.buf==='7777'){S.locked=S.locked?0:1;UI.draft&&(UI.draft.locked=S.locked);save();UI.ov=null;toast(S.locked?'All changes locked':'Unlocked');return;}
   o.bad=true;o.buf='';draw();return;}
  if(o.f==='t'){const s=o.buf.padStart(4,'0');const hh=+s.slice(0,2),mm=+s.slice(2,4);if(s.length!==4||hh>24||mm>59){o.bad=true;draw();return;}UI.draft.slots[o.slot].t=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');UI.ov=null;draw();return;}
@@ -830,7 +830,7 @@ function keypad(v){const o=UI.ov;
  UI.draft[o.k]=Math.round(n*Math.pow(10,f.dec))/Math.pow(10,f.dec);UI.ov=null;draw();}
 function commit(){const before=clone(S);S=clone(UI.draft);save();
  const ch=[];for(const k in S){if(k==='slots'||k==='days'){if(JSON.stringify(S[k])!==JSON.stringify(before[k]))ch.push(k==='slots'?'Time Of Use table':'TOU days');continue;}if(S[k]!==before[k])ch.push((F[k]&&F[k].l?F[k].l:k)+': '+before[k]+' → '+S[k]);}
- if(ch.length)ev('o','حفظت الإعدادات: '+ch.join('، ')+'.','',0);
+ if(ch.length)ev('o','حُفظت الإعدادات: '+ch.join('، ')+'.','',0);
  UI.draft=null;UI.pg='setup';UI.gridUnlocked=false;toast(ch.length?'Saved':'No change');}
 function save(){ls.set('simS',JSON.stringify(S));}
 // physical keys
@@ -850,72 +850,72 @@ $('zmclose').onclick=()=>{document.body.classList.remove('zm');$('zmwrap').inner
 
 /* ============ HELP (Arabic) ============ */
 const H={
- main:['الشاشة الرئيسية','فوق الشمال الألواح، فوق اليمين الدولة، تحت الشمال البطارية، وتحت اليمين البيت. الأسهم بتمشي باتجاه الكهربا. الدولة بالسالب يعني عم تبيعلها، والبطارية بالسالب يعني عم تشحن.'],
- solar:['Solar','قدرة الألواح هلّق، وطاقة اليوم. PV1-V هوّي فولت الـString وهوّي شغّال (قريب من Vmp × عدد الألواح). «Not used» هيّي شمس ضايعة لأنو البطارية مليانة وما في مين ياخدها.'],
- grid:['Grid','حالة الدولة وقديش عم تسحب منها (موجب) أو تبيعلها (سالب). BUY وSELL هنّي طاقة اليوم.'],
- battery:['Battery','SOC نسبة الشحن. U الفولت. I التيار: سالب يعني شحن. بوضع Lithium مع كابل اتصال، كل هالأرقام جاية من الـBMS.'],
- bms:['Li-BMS','الأرقام يلّي البطارية عم تبعتها للإنفرتر بكابل الاتصال: حدود الشحن والتفريغ، والنسبة. الإنفرتر ما بيتعدّى هالحدود.'],
- load:['Load','الأحمال على مخرج LOAD (البيت). إذا صفر والبيت مولّع، يعني الإنفرتر طافي.'],
- inverter:['Inverter','حرارة الـDC والـAC والقدرة الطالعة. إذا الحرارة عالية، الإنفرتر بيخفّف قدرتو لحالو.'],
- setup:['System Setup','سبع قوائم متل الإنفرتر: Work Mode، Battery، Grid، Gen Port، Basic، Device Info، Advanced. أي تغيير ما بينحفظ إلّا لما تكبس ✓ الخضرا.'],
- info:['Device Info','رقم الإنفرتر ونسخة البرنامج، وتحت لائحة الأعطال يلّي صارت مع الوقت. أوّل شي بتشوفو بأي عطل.'],
- locked:['Locked','الإعدادات مقفولة. افتحها من Basic Setting ← Lock out all changes بالباسوورد 7777.'],
- batt:['Battery Setting','3 صفحات: Set1 نوع البطارية والتيارات، Set2 الشحن من الدولة والمولّد، Set3 الفولتات والحدود.'],
- work:['System Work Mode','كيف بيوزّع الإنفرتر الشمس: عالبيت، عالبطارية، أو عالشبكة. وبصفحة Work Mode2 جدول Time Of Use.'],
- gridset:['Grid Setting','إعدادات الشبكة: الفولت والتردّد ومجال القبول. لازم Unlock بالباسوورد 7777 قبل ما تغيّر.'],
- gen:['Gen Port Use','مدخل GEN: مولّد، أو حمل ذكي (Smart Load) متل سخّانة، أو Micro Inverter. بهالنسخة من المحاكي المولّد مش مركّب، والإعدادات للتعرّف عليها بس.'],
- adv:['Advanced Function','إعدادات متقدّمة. أغلبها بتضلّ عالافتراضي إلّا إذا عندك سبب.'],
- basic:['Basic Setting','التاريخ والوقت والصوت. Factory Reset بالباسوورد 9999 بيرجّع كل شي متل المصنع.'],
- 'battMode:Lithium':['Batt Mode: Lithium','الإنفرتر بياخد كل شي من الـBMS بكابل الاتصال (CAN أو RS485): النسبة وحدود الشحن والتفريغ. إذا ما في كابل، أو البروتوكول غلط، بيطلع F58 والبطارية ما بتشتغل.','بدّها كابل اتصال، ورقم Lithium Mode الصح بصفحة Set3.'],
- 'battMode:Use Batt V':['Batt Mode: Use Batt V','الإنفرتر بيشتغل على فولت البطارية. للرصاص، أو لليثيوم بلا كابل اتصال. كل الحدود (Shutdown، Low Batt، Restart، والجدول) بتصير بالفولت.','الفولت بينزل وقت السحب القوي، فالإنفرتر ممكن يطفي أبكر من المتوقّع.'],
- 'battMode:Use Batt %':['Batt Mode: Use Batt %','الإنفرتر بيعدّ الأمبيرات الداخلة والطالعة ليقدّر النسبة. لهيك Batt Capacity لازم تكون قدّ البطارية الحقيقية، وإلّا النسبة عالشاشة بتكذب.'],
- 'battMode:No Batt':['Batt Mode: No Batt','ما في بطارية. بالانقطاع، البيت عالشمس لحالها، وأي غيمة بتطفيه.'],
- battCap:['Batt Capacity','سعة البطارية بالأمبير ساعة على 48V. بـUse Batt % منها بيحسب النسبة. 4 بطاريات 12V × 200Ah عالتسلسل = 200Ah، مش 800.'],
- maxCh:['Max A Charge','أعلى تيار شحن للبطارية. ما يتعدّى المسموح: ليثيوم غالباً 0.5C (50A لكل 100Ah)، ورصاص حوالي 0.1 لـ0.2C. مع كابل الاتصال، الـBMS كمان بيحدّد.','بلا كابل اتصال، الإنفرتر ما بيعرف حدّ البطارية: إنت المسؤول عن هالرقم.'],
- maxDis:['Max A Discharge','أعلى تيار سحب من البطارية. 40A × 51V ≈ 2kW بس. إذا أحمال البيت أكتر، بالانقطاع الإنفرتر بيطفي.'],
- activate:['Activate Battery','لبطارية ليثيوم فضيت كتير والـBMS فاصلها: الإنفرتر بيحاول يصحّيها بشحنة صغيرة.'],
- noFloat:['Disable Float Charge','بيوقّف شحن التعويم. أوقات بيستعملوه لليثيوم لحتى ما تضلّ عفولت عالي عطول. ارجع لكتيّب البطارية.'],
- genStart:['Gen: Start','تحت هالنسبة، المولّد بيبلّش يشحن البطارية (إذا Gen Charge معلّم).'],genStartV:['Gen: Start (V)','تحت هالفولت، المولّد بيبلّش يشحن البطارية.'],
+ main:['الشاشة الرئيسية','أعلى اليسار الألواح، وأعلى اليمين كهرباء الدولة، وأسفل اليسار البطارية، وأسفل اليمين المنزل. تتحرك الأسهم في اتجاه الكهرباء. كهرباء الدولة بالسالب تعني أنك تبيع لها، والبطارية بالسالب تعني أنها تُشحن.'],
+ solar:['Solar','قدرة الألواح الآن، وطاقة اليوم. PV1-V هو جهد الـString أثناء العمل (قريب من Vmp × عدد الألواح). «Not used» هي طاقة شمسية ضائعة لأن البطارية ممتلئة ولا يوجد ما يستهلكها.'],
+ grid:['Grid','حالة كهرباء الدولة، وكم تسحب منها (موجب) أو تبيع لها (سالب). BUY وSELL هما طاقة اليوم.'],
+ battery:['Battery','SOC نسبة الشحن. U الجهد. I التيار: السالب يعني شحنًا. في وضع Lithium مع كابل اتصال، تأتي كل هذه الأرقام من الـBMS.'],
+ bms:['Li-BMS','الأرقام التي ترسلها البطارية إلى الـInverter عبر كابل الاتصال: حدود الشحن والتفريغ، والنسبة. لا يتجاوز الـInverter هذه الحدود.'],
+ load:['Load','الأحمال على مخرج LOAD (المنزل). إذا كانت صفرًا والمنزل يعمل، فالـInverter مطفأ.'],
+ inverter:['Inverter','حرارة الـDC والـAC والقدرة الخارجة. إذا ارتفعت الحرارة، يخفّض الـInverter قدرته تلقائيًا.'],
+ setup:['System Setup','سبع قوائم كما في الـInverter: Work Mode، وBattery، وGrid، وGen Port، وBasic، وDevice Info، وAdvanced. لا يُحفظ أي تغيير إلا بعد الضغط على ✓ الخضراء.'],
+ info:['Device Info','رقم الـInverter وإصدار البرنامج، وفي الأسفل قائمة الأعطال التي حدثت مع الوقت. هي أول ما تراجعه عند أي عطل.'],
+ locked:['Locked','الإعدادات مقفلة. افتحها من Basic Setting ← Lock out all changes بكلمة المرور 7777.'],
+ batt:['Battery Setting','3 صفحات: Set1 نوع البطارية والتيارات، وSet2 الشحن من كهرباء الدولة والمولّد، وSet3 الجهود والحدود.'],
+ work:['System Work Mode','كيف يوزّع الـInverter طاقة الشمس: على المنزل، أو البطارية، أو الشبكة. وفي صفحة Work Mode2 جدول Time Of Use.'],
+ gridset:['Grid Setting','إعدادات الشبكة: الجهد والتردّد ومجال القبول. يجب إجراء Unlock بكلمة المرور 7777 قبل التغيير.'],
+ gen:['Gen Port Use','مدخل GEN: مولّد، أو حمل ذكي (Smart Load) مثل سخان، أو Micro Inverter. في هذه النسخة من المحاكي المولّد غير مركّب، والإعدادات للتعرّف عليها فقط.'],
+ adv:['Advanced Function','إعدادات متقدمة. يبقى أغلبها على القيم الافتراضية إلا إذا كان لديك سبب.'],
+ basic:['Basic Setting','التاريخ والوقت والصوت. Factory Reset بكلمة المرور 9999 يعيد كل شيء كما في المصنع.'],
+ 'battMode:Lithium':['Batt Mode: Lithium','يأخذ الـInverter كل شيء من الـBMS عبر كابل الاتصال (CAN أو RS485): النسبة وحدود الشحن والتفريغ. إذا لم يوجد كابل، أو كان البروتوكول خاطئًا، يظهر F58 ولا تعمل البطارية.','يحتاج إلى كابل اتصال، ورقم Lithium Mode الصحيح في صفحة Set3.'],
+ 'battMode:Use Batt V':['Batt Mode: Use Batt V','يعمل الـInverter على جهد البطارية. للرصاص، أو لليثيوم دون كابل اتصال. تصبح كل الحدود (Shutdown، وLow Batt، وRestart، والجدول) بالجهد.','ينخفض الجهد أثناء السحب القوي، فقد ينطفئ الـInverter أبكر من المتوقع.'],
+ 'battMode:Use Batt %':['Batt Mode: Use Batt %','يعدّ الـInverter الأمبيرات الداخلة والخارجة ليقدّر النسبة. لذلك يجب أن تساوي Batt Capacity سعة البطارية الحقيقية، وإلا كانت النسبة على الشاشة خاطئة.'],
+ 'battMode:No Batt':['Batt Mode: No Batt','لا توجد بطارية. عند الانقطاع يعمل المنزل على الشمس وحدها، وأي غيمة تطفئه.'],
+ battCap:['Batt Capacity','سعة البطارية بالأمبير ساعة على 48V. في وضع Use Batt % يحسب منها النسبة. 4 بطاريات 12V × 200Ah على التوالي = 200Ah، وليس 800.'],
+ maxCh:['Max A Charge','أعلى تيار شحن للبطارية. لا يتجاوز المسموح: الليثيوم غالبًا 0.5C (50A لكل 100Ah)، والرصاص نحو 0.1 إلى 0.2C. مع كابل الاتصال، يحدّد الـBMS أيضًا.','دون كابل اتصال لا يعرف الـInverter حد البطارية: أنت المسؤول عن هذا الرقم.'],
+ maxDis:['Max A Discharge','أعلى تيار سحب من البطارية. 40A × 51V ≈ 2kW فقط. إذا كانت أحمال المنزل أكبر، ينطفئ الـInverter عند الانقطاع.'],
+ activate:['Activate Battery','لبطارية ليثيوم فرغت كثيرًا وفصلها الـBMS: يحاول الـInverter إيقاظها بشحنة صغيرة.'],
+ noFloat:['Disable Float Charge','يوقف شحن التعويم. يُستخدم أحيانًا لليثيوم كي لا تبقى على جهد مرتفع باستمرار. ارجع إلى دليل البطارية.'],
+ genStart:['Gen: Start','تحت هذه النسبة يبدأ المولّد بشحن البطارية (إذا كان Gen Charge مفعّلًا).'],genStartV:['Gen: Start (V)','تحت هذا الجهد يبدأ المولّد بشحن البطارية.'],
  genA:['Gen: A','تيار شحن البطارية من المولّد.'],
- gridStart:['Grid: Start','تحت هالنسبة، الدولة بتبلّش تشحن البطارية (إذا Grid Charge معلّم).'],gridStartV:['Grid: Start (V)','تحت هالفولت، الدولة بتبلّش تشحن البطارية.'],
- gridA:['Grid: A','تيار شحن البطارية من الدولة. 40A × 52V ≈ 2kW فوق أحمال البيت. على اشتراك 5A (حوالي 1.1kW) القاطع بيفصل أكيد.','قاعدة: (أمبير القاطع × 230 − أحمال البيت) ÷ 52 = أعلى تيار شحن آمن.'],
- gridCharge:['Grid Charge','بيسمح للدولة تشحن البطارية. بدونو، الدولة بتغذّي البيت بس.'],genCharge:['Gen Charge','بيسمح للمولّد يشحن البطارية.'],
- genSignal:['Gen Signal','Contact بيعطي أمر تشغيل للمولّد لما البطارية توصل لحدّ الـStart. متل كبسة Start بالكلاسيك.'],genForce:['Gen Force','بيشغّل المولّد بالقوّة.'],
- liMode:['Lithium Mode','رقم بروتوكول الاتصال حسب نوع البطارية. الرقم الغلط = F58 والبطارية ما بتشتغل. الرقم من جدول الإنفرتر أو شركة البطارية. بالمحاكي البطارية بدها 00.'],
- liShut:['Shutdown','بالانقطاع، لما البطارية توصل لهون الإنفرتر بيطفي الأحمال ليحميها.'],liLow:['Low Batt','تحت هالحدّ بيطلع إنذار. ومع وجود الدولة، الإنفرتر ما بيفضّي البطارية تحتو (إذا Time Of Use مش معلّم).'],liRestart:['Restart','بعد الـShutdown، الأحمال ما بترجع إلّا لما البطارية تشحن لهون.'],
- shutV:['Shutdown (V)','بالانقطاع، تحت هالفولت الإنفرتر بيطفي الأحمال.'],lowV:['Low Batt (V)','إنذار، ومع الدولة ما بيفضّي تحتو.'],restartV:['Restart (V)','الأحمال بترجع لما الفولت يوصل لهون.'],
- shutP:['Shutdown %','بالانقطاع، تحت هالنسبة الإنفرتر بيطفي الأحمال.'],lowP:['Low Batt %','إنذار، ومع الدولة ما بيفضّي تحتها.'],restartP:['Restart %','الأحمال بترجع لما البطارية توصل لهون.'],
- floatV:['Float V','فولت التعويم بعد ما تتعبّى البطارية. AGM 53.6V، Gel 54.0V، Wet 55.0V حسب الـManual.'],
- absV:['Absorption V','أعلى فولت شحن. رصاص AGM 57.6V. لليثيوم 16 خلية بلا اتصال حوالي 56.0–56.8V حسب الـDatasheet، مش 57.6.','57.6V على ليثيوم يعني 3.6V للخلية، والـBMS ممكن يفصل من فولت عالي.'],
- eqV:['Equalization V','شحنة موازنة للرصاص المفتوح كل فترة. ما بتنعمل لليثيوم ولا للـGel.'],eqDays:['Equalization Days','كل قديش يوم بتنعمل الموازنة.'],eqHours:['Equalization Hours','مدة الموازنة.'],
- tempco:['TEMPCO','تعويض الحرارة للرصاص: كل ما سخنت البطارية بيوطّي فولت الشحن.'],battR:['Batt Resistance','مقاومة البطارية الداخلية، بيستعملها ليعوّض هبوط الفولت.'],
- 'workMode:Selling First':['Selling First','الشمس للبيت، بعدين للبطارية، والزيادة بتنباع للشبكة (إذا Solar Sell معلّم). تأكّد من شركة الكهربا إذا التصدير مسموح وكيف بينحسب.'],
- 'workMode:Zero Export To Load':['Zero Export To Load','الإنفرتر بيغذّي الأحمال يلّي على مخرج LOAD بس، وما بيطلّع شي عالشبكة. الأشهر عنّا.'],
- 'workMode:Zero Export To CT':['Zero Export To CT','متل يلّي قبلو، بس بيغذّي كمان أحمال على جهة الدولة. بيقيسها بـCT على كابل الدولة، وبيخفّف لحتى ما يطلع شي لبرّا.','لازم الـCT يكون بالاتجاه الصح.'],
- workMode:['Work Mode','نقّي كيف بيتعامل الإنفرتر مع الشبكة: يبيع، أو صفر تصدير.'],
- solarSell:['Solar Sell','بيسمح يبيع زيادة الشمس للشبكة.'],maxSell:['Max Sell Power','أعلى قدرة بيبيعها للشبكة.'],zeroExp:['Zero-export Power','كم واط بيضلّ ياخد من الشبكة لحتى ما يطلع ولا واط لبرّا. الـManual بينصح 20 لـ100W.'],
- 'pattern:BattFirst':['BattFirst','الشمس بتشحن البطارية أوّل، والباقي للبيت.'],'pattern:LoadFirst':['LoadFirst','الشمس للبيت أوّل، والزيادة للبطارية. الأشهر.'],pattern:['Energy pattern','مين أوّل بياخد الشمس: البطارية أو البيت.'],
- maxSolar:['Max Solar Power','أعلى قدرة بياخدها من الألواح.'],
- peak:['Grid Peak Shaving','بيحدّد أعلى سحب من الدولة. إذا البيت بدّو أكتر، الباقي من البطارية، وشحن البطارية من الدولة بيخفّ. ممتاز للاشتراك الصغير.'],peakW:['Peak Power','أعلى قدرة بيسحبها من الدولة لما Grid Peak Shaving معلّم. للاشتراك 5A تقريباً 1000W.'],
- tou:['Time Of Use','إذا مش معلّم، الجدول كلّو ما بيشتغل. كل سطر بيبلّش من ساعتو لساعة السطر يلّي بعدو.'],
- touTime:['Time','بداية الفترة. الفترة بتخلص عند ساعة السطر يلّي بعدو.'],
- toup:['Power','أعلى قدرة بتطلع من البطارية بهالفترة.'],
- toub:['Batt %','طول ما في دولة، البطارية ما بتفضي تحت هالنسبة. ومع Grid معلّم، الدولة بتشحنها لهون. هيك بتخلّي احتياط للانقطاع.'],
- touv:['Batt V','متل النسبة بس بالفولت (بوضع Use Batt V).'],
- touGrid:['Grid','بهالفترة، الدولة بتشحن البطارية لحدّ الـBatt.'],touGen:['Gen','بهالفترة، المولّد بيشحن البطارية لحدّ الـBatt.'],
- gridMode:['Grid Mode','معيار الشبكة. عنّا عادةً General Standard.'],gridHz:['Grid Frequency','لبنان 50Hz.'],invV:['INV Output Voltage','فولت الطلعة. لبنان 230V (أو 220V).'],gridType:['Grid Type','Single Phase للبيوت عنّا.'],
- unlock:['Unlock Grid Setting','باسوورد 7777. بعدها بتقدر تغيّر إعدادات الشبكة.'],
- nLV:['Normal connect: Low voltage','إذا فولت الدولة نزل تحت هالحدّ، الإنفرتر بيفصل عنها.'],nHV:['Normal connect: High voltage','إذا فولت الدولة طلع فوق هالحدّ، الإنفرتر بيفصل عنها وبيكمّل عالبطارية. الدولة بلبنان أوقات بتطلع فوق 260V بالليل.','رفع الحدّ كتير بيعرّض الأجهزة لفولت عالي. حلّ الفولت العالي بالـStabilizer أو مع الشركة.'],
- nLF:['Low frequency','أقل تردّد بيقبلو.'],nHF:['High frequency','أعلى تردّد بيقبلو.'],
- rLV:['Reconnect: Low voltage','بعد الفصل، ما بيرجع إلا إذا الفولت فوق هالحدّ.'],rHV:['Reconnect: High voltage','بعد الفصل، ما بيرجع إلا إذا الفولت تحت هالحدّ.'],rLF:['Reconnect: Low frequency',''],rHF:['Reconnect: High frequency',''],
- reconT:['Reconnection Time','كم ثانية بينطر بعد ما ترجع الدولة منيحة قبل ما يرجع عليها.'],pf:['PF','معامل القدرة للتصدير. 1.000 عادةً.'],
- hv1:['HV1','حماية من الفولت العالي مع وقت الفصل.'],lv1:['LV1','حماية من الفولت الواطي مع وقت الفصل.'],hv1t:['Trip time','وقت الفصل.'],
- genRated:['Rated Power','قدرة المولّد يلّي على مدخل GEN.'],slPower:['Smart Load Power','أقل شمس لحتى يشغّل الحمل الذكي.'],slOn:['Smart Load ON','بيشغّل الحمل الذكي لما البطارية فوق هالنسبة.'],slOff:['Smart Load OFF','بيطفيه لما تنزل لهون.'],
- 'genMode:Generator Input':['Generator Input','مدخل GEN للمولّد.'],'genMode:SmartLoad Output':['SmartLoad Output','مدخل GEN بيصير مخرج لحمل بيشتغل بس على زيادة الشمس، متل سخّانة.'],'genMode:Micro Inv Input':['Micro Inv Input','لتشبك On-grid أو Micro Inverter على مدخل GEN (AC-Coupling).'],
- bmsErrStop:['BMS_Err_Stop','إذا الـBMS بعت عطل، الإنفرتر بيوقف.'],ctRatio:['CT Ratio','نسبة الـCT. لازم تطابق الـCT يلّي معك.'],ats:['ATS','الـManual بينصح ما تعلّمو.'],backupDelay:['Backup Delay','تأخير التحويل للبطارية.'],
+ gridStart:['Grid: Start','تحت هذه النسبة تبدأ كهرباء الدولة بشحن البطارية (إذا كان Grid Charge مفعّلًا).'],gridStartV:['Grid: Start (V)','تحت هذا الجهد تبدأ كهرباء الدولة بشحن البطارية.'],
+ gridA:['Grid: A','تيار شحن البطارية من كهرباء الدولة. 40A × 52V ≈ 2kW فوق أحمال المنزل. على اشتراك 5A (نحو 1.1kW) سيفصل القاطع حتمًا.','قاعدة: (أمبير القاطع × 230 − أحمال المنزل) ÷ 52 = أعلى تيار شحن آمن.'],
+ gridCharge:['Grid Charge','يسمح لكهرباء الدولة بشحن البطارية. ودونه تغذّي كهرباء الدولة المنزل فقط.'],genCharge:['Gen Charge','يسمح للمولّد بشحن البطارية.'],
+ genSignal:['Gen Signal','Contact يعطي أمر تشغيل للمولّد عندما تصل البطارية إلى حد الـStart. مثل زر Start في Classic Control.'],genForce:['Gen Force','يشغّل المولّد قسريًا.'],
+ liMode:['Lithium Mode','رقم بروتوكول الاتصال حسب نوع البطارية. الرقم الخاطئ = F58 ولا تعمل البطارية. الرقم من جدول الـInverter أو من شركة البطارية. في المحاكي تحتاج البطارية إلى 00.'],
+ liShut:['Shutdown','عند الانقطاع، إذا وصلت البطارية إلى هنا يطفئ الـInverter الأحمال لحمايتها.'],liLow:['Low Batt','تحت هذا الحد يظهر إنذار. ومع وجود كهرباء الدولة لا يفرّغ الـInverter البطارية تحته (إذا كان Time Of Use غير مفعّل).'],liRestart:['Restart','بعد الـShutdown لا تعود الأحمال إلا عندما تُشحن البطارية إلى هنا.'],
+ shutV:['Shutdown (V)','عند الانقطاع، تحت هذا الجهد يطفئ الـInverter الأحمال.'],lowV:['Low Batt (V)','إنذار، ومع كهرباء الدولة لا يفرّغ تحته.'],restartV:['Restart (V)','تعود الأحمال عندما يصل الجهد إلى هنا.'],
+ shutP:['Shutdown %','عند الانقطاع، تحت هذه النسبة يطفئ الـInverter الأحمال.'],lowP:['Low Batt %','إنذار، ومع كهرباء الدولة لا يفرّغ تحتها.'],restartP:['Restart %','تعود الأحمال عندما تصل البطارية إلى هنا.'],
+ floatV:['Float V','جهد التعويم بعد امتلاء البطارية. AGM 53.6V، وGel 54.0V، وWet 55.0V حسب الـManual.'],
+ absV:['Absorption V','أعلى جهد شحن. رصاص AGM 57.6V. لليثيوم 16 خلية دون اتصال نحو 56.0–56.8V حسب الـDatasheet، وليس 57.6.','57.6V على الليثيوم يعني 3.6V للخلية، وقد يفصل الـBMS بسبب الجهد المرتفع.'],
+ eqV:['Equalization V','شحنة موازنة دورية لبطاريات الرصاص المفتوحة. لا تُجرى لليثيوم ولا للـGel.'],eqDays:['Equalization Days','كل كم يومًا تُجرى الموازنة.'],eqHours:['Equalization Hours','مدة الموازنة.'],
+ tempco:['TEMPCO','تعويض الحرارة للرصاص: كلما سخنت البطارية خفّض جهد الشحن.'],battR:['Batt Resistance','المقاومة الداخلية للبطارية، يستخدمها لتعويض هبوط الجهد.'],
+ 'workMode:Selling First':['Selling First','الشمس للمنزل، ثم للبطارية، والفائض يُباع للشبكة (إذا كان Solar Sell مفعّلًا). تأكّد من شركة الكهرباء إن كان التصدير مسموحًا وكيف يُحتسب.'],
+ 'workMode:Zero Export To Load':['Zero Export To Load','يغذّي الـInverter الأحمال الموصولة على مخرج LOAD فقط، ولا يُخرج شيئًا إلى الشبكة. الأكثر شيوعًا لدينا.'],
+ 'workMode:Zero Export To CT':['Zero Export To CT','مثل السابق، لكنه يغذّي أيضًا أحمالًا على جهة كهرباء الدولة. يقيسها بـCT على كابل الدولة، ويخفّض الإنتاج كي لا يخرج شيء إلى الخارج.','يجب أن يكون الـCT في الاتجاه الصحيح.'],
+ workMode:['Work Mode','اختر كيف يتعامل الـInverter مع الشبكة: يبيع، أو صفر تصدير.'],
+ solarSell:['Solar Sell','يسمح ببيع فائض الشمس للشبكة.'],maxSell:['Max Sell Power','أعلى قدرة يبيعها للشبكة.'],zeroExp:['Zero-export Power','كم واطًا يبقى يأخذ من الشبكة كي لا يخرج أي واط إلى الخارج. ينصح الـManual بـ20 إلى 100W.'],
+ 'pattern:BattFirst':['BattFirst','تشحن الشمس البطارية أولًا، والباقي للمنزل.'],'pattern:LoadFirst':['LoadFirst','الشمس للمنزل أولًا، والفائض للبطارية. الأكثر شيوعًا.'],pattern:['Energy pattern','من يأخذ الشمس أولًا: البطارية أم المنزل.'],
+ maxSolar:['Max Solar Power','أعلى قدرة يأخذها من الألواح.'],
+ peak:['Grid Peak Shaving','يحدّد أعلى سحب من كهرباء الدولة. إذا احتاج المنزل إلى أكثر، فالباقي من البطارية، ويقلّ شحن البطارية من كهرباء الدولة. ممتاز للاشتراك الصغير.'],peakW:['Peak Power','أعلى قدرة يسحبها من كهرباء الدولة عندما يكون Grid Peak Shaving مفعّلًا. للاشتراك 5A نحو 1000W.'],
+ tou:['Time Of Use','إذا لم يكن مفعّلًا، فلا يعمل الجدول كله. يبدأ كل سطر من ساعته حتى ساعة السطر الذي يليه.'],
+ touTime:['Time','بداية الفترة. تنتهي الفترة عند ساعة السطر الذي يليه.'],
+ toup:['Power','أعلى قدرة تخرج من البطارية في هذه الفترة.'],
+ toub:['Batt %','ما دامت كهرباء الدولة موجودة، لا تفرغ البطارية تحت هذه النسبة. ومع تفعيل Grid تشحنها كهرباء الدولة حتى هنا. وبذلك تحتفظ باحتياط للانقطاع.'],
+ touv:['Batt V','مثل النسبة لكن بالجهد (في وضع Use Batt V).'],
+ touGrid:['Grid','في هذه الفترة تشحن كهرباء الدولة البطارية حتى حد الـBatt.'],touGen:['Gen','في هذه الفترة يشحن المولّد البطارية حتى حد الـBatt.'],
+ gridMode:['Grid Mode','معيار الشبكة. لدينا عادةً General Standard.'],gridHz:['Grid Frequency','لبنان 50Hz.'],invV:['INV Output Voltage','جهد الخرج. في لبنان 230V (أو 220V).'],gridType:['Grid Type','Single Phase للمنازل لدينا.'],
+ unlock:['Unlock Grid Setting','كلمة المرور 7777. بعدها يمكنك تغيير إعدادات الشبكة.'],
+ nLV:['Normal connect: Low voltage','إذا انخفض جهد كهرباء الدولة تحت هذا الحد، ينفصل الـInverter عنها.'],nHV:['Normal connect: High voltage','إذا ارتفع جهد كهرباء الدولة فوق هذا الحد، ينفصل الـInverter عنها ويتابع على البطارية. في لبنان يرتفع جهد كهرباء الدولة أحيانًا فوق 260V ليلًا.','رفع الحد كثيرًا يعرّض الأجهزة لجهد مرتفع. حل الجهد المرتفع يكون بالـStabilizer أو مع شركة الكهرباء.'],
+ nLF:['Low frequency','أقل تردّد يقبله.'],nHF:['High frequency','أعلى تردّد يقبله.'],
+ rLV:['Reconnect: Low voltage','بعد الفصل لا يعود إلا إذا كان الجهد فوق هذا الحد.'],rHV:['Reconnect: High voltage','بعد الفصل لا يعود إلا إذا كان الجهد تحت هذا الحد.'],rLF:['Reconnect: Low frequency',''],rHF:['Reconnect: High frequency',''],
+ reconT:['Reconnection Time','كم ثانية ينتظر بعد عودة كهرباء الدولة إلى وضعها الطبيعي قبل أن يعود إليها.'],pf:['PF','معامل القدرة للتصدير. 1.000 عادةً.'],
+ hv1:['HV1','حماية من الجهد المرتفع مع وقت الفصل.'],lv1:['LV1','حماية من الجهد المنخفض مع وقت الفصل.'],hv1t:['Trip time','وقت الفصل.'],
+ genRated:['Rated Power','قدرة المولّد الموصول على مدخل GEN.'],slPower:['Smart Load Power','أقل طاقة شمسية لتشغيل الحمل الذكي.'],slOn:['Smart Load ON','يشغّل الحمل الذكي عندما تكون البطارية فوق هذه النسبة.'],slOff:['Smart Load OFF','يطفئه عندما تنخفض إلى هنا.'],
+ 'genMode:Generator Input':['Generator Input','مدخل GEN للمولّد.'],'genMode:SmartLoad Output':['SmartLoad Output','يصبح مدخل GEN مخرجًا لحمل يعمل فقط على فائض الشمس، مثل سخان.'],'genMode:Micro Inv Input':['Micro Inv Input','لربط On-grid أو Micro Inverter على مدخل GEN (AC-Coupling).'],
+ bmsErrStop:['BMS_Err_Stop','إذا أرسل الـBMS عطلًا، يتوقف الـInverter.'],ctRatio:['CT Ratio','نسبة الـCT. يجب أن تطابق الـCT الذي لديك.'],ats:['ATS','ينصح الـManual بعدم تفعيله.'],backupDelay:['Backup Delay','تأخير التحويل للبطارية.'],
  expLim:['Export power limiter','أعلى تصدير للشبكة.'],impLim:['Import power limiter','أعلى سحب من الشبكة.'],
- reset:['Factory Reset','باسوورد 9999. بيرجّع كل الإعدادات متل المصنع.'],lock:['Lock out all changes','باسوورد 7777. بيقفل الإعدادات لحتى ما حدا يغيّر.'],
- timeSync:['Time Syncs','بيضبط الساعة من الإنترنت.'],beep:['Beep','صوت الكبسات.'],autoDim:['Auto Dim','بيخفّف ضو الشاشة.'],h24:['24-Hour','ساعة 24.'],
+ reset:['Factory Reset','كلمة المرور 9999. يعيد كل الإعدادات كما في المصنع.'],lock:['Lock out all changes','كلمة المرور 7777. يقفل الإعدادات كي لا يغيّرها أحد.'],
+ timeSync:['Time Syncs','يضبط الساعة من الإنترنت.'],beep:['Beep','صوت الأزرار.'],autoDim:['Auto Dim','يخفّض إضاءة الشاشة.'],h24:['24-Hour','نظام 24 ساعة.'],
 };
 /* ============ شاشة الإنفرترات بأرقام البرامج (Growatt · Voltronic · Felicity) ============ */
 const PNUM={outPri:{growatt:'01',voltronic:'01'},maxCh:{growatt:'02',voltronic:'02'},pBat:{growatt:'05',voltronic:'05',felicity:'08'},pProto:{growatt:'36'},
@@ -966,17 +966,17 @@ function onProg(e){const el=e.target.closest('[data-a]');if(!el)return;const a=e
  if(a==='pv'){setPF(UI.pov.k,el.dataset.v);UI.pov=null;draw();return;}
  if(a==='pvx'){if(e.target===el){UI.pov=null;draw();}return;}}
 const HP={
- 'p:main':['الشاشة الرئيسية','أربع مربّعات: الألواح، مدخل الدولة (AC INPUT)، البطارية، ومخرج البيت (AC OUTPUT). تحت: LINE MODE يعني البيت عالدولة، وBATTERY MODE يعني عالشمس والبطارية. اكبس SETUP للبرامج.'],
- 'p:setup':['البرامج','هالإنفرترات بتتبرمج بأرقام برامج. اكبس على أي برنامج واختار القيمة، بيتحفظ فوراً. الأرقام يلّي ما منعرفها أكيد لهالموديل حطّينالها ·· : شيك الـManual تبع موديلك.'],
- 'p:outPri':['Output source priority','مين بيغذّي البيت أوّلاً. SBU: شمس، بعدين بطارية، والدولة آخر شي (لما البطارية توصل Back to utility). SOL: شمس، والدولة بدل البطارية. UTI: الدولة أوّلاً. بلبنان الأشهر SBU.','بـSOL وUTI البطارية ما بتفضى طول ما في دولة: بتضلّ احتياط للانقطاع بس.'],
- 'p:maxCh':['Max charging current','أعلى تيار شحن (شمس + دولة). ما لازم يتعدّى حدّ البطارية.','بلا كابل اتصال، الإنفرتر ما بيعرف حدّ البطارية: إذا زاد عن المسموح، الـBMS تبع البطارية بيفصل.'],
- 'p:pBat':['Battery type','AGM وFLd للرصاص. USE: إنت بتحطّ الفولتات (ليثيوم بلا اتصال). LI / PYL / LIb / LIC: ليثيوم مع كابل اتصال، والإنفرتر بياخد النسبة والحدود من الـBMS.','إذا اخترت ليثيوم وما في كابل، أو البروتوكول غلط، بيطلع عطل اتصال BMS والبطارية ما بتشتغل.'],
- 'p:pProto':['Li protocol (Growatt)','رقم البروتوكول حسب البطارية: L01 وL02 على RS485، وL51 وL52 على CAN. الرقم من جدول Growatt أو شركة البطارية.'],
- 'p:gridA':['Max utility charging current','قديش بتشحن من الدولة. بلبنان انتبه للاشتراك: الشحن + البيت لازم يضلّوا تحت قاطع الاشتراك.'],
- 'p:backGrid':['Back to utility','بوضع SBU: لما البطارية تنزل لهون، الإنفرتر بيحوّل البيت عالدولة (إذا موجودة). بالفولت لليثيوم بلا اتصال، وبالنسبة مع الاتصال.'],
- 'p:backBatt':['Back to battery','بوضع SBU: لما البطارية تتعبّى لهون، البيت بيرجع عالبطارية والشمس.'],
- 'p:chgSrc':['Charger source priority','CSO: الشمس أوّلاً، والدولة بس إذا ما في شمس. SNU: الشمس والدولة سوا. OSO: الشمس بس، الدولة ما بتشحن أبداً.'],
- 'p:cutoff':['Low DC cut-off','بلا دولة: لما البطارية توصل لهون، الإنفرتر بيطفي البيت ليحمي البطارية.'],
+ 'p:main':['الشاشة الرئيسية','أربعة مربعات: الألواح، ومدخل كهرباء الدولة (AC INPUT)، والبطارية، ومخرج المنزل (AC OUTPUT). في الأسفل: LINE MODE يعني أن المنزل على كهرباء الدولة، وBATTERY MODE يعني على الشمس والبطارية. اضغط SETUP للبرامج.'],
+ 'p:setup':['البرامج','تُبرمج هذه الأجهزة بأرقام برامج. اضغط على أي برنامج واختر القيمة، فيُحفظ فورًا. الأرقام غير المؤكدة لهذا الطراز وضعنا لها ·· : راجع الـManual الخاص بطرازك.'],
+ 'p:outPri':['Output source priority','من يغذّي المنزل أولًا. SBU: الشمس، ثم البطارية، وكهرباء الدولة أخيرًا (عندما تصل البطارية إلى Back to utility). SOL: الشمس، وكهرباء الدولة بدل البطارية. UTI: كهرباء الدولة أولًا. في لبنان الأكثر شيوعًا SBU.','في SOL وUTI لا تفرغ البطارية ما دامت كهرباء الدولة موجودة: تبقى احتياطًا للانقطاع فقط.'],
+ 'p:maxCh':['Max charging current','أعلى تيار شحن (الشمس + كهرباء الدولة). يجب ألا يتجاوز حد البطارية.','دون كابل اتصال لا يعرف الـInverter حد البطارية: إذا تجاوز المسموح، يفصل الـBMS الخاص بالبطارية.'],
+ 'p:pBat':['Battery type','AGM وFLd للرصاص. USE: أنت تضبط الجهود (ليثيوم دون اتصال). LI / PYL / LIb / LIC: ليثيوم مع كابل اتصال، ويأخذ الـInverter النسبة والحدود من الـBMS.','إذا اخترت ليثيوم دون كابل، أو كان البروتوكول خاطئًا، يظهر عطل اتصال BMS ولا تعمل البطارية.'],
+ 'p:pProto':['Li protocol (Growatt)','رقم البروتوكول حسب البطارية: L01 وL02 على RS485، وL51 وL52 على CAN. الرقم من جدول Growatt أو من شركة البطارية.'],
+ 'p:gridA':['Max utility charging current','كم تشحن من كهرباء الدولة. في لبنان انتبه للاشتراك: يجب أن يبقى الشحن + المنزل تحت قاطع الاشتراك.'],
+ 'p:backGrid':['Back to utility','في وضع SBU: عندما تنخفض البطارية إلى هنا، يحوّل الـInverter المنزل إلى كهرباء الدولة (إن وُجدت). بالجهد لليثيوم دون اتصال، وبالنسبة مع الاتصال.'],
+ 'p:backBatt':['Back to battery','في وضع SBU: عندما تُشحن البطارية إلى هنا، يعود المنزل إلى البطارية والشمس.'],
+ 'p:chgSrc':['Charger source priority','CSO: الشمس أولًا، وكهرباء الدولة فقط عند غياب الشمس. SNU: الشمس وكهرباء الدولة معًا. OSO: الشمس فقط، ولا تشحن كهرباء الدولة أبدًا.'],
+ 'p:cutoff':['Low DC cut-off','دون كهرباء الدولة: عندما تصل البطارية إلى هنا، يطفئ الـInverter المنزل لحماية البطارية.'],
 };
 Object.assign(H,HP);
 function help(k){const h=H[k]||H[(k||'').split(':')[0]];if(!h)return;$('hT').textContent=h[0];$('hP').textContent=h[1];const w=$('hW');if(h[2]){w.hidden=false;w.textContent='⚠ '+h[2];}else w.hidden=true;}
@@ -987,7 +987,7 @@ function envUI(){
  $('apps').innerHTML=APPS.map(a=>`<button class="chip${E.apps[a.k]?' on':''}" data-app="${a.k}">${a.n}</button>`).join('');}
 document.querySelectorAll('[data-e]').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const k=g.dataset.e;let v=c.dataset.v;if(['brk','gv','pn'].includes(k))v=+v;
  const old=E[k];E[k]=v;ls.set('simE',JSON.stringify(E));envUI();
- if(k==='bt'&&old!==v){R.warned={};ev('o','غيّرت البطارية. شيك إعدادات Battery Setting إذا بتناسبها.','',0);}
+ if(k==='bt'&&old!==v){R.warned={};ev('o','غيّرت البطارية. تحقّق من أن إعدادات Battery Setting تناسبها.','',0);}
  if(k==='season')shapeNorm={};}));
 $('apps').addEventListener('click',e=>{const c=e.target.closest('[data-app]');if(!c)return;E.apps[c.dataset.app]=E.apps[c.dataset.app]?0:1;ls.set('simE',JSON.stringify(E));envUI();});
 
@@ -1005,106 +1005,106 @@ function drawChart(){
  svg.innerHTML=g;}
 function stats(){const d=R.day;const k=v=>v.toFixed(1)+' kWh';$('sPV').textContent=k(d.pv);$('sBuy').textContent=k(d.buy);$('sSell').textContent=k(d.sell);$('sCur').textContent=k(d.curt);
  $('sBl').textContent=d.black+' د';$('stBl').classList.toggle('bad',d.black>0);$('sTr').textContent=d.trips;$('stTr').classList.toggle('bad',d.trips>0);$('clk').textContent=fmtT(R.min);}
-function drawLog(){if(!logDirty)return;logDirty=false;$('log').innerHTML=LOG.length?LOG.slice(0,40).map(l=>`<div><time>${l.t}</time><span class="${l.cls}">${l.txt}</span></div>`).join(''):'<div class="muted">لسّا ما صار شي.</div>';}
+function drawLog(){if(!logDirty)return;logDirty=false;$('log').innerHTML=LOG.length?LOG.slice(0,40).map(l=>`<div><time>${l.t}</time><span class="${l.cls}">${l.txt}</span></div>`).join(''):'<div class="muted">لم يحدث شيء بعد.</div>';}
 
 /* ============ LOOP ============ */
 let running=true,speed=10,acc=0,fast=null;
 function tick(){
- if(fast){for(let i=0;i<24&&fast.left>0;i++,fast.left--)step();if(fast.left<=0){const cb=fast.cb;fast=null;running=false;$('play').textContent='▶ شغّل';cb&&cb();}}
+ if(fast){for(let i=0;i<24&&fast.left>0;i++,fast.left--)step();if(fast.left<=0){const cb=fast.cb;fast=null;running=false;$('play').textContent='▶ تشغيل';cb&&cb();}}
  else if(running){acc+=speed/10;while(acc>=1){step();acc--;}}
  tick.n=(tick.n||0)+1; if(!UI.ov&&!UI.toast&&tick.n%3===0&&(UI.pg==='main'||['solar','grid','battery','load','inverter','bms','info'].includes(UI.pg)))draw();else leds();
  if(R.dead!==tick.lastDead){tick.lastDead=R.dead;draw();}
  if(MODE==='wire'&&window.WIRE&&tick.n%5===0)WIRE.updateLive();
  stats();drawLog();if(!tick.c||++tick.c%3===0)drawChart();tick.c=tick.c||1;}
 setInterval(tick,100);
-$('play').onclick=()=>{running=!running;$('play').textContent=running?'⏸ وقّف':'▶ شغّل';};
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'⏸ إيقاف':'▶ تشغيل';};
 $('spd').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;speed=+c.dataset.v;$('spd').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));});
-$('day').onclick=()=>{fast={left:1440,cb:()=>ev('o',`خلص يوم كامل: شمس ${R.prevDay?R.prevDay.pv.toFixed(1):R.day.pv.toFixed(1)}kWh.`,'',0)};};
+$('day').onclick=()=>{fast={left:1440,cb:()=>ev('o',`انتهى يوم كامل: شمس ${R.prevDay?R.prevDay.pv.toFixed(1):R.day.pv.toFixed(1)}kWh.`,'',0)};};
 
 /* ============ CHALLENGES ============ */
 const CH=[
- {id:'trip',t:'الاشتراك 5A عم يفصل',d:'زبون عندو اشتراك 5A عمدخل الـGRID، وكل ما تجي الكهربا الصبح القاطع بيفصل. صلّح الإعدادات من غير ما يعتم البيت بالليل.',
+ {id:'trip',t:'اشتراك 5A يفصل',d:'زبون لديه اشتراك 5A على مدخل الـGRID، وكلما وصلت الكهرباء صباحًا يفصل القاطع. أصلح الإعدادات دون أن تنقطع الكهرباء عن المنزل ليلًا.',
   env:{season:'winter',weather:'overcast',sched:'sub',brk:5,gv:230,pn:8,bt:'li',apps:{fridge:1,light:1,tv:1,router:1,wash:1,pump:1,ac:0,heater:0}},
   set:{battMode:'Lithium',liMode:0,maxCh:50,maxDis:50,gridCharge:1,gridA:40,tou:1,slots:SLOT_T.map(t=>({t,p:5000,b:100,v:53.0,g:1,gen:0}))},soc:0.35,
-  check:d=>d.trips===0&&d.black===0,ok:'ما فصل القاطع ولا مرّة، والبيت ما عتم.',bad:d=>d.trips?`القاطع فصل ${d.trips} مرّات. شوف قديش عم تسحب من الدولة وقت الشحن.`:`القاطع ما فصل، بس البيت عتم ${d.black} دقيقة. البطارية ما لحقت تتعبّى.`,
-  hint:'5A × 230V ≈ 1150W بس، وشحن 40A × 52V ≈ 2kW فوق الأحمال. أحسن حلّ: Work Mode1 ← Grid Peak Shaving على 1000W، والإنفرتر بيخفّف الشحن لحالو. أو نزّل Grid Charge A كتير.'},
- {id:'res',t:'خلّي احتياط للانقطاع',d:'الدولة موجودة كل النهار بس بتقطع من 8 لـ12 بالليل. البطارية 200Ah بتكون فاضية وقت ما تقطع، والبيت بيعتم. خلّي الإنفرتر يحتفظ بنص البطارية للانقطاع.',
+  check:d=>d.trips===0&&d.black===0,ok:'لم يفصل القاطع ولا مرة، ولم تنقطع الكهرباء عن المنزل.',bad:d=>d.trips?`فصل القاطع ${d.trips} مرات. انظر كم تسحب من كهرباء الدولة وقت الشحن.`:`لم يفصل القاطع، لكن انقطعت الكهرباء عن المنزل ${d.black} دقيقة. لم تلحق البطارية أن تمتلئ.`,
+  hint:'5A × 230V ≈ 1150W فقط، وشحن 40A × 52V ≈ 2kW فوق الأحمال. أفضل حل: Work Mode1 ← Grid Peak Shaving على 1000W، فيخفّض الـInverter الشحن تلقائيًا. أو خفّض Grid Charge A كثيرًا.'},
+ {id:'res',t:'احتفظ باحتياط للانقطاع',d:'كهرباء الدولة موجودة طوال النهار لكنها تنقطع من 8 حتى 12 ليلًا. تكون البطارية 200Ah فارغة وقت الانقطاع، فتنقطع الكهرباء عن المنزل. اجعل الـInverter يحتفظ بنصف البطارية للانقطاع.',
   env:{season:'winter',weather:'overcast',sched:'cut',brk:32,gv:230,pn:8,bt:'li2',apps:{fridge:1,light:1,tv:1,router:1,wash:1,pump:1,ac:1,heater:0}},
   set:{battMode:'Lithium',liMode:0,maxCh:80,maxDis:80,gridCharge:0,tou:0,slots:SLOT_T.map(t=>({t,p:5000,b:20,v:48.0,g:0,gen:0}))},soc:0.6,
-  check:d=>d.black===0,ok:'البيت ضلّ مضوّي كل فترة الانقطاع.',bad:d=>`البيت عتم ${d.black} دقيقة. البطارية فضيت قبل ما تقطع الدولة.`,
-  hint:'Work Mode2: علّم Time Of Use، وحطّ Batt 50% بالسطور. هيك طول ما في دولة، البطارية ما بتنزل تحت النص.'},
- {id:'f58',t:'F58 وبطارية ليثيوم بلا كابل',d:'ركّبت ليثيوم 100Ah بس ما معك كابل الاتصال. الإنفرتر عم يطلّع F58 والبطارية مش شغّالة. شغّلها بلا كابل، وبأمان.',
+  check:d=>d.black===0,ok:'بقيت الكهرباء في المنزل طوال فترة الانقطاع.',bad:d=>`انقطعت الكهرباء عن المنزل ${d.black} دقيقة. فرغت البطارية قبل انقطاع كهرباء الدولة.`,
+  hint:'Work Mode2: فعّل Time Of Use، واضبط Batt 50% في السطور. وبذلك ما دامت كهرباء الدولة موجودة، لا تنخفض البطارية تحت النصف.'},
+ {id:'f58',t:'F58 وبطارية ليثيوم دون كابل',d:'ركّبت ليثيوم 100Ah لكن ليس لديك كابل الاتصال. يُظهر الـInverter العطل F58 والبطارية لا تعمل. شغّلها دون كابل وبأمان.',
   env:{season:'summer',weather:'clear',sched:'edl',brk:15,gv:230,pn:8,bt:'linc',apps:{fridge:1,light:1,tv:1,router:1,wash:1,pump:1,ac:0,heater:0}},
   set:{battMode:'Lithium',liMode:0,maxCh:40,maxDis:80,absV:57.6,floatV:53.6,shutV:46.0,lowV:47.5,restartV:52.0,gridCharge:0,tou:0},soc:0.5,
-  check:d=>d.f58===0&&d.bms===0&&d.black===0,ok:'البطارية اشتغلت طول النهار والليل، وما فصل الـBMS.',bad:d=>d.f58?'لسّا في F58: الإنفرتر ناطر اتصال ما رح يجي.':(d.bms?'البطارية اشتغلت، بس الـBMS تبعها فصل. شوف فولت الشحن وتيار الشحن.':`البيت عتم ${d.black} دقيقة.`),
-  hint:'Batt Set1: Use Batt V. بعدين Batt Set3: Absorption V حوالي 56.4V وFloat V حوالي 54.0V (مش 57.6V للرصاص).'},
- {id:'cap',t:'البطارية بتقول 50% وبتطفي',d:'4 بطاريات رصاص 12V 200Ah، والبيت بلا دولة بالشتي. الزبون بيقول: «الشاشة بتقول 50% وفجأة بيطفي، والبطاريات عم تموت».',
+  check:d=>d.f58===0&&d.bms===0&&d.black===0,ok:'عملت البطارية طوال النهار والليل، ولم يفصل الـBMS.',bad:d=>d.f58?'ما زال F58 موجودًا: ينتظر الـInverter اتصالًا لن يأتي.':(d.bms?'عملت البطارية، لكن الـBMS الخاص بها فصل. راجع جهد الشحن وتيار الشحن.':`انقطعت الكهرباء عن المنزل ${d.black} دقيقة.`),
+  hint:'Batt Set1: Use Batt V. ثم Batt Set3: Absorption V نحو 56.4V وFloat V نحو 54.0V (وليس 57.6V الخاص بالرصاص).'},
+ {id:'cap',t:'البطارية تعرض 50% وتنطفئ',d:'4 بطاريات رصاص 12V 200Ah، والمنزل دون كهرباء الدولة في الشتاء. يقول الزبون: «تعرض الشاشة 50% ثم ينطفئ فجأة، والبطاريات تتلف».',
   env:{season:'winter',weather:'overcast',sched:'none',brk:15,gv:230,pn:8,bt:'pb',apps:{fridge:1,light:1,tv:1,router:1,wash:1,pump:1,ac:1,heater:0}},
   set:{battMode:'Use Batt %',battCap:800,maxCh:40,maxDis:80,shutP:20,lowP:35,restartP:50,absV:57.6,floatV:53.6,gridCharge:0,tou:0},soc:0.45,
-  check:d=>d.f56===0,ok:'الشاشة صارت صادقة: الإنفرتر بيطفي على حدّ الـShutdown (20%) ويحمي البطارية، بدل ما يفضّيها لآخرها. البيت رح يعتم وقت ما توصل 20%، وهيدا صح: معناها هالبيت بدّو ألواح أو بطاريات أكتر للشتي.',bad:()=>'البطارية فضيت لآخرها (F56) والشاشة كانت عم تقول أكتر بكتير. الإنفرتر عم يحسب على سعة غلط.',
-  hint:'4 × 12V × 200Ah عالتسلسل = 48V 200Ah. حطّ Batt Capacity = 200Ah.'},
- {id:'chg',t:'الـBMS بيفصل الصبح',d:'ليثيوم 100Ah بلا كابل اتصال، عالـUse Batt V. الفني حطّ شحن الدولة قوي «لتتعبّى بسرعة بالساعتين». كل صبح أوّل ما تجي الدولة، البطارية بتفصل لحالها.',
+  check:d=>d.f56===0,ok:'أصبحت الشاشة دقيقة: ينطفئ الـInverter عند حد الـShutdown (20%) ويحمي البطارية، بدل أن يفرّغها تمامًا. ستنقطع الكهرباء عن المنزل عندما تصل إلى 20%، وهذا صحيح: يعني أن هذا المنزل يحتاج إلى ألواح أو بطاريات أكثر للشتاء.',bad:()=>'فرغت البطارية تمامًا (F56) بينما كانت الشاشة تعرض أكثر بكثير. يحسب الـInverter على سعة خاطئة.',
+  hint:'4 × 12V × 200Ah على التوالي = 48V 200Ah. اضبط Batt Capacity = 200Ah.'},
+ {id:'chg',t:'الـBMS يفصل صباحًا',d:'ليثيوم 100Ah دون كابل اتصال، على Use Batt V. ضبط الفني شحن كهرباء الدولة على قيمة عالية «لتمتلئ بسرعة خلال ساعتين». كل صباح عند وصول كهرباء الدولة، تنفصل البطارية تلقائيًا.',
   env:{season:'summer',weather:'clear',sched:'edl',brk:32,gv:230,pn:8,bt:'linc',apps:{fridge:1,light:1,tv:1,router:1,wash:0,pump:1,ac:0,heater:0}},
   set:{battMode:'Use Batt V',maxCh:100,maxDis:80,absV:56.4,floatV:54.0,shutV:47.0,lowV:48.0,restartV:51.0,gridCharge:1,gridA:80,gridStartV:52.0,tou:0},soc:0.35,
-  check:d=>d.bms===0,ok:'الشحن صار ضمن حدّ البطارية، والـBMS ما فصل.',bad:d=>`الـBMS فصل ${d.bms} مرّات. الشحن أكبر من المسموح للبطارية.`,
-  hint:'بطارية ليثيوم 100Ah: الشحن عادةً 0.5C = 50A. بلا كابل اتصال، الإنفرتر ما بيعرف هالحدّ. حطّ Max A Charge = 50A (Batt Set1)، وهيك ولا مصدر بيقدر يتعدّاه.'},
- {id:'hv',t:'الإنفرتر بيفصل عن الدولة بالليل',d:'الدولة بتطلع 270V بالليل. الإنفرتر بيفصل عنها وبيفضّي البطارية. افهم ليش، وشو الحلّ الصح.',
+  check:d=>d.bms===0,ok:'أصبح الشحن ضمن حد البطارية، ولم يفصل الـBMS.',bad:d=>`فصل الـBMS ${d.bms} مرات. الشحن أكبر من المسموح للبطارية.`,
+  hint:'بطارية ليثيوم 100Ah: الشحن عادةً 0.5C = 50A. دون كابل اتصال لا يعرف الـInverter هذا الحد. اضبط Max A Charge = 50A (Batt Set1)، وبذلك لا يستطيع أي مصدر تجاوزه.'},
+ {id:'hv',t:'الـInverter ينفصل عن كهرباء الدولة ليلًا',d:'يرتفع جهد كهرباء الدولة إلى 270V ليلًا. ينفصل الـInverter عنها ويفرّغ البطارية. افهم السبب، وما الحل الصحيح.',
   env:{season:'summer',weather:'clear',sched:'24',brk:32,gv:270,pn:8,bt:'li',apps:{fridge:1,light:1,tv:1,router:1,wash:1,pump:1,ac:1,heater:0}},
   set:{battMode:'Lithium',liMode:0,maxCh:50,maxDis:80,gridCharge:0,tou:0},soc:0.5,quiz:true,
-  check:d=>d.ghv>0,ok:'بالضبط: الإنفرتر عم يحمي البيت. فولت 270V فوق حدّ الـNormal connect (265V). رفع الحدّ مش الحلّ، الحلّ مع الشركة أو بـStabilizer قبل الإنفرتر. هالتحدّي للفهم: شوف Grid Setting ← Grid Set2.',bad:()=>'',
-  hint:'فوت على Grid Setting ← Grid Set2 وشوف High voltage. ما تغيّرها: هيدي حماية.'},
+  check:d=>d.ghv>0,ok:'بالضبط: الـInverter يحمي المنزل. جهد 270V فوق حد الـNormal connect (265V). رفع الحد ليس الحل، بل الحل مع شركة الكهرباء أو بـStabilizer قبل الـInverter. هذا التحدي للفهم: راجع Grid Setting ← Grid Set2.',bad:()=>'',
+  hint:'ادخل إلى Grid Setting ← Grid Set2 وراجع High voltage. لا تغيّرها: هذه حماية.'},
 ];
 let curCh=ls.get('simCh')||null, doneCh={};try{doneCh=JSON.parse(ls.get('simDone')||'{}')}catch(e){}
-function chUI(){$('chs').innerHTML=CH.map(c=>`<div class="ch${c.id===curCh?' on':''}" data-c="${c.id}"><b>${doneCh[c.id]?'✓ ':''}${c.t}</b>${c.id===curCh?`<p>${c.d}</p><p style="margin-top:4px"><a href="#" data-hint="${c.id}" style="color:var(--volt);font-size:13px">بدّي تلميح</a></p>`:''}</div>`).join('');
+function chUI(){$('chs').innerHTML=CH.map(c=>`<div class="ch${c.id===curCh?' on':''}" data-c="${c.id}"><b>${doneCh[c.id]?'✓ ':''}${c.t}</b>${c.id===curCh?`<p>${c.d}</p><p style="margin-top:4px"><a href="#" data-hint="${c.id}" style="color:var(--volt);font-size:13px">أريد تلميحًا</a></p>`:''}</div>`).join('');
  $('chRun').hidden=!curCh;$('chFree').hidden=!curCh;}
 function loadCh(id){if(typeof setMode==='function'&&MODE!=='free')setMode('free');const c=CH.find(x=>x.id===id);curCh=id;ls.set('simCh',id);
  E=Object.assign(envDefaults(),clone(c.env));ls.set('simE',JSON.stringify(E));shapeNorm={};
  S=Object.assign(defaults(),clone(c.set));save();UI={pg:'main',tab:0,draft:null,ov:null,toast:null,gridUnlocked:false};
  resetRuntime(c.soc);R.min=0;LOG=[];ev('w','تحدّي جديد: '+c.t+'. '+c.d,'',0);
- running=false;$('play').textContent='▶ شغّل';$('chRes').innerHTML='';envUI();chUI();draw();help('main');
- fast={left:1440,cb:()=>{$('chRes').innerHTML=`<div class="res fail">هيدا يوم كامل بالإعدادات الغلط. شوف شو صار بالسجلّ والرسمة، وبعدين صلّح عالشاشة واكبس «جرّب الحل».</div>`;}};}
+ running=false;$('play').textContent='▶ تشغيل';$('chRes').innerHTML='';envUI();chUI();draw();help('main');
+ fast={left:1440,cb:()=>{$('chRes').innerHTML=`<div class="res fail">هذا يوم كامل بالإعدادات الخاطئة. انظر ماذا حدث في السجل والرسم، ثم أصلح على الشاشة واضغط «جرّب الحل».</div>`;}};}
 function runCh(){const c=CH.find(x=>x.id===curCh);if(!c)return;
- if(UI.draft){toast('Press ✓ to save first');help('setup');$('chRes').innerHTML='<div class="res fail">في إعدادات غيّرتها وما حفظتها. اكبس ✓ الخضرا عالشاشة أوّل.</div>';return;}
+ if(UI.draft){toast('Press ✓ to save first');help('setup');$('chRes').innerHTML='<div class="res fail">هناك إعدادات غيّرتها ولم تحفظها. اضغط ✓ الخضراء على الشاشة أولًا.</div>';return;}
  const sv=clone(S);E=Object.assign(envDefaults(),clone(c.env));resetRuntime(c.soc);R.min=0;LOG=[];
  ev('o','تجربة الحل: يوم كامل من 00:00.','',0);
  fast={left:1440,cb:()=>{const d=R.prevDay||R.day;const ok=c.check(d);
   if(ok&&!c.quiz){doneCh[c.id]=1;ls.set('simDone',JSON.stringify(doneCh));}
   if(c.quiz){doneCh[c.id]=1;ls.set('simDone',JSON.stringify(doneCh));}
-  $('chRes').innerHTML=ok?`<div class="res pass">✓ زبطت! ${c.ok}</div>`:`<div class="res fail">✗ لسّا. ${c.bad(d)}</div>`;chUI();}};}
+  $('chRes').innerHTML=ok?`<div class="res pass">✓ نجحت! ${c.ok}</div>`:`<div class="res fail">✗ ليس بعد. ${c.bad(d)}</div>`;chUI();}};}
 $('chs').addEventListener('click',e=>{const hnt=e.target.closest('[data-hint]');if(hnt){e.preventDefault();const c=CH.find(x=>x.id===hnt.dataset.hint);$('chRes').innerHTML=`<div class="res" style="border:1px solid var(--warn)">💡 ${c.hint}</div>`;return;}
  const el=e.target.closest('[data-c]');if(!el||el.dataset.c===curCh)return;loadCh(el.dataset.c);});
 $('chRun').onclick=runCh;
-$('chFree').onclick=()=>{curCh=null;ls.set('simCh','');$('chRes').innerHTML='';chUI();ev('o','رجعت عالوضع الحرّ. غيّر الظروف والإعدادات متل ما بدّك.','',0);running=true;$('play').textContent='⏸ وقّف';};
+$('chFree').onclick=()=>{curCh=null;ls.set('simCh','');$('chRes').innerHTML='';chUI();ev('o','عدت إلى الوضع الحرّ. غيّر الظروف والإعدادات كما تريد.','',0);running=true;$('play').textContent='⏸ إيقاف';};
 
 /* ============ INIT ============ */
 R={};resetRuntime(0.6);
 if(curCh&&!CH.find(x=>x.id===curCh))curCh=null;
 envUI();chUI();fit();
 for(let i=0;i<1;i++)step();
-ev('o','الإنفرتر اشتغل. اكبس على أي شي عالشاشة لتعرف شو هوّي.','',0);
+ev('o','بدأ الـInverter بالعمل. اضغط على أي عنصر في الشاشة لتعرف ما هو.','',0);
 draw();help('main');
 </script>
 <div class="pjm" id="pjm" hidden><div class="pjbox" role="dialog" aria-modal="true" aria-label="حدّد المشروع"><div id="pjin"></div></div></div>
 <script src="wire.js"></script>
 <script>
 /* ============ حدّد المشروع: الإنفرتر + البطارية ============ */
-const LV={ok:['✓ متوافقين رسمياً','#22c79b'],chk:['⚠ بيشتغلوا، تأكّد من الوكيل','#e0a12c'],none:['○ بلا اتصال: عالفولت','#8fa3ad']};
+const LV={ok:['✓ متوافقان رسميًا','#22c79b'],chk:['⚠ يعملان معًا، تأكّد من الوكيل','#e0a12c'],none:['○ دون اتصال: على الجهد','#8fa3ad']};
 let PK=PROJ?Object.assign({},PROJ):{inv:'deye66',bat:'deyeg5',n:1};
-function specInv(i){return [['النوع',i.type==='hybrid'?'هايبرد (بيبيع للشبكة)':'أوف غريد'],['القدرة',i.kw+' kW'],['أعلى فولت ألواح (Voc)',i.maxVoc+' V'],['مجال الـMPPT',i.mppt[0]+'–'+i.mppt[1]+' V'],['عدد الـMPPT',i.nMppt+(i.perMppt?' (كل واحد '+i.perMppt+'W)':'')],['أعلى قدرة ألواح',i.maxPv+' W'],['أعلى تيار شحن',i.maxCh+' A'],['منفذ الـBMS',i.ports]];}
-function specBat(b,n){return [['الفولت / السعة',`51.2V · ${b.ah}Ah (${(b.ah*0.0512).toFixed(2)} kWh)`],['العدد',n+(n>1?` بالتوازي = ${b.ah*n}Ah (${(b.ah*n*0.0512).toFixed(1)} kWh)`:'')],['تيار الشحن/التفريغ',`مستحسن ${b.rec}A · أقصى ${b.maxCh}/${b.maxDis}A`],['الاتصال',b.comm.length?b.comm.join(' · '):'ما في'],['عمق التفريغ (DoD)',b.dod+'%'],['التوسعة',b.par]];}
+function specInv(i){return [['النوع',i.type==='hybrid'?'Hybrid (يبيع للشبكة)':'Off-grid'],['القدرة',i.kw+' kW'],['أعلى جهد ألواح (Voc)',i.maxVoc+' V'],['مجال الـMPPT',i.mppt[0]+'–'+i.mppt[1]+' V'],['عدد الـMPPT',i.nMppt+(i.perMppt?' (لكل واحد '+i.perMppt+'W)':'')],['أعلى قدرة ألواح',i.maxPv+' W'],['أعلى تيار شحن',i.maxCh+' A'],['منفذ الـBMS',i.ports]];}
+function specBat(b,n){return [['الجهد / السعة',`51.2V · ${b.ah}Ah (${(b.ah*0.0512).toFixed(2)} kWh)`],['العدد',n+(n>1?` بالتوازي = ${b.ah*n}Ah (${(b.ah*n*0.0512).toFixed(1)} kWh)`:'')],['تيار الشحن/التفريغ',`مستحسن ${b.rec}A · أقصى ${b.maxCh}/${b.maxDis}A`],['الاتصال',b.comm.length?b.comm.join(' · '):'لا يوجد'],['عمق التفريغ (DoD)',b.dod+'%'],['التوسعة',b.par]];}
 const tbl=r=>`<table class="pjt">${r.map(x=>`<tr><td>${x[0]}</td><td dir="auto">${x[1]}</td></tr>`).join('')}</table>`;
 function compatBox(i,b,n){const cp=CAT.compat(i,b),L=LV[cp.lvl];
  return `<div class="pjc" style="border-color:${L[1]}"><b style="color:${L[1]}">${L[0]}</b><p>${cp.txt}</p><div class="pjs">${cp.set.map(x=>`<span dir="auto">${x}</span>`).join('')}</div>
  <p class="muted" style="font-size:13px;margin-top:6px">حدّ الشحن للمنظومة: ${CAT.chA(i,b,n)}A · حدّ التفريغ: ${CAT.disA(i,b,n)}A · قاطع البطارية: ${CAT.brkBat(i)} · قاطع AC: ${CAT.brkAC(i)}</p></div>`;}
 function pickerHTML(){const i=CAT.inv(PK.inv),b=CAT.bat(PK.bat),step=PK.step||1;
  const brands=a=>[...new Set(a.map(x=>x.brand))];
- const cards=(arr,key)=>brands(arr).map(br=>`<div class="pjg"><h4>${br}</h4><div class="pjo">${arr.filter(x=>x.brand===br).map(x=>`<button type="button" class="${PK[key]===x.id?'on':''}" data-pk="${key}" data-v="${x.id}"><b dir="ltr">${x.model.replace(/-EU.*$/,'')}</b><span>${key==='inv'?x.kw+'kW · '+(x.type==='hybrid'?'هايبرد':'أوف غريد'):x.ah+'Ah · '+(x.comm.length?'فيها اتصال':'بلا اتصال')}</span></button>`).join('')}</div></div>`).join('');
+ const cards=(arr,key)=>brands(arr).map(br=>`<div class="pjg"><h4>${br}</h4><div class="pjo">${arr.filter(x=>x.brand===br).map(x=>`<button type="button" class="${PK[key]===x.id?'on':''}" data-pk="${key}" data-v="${x.id}"><b dir="ltr">${x.model.replace(/-EU.*$/,'')}</b><span>${key==='inv'?x.kw+'kW · '+(x.type==='hybrid'?'Hybrid':'Off-grid'):x.ah+'Ah · '+(x.comm.length?'مع اتصال':'دون اتصال')}</span></button>`).join('')}</div></div>`).join('');
  const cp=CAT.compat(i,b),L=LV[cp.lvl];
  const dots=`<div class="pjdots"><i class="${step===1?'on':''}"></i><i class="${step===2?'on':''}"></i></div>`;
- if(step===1)return `<div class="pjh"><h2>شو الإنفرتر؟</h2><button type="button" class="ib" data-pk="close" aria-label="سكّر">✕</button></div>${dots}
+ if(step===1)return `<div class="pjh"><h2>ما الـInverter؟</h2><button type="button" class="ib" data-pk="close" aria-label="إغلاق">✕</button></div>${dots}
   <div class="pjstep">${cards(CAT.INV,'inv')}</div>`;
- return `<div class="pjh"><button type="button" class="pjback" data-pk="back">→ رجوع</button><h2>شو البطارية؟</h2><button type="button" class="ib" data-pk="close" aria-label="سكّر">✕</button></div>${dots}
-  <div class="pjstep"><p class="pjsel">الإنفرتر: <b dir="ltr">${i.brand} ${i.model.replace(/-EU.*$/,'')}</b></p>${cards(CAT.BAT,'bat')}
+ return `<div class="pjh"><button type="button" class="pjback" data-pk="back">→ رجوع</button><h2>ما البطارية؟</h2><button type="button" class="ib" data-pk="close" aria-label="إغلاق">✕</button></div>${dots}
+  <div class="pjstep"><p class="pjsel">الـInverter: <b dir="ltr">${i.brand} ${i.model.replace(/-EU.*$/,'')}</b></p>${cards(CAT.BAT,'bat')}
   <div class="pjn"><span>كم بطارية؟</span><button type="button" data-pk="n" data-v="${Math.max(1,PK.n-1)}">−</button><b>${PK.n}</b><button type="button" data-pk="n" data-v="${Math.min(4,PK.n+1)}">+</button><span class="muted">${(b.ah*PK.n*0.0512).toFixed(1)} kWh</span></div>
   <div class="pjok" style="border-color:${L[1]};color:${L[1]}">${L[0]}</div>
   <details class="pjdet"><summary>الكتالوج والتوافق</summary><div class="pjcols"><div><h4 dir="ltr">${i.brand} ${i.model}</h4>${tbl(specInv(i))}</div><div><h4 dir="ltr">${b.brand} ${b.model}</h4>${tbl(specBat(b,PK.n))}</div></div>${compatBox(i,b,PK.n)}</details></div>
@@ -1130,7 +1130,7 @@ function applyProject(fresh){if(!PROJ)return;const i=CAT.inv(PROJ.inv),b=CAT.bat
  $('devH').textContent=`${i.brand.toUpperCase()} · ${i.model} · ${i.kw}kW · 48V`;
  $('pjbar').innerHTML=`<div><b dir="ltr">${i.brand} ${i.model}</b> + <b dir="ltr">${n>1?n+' × ':''}${b.brand} ${b.model}</b></div><button type="button" class="pjch" id="pjchg">غيّر المشروع</button>`;
  $('pjchg').onclick=openPicker;
- $('pjcat').innerHTML=`<h2>كتالوج المشروع</h2><div class="pjcols"><div><h4 dir="ltr">${i.brand} ${i.model}</h4>${tbl(specInv(i))}</div><div><h4 dir="ltr">${b.brand} ${b.model}</h4>${tbl(specBat(b,n))}</div></div><h4 style="margin-top:10px">الـBMS والإعدادات</h4>${compatBox(i,b,n)}<p class="muted" style="font-size:12.5px;margin-top:8px">الأرقام من الـDatasheet الرسمية. الموديلات بتتغيّر، فشيك الـManual والسوفتوير تبع الجهاز قبل التركيب.</p>`;
+ $('pjcat').innerHTML=`<h2>كتالوج المشروع</h2><div class="pjcols"><div><h4 dir="ltr">${i.brand} ${i.model}</h4>${tbl(specInv(i))}</div><div><h4 dir="ltr">${b.brand} ${b.model}</h4>${tbl(specBat(b,n))}</div></div><h4 style="margin-top:10px">الـBMS والإعدادات</h4>${compatBox(i,b,n)}<p class="muted" style="font-size:12.5px;margin-top:8px">الأرقام من الـDatasheet الرسمية. تتغيّر الطرازات، فراجع الـManual وبرنامج الجهاز قبل التركيب.</p>`;
  WIRE.render();draw();}
 
 /* ============ الإعدادات المهمّة لمشروعك ============ */
@@ -1152,7 +1152,7 @@ function keySet(){const el=$('keyset');if(!el)return;if(MODE!=='wire'||!PROJ){if
 {const _d=draw;let lastPg='';draw=function(){_d.apply(this,arguments);keySet();const pg=UI.pg+'|'+(UI.tab||0)+'|'+(UI.ov?1:0)+'|'+(UI.pov?UI.pov.k:'');if(pg!==lastPg){const l=$('lcd');if(lastPg&&l&&l.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)l.firstElementChild&&l.firstElementChild.animate([{opacity:.4,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:170,easing:'cubic-bezier(.2,.8,.2,1)'});lastPg=pg;}};}
 function setMode(m){MODE=m;ls.set('simMode',m);UI.pov=null;UI.pg='main';$('devH').textContent=m==='wire'&&PROJ?$('devH').textContent:'HYBRID INVERTER · 5kW · 48V';document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
  $('wireSec').hidden=m!=='wire';$('envPV').hidden=m==='wire';$('envBT').hidden=m==='wire';
- if(m==='wire'){if(curCh){curCh=null;ls.set('simCh','');chUI();$('chRes').innerHTML='';}WIRE.compute();WIRE.setZoom();running=true;$('play').textContent='⏸ وقّف';if(PROJ)applyProject(false);else openPicker();}
+ if(m==='wire'){if(curCh){curCh=null;ls.set('simCh','');chUI();$('chRes').innerHTML='';}WIRE.compute();WIRE.setZoom();running=true;$('play').textContent='⏸ إيقاف';if(PROJ)applyProject(false);else openPicker();}
  draw();}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(b&&b.dataset.m!==MODE)setMode(b.dataset.m);});
 WIRE.init();setMode(MODE);
