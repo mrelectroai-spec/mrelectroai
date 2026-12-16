@@ -280,6 +280,39 @@ body.fabo:not(.tmode) #fQuiz{bottom:calc(376px + env(safe-area-inset-bottom))!im
 #fCall small{position:absolute;left:64px;white-space:nowrap;font:700 11.5px 'Readex Pro',sans-serif;padding:3px 8px;border-radius:9px;background:var(--g-chip);border:1px solid var(--g-edge2)}
 #fQuiz small,#fHb small,#fCall small{font-size:12.5px;padding:5px 11px;opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.2);color:inherit}
 body.tmode #fMain,body.tmode #fBg,body.kb #fMain{display:none!important}
+
+/* v2026.12.16: الجرس بالرأس + زر + بيختفي وقت النزول */
+#nb{position:relative!important;z-index:auto!important;left:auto!important;bottom:auto!important;width:40px!important;height:40px!important;border-radius:12px!important;font-size:18px!important;box-shadow:inset 0 1px 0 var(--g-hi)!important}
+#nb[hidden]{display:none!important}
+#nb b{top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;font-size:10.5px;line-height:18px}
+#nb.has{animation:none}
+#nbl .lst{top:calc(70px + env(safe-area-inset-top));bottom:auto;left:14px;max-height:calc(100vh - 190px);overflow:auto}
+body:not(.tmode){padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#fMain{transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .25s,box-shadow .3s}
+body.fhid:not(.fabo) #fMain{transform:translateY(24px) scale(.6);opacity:0;pointer-events:none}
+#fMain{bottom:calc(88px + env(safe-area-inset-bottom));width:52px;height:52px}#fMain svg{width:24px;height:24px}
+body:not(.tmode) #fQuiz,body:not(.tmode) #fHb,body:not(.tmode) #fCall{width:52px;height:52px;font-size:23px;bottom:calc(88px + env(safe-area-inset-bottom))!important}
+body.fabo:not(.tmode) #fCall{bottom:calc(152px + env(safe-area-inset-bottom))!important}
+body.fabo:not(.tmode) #fHb{bottom:calc(216px + env(safe-area-inset-bottom))!important}
+body.fabo:not(.tmode) #fQuiz{bottom:calc(280px + env(safe-area-inset-bottom))!important}
+#fQuiz small,#fHb small,#fCall small{left:60px}
+.top>div:nth-child(2){flex:1 1 auto;min-width:0;overflow:hidden}.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{direction:ltr;text-align:right}@media (max-width:340px){.top h1{font-size:15px!important}.tops{gap:3px!important}.top{gap:6px!important}#logo{width:34px!important;height:34px!important}.top .byl{font-size:11px}}
+@media (max-width:430px){.tops .gear{width:36px!important;height:36px!important;font-size:17px!important}#langSlot #langBtn{height:36px!important;min-width:36px!important;padding:0 6px!important;font-size:12px!important}.tops{gap:5px!important}.top{gap:8px}.top h1{font-size:19px}#logo{width:40px;height:40px}}
+/* انتقالات ناعمة */
+.tab.on{animation:tabIn .32s cubic-bezier(.22,.8,.24,1) both}
+body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tabInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes tabInL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.mdl:not([hidden]),#tchM:not([hidden]),#pushM:not([hidden]){animation:fin .22s ease-out both}
+.mdl:not([hidden])>*,#tchM:not([hidden])>*,#pushM:not([hidden])>*{animation:mdIn .3s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes mdIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#xs:not([hidden]) .sheet2,#bks:not([hidden]) .sheet2{animation:shUp .34s cubic-bezier(.2,.9,.25,1) both}
+@keyframes shUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.card,.btn,.gear,.nav button{transition:transform .16s cubic-bezier(.2,.9,.2,1),background-color .2s,border-color .2s,box-shadow .2s}
+.card:active,.btn:active{transform:scale(.975)}
+@media (prefers-reduced-motion:reduce){.tab.on,.mdl>*,.sheet2{animation:none!important}}
 </style>
 <link rel="stylesheet" href="../glass.css">
 <script src="../glass.js"></script>
@@ -386,7 +419,7 @@ body.tmode #fMain,body.tmode #fBg,body.kb #fMain{display:none!important}
 <header class="top">
   <img src="icon-192.png" alt="MrElectroAI" id="logo">
   <div><h1>MrElectro<b>AI</b></h1><p class="byl">أنور الجاسم <svg class="vb" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="موثّق"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="1.2" stroke-linejoin="round" d="M12.00 1.00 L13.89 2.49 L16.21 1.84 L17.39 3.93 L19.78 4.22 L20.07 6.61 L22.16 7.79 L21.51 10.11 L23.00 12.00 L21.51 13.89 L22.16 16.21 L20.07 17.39 L19.78 19.78 L17.39 20.07 L16.21 22.16 L13.89 21.51 L12.00 23.00 L10.11 21.51 L7.79 22.16 L6.61 20.07 L4.22 19.78 L3.93 17.39 L1.84 16.21 L2.49 13.89 L1.00 12.00 L2.49 10.11 L1.84 7.79 L3.93 6.61 L4.22 4.22 L6.61 3.93 L7.79 1.84 L10.11 2.49Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg></p></div>
-  <div class="tops"><div id="langSlot"></div><button type="button" class="gear" id="qrBtn" aria-label="امسح QR الكتاب" title="امسح QR الكتاب" style="display:grid;place-items:center;cursor:pointer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button><button class="gear" type="button" id="gear" aria-label="الإعدادات">⚙️</button></div>
+  <div class="tops"><button type="button" id="nb" class="gear" aria-label="الجديد" hidden><i>🔔</i><b id="nbN" hidden></b></button><div id="langSlot"></div><button type="button" class="gear" id="qrBtn" aria-label="امسح QR الكتاب" title="امسح QR الكتاب" style="display:grid;place-items:center;cursor:pointer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></button><button class="gear" type="button" id="gear" aria-label="الإعدادات">⚙️</button></div>
 </header>
 <div id="tchBar" hidden>
  <div class="tbh"><b>🎓 وضع الأستاذ</b><span style="display:flex;gap:6px"><button type="button" id="tbHelp" class="tbx" aria-label="شو هيدا">💡</button><button type="button" id="tchBadge" class="tbx" aria-label="طلاع من وضع الأستاذ">✕ طلاع</button></span></div>
@@ -404,7 +437,6 @@ body.tmode #fMain,body.tmode #fBg,body.kb #fMain{display:none!important}
 </div>
 <a id="fQuiz" href="../quiz.html" aria-label="مش عارف من وين تبلّش؟">🎯</a><button type="button" id="fHb" aria-label="لوحة الشرف">🏆</button><button type="button" id="fCall" aria-label="احجز مكالمة مع أنور">📞</button><div id="fBg"></div><button type="button" id="fMain" aria-label="اختصارات" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div id="xs" hidden role="dialog" aria-modal="true"><div class="sheet2" id="xsIn"></div></div>
-<button type="button" id="nb" aria-label="الجديد" hidden><i>🔔</i><b id="nbN" hidden></b></button>
 <div id="nbl" hidden><div class="lst" id="nbList"></div></div>
 
 <section class="tab on" id="t-lab">
@@ -499,7 +531,7 @@ body.tmode #fMain,body.tmode #fBg,body.kb #fMain{display:none!important}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.14o";
+var APPV="2026.12.16a";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -518,7 +550,8 @@ var T=EN?{noNet:'No internet. Try again.',notIn:'Notifications work in the Andro
 function navInd(){var b=document.querySelector('.nav button.on'),k=document.querySelector('.nind');if(!b||!k)return;k.style.transform='translateX('+(b.offsetLeft+b.offsetWidth/2-27)+'px)';}
 window.addEventListener('resize',navInd);setTimeout(navInd,60);setTimeout(navInd,600);
 var TT=['tp','tc','tk','tm'];function TM(){return ls('meaTeacher')==='1';}
-function show(t){if(t==='tw'){$('wlBtn').click();return;}if(TM()&&TT.indexOf(t)<0&&t!=='settings')t='tp';if(!TM()&&TT.indexOf(t)>=0)t='lab';if(!$('t-'+t))t='lab';if(t==='tp')tpLoad();if(t==='tc')tcLoad();if(t==='tk')cartBadge();document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t);});
+var TABH=[],BKNAV=0;
+function show(t){if(t==='tw'){$('wlBtn').click();return;}var pv=document.querySelector('.tab.on');(function(){var O=[].map.call(document.querySelectorAll('.nav button'),function(b){return b.dataset.t;}),i=pv?O.indexOf(pv.id.slice(2)):-1,j=O.indexOf(t);document.body.classList.remove('tb-r','tb-l');if(i>=0&&j>=0&&i!==j){void document.body.offsetWidth;document.body.classList.add(j>i?'tb-l':'tb-r');}})();if(!BKNAV&&pv){TABH.push(pv.id.slice(2));if(TABH.length>20)TABH.shift();}if(TM()&&TT.indexOf(t)<0&&t!=='settings')t='tp';if(!TM()&&TT.indexOf(t)>=0)t='lab';if(!$('t-'+t))t='lab';if(t==='tp')tpLoad();if(t==='tc')tcLoad();if(t==='tk')cartBadge();document.querySelectorAll('.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t);});
  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});navInd();if(t!=='settings')ls(K,t);$('nb').hidden=!NEWS.length||t==='ai'||t==='settings';$('nbl').hidden=true;scrollTo(0,0);
  document.body.classList.toggle('onc',t==='courses');if(t==='ai')openAI();if(t==='settings')loadSet();}
 $('fHb').onclick=function(){$('hbOpen').click();};
@@ -1665,7 +1698,34 @@ $('fCall').onclick=callOpen;
  function set(o){B.classList.toggle('fabo',o);m.setAttribute('aria-expanded',o?'true':'false');}
  m.onclick=function(){set(!B.classList.contains('fabo'));};bg.onclick=function(){set(false);};
  ['fCall','fHb','fQuiz'].forEach(function(id){var e=$(id);if(e)e.addEventListener('click',function(){set(false);});});
- addEventListener('hashchange',function(){set(false);});})();
+ addEventListener('hashchange',function(){set(false);});
+ var ly=scrollY;addEventListener('scroll',function(){var y=scrollY,d=y-ly;if(Math.abs(d)<8)return;B.classList.toggle('fhid',d>0&&y>80&&innerHeight+y<document.documentElement.scrollHeight-40);ly=y;},{passive:true});})();
+
+/* زر الرجوع تبع التلفون: بيسكّر النافذة المفتوحة، وبعدين بيرجع للقسم اللي قبل، وبالآخر بيطلع من التطبيق */
+(function(){if(!CAP)return;var C=window.Capacitor,A=null;
+ try{A=(C.Plugins&&C.Plugins.App)||(C.registerPlugin&&C.registerPlugin('App'));}catch(e){}
+ if(!A||!A.addListener)return;
+ var CLOSE=/^(✕|×|✖|إغلاق|إلغاء|رجوع|سكّر|سكر|Close|Cancel|Back)$/i;
+ function vis(e){if(!e||e.hidden)return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||cs.pointerEvents==='none')return false;var r=e.getBoundingClientRect();return r.width>=innerWidth*.9&&r.height>=innerHeight*.8;}
+ function top(){var best=null,bz=-1;[].forEach.call(document.body.children,function(e){if(e.id==='boot'||e.id==='fBg'||e.tagName==='NAV'||e.tagName==='SCRIPT'||e.classList.contains('tab'))return;var cs=getComputedStyle(e);if(cs.position!=='fixed'||!vis(e))return;var z=parseInt(cs.zIndex,10)||0;if(z>=bz){bz=z;best=e;}});return best;}
+ function closeIt(m){var b=m.querySelector('[data-close],[data-xsx],[data-x]');
+  if(!b&&m.id==='qrM')b=$('qrX');if(!b&&m.id==='pushM')b=$('pX');
+  if(!b){var L=m.querySelectorAll('button');for(var i=L.length-1;i>=0;i--){var t=(L[i].textContent||'').trim();if(CLOSE.test(t)&&L[i].offsetParent){b=L[i];break;}}}
+  if(b)b.click();else m.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  setTimeout(function(){if(vis(m)){if(m.id)m.hidden=true;else m.remove();}},60);}
+ var h=A.addListener('backButton',function(){var B=document.body;
+  if(B.classList.contains('fabo')){B.classList.remove('fabo');return;}
+  var m=top();if(m){closeIt(m);return;}
+  var ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName)){ae.blur();}
+  var cur=document.querySelector('.tab.on'),home=TM()?'tp':'lab';cur=cur?cur.id.slice(2):home;
+  while(TABH.length&&(TABH[TABH.length-1]===cur||!$('t-'+TABH[TABH.length-1])))TABH.pop();
+  if(TABH.length){BKNAV=1;try{show(TABH.pop());}finally{BKNAV=0;}return;}
+  if(cur!==home){BKNAV=1;try{show(home);}finally{BKNAV=0;}return;}
+  if(history.length>1&&document.referrer&&document.referrer.indexOf(location.host)>=0){history.back();return;}
+  try{A.exitApp();}catch(e){}});
+ // لما نفوت على صفحة تانية (المختبر، الكتاب...) منشيل المستمع، فالرجوع هونيك بيضل يرجع عادي
+ addEventListener('pagehide',function(){try{Promise.resolve(h).then(function(x){x&&x.remove&&x.remove();});}catch(e){}});
+})();
 
 (function(){var T=$('t-tools');if(T){var d=document.createElement('div');d.id='jbCard';var p=T.querySelector('.sub');(p||T.firstElementChild).insertAdjacentElement('afterend',d);jobsCard();}
  var M=$('tmG');if(M)M.insertAdjacentHTML('afterbegin','<button type="button" id="tmCall" class="pri"><i>📞</i>المكالمات</button><button type="button" id="tmCv" class="pri"><i>💼</i>الـCV والفرص</button>');
