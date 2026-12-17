@@ -52,7 +52,7 @@ const PROJECTS=[
  /* ===================== كورس الكلاسيك كنترول ===================== */
  {id:'dol',n:1,course:'classic',title:'تشغيل المحرك وإيقافه (Start/Stop)',icon:'⚙️',
   brief:'لديك محرك Three Phase بقدرة 7.5kW على 400V. ركّب له دارة تشغيل مباشر: زر أخضر يشغّل، وزر أحمر يوقف، ويبقى المحرك يعمل بعد أن تترك الزر الأخضر.',
-  goals:['قاطع 3P للمحرك، وقاطع 1P لدارة التحكم','Contactor + Overload مضبوط على تيار المحرك','زر تشغيل أخضر (NO) وزر إيقاف أحمر (NC)','تثبيت (Self-hold) بالملامس المساعد 13-14','مصباح أخضر عند التشغيل، ومصباح أحمر عند فصل الـOverload','كابلات القدرة والتحكم بالمقطع الصحيح، والأرضي للمحرك'],
+  goals:['قاطع 3P للمحرك، وقاطع 1P لدارة التحكم','Contactor + Overload مضبوط على تيار المحرك','زر تشغيل أخضر (NO) وزر إيقاف أحمر (NC)','تثبيت (Self-hold) بالـContact المساعد 13-14','مصباح أخضر عند التشغيل، ومصباح أحمر عند فصل الـOverload','كابلات القدرة والتحكم بالمقطع الصحيح، والأرضي للمحرك'],
   hints:['ابدأ بدارة القدرة: L1 L2 L3 ← قاطع 3P ← Contactor 1-3-5 ← من 2-4-6 إلى الـOverload 1-3-5 ← من 2-4-6 إلى المحرك U1 V1 W1.',
    'دارة التحكم: L1 بعد القاطع 3P ← قاطع 1P ← Overload 95-96 ← زر الإيقاف 11-12 ← زر التشغيل 13-14 ← Contactor A1، وA2 على N.',
    'التثبيت: ضع 13-14 الخاصة بالـContactor على التوازي مع الزر الأخضر (على الطرفين نفسيهما).',
@@ -86,8 +86,8 @@ const PROJECTS=[
    common(S,ok,{pe:[[m.id,'المحرك']]});return out;}},
 
  {id:'rev',n:2,course:'classic',title:'عكس اتجاه المحرك',icon:'🔄',
-  brief:'محرك 5.5kW يجب أن يدور إلى الأمام وإلى الخلف (مثل باب مرآب أو رافعة). زر أخضر للأمام، وزر أخضر آخر للخلف، وزر أحمر للإيقاف. ممنوع أن يجذب الـContactorان معًا!',
-  goals:['Contactor للأمام (KM1) وContactor للخلف (KM2)','KM2 يبدّل Phaseين (L1 مع L3) على المحرك','حماية Interlock: نقطة NC من كل Contactor في دارة الآخر','تثبيت لكل اتجاه، وزر إيقاف مشترك','Overload وقواطع وكابلات صحيحة، وأرضي للمحرك'],
+  brief:'محرك 5.5kW يجب أن يدور إلى الأمام وإلى الخلف (مثل باب مرآب أو رافعة). زر أخضر للأمام، وزر أخضر آخر للخلف، وزر أحمر للإيقاف. ممنوع أن يجذب الـContactor الاثنان معًا!',
+  goals:['Contactor للأمام (KM1) وContactor للخلف (KM2)','KM2 يبدّل اثنين من الـPhases (L1 مع L3) على المحرك','حماية Interlock: نقطة NC من كل Contactor في دارة الآخر','تثبيت لكل اتجاه، وزر إيقاف مشترك','Overload وقواطع وكابلات صحيحة، وأرضي للمحرك'],
   hints:['دارة القدرة: قاطع 3P ← KM1 1-3-5 وKM2 1-3-5 من المخارج نفسها. من KM1 2-4-6 مباشرة إلى الـOverload. من KM2 2-4-6 إلى الـOverload لكن بعد التبديل: KM2·2 ← Overload·5، وKM2·6 ← Overload·1.',
    'التحكم: قاطع 1P ← 95-96 ← زر الإيقاف ← بعده يتفرع إلى خطين: واحد لزر الأمام وآخر لزر الخلف.',
    'خط الأمام: زر أخضر 13-14 ← KM2 21-22 (NC) ← KM1 A1. وخط الخلف: زر أخضر آخر ← KM1 21-22 ← KM2 A1. وA2 لكليهما على N.',
@@ -96,7 +96,7 @@ const PROJECTS=[
   setup(add){add('src',380,70);const m=add('motor',700,860);m.kw=5.5;},
   check(board){const {out,ok}=R();
    const m=all(board,'motor')[0],I=m?motorI(m.kw):0,kcs=all(board,'kc'),ols=all(board,'ol'),g=all(board,'pbg'),r=all(board,'pbr').concat(all(board,'es'));
-   ok(m&&kcs.length>=2&&ols.length&&g.length>=2&&r.length&&all(board,'mcb3').length&&all(board,'mcb1').length,'كل القطع موجودة','المطلوب: قاطع 3P، وقاطع 1P، وContactorان، وOverload، وزران أخضران، وزر أحمر.');
+   ok(m&&kcs.length>=2&&ols.length&&g.length>=2&&r.length&&all(board,'mcb3').length&&all(board,'mcb1').length,'كل القطع موجودة','المطلوب: قاطع 3P، وقاطع 1P، واثنان Contactor، وOverload، وزران أخضران، وزر أحمر.');
    if(!m||g.length<2||!r.length)return out;
    const S=sandbox(board);const mm=()=>S.get(m.id).st;const why=h=>S.fault()||h;
    S.run(300);ok(mm().m==='off','المحرك متوقف في البداية',why('اشتغل المحرك وحده.'));
@@ -105,7 +105,7 @@ const PROJECTS=[
    S.press(g[1].id);ok(mm().m==='run'&&mm().dir===d1&&!S.fault(),'أثناء التشغيل، لا يفعل زر الاتجاه الآخر شيئًا (Interlock)',why('عند الضغط على الاتجاه الآخر حدث خطأ: يجب أن تمنع نقطة NC في الـContactor العامل الآخرَ من الجذب.'));
    S.press(r[0].id);ok(mm().m==='off','الزر الأحمر يوقف',why('الأحمر NC على التوالي قبل الخطين.'));
    S.press(g[1].id);const d2=mm().m==='run'?mm().dir:0;
-   ok(d2&&d2===-d1,'الزر الثاني يشغّله بالعكس',why(d2===d1?'دار في الاتجاه نفسه: يجب أن يبدّل KM2 Phaseين (L1 مع L3) قبل المحرك.':'لم يعمل بالعكس: تحقّق من خط الزر الثاني وKM2.'));
+   ok(d2&&d2===-d1,'الزر الثاني يشغّله بالعكس',why(d2===d1?'دار في الاتجاه نفسه: يجب أن يبدّل KM2 اثنين من الـPhases (L1 مع L3) قبل المحرك.':'لم يعمل بالعكس: تحقّق من خط الزر الثاني وKM2.'));
    S.press(r[0].id);const b2=sandbox(board);b2.run(300);const k1=b2.get(g[0].id),k2=b2.get(g[1].id);k1.st.p=true;k2.st.p=true;b2.run(500);k1.st.p=false;k2.st.p=false;b2.run(300);
    ok(!b2.fault(),'حتى لو ضغطت الزرين معًا، لا يحدث Short Circuit',b2.fault()?'ضغطت الزرين معًا فحدث Short Circuit: الـInterlock ناقص. ضع KM2 21-22 في خط KM1، وKM1 21-22 في خط KM2.':'');
    S.press(g[0].id);S.run(15000);const olt=S.ev.find(e=>e.k==='oltrip');
@@ -183,7 +183,7 @@ const PROJECTS=[
   setup(add){const g=add('src1',160,60);g.kind='grid';add('smoke',1180,300);add('siren',1360,300);const f=add('load',1120,900);f.kind='fan';f.watt=750;const a=add('load',1320,900);a.kind='ac';a.watt=2600;},
   check(board){const {out,ok}=R();
    const sm=all(board,'smoke')[0],sr=all(board,'siren')[0],fan=all(board,'load',c=>c.kind==='fan')[0],ac=all(board,'load',c=>c.kind==='ac')[0],ka=all(board,'relay'),rs=all(board,'pbr');
-   ok(sm&&sr&&fan&&ac&&ka.length&&rs.length&&all(board,'kc').length>=2,'كل القطع موجودة','المطلوب: Relay KA، وزر Reset أحمر، وContactorان (للمروحة والمكيّف).');
+   ok(sm&&sr&&fan&&ac&&ka.length&&rs.length&&all(board,'kc').length>=2,'كل القطع موجودة','المطلوب: Relay KA، وزر Reset أحمر، واثنان Contactor (للمروحة والمكيّف).');
    if(!sm||!sr||!fan||!ac||!rs.length)return out;
    const S=sandbox(board);const on=x=>S.get(x.id).st.on;const why=h=>S.fault()||h;
    S.run(600);ok(on(ac)&&!on(fan)&&!on(sr),'في الوضع الطبيعي: المكيّف يعمل، والمروحة والجرس مطفآن',why(!on(ac)?'يجب أن يعمل المكيّف في الوضع الطبيعي: غذّه عبر نقطة NC الخاصة بـKA.':'الجرس أو المروحة يعملان دون دخان.'));

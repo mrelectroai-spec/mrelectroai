@@ -478,8 +478,9 @@ $('zIn').onclick=()=>zoomBy(1/1.4);$('zOut').onclick=()=>zoomBy(1.4);
 $('tMove').onclick=()=>setTool('move');$('tWire').onclick=()=>{if(B.on)return lockMsg();setTool('wire');};$('tProbe').onclick=()=>setTool('probe');
 $('tTask').onclick=()=>{if(!PJ){toast('لا توجد مهمة في المختبر الحر. جرّب أي دارة.');return;}$('task').hidden=false;$('task').classList.toggle('min');};
 $('tLib').onclick=()=>{if(B.on)return lockMsg();openSheet('sLib');};
-function openSheet(id){closeSheets(id);$(id).classList.add('open');}
-function closeSheets(except){document.querySelectorAll('.sheet').forEach(s=>{if(s.id!==except)s.classList.remove('open');});}
+function zbxVis(){const z=document.getElementById('zbx');if(z)z.style.visibility=document.querySelector('.sheet.open')?'hidden':'';}
+function openSheet(id){closeSheets(id);$(id).classList.add('open');zbxVis();}
+function closeSheets(except){document.querySelectorAll('.sheet').forEach(s=>{if(s.id!==except)s.classList.remove('open');});zbxVis();}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheets();});
 
 /* ---------- مكتبة القطع ---------- */
