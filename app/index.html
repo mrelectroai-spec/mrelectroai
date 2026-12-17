@@ -307,8 +307,8 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 @keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes tabInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @keyframes tabInL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
-.mdl:not([hidden]),#tchM:not([hidden]),#pushM:not([hidden]){animation:fin .22s ease-out both}
-.mdl:not([hidden])>*,#tchM:not([hidden])>*,#pushM:not([hidden])>*{animation:mdIn .3s cubic-bezier(.2,.9,.25,1.1) both}
+.mdl:not([hidden]),#pushM:not([hidden]){animation:fin .22s ease-out both}
+.mdl:not([hidden])>*,#pushM:not([hidden])>*{animation:mdIn .3s cubic-bezier(.2,.9,.25,1.1) both}
 @keyframes mdIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 #xs:not([hidden]) .sheet2,#bks:not([hidden]) .sheet2{animation:shUp .34s cubic-bezier(.2,.9,.25,1) both}
 @keyframes shUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
@@ -320,7 +320,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <script src="../glass.js"></script>
 <script src="../t.js" data-page="app" defer></script>
 <script src="../lang.js" defer></script>
-<script src="path.js?v=1126"></script>
+<script src="path.js?v=1217b"></script>
 </head>
 <body>
 <input type="file" id="qrIn" accept="image/*" capture="environment" hidden><input type="file" id="qrPick" accept="image/*" hidden>
@@ -337,10 +337,12 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
  <div class="bl"><img src="icon-192.png" alt=""></div><div class="bz"><i></i><i></i><i></i></div></div>
 <script>(function(){function go(){var b=document.getElementById('boot');if(!b)return;b.style.opacity='0';setTimeout(function(){b.remove();},380);}if(document.readyState==='complete')setTimeout(go,150);else window.addEventListener('load',function(){setTimeout(go,150);});setTimeout(go,6000);})();</script>
 <div class="bg" aria-hidden="true"></div>
-<div id="tchM" hidden style="position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(3,10,8,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)"><div class="set" style="width:min(340px,100%);padding:18px;margin:0"><div style="font:700 17px 'Readex Pro',sans-serif;margin-bottom:10px;text-align:center">🎓 وضع الأستاذ</div><div id="tchBox"><input id="tchPw" type="password" inputmode="numeric" placeholder="كلمة المرور" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit"><div id="tchErr" style="color:#e5484d;font-size:13px;min-height:18px;margin-top:4px"></div><button type="button" id="tchOk" style="width:100%;padding:11px;border:0;border-radius:12px;background:#16A37C;color:#fff;font:inherit;font-weight:700">دخول</button></div></div></div>
 <div id="admM" hidden class="mdl" style="z-index:65"><div class="set mdb"><div class="mdt">🔐 دخول المشرف</div><p class="mds">البريد الإلكتروني وكلمة المرور نفسها الخاصة بصفحة المفاتيح. تُدخلها مرة واحدة على هذا الهاتف.</p>
 <input id="aE" class="pin" type="email" dir="ltr" placeholder="البريد الإلكتروني" autocomplete="username"><input id="aP" class="pin" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password"><div id="aErr" class="mde"></div>
 <div class="row"><button type="button" class="btn" id="aGo">دخول</button><button type="button" class="btn alt" data-close>إلغاء</button></div></div></div>
+<div id="cpM" hidden class="mdl" style="z-index:66"><div class="set mdb"><div class="mdt">🔒 تغيير كلمة مرور المشرف</div><p class="mds">بعد التغيير يخرج الحساب من الأجهزة الأخرى.</p>
+<input id="cpO" class="pin" type="password" dir="ltr" placeholder="كلمة المرور الحالية" autocomplete="current-password"><input id="cpN" class="pin" type="password" dir="ltr" placeholder="كلمة المرور الجديدة (10 خانات أو أكثر)" autocomplete="new-password"><input id="cpR" class="pin" type="password" dir="ltr" placeholder="أعد كتابة الجديدة" autocomplete="new-password"><label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px"><input type="checkbox" id="cpS">أظهر ما أكتبه</label><div id="cpE" class="mde"></div>
+<div class="row"><button type="button" class="btn" id="cpG">تغيير</button><button type="button" class="btn alt" data-close>إلغاء</button></div></div></div>
 <div id="bnM" hidden class="mdl" style="z-index:62"><div class="set mdb"><div class="mdt">📰 آخر أخبار الكتب</div><div class="mds" id="bnD" style="margin-top:-2px"></div>
 <div id="bnT" style="font-size:16px;line-height:1.9;white-space:pre-line;margin:10px 0 4px"></div>
 <div id="bnE" hidden><div class="mdl2">✏️ تعديل الخبر (وضع الأستاذ) <small style="font-weight:500;opacity:.75">كل سطر على حدة · متاح = تختفي</small></div><textarea id="bnX" class="pin" rows="7" style="height:auto;padding:10px;line-height:1.7"></textarea><button type="button" class="btn" id="bnS" style="width:100%;margin-top:6px">💾 حفظ وعرض للجميع</button></div>
@@ -533,7 +535,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.17a";
+var APPV="2026.12.17b";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -608,8 +610,8 @@ function cartBadge(){admGet('buy_requests?select=id&sent_at=is.null&created_at=g
 (function(){var K=$('tkG'),M=$('tmG');K.insertAdjacentHTML('afterbegin','<button type="button" id="cartBtn" class="pri" style="position:relative"><i>🛒</i>طلبات الكتب<span id="cartN" hidden style="position:absolute;top:6px;left:10px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;line-height:20px;font-weight:700"></span></button>');$('cartBtn').onclick=cartOpen;['keyBtn','klBtn','prBtn','ctBtn','pdfBtn'].forEach(function(id){var b=$(id);if(b)K.appendChild(b);});
  ['ppBtn','pushBtn'].forEach(function(id){var b=$(id);if(b)M.appendChild(b);});
  M.insertAdjacentHTML('afterbegin','<button type="button" id="tmBeta" class="pri"><i>🧪</i>مختبر التجربة</button>');$('tmBeta').onclick=function(){location.href='../panel/beta.html';};
- M.insertAdjacentHTML('beforeend','<button type="button" id="tmHb"><i>🏆</i>لوحة الشرف</button><button type="button" id="tmAdm"><i>🔐</i>دخول المشرف</button><button type="button" id="tmSet"><i>⚙️</i>الإعدادات</button><button type="button" id="tmOut"><i>👤</i>العودة كطالب</button>');
- $('tmHb').onclick=function(){$('hbOpen').click();};$('tmSet').onclick=function(){show('settings');};
+ M.insertAdjacentHTML('beforeend','<button type="button" id="tmHb"><i>🏆</i>لوحة الشرف</button><button type="button" id="tmAdm"><i>🔐</i>دخول المشرف</button><button type="button" id="tmPw"><i>🔒</i>تغيير كلمة المرور</button><button type="button" id="tmSet"><i>⚙️</i>الإعدادات</button><button type="button" id="tmOut"><i>👤</i>العودة كطالب</button>');
+ $('tmHb').onclick=function(){$('hbOpen').click();};$('tmPw').onclick=cpOpen;$('tmSet').onclick=function(){show('settings');};
  $('tmOut').onclick=function(){tchSet(false);toast('👤 عدتَ طالباً عادياً');};
  $('tmAdm').onclick=function(){admin().then(function(){toast('✅ مسجّل كمشرف');var t=document.querySelector('.nav button.on');show('tp');}).catch(function(){});};})();
 
@@ -659,17 +661,15 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change',function()
 $('segTheme').onclick=function(e){var b=e.target.closest('button');if(!b)return;ls('siteTheme',b.dataset.v);applyTheme(b.dataset.v);loadSet();};
 $('segLang').onclick=function(e){var b=e.target.closest('button');if(!b)return;if((b.dataset.v==='en')!==EN){ls(K,'settings');var lb=$('langBtn');if(lb)lb.click();else{ls('siteLang',b.dataset.v);location.reload();}}};
 $('reOnb').onclick=function(){onb();};
-/* وضع الأستاذ: كلمة سر (منخزّن الـ hash بس) ← بيفتح المشاريع وبيخلّيه يتخطّى القواعد بالكورسات */
-var TCH='7c884873b4a8f2c95a579b0f275146e69fc063481b4d601ec8adff43dbd8088a';
-function tchUI(){var on=ls('meaTeacher')==='1',ok=ls('meaTeacherOk')==='1';$('tchSw').setAttribute('aria-checked',on?'true':'false');$('tchSub').textContent=on?'✅ أنت الآن في وضع الأستاذ: كل شيء مفتوح':ok?'أنت الآن مثل أي طالب. فعّله للعودة إلى وضع الأستاذ':'بكلمة مرور: يفتح كل شيء دون أسئلة';$('tchBar').hidden=!on;var was=document.body.classList.contains('tmode');document.body.classList.toggle('tmode',on);if(was!==on)setTimeout(function(){show(on?'tp':'lab');},0);}
+/* وضع الأستاذ: بيفتح بس بحساب المدير (إيميل + باسورد)، والسيرفر هو يلي بيأكّد. ما في كلمة سر بالصفحة */
+function tchUI(){var on=ls('meaTeacher')==='1',ok=ls('meaTeacherOk')==='1';$('tchSw').setAttribute('aria-checked',on?'true':'false');$('tchSub').textContent=on?'✅ أنت الآن في وضع الأستاذ: كل شيء مفتوح':ok?'أنت الآن مثل أي طالب. فعّله للعودة إلى وضع الأستاذ':'بحساب المشرف: يفتح كل شيء دون أسئلة';$('tchBar').hidden=!on;var was=document.body.classList.contains('tmode');document.body.classList.toggle('tmode',on);if(was!==on)setTimeout(function(){show(on?'tp':'lab');},0);}
 function tchSet(on){ls('meaTeacher',on?'1':'0');tchUI();try{paths();renderBooks();}catch(e){}}
-if(ls('meaTeacher')==='1')ls('meaTeacherOk','1');
+if(!ls('meaAdm')){if(ls('meaTeacher')==='1')ls('meaTeacher','0');ls('meaTeacherOk','0');}else if(ls('meaTeacher')==='1')ls('meaTeacherOk','1');
 tchUI();
 function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:70;padding:10px 16px;border-radius:14px;background:rgba(10,30,25,.92);color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(d);setTimeout(function(){d.remove();},1800);}
-function tchToggle(){if(ls('meaTeacher')==='1'){tchSet(false);toast('👤 عدتَ طالباً عادياً');return;}$('tchErr').textContent='';$('tchPw').value='';$('tchM').hidden=false;setTimeout(function(){$('tchPw').focus();},50);}
+function tchToggle(){if(ls('meaTeacher')==='1'){tchSet(false);toast('👤 عدتَ طالباً عادياً');return;}tchOn();}
 /* 5 كبسات عاللوغو ← وضع الأستاذ (مخفي عن الناس) */
 (function(){var n=0,t=0;$('logo').addEventListener('click',function(){var now=Date.now();n=now-t<700?n+1:1;t=now;if(n>=5){n=0;tchToggle();}});})();
-$('tchM').onclick=function(e){if(e.target.id==='tchM')$('tchM').hidden=true;};
 $('tchBadge').onclick=function(){tchToggle();};
 $('tbHelp').onclick=function(){alert('🔑 مفتاح جديد: لمن يحصل على الكتاب\n🗂️ المفاتيح: جميع المفاتيح وتعديلها\n👥 الناس: كل من دخل، وبجانب كل شخص: طلب كتاب، هدية، شهادة، تفعيل كتب، واتساب\n📣 إشعار: إرسال إشعار للجميع\n📚 ملفات الكتب: رفع ملفات PDF للكتب\n💰 المحفظة: المبيعات، وتكاليف الطباعة، والربح');};
 
@@ -691,11 +691,36 @@ $('tbHelp').onclick=function(){alert('🔑 مفتاح جديد: لمن يحصل 
 /* ===== أدوات الأدمن بوضع الأستاذ: دخول مرة وحدة، مفاتيح، إشعارات ===== */
 function admTok(){try{return JSON.parse(ls('meaAdm')||'null');}catch(e){return null;}}
 function admSave(j){ls('meaAdm',JSON.stringify({a:j.access_token,r:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000}));}
-function admAuth(body,grant){return fetch(SBU+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){admSave(j);return j.access_token;});}
-var admWait=null;
+function admAuth(body,grant){return fetch(SBU+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw {bad:r.status>=400&&r.status<500&&r.status!==429,st:r.status};return r.json();}).then(function(j){admSave(j);return j.access_token;});}
+var admWait=null,admRef=null;
+function admRefresh(t){if(!admRef)admRef=admAuth({refresh_token:t.r},'refresh_token').then(function(a){admRef=null;return a;},function(e){admRef=null;throw e;});return admRef;}
 function admin(){var t=admTok();if(t&&Date.now()<t.exp)return Promise.resolve(t.a);
- if(t&&t.r)return admAuth({refresh_token:t.r},'refresh_token').catch(function(){ls('meaAdm','');return admin();});
+ if(t&&t.r)return admRefresh(t).catch(function(e){if(!e||!e.bad)throw new Error('لا يوجد اتصال بالإنترنت');ls('meaAdm','');return admin();});
  return new Promise(function(res){admWait=res;$('aErr').textContent='';$('admM').hidden=false;setTimeout(function(){$('aE').focus();},60);});}
+/* السيرفر بيقول إذا هالحساب مدير أو لا */
+function admIs(a){return fetch(SBU+'/rest/v1/rpc/is_site_admin',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(r.status===401||r.status===403)return false;if(!r.ok)throw {net:1};return r.json().then(function(x){return x===true;});});}
+function tchOff(){ls('meaAdm','');ls('meaTeacherOk','0');if(ls('meaTeacher')==='1')tchSet(false);else tchUI();}
+function tchOn(){admin().then(function(a){return admIs(a).then(function(ok){if(!ok){tchOff();toast('هذا الحساب ليس حساب مشرف');return;}ls('meaTeacherOk','1');tchSet(true);toast('🎓 وضع الأستاذ مفعّل');});}).catch(function(){toast('تحقق من اتصال الإنترنت');});}
+/* كل ما يفتح التطبيق بوضع الأستاذ: منأكّد مع السيرفر. بلا إنترنت بيضل متل ما هو */
+setTimeout(function(){if(ls('meaTeacher')!=='1')return;var t=admTok();if(!t||!t.r){tchOff();return;}
+ (Date.now()<t.exp?Promise.resolve(t.a):admRefresh(t)).then(admIs).then(function(ok){if(!ok)tchOff();}).catch(function(e){if(e&&e.bad)tchOff();});},1500);
+/* تغيير الباسورد: لازم الحالية أول، وبعدها منطلّع باقي الأجهزة */
+function cpOpen(){admin().then(function(){['cpO','cpN','cpR'].forEach(function(i){$(i).value='';$(i).type='password';});$('cpS').checked=false;$('cpE').textContent='';$('cpM').hidden=false;}).catch(function(){toast('تحقق من اتصال الإنترنت');});}
+$('cpS').onchange=function(){var y=this.checked?'text':'password';['cpO','cpN','cpR'].forEach(function(i){$(i).type=y;});};
+$('cpG').onclick=function(){var o=$('cpO').value,n=$('cpN').value,E=$('cpE'),em='';E.textContent='';
+ if(!o||!n){E.textContent='اكتب كلمة المرور الحالية والجديدة';return;}
+ if(n.length<10){E.textContent='الجديدة قصيرة: 10 خانات على الأقل';return;}
+ if(/^\d+$/.test(n)){E.textContent='لا تجعلها أرقاماً فقط: أضف أحرفاً';return;}
+ if(n===o){E.textContent='الجديدة هي نفسها الحالية';return;}
+ if(n!==$('cpR').value){E.textContent='الكلمتان الجديدتان غير متطابقتين';return;}
+ $('cpG').disabled=true;var H=function(a){return {apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'};},step=0,tk='';
+ admin().then(function(a){return fetch(SBU+'/auth/v1/user',{headers:H(a)});}).then(function(r){if(!r.ok)throw {st:r.status};return r.json();})
+ .then(function(u){em=u.email;step=1;return admAuth({email:em,password:o},'password');})
+ .then(function(a){tk=a;step=2;return fetch(SBU+'/auth/v1/user',{method:'PUT',headers:H(a),body:JSON.stringify({password:n})});})
+ .then(function(r){if(!r.ok)return r.json().catch(function(){return {};}).then(function(j){throw {st:r.status,code:j.error_code||''};});step=3;
+  return fetch(SBU+'/auth/v1/logout?scope=others',{method:'POST',headers:H(tk)}).then(function(x){return x.ok;},function(){return false;});})
+ .then(function(out){$('cpG').disabled=false;['cpO','cpN','cpR'].forEach(function(i){$(i).value='';});$('cpM').hidden=true;alert(out?'✅ تغيّرت كلمة المرور، وخرج الحساب من الأجهزة الأخرى (خلال ساعة على الأكثر).':'✅ تغيّرت كلمة المرور. لكن تعذّر إخراج الأجهزة الأخرى.');})
+ .catch(function(e){$('cpG').disabled=false;E.textContent=step===1&&e&&e.bad?'كلمة المرور الحالية غير صحيحة':e&&e.st===429?'محاولات كثيرة، انتظر قليلاً':step===2&&e&&e.code==='weak_password'?'كلمة المرور الجديدة ضعيفة، اختر أقوى':step===2&&e&&e.code==='same_password'?'الجديدة هي نفسها الحالية':'لم تتغيّر. تحقق من الإنترنت وحاول مرة أخرى';});};
 $('aGo').onclick=function(){var e=$('aE').value.trim(),p=$('aP').value;if(!e||!p){$('aErr').textContent='اكتب البريد الإلكتروني وكلمة المرور';return;}
  $('aGo').disabled=true;admAuth({email:e,password:p},'password').then(function(a){$('aGo').disabled=false;$('aP').value='';$('admM').hidden=true;if(admWait){var w=admWait;admWait=null;w(a);}})
  .catch(function(){$('aGo').disabled=false;$('aErr').textContent='البريد الإلكتروني أو كلمة المرور غير صحيحة';});};
@@ -1123,7 +1148,7 @@ $('keS').onclick=function(){var tl=vals('keB').join(',');if(!tl){$('keE').textCo
  .then(function(r){if(!r.ok)throw new Error('لم يُحفظ ('+r.status+')');return r.json();}).then(function(j){$('keS').disabled=false;if(j&&j[0]){var i=KL.indexOf(x);KL[i]=j[0];KE.x=j[0];KE.unbind=false;keOpen(j[0]);klRender();}toast('✅ تم الحفظ');})
  .catch(function(e){$('keS').disabled=false;$('keE').textContent=e.message||'لا يوجد اتصال بالإنترنت';});};
 /* إرسال إشعار (وضع الأستاذ) */
-var TCODE='';
+
 function pList(){var L=NEWS.filter(function(n){return /^db-/.test(n.id);});
  $('pList').innerHTML=L.length?L.map(function(n){return '<div class="pli"><div><b></b><small>'+(n.date||'')+'</small></div><button type="button" data-del="'+n.id.slice(3)+'" aria-label="حذف">🗑️</button></div>';}).join(''):'<p class="mds" style="margin-top:6px">لا توجد إشعارات حالياً.</p>';
  [].forEach.call($('pList').querySelectorAll('.pli b'),function(el,i){el.textContent=L[i].title;});}
@@ -1150,10 +1175,7 @@ $('pGo').onclick=function(){var t=$('pT').value.trim(),b=$('pB').value.trim(),u=
    /* فوري عبر Firebase */
    admin().then(function(tk){return fetch(SBU+'/functions/v1/mea-push',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify({id:'db-'+r.id,title:t,body:b,url:u||''})});}).then(function(x){return x.json();}).then(function(x){if(x&&x.ok)toast('⚡ وصل فوراً إلى جميع الهواتف');else toast('⏱️ يصل خلال ربع ساعة');}).catch(function(){});loadNews().then(function(d){NEWS=(d.items||[]).slice(0,10);badge();});}
   else $('pE').textContent=(r&&r.msg)||'لم يُرسل، حاول مرة أخرى.';}).catch(function(err){$('pGo').disabled=false;$('pE').style.color='#ff6b6b';$('pE').textContent='لم يُرسل: '+((err&&err.message)||'لا يوجد اتصال بالإنترنت');});};
-$('tchSw').onclick=function(){if(ls('meaTeacher')==='1'){tchSet(false);return;}if(ls('meaTeacherOk')==='1'){tchSet(true);return;}var b=$('tchBox');b.hidden=!b.hidden;if(!b.hidden)$('tchPw').focus();};
-function tchGo(){var v=$('tchPw').value.trim();if(!v)return;crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(h){var x=Array.from(new Uint8Array(h)).map(function(c){return c.toString(16).padStart(2,'0');}).join('');
- if(x===TCH){TCODE=v;ls('meaTeacherOk','1');ls('meaTeacher','1');$('tchM').hidden=true;toast('🎓 وضع الأستاذ مفعّل');$('tchPw').value='';$('tchErr').textContent='';tchUI();try{paths();renderBooks();}catch(e){}}else $('tchErr').textContent='كلمة المرور غير صحيحة';});}
-$('tchOk').onclick=tchGo;$('tchPw').onkeydown=function(e){if(e.key==='Enter')tchGo();};
+$('tchSw').onclick=function(){if(ls('meaTeacher')==='1'){tchSet(false);return;}tchOn();};
 $('share').onclick=function(){var u='https://mrelectroai-spec.github.io/mrelectroai/app/',t=EN?'MrElectroAI: labs, courses and tools for electricians':'MrElectroAI: مختبر، ودورات مجانية، وأدوات للكهربائيين';
  if(navigator.share)navigator.share({title:'MrElectroAI',text:t,url:u}).catch(function(){});else location.href='https://wa.me/?text='+encodeURIComponent(t+'\n'+u);};
 

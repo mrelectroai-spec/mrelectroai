@@ -274,6 +274,7 @@
     o.innerHTML='<div style="max-width:340px;width:100%;background:#0E1D19;border:1px solid rgba(34,199,155,.45);border-radius:22px;padding:22px;text-align:center;color:#fff"><div style="font-size:42px">🔒</div><b style="display:block;font-size:18px;margin:8px 0">خلصت الأيام المجانية</b><p style="color:#9FB8B0;line-height:1.8;font-size:14px;margin:0 0 14px">هالأداة بتنفتح مع '+(BOOK_OF[TOOL]?'كتابها':'أي كتاب')+' من كتب MrElectroAI.</p><a href="'+SITE+'app/#books" style="display:block;padding:12px;border-radius:14px;background:#22C79B;color:#04140F;font-weight:700;text-decoration:none">📚 شوف الكتب</a></div>';
     document.body.appendChild(o); }
   async function boot(){
+    try{if(localStorage.getItem('meaTeacher')==='1'&&!localStorage.getItem('meaAdm')){localStorage.removeItem('meaTeacher');localStorage.removeItem('meaTeacherOk');}}catch(e){}
     try{ if(localStorage.getItem('meaTeacher')==='1') return; }catch(e){}
     if(FREE_LEFT>0){ freeBanner(FREE_LEFT); return; }
     if(!BOOK_OF[TOOL]){ if(anyBook()) return; gate(); return; }

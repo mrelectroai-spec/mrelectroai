@@ -1,3 +1,5 @@
+/* وضع الأستاذ بلا حساب المدير ما بيمشي */
+try{if(localStorage.getItem('meaTeacher')==='1'&&!localStorage.getItem('meaAdm')){localStorage.removeItem('meaTeacher');localStorage.removeItem('meaTeacherOk');}}catch(e){}
 /* 📲 المحتوى بيفتح بالتطبيق بس: إذا انفتح بمتصفّح أندرويد، منحوّلو عصفحة «افتح بالتطبيق».
    (المفتاح بينربط بالتلفون جوّا التطبيق، والمتصفّح بيعتبر تلفون تاني) */
 (function(){try{var ua=navigator.userAgent||'';

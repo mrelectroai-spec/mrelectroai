@@ -1,5 +1,6 @@
 // mea-book: بيعطي رابط تنزيل مؤقت لـ PDF الكتاب، بس للي معو مفتاح شغّال عهالتلفون وفيه PDF.
 // كل نسخة بتنطبع عليها رقم المفتاح ورقم الشاري بأسفل كل صفحة (منحفظها مرة وحدة بـ stamped/).
+// ما منعطي أبداً نسخة بلا رقم المفتاح. وimportAll بدو secret = BOOKS_KEY.
 import { PDFDocument, rgb, StandardFonts, degrees } from "https://esm.sh/pdf-lib@1.17.1";
 
 const CORS = {
@@ -13,14 +14,20 @@ const LANGS = ["ar", "en", "fr"];
 const fileOf = (book: string, lang: string) => book + (lang && lang !== "ar" ? "_" + lang : "");
 const ENC = "https://raw.githubusercontent.com/mrelectroai-spec/mrelectroai/main/enc/";
 
-async function importBook(url: string, H: Record<string, string>, book: string): Promise<Uint8Array | null> {
+async function booksKey(url: string, H: Record<string, string>): Promise<string | null> {
   const k = await fetch(url + "/rest/v1/app_secrets?name=eq.BOOKS_KEY&select=value", { headers: H });
+  if (!k.ok) return null;
   const row = (await k.json())[0];
-  if (!row) return null;
+  return row && row.value ? String(row.value) : null;
+}
+
+async function importBook(url: string, H: Record<string, string>, book: string): Promise<Uint8Array | null> {
+  const value = await booksKey(url, H);
+  if (!value) return null;
   const e = await fetch(ENC + book + ".bin", { cache: "no-store" });
   if (!e.ok) return null;
   const buf = new Uint8Array(await e.arrayBuffer());
-  const raw = Uint8Array.from(row.value.match(/../g).map((h: string) => parseInt(h, 16)));
+  const raw = Uint8Array.from(value.match(/../g)!.map((h: string) => parseInt(h, 16)));
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
   let pdf: Uint8Array;
   try { pdf = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12))); } catch (_) { return null; }
@@ -42,10 +49,12 @@ Deno.serve(async (req) => {
   try {
     const url = Deno.env.get("SUPABASE_URL")!, srk = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const H = { apikey: srk, Authorization: "Bearer " + srk };
-    const { code, device, book, importAll, replace, lang } = await req.json();
+    const { code, device, book, importAll, replace, lang, secret } = await req.json();
     const lg = LANGS.includes(lang) ? lang : "ar";
     const fb = fileOf(book, lg);
     if (importAll) {
+      const want = await booksKey(url, H);
+      if (!want || secret !== want) return json({ ok: false, msg: "ممنوع" }, 403);
       const out: Record<string, unknown> = {};
       // replace: من باتش النسخ الجديدة (بس إذا مفتاح BOOKS_KEY موجود، وبينمحى بعدها)
       for (const b of Object.keys(BOOKS).flatMap((x) => LANGS.map((l) => fileOf(x, l)))) {
@@ -73,11 +82,11 @@ Deno.serve(async (req) => {
 
     const stampedPath = `stamped/${c}-${fb}.pdf`;
     const exists = await fetch(url + "/storage/v1/object/info/books/" + stampedPath, { headers: H });
-    let path = stampedPath;
     if (!exists.ok) {
       const src = await fetch(url + "/storage/v1/object/books/" + fb + ".pdf", { headers: H });
       const bytes = src.ok ? new Uint8Array(await src.arrayBuffer()) : await importBook(url, H, fb);
       if (!bytes) return json({ ok: false, msg: "ملف الكتاب لسّا ما انرفع. احكي أنور" }, 404);
+      const NO = "ما قدرنا نجهّز نسختك هلق. جرّب كمان شوي، وإذا ما مشي الحال احكي أنور";
       try {
         const doc = await PDFDocument.load(bytes, { updateMetadata: false });
         const font = await doc.embedFont(StandardFonts.Helvetica);
@@ -92,12 +101,12 @@ Deno.serve(async (req) => {
         doc.setTitle(`${BOOKS[book]} - ${c}`);
         const out = await doc.save({ useObjectStreams: true });
         const up = await fetch(url + "/storage/v1/object/books/" + stampedPath, { method: "POST", headers: { ...H, "Content-Type": "application/pdf", "x-upsert": "true" }, body: out });
-        if (!up.ok) path = fb + ".pdf";
+        if (!up.ok) return json({ ok: false, msg: NO }, 503);
       } catch (_) {
-        path = fb + ".pdf";
+        return json({ ok: false, msg: NO }, 503);
       }
     }
-    const s = await fetch(url + "/storage/v1/object/sign/books/" + path, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 600 }) });
+    const s = await fetch(url + "/storage/v1/object/sign/books/" + stampedPath, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 600 }) });
     const sj = await s.json();
     if (!sj.signedURL) return json({ ok: false, msg: "ما قدرنا نجهّز الرابط" }, 500);
     const name = `MrElectroAI-${BOOKS[book]}${lg === "ar" ? "" : "-" + lg}.pdf`;

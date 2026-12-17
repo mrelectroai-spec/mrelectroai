@@ -11,8 +11,8 @@ const MAX_MISTAKES=15; // تُفتح المشاريع عند إنهاء الدو
 const CERT_MAX=5; // الشهادة من أنور: 5 أخطاء أو أقل
 const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const set=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-// فتح المشاريع للأستاذ (للتجربة): ?teacher=mea بأي صفحة
-try{if(/[?&]teacher=mea\b/.test(location.search))set('meaTeacher','1');}catch(e){}
+// وضع الأستاذ بلا حساب المدير ما بيمشي
+try{if(localStorage.getItem('meaTeacher')==='1'&&!localStorage.getItem('meaAdm')){localStorage.removeItem('meaTeacher');localStorage.removeItem('meaTeacherOk');}}catch(e){}
 function status(id){const c=C[id];let S=null;try{S=JSON.parse(get(c.key)||'null');}catch(e){}
  const read=get('meaRead_'+id)==='1';
  const rules=S&&S.rules?S.rules:{};let mistakes=0,answers=0,passed=0;const per=[];
