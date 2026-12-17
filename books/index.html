@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كتب MrElectroAI — أنور الحسن الجاسم</title>
+<title>كتب MrElectroAI — فريق أنور الجاسم</title>
 <meta name="description" content="ستّة كتب بلغة الورشة: الكهربا، الكلاسيك كنترول، الطاقة الشمسية، KNX، تشخيص أعطال السيارات ومفاتيح السيارات. اطلب كتابك على واتساب، PDF أو مطبوع.">
 <meta name="theme-color" content="#070F0D">
 <meta property="og:title" content="كتب MrElectroAI">
@@ -47,10 +47,10 @@ h1 em{font-style:normal;color:var(--volt)}
 .dots button{width:8px;height:8px;border-radius:9px;border:0;background:var(--line);cursor:pointer;transition:.25s;padding:0}
 .dots button.on{width:24px;background:var(--volt)}
 
-.info{text-align:center;margin:18px auto 0;max-width:520px;min-height:190px}
+.info{text-align:center;margin:18px auto 0;max-width:540px;min-height:250px}
 .info .k{font-family:'JetBrains Mono',monospace;color:var(--volt);font-size:12.5px;letter-spacing:.06em}
 .info h2{font-size:22px;line-height:1.4;margin:4px 0 6px}
-.info p{color:var(--muted);font-size:15px}
+.info p{color:var(--muted);font-size:15px;line-height:1.85}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:600;font-size:15.5px;border:0;cursor:pointer;font-family:inherit}
 .btn-p{background:var(--volt);color:var(--volt-ink)}
@@ -119,7 +119,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 110px}
 <header><div class="wrap">
   <a class="logo" href="../"><span class="m"><svg class="i"><use href="#i-bolt"/></svg></span><b>MrElectroAI</b></a>
   <h1>ستّة كتب <em>بلغة الورشة</em></h1>
-  <p class="sub">من أنور الحسن الجاسم، كهربجي ومدرّب من لبنان. لفّ الدولاب، نقّي كتابك، واطلبو عالواتساب PDF أو مطبوع.</p>
+  <p class="sub">من فريق أنور الجاسم. لفّ الدولاب، نقّي كتابك، نزّل العيّنة ببلاش، واطلبو عالواتساب PDF أو مطبوع.</p>
 </div></header>
 
 <div class="wheel">
@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 110px}
     <p id="b-d"></p>
     <div class="btns">
       <button class="btn btn-p" id="b-order"><svg class="i"><use href="#i-wa"/></svg> اطلب هالكتاب</button>
-      <a class="btn btn-s" id="b-sample" target="_blank" rel="noopener">اقرا العيّنة المجانية</a>
+      <a class="btn btn-s" id="b-sample" download>⬇ نزّل العيّنة المجانية</a>
     </div>
   </div>
 
@@ -180,7 +180,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 110px}
   </section>
 </div>
 
-<footer><b>MrElectroAI</b> — أنور الحسن الجاسم<br>+961 79 434 479</footer>
+<footer><b>MrElectroAI</b> — فريق أنور الجاسم<br>+961 79 434 479</footer>
 
 <a class="fab" href="https://wa.me/96179434479" target="_blank" rel="noopener" aria-label="واتساب"><svg class="i"><use href="#i-wa"/></svg></a>
 
@@ -214,12 +214,18 @@ const VIDEO = '';   // الفيديو بينحط من لوحة أنور: admin/v
 
 const WA = '96179434479';
 const BOOKS = [
-  {n:1, t:'الكهرباء بالمختصر المفيد', c:'../course/cover.jpg?v=1121b', d:'18 قاعدة للمبتدئ من الصفر: من الفولت والأمبير للتابلو والقازان وكيف تلاقي العطل.', s:''},
-  {n:2, t:'الكلاسيك كنترول بالمختصر المفيد', c:'../classic/cover.jpg?v=1121b', d:'25 قاعدة على بناية وحدة، من محوّل الدولة لآخر موتور.', s:'../sample/'},
-  {n:3, t:'الطاقة الشمسية بالمختصر المفيد', c:'../solar/cover.jpg?v=1121b', d:'32 قاعدة على نفس البناية: كل شقّة نظام غير، والحسابات كاملة.', s:'../sample/#solar'},
-  {n:4, t:'الأوتوميشن و KNX بالمختصر المفيد', c:'../knx/cover.jpg?v=1214', d:'18 قاعدة على شقة حقيقية: كيف بتحوّل البيت العادي لبيت ذكي بـ KNX.', s:'../offer/sample.html'},
-  {n:5, t:'تشخيص أعطال السيارات', c:'../cars/diag-cover.jpg?v=1217', d:'من الصفر لتشخيص أعطال السيارات الحديثة: كل كود بصفحة، لكيا وهوندا ومرسيدس وBMW.', s:'../sample/diag-sample.pdf'},
-  {n:6, t:'مفاتيح السيارات من الصفر', c:'../cars/keys-cover.jpg?v=1217', d:'12 فصل بنسخة الورشة: المفاتيح والإيموبلايزر لكيا وهيونداي وهوندا ومرسيدس وBMW.', s:'../sample/keys-sample.pdf'}
+  {n:1, t:'الكهرباء بالمختصر المفيد', c:'../course/cover.jpg?v=1121b', s:'../sample/books-sample.pdf',
+   d:'للمبتدئ من الصفر. 18 قاعدة من الفولت والأمبير للتابلو والقازان، ولحتى تعرف تلاقي العطل بإيدك. كل قاعدة فيها تشبيه بلدي، شرح فني، أسرار الورشة، ورسمة.'},
+  {n:2, t:'الكلاسيك كنترول بالمختصر المفيد', c:'../classic/cover.jpg?v=1121b', s:'../sample/classic-sample.pdf',
+   d:'25 قاعدة على بناية وحدة، من محوّل الدولة لآخر موتور. بتفهم الـ Contactor والـ Overload والـ Timer ودارات التشغيل متل ما بتلاقيها بالشغل، على معايير IEC.'},
+  {n:3, t:'الطاقة الشمسية بالمختصر المفيد', c:'../solar/cover.jpg?v=1121b', s:'../sample/solar-sample.pdf',
+   d:'32 قاعدة على نفس البناية، كل شقّة ركّبت نظام غير: On-grid وOff-grid وهايبرد. بتعرف قديش بيصرف البيت، كم كيلو لازم تركّب، وقديش بتضاين البطارية بالليل، والحسابات كاملة.'},
+  {n:4, t:'الأوتوميشن و KNX بالمختصر المفيد', c:'../knx/cover.jpg?v=1214', s:'../sample/knx-sample.pdf',
+   d:'18 قاعدة على شقة حقيقية: كيف بيتحوّل البيت العادي لبيت ذكي. شو هو KNX، ليش هو ولا غيرو، ومين بيعمل شو بالمشروع، بلغة الكهربجي.'},
+  {n:5, t:'تشخيص أعطال السيارات', c:'../cars/diag-cover.jpg?v=1217', s:'../sample/diag-sample.pdf',
+   d:'من الصفر لتشخيص أعطال السيارات الحديثة: أول توصيلة لجهاز الفحص، كيف تقرا الـ Live Data والـ Fuel Trim، وأكواد الأعطال كل كود بصفحة، لكيا وهوندا ومرسيدس وBMW.'},
+  {n:6, t:'مفاتيح السيارات من الصفر', c:'../cars/keys-cover.jpg?v=1217', s:'../sample/keys-sample.pdf',
+   d:'نسخة الورشة: 12 فصل عن المفتاح من جوّا، الشريحة، الشيفرات والفحص، لكيا وهيونداي وهوندا ومرسيدس وBMW.'}
 ];
 
 const track=document.getElementById('track'), dots=document.getElementById('dots');
@@ -249,7 +255,7 @@ function show(){
   document.getElementById('b-k').textContent='الكتاب '+b.n+' من '+BOOKS.length;
   document.getElementById('b-t').textContent=b.t;
   document.getElementById('b-d').textContent=b.d;
-  const sm=document.getElementById('b-sample'); sm.hidden=!b.s; if(b.s) sm.href=b.s;
+  const sm=document.getElementById('b-sample'); sm.hidden=!b.s; if(b.s){ sm.href=b.s; sm.setAttribute('download','عينة - '+b.t+'.pdf'); sm.onclick=()=>{try{window.meaTrack&&window.meaTrack('sample-'+b.n)}catch(e){}}; }
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
 }
 let raf; track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)},{passive:true});
@@ -292,7 +298,7 @@ document.getElementById('form').onsubmit=e=>{
   if(!name||!area||!phone){err.textContent='عبّي اسمك وعنوانك ورقمك لحتى نكمّل.';return;}
   if(phone.replace(/\D/g,'').length<7){err.textContent='الرقم مش كامل، شيّكو.';return;}
   try{localStorage.setItem('mea_order',JSON.stringify({name,area,phone}));}catch(e){}
-  const msg='مرحبا أنور،\nأنا '+name+' من '+area+'.\nرقم تلفوني: '+phone+'\n\nبدي الكتاب '+b.n+': «'+b.t+'»\nالنسخة: '+fmt;
+  const msg='مرحبا فريق أنور الجاسم،\nأنا '+name+' من '+area+'.\nرقم تلفوني: '+phone+'\n\nبدي الكتاب '+b.n+': «'+b.t+'»\nالنسخة: '+fmt;
   try{ if(window.meaTrack) window.meaTrack('order-'+b.n); }catch(e){}
   sheet.classList.remove('on');
   location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
