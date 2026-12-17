@@ -298,7 +298,7 @@ details summary{cursor:pointer;color:var(--volt);font-size:14.5px}
   // ---------- head ----------
   function head() {
     return `<div class="top"><h1>لوحة <b>أنور</b></h1>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="ib" id="rf">↻ حدّث</button><button class="ib" id="th">ليلي/نهاري</button><button class="ib" id="pwb">كلمة السر</button><button class="ib" id="lo">اطلع</button></div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><a class="ib" href="video.html" style="text-decoration:none">🎬 فيديو الكتب</a><button class="ib" id="rf">↻ حدّث</button><button class="ib" id="th">ليلي/نهاري</button><button class="ib" id="pwb">كلمة السر</button><button class="ib" id="lo">اطلع</button></div></div>
       <div class="bar tabs" id="tabs">${[['people', 'الناس'], ['leads', 'المسجّلين' + (LEADS.length + SITE_L.length ? ' (' + new Set([...LEADS, ...SITE_L].map((x) => phoneKey(x.phone))).size + ')' : '')], ['visits', 'الزيارات'], ['sales', 'المبيعات']].map(([k, l]) => `<button class="chip big ${TAB === k ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>`;
   }
   function wireHead() {

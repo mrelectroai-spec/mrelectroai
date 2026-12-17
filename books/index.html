@@ -210,8 +210,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 110px}
 </div>
 
 <script>
-/* ── إذا جهز الفيديو: حطّ رابطو هون (يوتيوب، تيك توك، أو ملف mp4) ── */
-const VIDEO = '';
+const VIDEO = '';   // الفيديو بينحط من لوحة أنور: admin/video.html
 
 const WA = '96179434479';
 const BOOKS = [
@@ -260,15 +259,19 @@ document.querySelector('.nav-b.next').onclick=()=>go(cur+1);
 addEventListener('load',()=>{track.scrollLeft=0; go(0); paint();});
 paint();
 
-/* ── الفيديو ── */
-(function(){
+/* ── الفيديو: أنور بيرفعو من لوحتو (admin/video.html) ── */
+function putVideo(VIDEO){
   if(!VIDEO) return; const box=document.getElementById('video'); let h='';
   let m=VIDEO.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
   if(m) h='<iframe src="https://www.youtube.com/embed/'+m[1]+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="فيديو الكتب"></iframe>';
   else if((m=VIDEO.match(/tiktok\.com\/.*video\/(\d+)/))) h='<iframe src="https://www.tiktok.com/embed/v2/'+m[1]+'" allowfullscreen title="فيديو الكتب"></iframe>';
-  else h='<video src="'+VIDEO+'" controls playsinline preload="metadata"></video>';
+  else h='<video src="'+VIDEO.replace(/"/g,'')+'" controls playsinline preload="metadata"></video>';
+  if(/tiktok\.com/.test(VIDEO)&&!m){ h='<div class="ph"><a class="btn btn-p" href="'+VIDEO.replace(/"/g,'')+'" target="_blank" rel="noopener">شوف الفيديو عتيك توك</a></div>'; }
   box.innerHTML=h;
-})();
+}
+if(VIDEO) putVideo(VIDEO);
+else fetch('https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/site_settings?key=eq.books_video&select=value',{headers:{apikey:'sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK'}})
+  .then(r=>r.ok?r.json():[]).then(j=>{ if(j[0]&&j[0].value) putVideo(j[0].value); }).catch(()=>{});
 
 /* ── الطلب: بيسأل الاسم والعنوان والرقم، وبيفتح واتساب برسالة جاهزة ── */
 const sheet=document.getElementById('sheet'), sel=document.getElementById('f-book');

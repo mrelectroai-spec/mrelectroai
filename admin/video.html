@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فيديو صفحة الكتب · لوحة أنور</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#070F0D;--panel:#0E1A17;--line:#1E332D;--volt:#22C79B;--ink:#031310;--text:#E8F2EE;--muted:#7B928C;--err:#F07D6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--void);color:var(--text);font-family:'Readex Pro',system-ui,sans-serif;line-height:1.7;padding:22px 16px}
+.card{max-width:480px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+h1{font-size:21px;margin-bottom:4px}p.m{color:var(--muted);font-size:14.5px}
+label{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 6px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--void);color:var(--text);font:inherit;font-size:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;border:0;background:var(--volt);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:14px}
+.btn.s{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
+.btn:disabled{opacity:.6}
+.err{color:var(--err);font-size:14px;margin-top:10px;min-height:1em}.ok{color:var(--volt)}
+video{width:100%;max-height:420px;border-radius:14px;background:#000;margin-top:14px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:14px;display:none}.bar i{display:block;height:100%;width:0;background:var(--volt);transition:width .2s}
+a{color:var(--volt)}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+(function(){
+  const SB='https://utjpvjnhffapbwpbkkuc.supabase.co', KEY='sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK', TK='mea_admin_session', BUCKET='site_media', MAX=50*1024*1024;
+  const $=id=>document.getElementById(id), app=$('app');
+  const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  let T=ls.get(TK);
+  async function auth(body,grant){
+    const r=await fetch(SB+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error('login');
+    T={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}; ls.set(TK,T);
+    try{localStorage.setItem('mea_owner','1')}catch(e){} return T;
+  }
+  async function token(){ if(!T) throw new Error('nologin'); if(Date.now()>T.exp-60000) await auth({refresh_token:T.rt},'refresh_token'); return T.at; }
+  async function current(){
+    const r=await fetch(SB+'/rest/v1/site_settings?key=eq.books_video&select=value',{headers:{apikey:KEY}});
+    const j=r.ok?await r.json():[]; return (j[0]&&j[0].value)||'';
+  }
+  async function save(v){
+    const at=await token();
+    const r=await fetch(SB+'/rest/v1/site_settings',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+at,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify({key:'books_video',value:v,updated_at:new Date().toISOString()})});
+    if(r.status===401){T=null;ls.set(TK,null);throw new Error('nologin');}
+    if(!r.ok) throw new Error('save');
+  }
+  function login(msg){
+    app.innerHTML='<h1>لوحة أنور</h1><p class="m">فوت لترفع فيديو صفحة الكتب.</p><form id="lf"><label for="em">الإيميل</label><input id="em" type="email" dir="ltr" autocomplete="username" required><label for="pw">كلمة السر</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required><div class="err" id="er"></div><button class="btn" type="submit">فوت</button></form>';
+    $('er').textContent=msg||'';
+    $('lf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+      try{await auth({email:$('em').value.trim(),password:$('pw').value},'password');main();}catch(x){$('er').textContent='الإيميل أو كلمة السر غلط.';b.disabled=false;}};
+  }
+  async function main(){
+    if(!T) return login();
+    const v=await current();
+    app.innerHTML='<h1>فيديو صفحة الكتب</h1><p class="m">الفيديو اللي بترفعو هون بيطلع دغري بصفحة الكتب.</p>'+
+      (v?(/\.(mp4|mov|webm|3gp|mkv)(\?|$)/i.test(v)||v.indexOf('/storage/')>0?'<video src="'+v+'" controls playsinline preload="metadata"></video>':'<p class="m" style="margin-top:12px">الفيديو الحالي: <a href="'+v.replace(/"/g,'')+'" target="_blank" rel="noopener">رابط</a></p>'):'<p class="m" style="margin-top:12px">بعد ما في فيديو.</p>')+
+      '<input type="file" id="f" accept="video/*" hidden>'+
+      '<button class="btn" id="up">⬆ ارفع فيديو من تلفونك</button>'+
+      '<div class="bar" id="bar"><i id="bi"></i></div><div class="err" id="er"></div>'+
+      '<hr><label for="ln">أو حطّ رابط يوتيوب أو تيك توك</label><input id="ln" dir="ltr" placeholder="https://...">'+
+      '<button class="btn s" id="sl">احفظ الرابط</button>'+
+      (v?'<button class="btn s" id="rm">شيل الفيديو من الصفحة</button>':'')+
+      '<p class="m" style="margin-top:16px"><a href="../books/" target="_blank">شوف صفحة الكتب</a> · <a href="./">رجوع للوحة</a></p>';
+    const er=$('er');
+    $('up').onclick=()=>$('f').click();
+    $('f').onchange=async()=>{
+      const file=$('f').files[0]; if(!file) return; er.className='err'; er.textContent='';
+      if(file.size>MAX){er.textContent='الفيديو أكبر من 50 ميغا ('+Math.round(file.size/1048576)+' ميغا). صغّرو أو ارفعو عيوتيوب وحطّ الرابط.';return;}
+      let at; try{at=await token();}catch(x){return login('خلصت الجلسة، فوت من جديد.');}
+      const ext=((file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,''))||'mp4';
+      const name='books-video-'+Date.now()+'.'+ext;
+      const b=$('up'); b.disabled=true; b.textContent='عم يرفع…'; $('bar').style.display='block';
+      const xhr=new XMLHttpRequest(); xhr.open('POST',SB+'/storage/v1/object/'+BUCKET+'/'+name);
+      xhr.setRequestHeader('apikey',KEY); xhr.setRequestHeader('Authorization','Bearer '+at);
+      xhr.setRequestHeader('Content-Type',file.type||'video/mp4'); xhr.setRequestHeader('x-upsert','true');
+      xhr.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$('bi').style.width=p+'%';b.textContent='عم يرفع… '+p+'%';}};
+      xhr.onerror=()=>{er.textContent='انقطع الرفع، جرّب كمان مرّة.';b.disabled=false;b.textContent='⬆ ارفع فيديو من تلفونك';};
+      xhr.onload=async()=>{
+        if(xhr.status>=300){er.textContent=xhr.status===413?'الفيديو كبير كتير، صغّرو أو حطّ رابط يوتيوب.':'ما زبط الرفع ('+xhr.status+'). جرّب كمان مرّة.';b.disabled=false;b.textContent='⬆ ارفع فيديو من تلفونك';return;}
+        try{await save(SB+'/storage/v1/object/public/'+BUCKET+'/'+name);er.className='err ok';er.textContent='✓ انرفع، وصار بصفحة الكتب.';setTimeout(main,1500);}
+        catch(x){if(x.message==='nologin')return login('خلصت الجلسة، فوت من جديد.');er.textContent='انرفع بس ما انحفظ، جرّب كمان مرّة.';b.disabled=false;}
+      };
+      xhr.send(file);
+    };
+    $('sl').onclick=async()=>{const u=$('ln').value.trim(); er.className='err';
+      if(!/^https:\/\/(www\.|m\.|vm\.)?(youtube\.com|youtu\.be|tiktok\.com)\//i.test(u)){er.textContent='حطّ رابط يوتيوب أو تيك توك.';return;}
+      try{await save(u);er.className='err ok';er.textContent='✓ انحفظ.';setTimeout(main,1200);}catch(x){if(x.message==='nologin')return login('خلصت الجلسة، فوت من جديد.');er.textContent='ما انحفظ، جرّب كمان مرّة.';}};
+    if($('rm')) $('rm').onclick=async()=>{try{await save('');main();}catch(x){if(x.message==='nologin')return login('خلصت الجلسة، فوت من جديد.');er.textContent='ما زبط، جرّب كمان مرّة.';}};
+  }
+  main().catch(()=>login());
+})();
+</script>
+</body>
+</html>
