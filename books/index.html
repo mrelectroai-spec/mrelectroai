@@ -266,8 +266,11 @@ let raf; track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requ
 addEventListener('resize',paint);
 document.querySelector('.nav-b.prev').onclick=()=>go(cur-1);
 document.querySelector('.nav-b.next').onclick=()=>go(cur+1);
-addEventListener('load',()=>{track.scrollLeft=0; go(0); paint();});
-paint();
+/* رابط مباشر لكل كتاب: ?b=1 لحد ?b=6 */
+const want=Number(new URLSearchParams(location.search).get('b')), first=(Number.isInteger(want)&&want>=1&&want<=BOOKS.length)?want-1:0;
+function start(){ slides[first].scrollIntoView({behavior:'instant',inline:'center',block:'nearest'}); paint(); }
+addEventListener('load',start);
+start();
 
 /* ── الفيديو: أنور بيرفعو من لوحتو (admin/video.html) ── */
 function putVideo(VIDEO){
