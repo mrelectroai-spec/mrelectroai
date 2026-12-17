@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عرض الإطلاق – كتاب الأوتوميشن و KNX</title>
-<meta property="og:title" content="عرض الإطلاق – أول 30 نسخة بـ 19$">
+<meta property="og:title" content="عرض الإطلاق – أول 30 نسخة PDF بـ 19$">
 <meta property="og:description" content="كتاب الأوتوميشن و KNX بالمختصر المفيد – MrElectroAI">
 <meta property="og:image" content="https://mrelectroai-spec.github.io/mrelectroai/knx/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,9 @@ h1{font-size:24px;line-height:1.5;margin-bottom:6px}
 .win{display:none;background:linear-gradient(135deg,#3a2a05,#1a1200);border:2px solid var(--gold);border-radius:16px;padding:18px;margin-top:12px}
 .win h2{color:var(--gold);font-size:22px;margin-bottom:6px}
 .win p{font-size:14px;line-height:1.8}
+.pdf{display:inline-block;border:1.5px solid var(--acc);color:var(--acc);border-radius:10px;padding:7px 14px;font-weight:700;font-size:14px;margin:-6px 0 16px}
+.s.cf::before{content:"✓";position:absolute;bottom:-5px;left:-3px;font-size:12px;color:var(--acc)}
+.act{margin-top:8px}.act button{margin:4px}.act .ok{border-color:var(--acc);color:var(--acc)}
 .foot{color:var(--mut);font-size:12px;margin-top:18px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:10px}
 .s{aspect-ratio:1;border-radius:9px;background:#10302a;border:1.5px solid var(--acc);color:var(--txt);font:700 16px 'Readex Pro',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.2s}
@@ -73,12 +76,13 @@ body.adm .adm-bar{display:block}
     <input id="pw" type="password" placeholder="password">
     <button class="btn" id="lg" style="font-size:16px;padding:12px">دخول المدير</button>
   </div>
-  <div class="adm-bar" id="admbar">🔧 وضع المدير: كبس على أي رقم محجوز لتلغيه · ⭐ = رقم محظوظ<br><button id="out">طلاع من وضع المدير</button></div>
+  <div class="adm-bar" id="admbar">🔧 وضع المدير: اكبس على رقم محجوز لتثبّتو أو تلغيه · ✓ = مثبّت · ⭐ = محظوظ<br>يلي مش مثبّت بيلتغي لحالو بعد 24 ساعة<div class="act" id="act"></div><button id="out">طلاع من وضع المدير</button></div>
 
   <div class="tag">🔥 عرض الإطلاق</div>
   <h1>الأوتوميشن و KNX<br>بالمختصر المفيد</h1>
   <img class="cover" src="../knx/cover.jpg" alt="غلاف الكتاب">
   <div class="price"><span class="new">19$</span><span class="old">29$</span></div>
+  <div class="pdf">📄 نسخة PDF فقط · مش مطبوع</div>
   <p style="font-size:13px;color:var(--mut);margin:-8px 0 12px">🌍 متوفّر بـ 3 لغات: عربي · English · Français</p>
   <a href="sample.html" style="display:block;border:1.5px solid var(--gold);color:var(--gold);border-radius:14px;padding:12px;font-weight:700;text-decoration:none;margin-bottom:16px">📖 اقرأ العيّنة ببلاش (أول قاعدتين)</a>
 
@@ -91,7 +95,7 @@ body.adm .adm-bar{display:block}
 
   <div class="box gifts">
     <h3>🎁 3 أرقام بتربح كتاب ببلاش</h3>
-    <p>إذا اخترت رقم محظوظ، بتختار كتاب هدية من كتبي</p>
+    <p>إذا اخترت رقم محظوظ، بتختار كتاب هدية من كتبي (PDF)</p>
     <div class="gl" id="gl">
       <div class="g"><span>🎁 هدية 1</span><span>متاحة</span></div>
       <div class="g"><span>🎁 هدية 2</span><span>متاحة</span></div>
@@ -102,18 +106,19 @@ body.adm .adm-bar{display:block}
   <div class="timer" id="timerWrap">بيخلص بعد <b id="timer">--</b></div>
 
   <button class="btn" id="go">اختار رقمك فوق 👆</button>
+  <p class="note" style="font-size:13px">⚠️ بعد ما تحجز، ابعت رسالة الواتساب لحتى يتثبّت رقمك. بلاها، بيرجع متاح لغيرك بعد 24 ساعة.</p>
   <div class="msg" id="msg"></div>
   <div class="win" id="win">
     <h2>🎉 مبروك! ربحت كتاب ببلاش</h2>
-    <p>رقمك <b id="wpos"></b><br>اختار هديتك:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية</p>
+    <p>رقمك <b id="wpos"></b><br>اختار هديتك:<br>الكهرباء بالمختصر المفيد · الكلاسيك كنترول · الطاقة الشمسية (PDF)</p>
     <button class="btn" id="wbtn" style="margin-top:12px">استلم هديتي</button>
   </div>
 
   <div class="box bundle" style="margin-top:14px">
-    📚 الأربع كتب سوا: <b>69$</b> بدل 82$<br>
-    🎁 عندك كتاب مني؟ KNX إلك بـ <b>19$</b> كل الأسبوع
+    📚 الأربع كتب سوا PDF: <b>69$</b> بدل 82$<br>
+    🎁 عندك كتاب مني؟ KNX PDF إلك بـ <b>19$</b> لآخر العرض
   </div>
-  <p class="foot">نسخة PDF · بتنفتح كمان بتطبيق MrElectroAI</p>
+  <p class="foot">كل أسعار هالصفحة لنسخة PDF · بتنفتح كمان بتطبيق MrElectroAI</p>
   <div class="box" id="getapp" style="margin-top:14px;font-size:14px">
     <b style="display:block;margin-bottom:6px">📲 تطبيق MrElectroAI</b>
     <a class="play" style="margin-top:6px" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener">▶️ نزّل من Google Play (أندرويد)</a>
@@ -129,7 +134,7 @@ const WA="96179434479";
 const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
 const TK="mea_admin_session";
 const $=id=>document.getElementById(id);
-let total=30,ends=null,over=false,taken=[],sel=null,mine=null,adm=false,lucky=[];
+let total=30,ends=null,over=false,taken=[],sel=null,mine=null,adm=false,lucky=[],conf=[];
 
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function dev(){let d=ls("mea_dev");if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);ls("mea_dev",d)}return d}
@@ -145,7 +150,7 @@ function draw(){
   }
   [...g.children].forEach((s,k)=>{const n=k+1,t=taken.includes(n);
     s.classList.toggle("t",t&&n!==mine);s.classList.toggle("mine",t&&n===mine);
-    s.classList.toggle("sel",!t&&n===sel);s.classList.toggle("lk",adm&&lucky.includes(n))});
+    s.classList.toggle("sel",!t&&n===sel);s.classList.toggle("lk",adm&&lucky.includes(n));s.classList.toggle("cf",adm&&conf.includes(n))});
   $("bar").style.width=(taken.length/total*100)+"%";
   if(sel&&taken.includes(sel)){sel=null;btn()}
   if(left<=0&&!over)finish("خلصت نسخ العرض 🙏");
@@ -156,7 +161,7 @@ function btn(){
   b.textContent=sel?"احجز رقم "+sel+" بـ 19$":"اختار رقمك فوق 👆";
 }
 function pick(n){
-  if(adm){if(taken.includes(n))cancel(n);return}
+  if(adm){if(taken.includes(n))act(n);return}
   if(over)return;
   if(taken.includes(n)){$("msg").textContent=n===mine?"هيدا رقمك ✓":"رقم "+n+" محجوز، اختار غيرو";return}
   sel=n;$("msg").textContent="";draw();btn();
@@ -201,10 +206,10 @@ function done(j){
   draw();btn();gifts();
   if(j.prize){
     $("wpos").textContent=j.pos;$("win").style.display="block";
-    const t="مرحبا، حجزت رقم "+j.pos+" بعرض كتاب KNX بـ 19$ 🔥\nوربحت كتاب هدية 🎁 بدي كتاب: ";
+    const t="مرحبا، حجزت رقم "+j.pos+" بعرض كتاب KNX نسخة PDF بـ 19$ 🔥\nوربحت كتاب هدية PDF 🎁 بدي كتاب: ";
     $("wbtn").onclick=()=>openWA(t);
     $("win").scrollIntoView({behavior:"smooth"});
-  }else openWA("مرحبا، حجزت رقم "+j.pos+" بعرض كتاب الأوتوميشن و KNX بـ 19$ 🔥");
+  }else openWA("مرحبا، حجزت رقم "+j.pos+" بعرض كتاب الأوتوميشن و KNX، نسخة PDF بـ 19$ 🔥");
 }
 $("go").onclick=async()=>{
   if(over){openWA("مرحبا، بدي كتاب الأوتوميشن و KNX بالمختصر المفيد");return}
@@ -238,7 +243,7 @@ async function openAdmin(){
   if(!h){$("login").style.display="block";$("em").focus();return}
   try{
     const j=await rpc("admin_launch_claims",{p_offer:OFFER},h);
-    lucky=j.lucky||[];taken=(j.claims||[]).map(c=>c.pos);
+    lucky=j.lucky||[];taken=(j.claims||[]).map(c=>c.pos);conf=(j.claims||[]).filter(c=>c.confirmed).map(c=>c.pos);
     adm=true;document.body.classList.add("adm");$("login").style.display="none";draw();
     window.scrollTo({top:0,behavior:"smooth"});
   }catch(e){$("login").style.display="block";$("msg").textContent="لازم تفوت بحساب المدير"}
@@ -252,14 +257,27 @@ $("lg").onclick=async()=>{
     $("pw").value="";openAdmin();
   }catch(e){$("msg").textContent="الإيميل أو الباسورد غلط"}
 };
+function act(n){
+  const a=$("act");a.innerHTML="";
+  const t=document.createElement("div");t.textContent="رقم "+n+(conf.includes(n)?" (مثبّت)":" (ناطر رسالة الواتساب)");a.append(t);
+  if(!conf.includes(n)){const k=document.createElement("button");k.className="ok";k.textContent="✓ بعتلي واتساب، ثبّتو";k.onclick=()=>confirmPos(n);a.append(k)}
+  const x=document.createElement("button");x.textContent="✕ الغي الرقم";x.onclick=()=>cancel(n);a.append(x);
+  $("admbar").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function confirmPos(n){
+  try{
+    const h=await AH(),j=await rpc("admin_confirm_launch_claim",{p_offer:OFFER,p_pos:n},h);if(!j.ok)throw 0;
+    conf.push(n);draw();$("act").textContent="✓ تثبّت رقم "+n;
+  }catch(e){$("act").textContent="ما زبط التثبيت، جرّب كمان مرة"}
+}
 async function cancel(n){
   if(!confirm("إلغاء رقم "+n+"؟ بيرجع متاح للناس"))return;
   try{
     const h=await AH();await rpc("admin_cancel_launch_claim",{p_offer:OFFER,p_pos:n},h);
-    taken=taken.filter(x=>x!==n);draw();gifts();$("msg").textContent="✓ انلغى رقم "+n;
-  }catch(e){$("msg").textContent="ما زبط الإلغاء"}
+    taken=taken.filter(x=>x!==n);conf=conf.filter(x=>x!==n);draw();gifts();$("act").textContent="✓ انلغى رقم "+n;
+  }catch(e){$("act").textContent="ما زبط الإلغاء"}
 }
-$("out").onclick=()=>{adm=false;document.body.classList.remove("adm");draw()};
+$("out").onclick=()=>{adm=false;$("act").innerHTML="";document.body.classList.remove("adm");draw()};
 
 if(window.Capacitor||/MrElectroAIApp|; wv\)/.test(navigator.userAgent))$("getapp").remove();
 load();gifts();setInterval(tick,1000);setInterval(()=>{if(!adm){load();gifts()}},15000);
