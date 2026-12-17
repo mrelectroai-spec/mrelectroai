@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتب MrElectroAI — أنور الحسن الجاسم</title>
+<meta name="description" content="ستّة كتب بلغة الورشة: الكهربا، الكلاسيك كنترول، الطاقة الشمسية، KNX، تشخيص أعطال السيارات ومفاتيح السيارات. اطلب كتابك على واتساب، PDF أو مطبوع.">
+<meta name="theme-color" content="#070F0D">
+<meta property="og:title" content="كتب MrElectroAI">
+<meta property="og:description" content="ستّة كتب بلغة الورشة. اطلب كتابك على واتساب، PDF أو مطبوع.">
+<meta property="og:image" content="https://mrelectroai-spec.github.io/mrelectroai/classic/cover.jpg">
+<link rel="icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#070F0D;--panel:#0E1A17;--panel-2:#14241F;--line:#1E332D;--volt:#22C79B;--volt-ink:#031310;--arc:#63E3C2;
+  --text:#E8F2EE;--muted:#7B928C;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--text);font-family:'Readex Pro',system-ui,sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;
+  background-image:radial-gradient(ellipse 90% 50% at 50% -10%,rgba(34,199,155,.16),transparent 70%)}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 6px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo .m{width:36px;height:36px;border-radius:11px;background:var(--volt);color:var(--volt-ink);display:grid;place-items:center}
+.logo b{font-family:'JetBrains Mono',monospace;font-size:15px}
+h1{font-size:clamp(26px,7vw,38px);line-height:1.3;margin:18px 0 6px;font-weight:700}
+h1 em{font-style:normal;color:var(--volt)}
+.sub{color:var(--muted);font-size:15px;max-width:480px;margin:0 auto}
+
+/* الدولاب */
+.wheel{position:relative;margin:26px 0 0}
+.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px 0 30px;perspective:1100px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 58%;max-width:300px;scroll-snap-align:center;display:flex;justify-content:center;cursor:pointer}
+.slide:first-child{margin-inline-start:21%}.slide:last-child{margin-inline-end:21%}
+@media(min-width:640px){.slide{flex-basis:36%}.slide:first-child{margin-inline-start:32%}.slide:last-child{margin-inline-end:32%}}
+.slide img{width:88%;aspect-ratio:600/848;object-fit:cover;border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 22px 50px rgba(0,0,0,.55);transition:transform .25s ease,opacity .25s ease,filter .25s ease;will-change:transform}
+.nav-b{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(14,26,23,.85);color:var(--text);display:grid;place-items:center;cursor:pointer;z-index:2;backdrop-filter:blur(8px)}
+.nav-b.prev{right:2px}.nav-b.next{left:2px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:-8px}
+.dots button{width:8px;height:8px;border-radius:9px;border:0;background:var(--line);cursor:pointer;transition:.25s;padding:0}
+.dots button.on{width:24px;background:var(--volt)}
+
+.info{text-align:center;margin:18px auto 0;max-width:520px;min-height:190px}
+.info .k{font-family:'JetBrains Mono',monospace;color:var(--volt);font-size:12.5px;letter-spacing:.06em}
+.info h2{font-size:22px;line-height:1.4;margin:4px 0 6px}
+.info p{color:var(--muted);font-size:15px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:600;font-size:15.5px;border:0;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--volt);color:var(--volt-ink)}
+.btn-s{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.btn-wa{background:var(--wa);color:#04210F}
+
+section{padding:34px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.sec-t{font-size:20px;margin-bottom:12px;text-align:center}
+.why{display:grid;gap:10px}
+.why div{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.why b{display:block;font-size:15.5px}.why span{color:var(--muted);font-size:14px}
+.why .n{font-family:'JetBrains Mono',monospace;color:var(--volt);font-weight:700;font-size:18px;line-height:1.4}
+
+.wa-big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border-radius:18px;font-size:17px}
+.video{position:relative;aspect-ratio:9/16;max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}
+.video .ph .play{width:66px;height:66px;border-radius:50%;background:rgba(34,199,155,.15);color:var(--volt);display:grid;place-items:center;margin:0 auto 10px}
+
+.app{display:flex;gap:16px;align-items:center}
+.app img{width:70px;height:70px;border-radius:18px}
+.app p{color:var(--muted);font-size:14px}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.socials a{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14.5px}
+.socials a svg{color:var(--volt)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 0 110px}
+
+/* زر واتساب ثابت */
+.fab{position:fixed;bottom:18px;left:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#04210F;
+  display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:20}
+.fab svg{width:28px;height:28px}
+
+/* فورم الطلب */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.sheet form{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-size:19px;margin-bottom:2px}.sheet .bk{color:var(--volt);font-size:14.5px;margin-bottom:14px}
+.sheet label{display:block;font-size:13.5px;color:var(--muted);margin:10px 0 5px}
+.sheet input,.sheet select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--void);color:var(--text);font-family:inherit;font-size:16px}
+.sheet input:focus,.sheet select:focus{outline:2px solid var(--volt);border-color:transparent}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fmt input{display:none}
+.fmt span{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--void);cursor:pointer;font-weight:600}
+.fmt input:checked+span{border-color:var(--volt);background:rgba(34,199,155,.12);color:var(--volt)}
+.err{color:#F07D6B;font-size:13.5px;margin-top:10px;min-height:1em}
+.sheet .row{display:flex;gap:8px;margin-top:14px}.sheet .row .btn{flex:1;justify-content:center}
+@media (prefers-reduced-motion:reduce){.slide img{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M16 3v10.2a4.6 4.6 0 1 1-3.6-4.5"/><path d="M16 3.2c.5 2.3 2.3 4 4.6 4.3"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M15 3h-2.4A4.6 4.6 0 0 0 8 7.6V10H5.5v4H8v7h4v-7h3l1-4h-4V7.6c0-.3.3-.6.6-.6H16V3z"/></symbol>
+<symbol id="i-ch" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 12h7M8.5 9h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="logo" href="../"><span class="m"><svg class="i"><use href="#i-bolt"/></svg></span><b>MrElectroAI</b></a>
+  <h1>ستّة كتب <em>بلغة الورشة</em></h1>
+  <p class="sub">من أنور الحسن الجاسم، كهربجي ومدرّب من لبنان. لفّ الدولاب، نقّي كتابك، واطلبو عالواتساب PDF أو مطبوع.</p>
+</div></header>
+
+<div class="wheel">
+  <button class="nav-b prev" aria-label="الكتاب اللي قبل"><svg class="i"><use href="#i-r"/></svg></button>
+  <div class="track" id="track"></div>
+  <button class="nav-b next" aria-label="الكتاب اللي بعد"><svg class="i"><use href="#i-l"/></svg></button>
+</div>
+<div class="dots" id="dots"></div>
+
+<div class="wrap">
+  <div class="info" id="info" aria-live="polite">
+    <div class="k" id="b-k"></div>
+    <h2 id="b-t"></h2>
+    <p id="b-d"></p>
+    <div class="btns">
+      <button class="btn btn-p" id="b-order"><svg class="i"><use href="#i-wa"/></svg> اطلب هالكتاب</button>
+      <a class="btn btn-s" id="b-sample" target="_blank" rel="noopener">اقرا العيّنة المجانية</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec-t">ليش هالكتب؟</h2>
+    <div class="why">
+      <div><span class="n">1</span><span><b>بلغة الورشة، مش بلغة الجامعة</b><span>كل قاعدة بتشبيه بسيط، شرح فني، أسرار الشغل، ورسمة.</span></span></div>
+      <div><span class="n">2</span><span><b>PDF عتلفونك أو نسخة مطبوعة</b><span>إنت بتختار، وبيوصلك عالواتساب.</span></span></div>
+      <div><span class="n">3</span><span><b>معو تطبيق MrElectroAI</b><span>بتفتحلك فيه أسئلة ومشاريع وقطع 3D تابعة للكتاب.</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <a class="btn btn-wa wa-big" href="https://wa.me/96179434479" target="_blank" rel="noopener" id="wa-main"><svg class="i"><use href="#i-wa"/></svg> احكيني عالواتساب</a>
+  </section>
+
+  <section>
+    <h2 class="sec-t">شو بتستفيد من الكتب؟</h2>
+    <div class="video" id="video"><div class="ph"><div><div class="play"><svg class="i" style="width:28px;height:28px"><use href="#i-play"/></svg></div>الفيديو جايي قريباً</div></div></div>
+  </section>
+
+  <section>
+    <div class="card app">
+      <img src="../app/icon-192.png" alt="تطبيق MrElectroAI" width="70" height="70" loading="lazy">
+      <div><b>تطبيق MrElectroAI</b><p>الكتب، كورس أسئلة لكل كتاب، مختبرات بتوصّل فيها بإيدك، وقطع بالـ 3D.</p>
+        <div class="btns" style="justify-content:flex-start;margin-top:10px">
+          <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener" style="padding:11px 16px;font-size:14.5px">نزّلو من Google Play</a>
+        </div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-t">تابعني</h2>
+    <div class="socials">
+      <a href="https://www.tiktok.com/@mrelectroai" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg> TikTok</a>
+      <a href="https://www.instagram.com/mrelectroai" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg> Instagram</a>
+      <a href="https://www.facebook.com/mrelectroai" target="_blank" rel="noopener"><svg class="i"><use href="#i-fb"/></svg> Facebook</a>
+      <a href="https://whatsapp.com/channel/0029VbAeAnT7z4kXbxvH2H1U" target="_blank" rel="noopener"><svg class="i"><use href="#i-ch"/></svg> قناة الواتساب</a>
+      <a href="https://chat.whatsapp.com/F90o31YpDsH55cbOiknXMK" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> جروب الفنيين</a>
+    </div>
+  </section>
+</div>
+
+<footer><b>MrElectroAI</b> — أنور الحسن الجاسم<br>+961 79 434 479</footer>
+
+<a class="fab" href="https://wa.me/96179434479" target="_blank" rel="noopener" aria-label="واتساب"><svg class="i"><use href="#i-wa"/></svg></a>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="f-h">
+  <form id="form" novalidate>
+    <h3 id="f-h">اطلب الكتاب</h3>
+    <div class="bk" id="f-bk"></div>
+    <label for="f-book">الكتاب</label>
+    <select id="f-book"></select>
+    <label for="f-name">اسمك</label>
+    <input id="f-name" autocomplete="name" placeholder="مثلاً: محمد علي">
+    <label for="f-area">منطقتك وعنوانك</label>
+    <input id="f-area" autocomplete="street-address" placeholder="مثلاً: جونية، شارع ...">
+    <label for="f-phone">رقم تلفونك</label>
+    <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+961 ..." style="text-align:right">
+    <label>النسخة</label>
+    <div class="fmt">
+      <label style="margin:0"><input type="radio" name="fmt" value="PDF" checked><span>PDF</span></label>
+      <label style="margin:0"><input type="radio" name="fmt" value="مطبوعة"><span>مطبوعة</span></label>
+    </div>
+    <div class="err" id="f-err"></div>
+    <div class="row">
+      <button class="btn btn-wa" type="submit"><svg class="i"><use href="#i-wa"/></svg> كمّل عالواتساب</button>
+      <button class="btn btn-s" type="button" id="f-x">رجوع</button>
+    </div>
+  </form>
+</div>
+
+<script>
+/* ── إذا جهز الفيديو: حطّ رابطو هون (يوتيوب، تيك توك، أو ملف mp4) ── */
+const VIDEO = '';
+
+const WA = '96179434479';
+const BOOKS = [
+  {n:1, t:'الكهرباء بالمختصر المفيد', c:'../course/cover.jpg?v=1121b', d:'18 قاعدة للمبتدئ من الصفر: من الفولت والأمبير للتابلو والقازان وكيف تلاقي العطل.', s:''},
+  {n:2, t:'الكلاسيك كنترول بالمختصر المفيد', c:'../classic/cover.jpg?v=1121b', d:'25 قاعدة على بناية وحدة، من محوّل الدولة لآخر موتور.', s:'../sample/'},
+  {n:3, t:'الطاقة الشمسية بالمختصر المفيد', c:'../solar/cover.jpg?v=1121b', d:'32 قاعدة على نفس البناية: كل شقّة نظام غير، والحسابات كاملة.', s:'../sample/#solar'},
+  {n:4, t:'الأوتوميشن و KNX بالمختصر المفيد', c:'../knx/cover.jpg?v=1214', d:'18 قاعدة على شقة حقيقية: كيف بتحوّل البيت العادي لبيت ذكي بـ KNX.', s:'../offer/sample.html'},
+  {n:5, t:'تشخيص أعطال السيارات', c:'../cars/diag-cover.jpg?v=1217', d:'من الصفر لتشخيص أعطال السيارات الحديثة: كل كود بصفحة، لكيا وهوندا ومرسيدس وBMW.', s:'../sample/diag-sample.pdf'},
+  {n:6, t:'مفاتيح السيارات من الصفر', c:'../cars/keys-cover.jpg?v=1217', d:'12 فصل بنسخة الورشة: المفاتيح والإيموبلايزر لكيا وهيونداي وهوندا ومرسيدس وBMW.', s:'../sample/keys-sample.pdf'}
+];
+
+const track=document.getElementById('track'), dots=document.getElementById('dots');
+let cur=0;
+BOOKS.forEach((b,i)=>{
+  const s=document.createElement('div'); s.className='slide'; s.dataset.i=i;
+  s.innerHTML='<img src="'+b.c+'" alt="غلاف كتاب '+b.t+'" width="600" height="848"'+(i>2?' loading="lazy"':'')+'>';
+  s.onclick=()=>{ if(i===cur) openOrder(i); else go(i); };
+  track.appendChild(s);
+  const d=document.createElement('button'); d.setAttribute('aria-label','الكتاب '+b.n); d.onclick=()=>go(i); dots.appendChild(d);
+});
+const slides=[...track.children];
+function go(i){ i=Math.max(0,Math.min(BOOKS.length-1,i)); slides[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+function paint(){
+  const r=track.getBoundingClientRect(), cx=r.left+r.width/2; let best=0,bd=1e9;
+  slides.forEach((s,i)=>{
+    const sr=s.getBoundingClientRect(), off=(sr.left+sr.width/2-cx)/sr.width, a=Math.min(Math.abs(off),2.2);
+    if(Math.abs(off)<bd){bd=Math.abs(off);best=i;}
+    const img=s.firstChild;
+    img.style.transform='rotateY('+(off*-28).toFixed(1)+'deg) scale('+(1-a*.16).toFixed(3)+')';
+    img.style.opacity=(1-a*.32).toFixed(2); img.style.filter='brightness('+(1-a*.25).toFixed(2)+')';
+  });
+  if(best!==cur||!paint.done){cur=best;paint.done=1;show();}
+}
+function show(){
+  const b=BOOKS[cur];
+  document.getElementById('b-k').textContent='الكتاب '+b.n+' من '+BOOKS.length;
+  document.getElementById('b-t').textContent=b.t;
+  document.getElementById('b-d').textContent=b.d;
+  const sm=document.getElementById('b-sample'); sm.hidden=!b.s; if(b.s) sm.href=b.s;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+let raf; track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)},{passive:true});
+addEventListener('resize',paint);
+document.querySelector('.nav-b.prev').onclick=()=>go(cur-1);
+document.querySelector('.nav-b.next').onclick=()=>go(cur+1);
+addEventListener('load',()=>{track.scrollLeft=0; go(0); paint();});
+paint();
+
+/* ── الفيديو ── */
+(function(){
+  if(!VIDEO) return; const box=document.getElementById('video'); let h='';
+  let m=VIDEO.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+  if(m) h='<iframe src="https://www.youtube.com/embed/'+m[1]+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="فيديو الكتب"></iframe>';
+  else if((m=VIDEO.match(/tiktok\.com\/.*video\/(\d+)/))) h='<iframe src="https://www.tiktok.com/embed/v2/'+m[1]+'" allowfullscreen title="فيديو الكتب"></iframe>';
+  else h='<video src="'+VIDEO+'" controls playsinline preload="metadata"></video>';
+  box.innerHTML=h;
+})();
+
+/* ── الطلب: بيسأل الاسم والعنوان والرقم، وبيفتح واتساب برسالة جاهزة ── */
+const sheet=document.getElementById('sheet'), sel=document.getElementById('f-book');
+BOOKS.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent='الكتاب '+b.n+': '+b.t;sel.appendChild(o);});
+sel.onchange=()=>{document.getElementById('f-bk').textContent=BOOKS[sel.value].t;};
+try{const m=JSON.parse(localStorage.getItem('mea_order')||'null'); if(m){['name','area','phone'].forEach(k=>{if(m[k])document.getElementById('f-'+k).value=m[k];});}}catch(e){}
+function openOrder(i){ sel.value=i; sel.onchange(); document.getElementById('f-err').textContent=''; sheet.classList.add('on');
+  setTimeout(()=>{const f=['f-name','f-area','f-phone'].map(x=>document.getElementById(x)).find(x=>!x.value.trim()); if(f) f.focus();},250); }
+document.getElementById('b-order').onclick=()=>openOrder(cur);
+document.getElementById('f-x').onclick=()=>sheet.classList.remove('on');
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('on');});
+addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('on');});
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=k=>document.getElementById('f-'+k).value.trim();
+  const name=v('name'), area=v('area'), phone=v('phone'), fmt=document.querySelector('input[name=fmt]:checked').value, b=BOOKS[sel.value];
+  const err=document.getElementById('f-err');
+  if(!name||!area||!phone){err.textContent='عبّي اسمك وعنوانك ورقمك لحتى نكمّل.';return;}
+  if(phone.replace(/\D/g,'').length<7){err.textContent='الرقم مش كامل، شيّكو.';return;}
+  try{localStorage.setItem('mea_order',JSON.stringify({name,area,phone}));}catch(e){}
+  const msg='مرحبا أنور،\nأنا '+name+' من '+area+'.\nرقم تلفوني: '+phone+'\n\nبدي الكتاب '+b.n+': «'+b.t+'»\nالنسخة: '+fmt;
+  try{ if(window.meaTrack) window.meaTrack('order-'+b.n); }catch(e){}
+  sheet.classList.remove('on');
+  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+};
+</script>
+<script src="../t.js" data-page="books" defer></script>
+</body>
+</html>
