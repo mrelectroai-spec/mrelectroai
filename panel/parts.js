@@ -245,6 +245,84 @@ const DEFS=`<defs>
 <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="fShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".35"/></filter>
 </defs>`;
+
+// ===== صور حقيقية للقطع (MrElectroAI): الصورة بتغطي القطعة، والأطراف فوق براغي الصورة =====
+const IMV='1';
+function pic(f,x,y,w,h){return `<image href="img/p${f}.webp?v=${IMV}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;}
+function R(o,w,h,list){o.w=w;o.h=h;o.terms=list.map(a=>T(a[0],f(a[1]*w),f(a[2]*h),a[3],a[4]));o.img=1;}
+const chip=(x,y,w,h,fill,txt,col,cls)=>`<rect x="${f(x-w/2)}" y="${f(y-h/2)}" width="${w}" height="${h}" rx="${Math.min(5,h/2)}" fill="${fill}"/>`+(txt!==''?`<text x="${x}" y="${f(y+3.2)}" class="lt s b${cls?' '+cls:''}" fill="${col==='w'?'#fff':(col||'#1d2228')}" pointer-events="none">${txt}</text>`:'');
+const hit=(x,y,w,h,act)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="transparent" data-act="${act}" class="act"/>`;
+const hitc=(x,y,r,act)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="transparent" data-act="${act}" class="act"/>`;
+const glow=(x,y,r,col,op)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${op||.75}" filter="url(#fGlow)" pointer-events="none"/>`;
+// حالة القاطع: شريط ON/OFF فوق شبّاك الذراع
+function brk(c,w,h,xs,wy,lv){const on=c.st.on&&!c.st.trip;let s='';
+ for(const x of xs)s+=chip(x,wy*h,Math.min(26,w*.8/xs.length+4),11,on?'#1f9d55':'#c62828',on?'ON':'OFF','w');
+ if(c.st.trip)s+=chip(w/2,wy*h+12,28,5,'#ff3b30','');
+ return s+hit(0,lv[0]*h,w,(lv[1]-lv[0])*h,'lever');}
+
+{const o=P.mcb1;R(o,42,172,[['1',.5,.135,-1],['2',.5,.89,1]]);
+ o.draw=function(c){const w=42,h=172;return pic('01',0,0,w,h)+chip(21,65,30,13,'#f3f4f5','C'+c.rating)+brk(c,w,h,[21],.565,[.42,.66]);};}
+{const o=P.mcb3;R(o,122,172,[['1',.18,.125,-1,1],['3',.5,.125,-1,1],['5',.82,.125,-1,1],['2',.18,.895,1,1],['4',.5,.895,1,1],['6',.82,.895,1,1]]);
+ o.draw=function(c){const w=122,h=172;return pic('02',0,0,w,h)+chip(20,69,30,13,'#f3f4f5','C'+c.rating)+brk(c,w,h,[22,61,100],.585,[.40,.66]);};}
+{const o=P.rcd;R(o,84,172,[['1',.255,.135,-1,1],['N1',.73,.135,-1,1],['2',.255,.89,1,1],['N2',.73,.89,1,1]]);
+ o.draw=function(c){const w=84,h=172;return pic('04',0,0,w,h)+chip(42,148,40,11,'#f3f4f5',c.rating+'A')+brk(c,w,h,[21,63],.655,[.46,.72])+hit(52,45,22,18,'test');};}
+{const o=P.ol;R(o,120,140,[['1',.135,.265,-1,1],['3',.315,.265,-1,1],['5',.495,.265,-1,1],['95',.675,.265,-1],['97',.845,.265,-1],
+   ['2',.135,.845,1,1],['4',.315,.845,1,1],['6',.495,.845,1,1],['96',.675,.845,1],['98',.845,.845,1]]);
+ o.draw=function(c){const tr=c.st.trip,heat=Math.min(1,c.st.heat||0);
+  return pic('03',0,0,120,140)+hitc(53,92,13,'dial')+chip(22,92,26,12,'#1e5fbf',c.setA+'A','w')+hitc(77,92,10,'test')+hitc(97,92,10,'reset')+
+  chip(96,68,40,12,tr?'#ff9800':'#2b3036',tr?'مفصول':'OK',tr?'':'#fff')+(heat>0.05?`<rect x="8" y="104" width="${f(44*heat)}" height="4" rx="2" fill="#ff7043"/>`:'');};}
+{const o=P.kc;R(o,125,182,[['A1',.11,.17,-1],['1',.335,.145,-1,1],['3',.59,.145,-1,1],['5',.84,.145,-1,1],['13',.255,.31,-1],['21',.42,.31,-1],['31',.58,.31,-1],['43',.74,.31,-1],
+   ['A2',.11,.82,1],['2',.335,.85,1,1],['4',.59,.85,1,1],['6',.84,.85,1,1],['14',.255,.695,1],['22',.42,.695,1],['32',.58,.695,1],['44',.74,.695,1]]);
+ o.draw=function(c){const e=c.st.e;return pic('05',0,0,125,182)+(e?glow(62,91,14,'#3dff8f',.55):'')+chip(62,91,24,14,e?'#1f9d55':'rgba(40,45,50,.85)',e?'I':'O','w')+
+  (c.st.burnt?chip(62,112,74,13,'#b71c1c','🔥 احترق الـCoil','w'):'');};}
+{const o=P.relay;R(o,120,190,[['A1',.12,.11,-1],['11',.37,.11,-1],['21',.62,.11,-1],['31',.865,.11,-1],
+   ['A2',.085,.88,1],['12',.23,.88,1],['14',.365,.88,1],['22',.5,.88,1],['24',.635,.88,1],['32',.77,.88,1],['34',.905,.88,1]]);
+ o.draw=function(c){const e=c.st.e;return pic('06',0,0,120,190)+(e?glow(77,99,16,'#ff9b3d',.5):'')+chip(60,138,30,12,e?'#1f9d55':'rgba(40,45,50,.8)',e?'ON':'OFF','w');};}
+{const o=P.tmr;R(o,73,182,[['A1',.235,.095,-1],['15',.77,.095,-1],['A2',.205,.915,1],['16',.5,.915,1],['18',.78,.915,1]]);
+ o.draw=function(c){const e=c.st.e,done=c.st.done;return pic('07',0,0,73,182)+(e?glow(36.5,67,5,done?'#ffcc00':'#3dff8f',.9):'')+hitc(36.5,95.5,15,'dial')+
+  chip(36.5,121,34,12,'#1e5fbf',c.sec+'s','w')+(e&&!done?`<text x="36.5" y="140" class="lt s b" fill="#1d2228">${Math.max(0,c.sec-(c.st.t||0)).toFixed(1)}s</text>`:'');};}
+function pbHead(c,f0,w,h,cx,cy,r){const p=c.st.p;return pic(f0,0,0,w,h)+`<g data-act="press" class="act"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${p?'rgba(0,0,0,.28)':'transparent'}"/></g>`+
+ (p?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" pointer-events="none"/>`:'');}
+{const o=P.pbg;R(o,74,132,[['13',.245,.73,1],['14',.745,.73,1]]);o.draw=c=>pbHead(c,'08',74,132,37,34,28);}
+{const o=P.pbr;R(o,71,132,[['11',.26,.735,1],['12',.73,.735,1]]);o.draw=c=>pbHead(c,'09',71,132,35.5,28,28);}
+{const o=P.es;R(o,109,140,[['11',.36,.86,1],['12',.635,.86,1]]);
+ o.draw=function(c){const p=c.st.p;return pic('10',0,0,109,140)+`<g data-act="latch" class="act"><circle cx="54.5" cy="40" r="30" fill="${p?'rgba(0,0,0,.25)':'transparent'}"/></g>`+
+  (p?`<text x="54.5" y="46" class="lt w b" style="font-size:18px" pointer-events="none">↻</text>`:'');};}
+{const o=P.lamp;R(o,74,124,[['X1',.275,.76,1],['X2',.72,.76,1]]);
+ o.draw=function(c){const C={g:'#36e27a',r:'#ff4d4d',y:'#ffc93c',w:'#ffffff'}[c.color]||'#36e27a',on=c.st.on;
+  return pic('11',0,0,74,124)+`<circle cx="37" cy="33.5" r="21" fill="${C}" opacity="${on?.85:.35}" ${on?'filter="url(#fGlow)"':''} pointer-events="none"/>`+
+  `<circle cx="37" cy="33.5" r="21" fill="url(#gLens)" opacity=".6" pointer-events="none"/>`+(c.st.burnt?`<text x="37" y="38" class="lt w">🔥</text>`:'');};}
+{const o=P.motor;R(o,220,182,[['U1',.40,.54,-1,1],['V1',.49,.54,-1,1],['W1',.59,.54,-1,1],['PE',.593,.70,-1]]);
+ o.draw=function(c){const st=c.st.m||'off',dir=c.st.dir||1;
+  return pic('13',0,0,220,182)+chip(110,166,78,14,'rgba(235,238,241,.95)',`${c.kw}kW · ${motorI(c.kw).toFixed(1)}A`)+
+  `<g transform="translate(200 22)"><circle r="16" fill="rgba(20,26,32,.75)"/><g class="${st==='run'?(dir>0?'spin':'spinr'):(st==='hum'?'hum':'')}"><path d="M0 -13L3.5 -4L-3.5 -4Z M11 6.5L2.5 3.5L6 -2.5Z M-11 6.5L-6 -2.5L-2.5 3.5Z" fill="${st==='run'?'#ffd54a':'#8a949d'}"/></g></g>`+
+  (st==='run'?`<text x="110" y="198" class="lt b" fill="#3ccf83">${dir>0?'↻ يعمل':'↺ يعمل (عكسي)'}</text>`:st==='hum'?`<text x="110" y="198" class="lt b" fill="#ff9800">⚠ يطنّ: Phase مفقود</text>`:'');};}
+{const o=P.motor6;R(o,253,190,[['W2',.38,.405,-1,1],['U2',.505,.405,-1,1],['V2',.627,.405,-1,1],['U1',.38,.585,-1,1],['V1',.505,.585,-1,1],['W1',.627,.585,-1,1],['PE',.69,.735,-1]]);
+ o.draw=function(c){const st=c.st.m||'off',dir=c.st.dir||1,run=st==='star'||st==='delta';
+  return pic('14',0,0,253,190)+chip(126,178,86,14,'rgba(235,238,241,.95)',`${c.kw}kW · ${motorI(c.kw).toFixed(1)}A`)+
+  `<g transform="translate(232 22)"><circle r="16" fill="rgba(20,26,32,.75)"/><g class="${run?(dir>0?'spin':'spinr'):(st==='hum'?'hum':'')}"><path d="M0 -13L3.5 -4L-3.5 -4Z M11 6.5L2.5 3.5L6 -2.5Z M-11 6.5L-6 -2.5L-2.5 3.5Z" fill="${run?'#ffd54a':'#8a949d'}"/></g></g>`+
+  (st==='star'?`<text x="126" y="206" class="lt b" fill="#ffd54a">⭐ Star</text>`:st==='delta'?`<text x="126" y="206" class="lt b" fill="#3ccf83">△ Delta</text>`:st==='hum'?`<text x="126" y="206" class="lt b" fill="#ff9800">⚠ يطنّ</text>`:'');};}
+{const o=P.tb;R(o,26,112,[['a',.5,.34,-1],['b',.5,.825,1]]);
+ o.draw=function(c){return pic('20',0,0,26,112)+`<rect x="2" y="15" width="22" height="11" rx="1.5" fill="#f1f2f5"/><text x="13" y="23.6" class="lt s b" fill="#1d2228">${c.label||''}</text>`;};}
+// قطع صغيرة البراغي: الصورة فوق، والأطراف على شريط تحت
+const strip=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#gPlast2)"/>`;
+{const o=P.siren;o.img=1;o.draw=function(c){const on=c.st.on;return (on?glow(45,46,34,'#ff3b30',.45):'')+pic('12',3,0,84,80)+strip(8,82,74,34)+(on?`<text x="45" y="-6" class="lt b" fill="#ffd54a">🔔 🔔</text>`:'')+terms(c);};}
+{const o=P.bulb;o.img=1;o.draw=function(c){const on=c.st.on;return (on?glow(45,40,30,'#fff3b0',.9):'')+pic('16',8,4,74,73)+(on?`<circle cx="45" cy="40" r="26" fill="#fff6c8" opacity=".55" pointer-events="none"/>`:'')+strip(12,78,66,32)+terms(c);};}
+{const o=P.socket;o.img=1;o.draw=function(c){const on=c.st.v;return pic('18',6,0,78,78)+`<circle cx="80" cy="6" r="4" fill="${on?'#3dff8f':'#2b4434'}"/>`+strip(4,80,82,30)+terms(c);};}
+{const o=P.sw1;o.h=118;o.terms=[T('L',40,12,-1),T('1',40,106,1)];o.img=1;
+ o.draw=function(c){const on=c.st.on;return pic('17',4,24,72,72)+`<g data-act="toggle" class="act"><rect x="4" y="24" width="72" height="72" fill="transparent"/></g>`+chip(40,60,30,12,on?'#1f9d55':'rgba(60,66,72,.85)',on?'ON':'OFF','w')+terms(c);};}
+{const o=P.sw2;o.h=118;o.terms=[T('C',48,12,-1),T('L1',28,106,1),T('L2',68,106,1)];o.img=1;
+ o.draw=function(c){const on=c.st.on;return pic('17',12,24,72,72)+`<g data-act="toggle" class="act"><rect x="12" y="24" width="72" height="72" fill="transparent"/></g>`+chip(48,60,30,12,'#2d5ea8',on?'L2':'L1','w')+terms(c);};}
+{const o=P.smoke;o.img=1;o.draw=function(c){const sm=c.st.smoke;
+  return pic('19',8,0,94,80)+(sm?glow(75,24,5,'#ff3b30',1)+`<g opacity=".8" pointer-events="none"><circle cx="30" cy="20" r="12" fill="#9aa"/><circle cx="48" cy="10" r="14" fill="#aab"/><circle cx="72" cy="16" r="12" fill="#99a"/></g>`:'')+
+  strip(10,80,90,28)+`<g data-act="smoke" class="act"><rect x="62" y="-20" width="60" height="22" rx="11" fill="${sm?'#ff3b30':'rgba(0,0,0,.45)'}"/><text x="92" y="-5" class="lt s w">${sm?'يوجد دخان':'أطلق دخانًا 💨'}</text></g>`+terms(c);};}
+{const o=P.load,old=o.draw;o.img=1;const IMK={heater:['15',40,0,58,98],fan:['36',27,2,96,96],ac:['62',8,24,134,46],socket:['18',30,4,90,90]};
+ o.draw=function(c){const k=IMK[c.kind];if(!k)return old.call(this,c);const on=c.st.on,nm={heater:'سخان',ac:'مكيّف',fan:'مروحة شفط',socket:'مقبس'}[c.kind];
+  return `<rect x="0" y="0" width="150" height="130" rx="12" fill="${on?'rgba(60,207,131,.16)':'rgba(255,255,255,.06)'}" stroke="${on?'#3ccf83':'rgba(255,255,255,.25)'}" stroke-width="2"/>`+pic(k[0],k[1],k[2],k[3],k[4])+
+  chip(c.kind==='heater'?28:56,14,c.kind==='heater'?50:96,13,'rgba(20,26,32,.85)',c.kind==='heater'?`${(c.watt/1000).toFixed(1)}kW`:`${nm} · ${(c.watt/1000).toFixed(1)}kW`,'#fff')+
+  (c.st.leak?`<text x="75" y="-6" class="lt s b" fill="#ff7043">⚠ تسرّب أرضي</text>`:'')+
+  `<g data-act="leak" class="act"><rect x="118" y="6" width="26" height="20" rx="6" fill="${c.st.leak?'#ff7043':'rgba(0,0,0,.45)'}"/><text x="131" y="20" class="lt s w">⏚</text></g>`+
+  strip(20,100,110,26)+terms(c);};}
 const RATR=[25,40,63];
 window.PARTS={RATR,P,motorI,CAP,GAUGES,RAT1,RAT3,COLORS,DEFS};
 })();
