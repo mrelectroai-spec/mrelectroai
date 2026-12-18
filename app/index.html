@@ -315,6 +315,8 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 .card,.btn,.gear,.nav button{transition:transform .16s cubic-bezier(.2,.9,.2,1),background-color .2s,border-color .2s,box-shadow .2s}
 .card:active,.btn:active{transform:scale(.975)}
 @media (prefers-reduced-motion:reduce){.tab.on,.mdl>*,.sheet2{animation:none!important}}
+.skl{display:flex;flex-direction:column;gap:10px;padding:6px 0}.skl i{display:block;height:58px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(128,128,128,.08) 25%,rgba(128,128,128,.22) 50%,rgba(128,128,128,.08) 75%);background-size:200% 100%;animation:skl 1.15s linear infinite}.skl i:nth-child(2){opacity:.75}.skl i:nth-child(3){opacity:.5}
+@keyframes skl{from{background-position:200% 0}to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skl i{animation:none}}
 </style>
 <link rel="stylesheet" href="../glass.css">
 <script src="../glass.js"></script>
@@ -494,8 +496,8 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
   <form class="comp" id="comp"><textarea id="q" rows="1" placeholder="اكتب سؤالك هنا…" aria-label="سؤالك"></textarea><button type="submit" id="send" aria-label="إرسال">➤</button></form>
 </section>
 
-<section class="tab" id="t-tp"><h2>🎛️ المشاريع</h2><input class="tsr" id="tpQ" placeholder="🔎 ابحث عن اسم" autocomplete="off"><div class="tnl" id="tpL"><p class="mds">⏳</p></div></section>
-<section class="tab" id="t-tc"><h2>🎓 الدورات</h2><input class="tsr" id="tcQ" placeholder="🔎 ابحث عن اسم" autocomplete="off"><div class="tnl" id="tcL"><p class="mds">⏳</p></div></section>
+<section class="tab" id="t-tp"><h2>🎛️ المشاريع</h2><input class="tsr" id="tpQ" placeholder="🔎 ابحث عن اسم" autocomplete="off"><div class="tnl" id="tpL"><div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div></div></section>
+<section class="tab" id="t-tc"><h2>🎓 الدورات</h2><input class="tsr" id="tcQ" placeholder="🔎 ابحث عن اسم" autocomplete="off"><div class="tnl" id="tcL"><div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div></div></section>
 <section class="tab" id="t-tk"><h2>🔑 المفاتيح</h2><div class="ttg" id="tkG"></div></section>
 <section class="tab" id="t-tm"><h2>⚙️ المزيد</h2><div class="ttg" id="tmG"></div></section>
 <section class="tab" id="t-settings">
@@ -600,7 +602,7 @@ function tcDraw(){if(!TCD)return;var q=ppNorm($('tcQ').value||''),L=TCD.filter(f
 $('tcQ').oninput=tcDraw;
 $('tcL').onclick=function(e){var b=e.target.closest('[data-tc]');if(!b)return;var g=TCD[+b.dataset.tc];ls('tsC_'+k8(g),g.ls||'');tcDraw();stOpen({name:g.name,phone:g.phone,vid:g.vid});};
 /* 🛒 طلبات الكتب (السلة): كل يلي طلبو كتاب، بتكبس عليه بتعدّل رقمو وبتبعتلو */
-function cartOpen(){$('stT').textContent='🛒 طلبات الكتب';$('stM').hidden=false;$('stB').innerHTML='<p class="mds">⏳</p>';
+function cartOpen(){$('stT').textContent='🛒 طلبات الكتب';$('stM').hidden=false;$('stB').innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';
  admGet('buy_requests?select=id,name,phone,book,created_at,sent_at&order=created_at.desc&limit=200').then(function(L){L=L||[];
   $('stB').innerHTML=L.length?'<div class="tnl">'+L.map(function(x){var kp=String(x.book||'').split(':');return '<button type="button" data-cart="'+x.id+'"'+(x.sent_at?' class="seen"':'')+'><span style="flex-direction:column;align-items:flex-start;gap:2px"><b>'+esc(x.name||'بدون اسم')+'</b><small style="font-weight:600" dir="ltr">'+esc(x.phone||'')+'</small></span><small>'+({course:'📘 الكهرباء',classic:'📗 Classic Control',solar:'📙 الشمسية',knx:'🏠 KNX',all:'🎁 الثلاثة'}[kp[0]]||esc(kp[0]||''))+(kp[1]==='paper'?' 📕':kp[1]==='ask'?' 💬':'')+' · '+(x.sent_at?'✅':'🆕')+' · '+ppAgo(x.created_at)+'</small></button>';}).join('')+'</div>':'<p class="mds">لا توجد طلبات.</p>';
   [].forEach.call($('stB').querySelectorAll('[data-cart]'),function(b){b.onclick=function(){buyOpen(b.dataset.cart);};});
@@ -960,7 +962,7 @@ function stMsg(name,L){var nw=String(name||'').trim().split(/\s+/),fn=(/^(ابو
  return m+'\n\nإذا لديك أي سؤال أنا حاضر 🙏';}
 /* 📊 نتيجة دورة الأسئلة لكل طالب: شو أنهى، وين غلط، وكم مرة */
 var CRS2={electro:'⚡ دورة الكهرباء',classic:'⚙️ دورة Classic Control',solar:'☀️ دورة الطاقة الشمسية'};
-function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vid&&VER[p.vid]?' '+VB:'');$('stB').innerHTML='<p class="mds">⏳</p>';$('stM').hidden=false;
+function stOpen(p){if(!p)return;$('stT').innerHTML='📊 '+esc(p.name||'')+(p.vid&&VER[p.vid]?' '+VB:'');$('stB').innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';$('stM').hidden=false;
  var d8=String(p.phone||'').replace(/\D/g,'').slice(-8),or=[];if(d8.length>=7)or.push('phone.like.*'+d8);if(p.vid)or.push('vid.eq.'+encodeURIComponent(p.vid));
  if(!or.length){$('stB').innerHTML='<p class="mds">لا يوجد رقم للبحث به.</p>';return;}
  var LQ=admGet('lab_progress?select=*&or=('+or.join(',')+')&order=updated_at.desc').catch(function(){return [];});
@@ -1220,16 +1222,16 @@ $('chips').onclick=function(e){var b=e.target.closest('button');if(b)ask(b.textC
 /* ---------- الكتب: كل كتاب وشو معو ---------- */
 var WA='https://wa.me/96179434479?text=';
 var BOOKD={
- course:{n:1,t:'الكهرباء بالمختصر المفيد',cv:'../course/cover.jpg?v=1121b',lv:'للمبتدئ من الصفر',price:'',rules:18,q:180,sample:null,
+ course:{n:1,t:'الكهرباء بالمختصر المفيد',cv:'img/cover-course.webp?v=1218',lv:'للمبتدئ من الصفر',price:'',rules:18,q:180,sample:null,
   proj:{n:3,t:'مختبر اللوحات الكهربائية',u:'../panel/'},parts:[['mcb','القاطع العادي MCB',1],['rcd','قاطع التسرّب RCD'],['stair','Timer الدرج'],['photo','الـPhotocell']],
   tools:[['توزيع الـPhases','../tools/wirephase/']]},
- classic:{n:2,t:'Classic Control بالمختصر المفيد',cv:'../classic/cover.jpg?v=1121b',lv:'لوحات ومحركات',price:'',rules:25,q:250,sample:'../sample/',
+ classic:{n:2,t:'Classic Control بالمختصر المفيد',cv:'img/cover-classic.webp?v=1218',lv:'لوحات ومحركات',price:'',rules:25,q:250,sample:'../sample/',
   proj:{n:5,t:'مختبر اللوحات الكهربائية',u:'../panel/'},parts:[['contactor','الـContactor',1],['mpcb','قاطع المحرك (MPCB)'],['overload','الـOverload'],['phase','Phase Relay'],['relay','الـRelay المساعد'],['timer','الـTimer'],['buttons','أزرار Start وStop'],['estop','زر الطوارئ (Emergency Stop)'],['selector','الـSelector Switch'],['lamps','مصابيح الإشارة'],['float','الـFloat Switch'],['pressure','الـPressure Switch'],['limit','الـLimit Switch']],
   tools:[['حاسبة المحوّلات','../tools/transformer/']]},
- solar:{n:3,t:'الطاقة الشمسية بالمختصر المفيد',cv:'../solar/cover.jpg?v=1121b',lv:'لفنيي التركيب',price:'',rules:32,q:320,sample:'../sample/#solar',
+ solar:{n:3,t:'الطاقة الشمسية بالمختصر المفيد',cv:'img/cover-solar.webp?v=1218',lv:'لفنيي التركيب',price:'',rules:32,q:320,sample:'../sample/#solar',
   proj:{n:6,t:'مختبر الطاقة الشمسية',u:'../sim/#projects'},parts:[['pv','اللوح الشمسي',1],['mc4','وصلة MC4'],['gpv','فيوز gPV'],['dciso','عازل DC'],['dcspd','الـSPD'],['lfp','بطارية الليثيوم'],['hybrid','الـHybrid Inverter']],
   tools:[['حساب المنظومة','../tools/load/'],['عرض السعر للزبون','../tools/quote/']]},
- knx:{n:4,t:'Home Automation و KNX بالمختصر المفيد',cv:'../knx/cover.jpg?v=1211',lv:'للكهربائي الذي يريد تركيب KNX',price:'29$',rules:22,q:0,sample:'../sample/#knx',noCourse:1,
+ knx:{n:4,t:'Home Automation و KNX بالمختصر المفيد',cv:'img/cover-knx.webp?v=1218',lv:'للكهربائي الذي يريد تركيب KNX',price:'29$',rules:22,q:0,sample:'../sample/#knx',noCourse:1,
   proj:{n:0,t:'',u:''},parts:[],tools:[]}};
 var BORD=['course','classic','solar','knx'];
 function own(id){return window.MEAPATH?window.MEAPATH.owned(id):false;}
@@ -1273,13 +1275,13 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)prom
 setTimeout(function(){promoSub();promoPoll();},3000);
 /* 📚 الكتب: بس الغلاف والاسم وزر «⬇️ تحميل». معك المفتاح؟ بينزل مباشرة. ما معك؟ بيوصل طلبك لأنور */
 function renderBooks(){var h='';$('promo').innerHTML=promoOn()?giftH():'';BORD.forEach(function(id){var b=BOOKD[id],o=own(id);
- h+='<div class="card bk"'+(b.noCourse?' data-bk="'+id+'"':'')+' style="width:100%;align-items:center"><img class="cv" src="'+b.cv+'" alt=""><div style="flex:1;min-width:0"><b>'+b.t+'</b><span>الكتاب '+b.n+(o?' · ✅ لديك':(b.noCourse?' · 🆕 جديد':''))+'</span></div>'
+ h+='<div class="card bk"'+(b.noCourse?' data-bk="'+id+'"':'')+' style="width:100%;align-items:center"><img class="cv" src="'+b.cv+'" alt="" loading="lazy" decoding="async"><div style="flex:1;min-width:0"><b>'+b.t+'</b><span>الكتاب '+b.n+(o?' · ✅ لديك':(b.noCourse?' · 🆕 جديد':''))+'</span></div>'
   +(o||PLAY?'<button type="button" class="btn" data-dl="'+id+'" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px">⬇️ تحميل</button>'
    :'<a class="btn" href="'+buyU(b)+'" data-buy="'+id+'" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px">⬇️ تحميل</a>')+'</div>';});
  h='<a class="card bk smp" href="../sample/books-sample.pdf" download="MrElectroAI - Books Sample.pdf" style="width:100%;align-items:center"><span style="font-size:34px;flex:0 0 auto">📄</span><div style="flex:1;min-width:0"><b>عيّنة الكتب الأربعة</b><span>العناوين وما ستتعلّمه في كل كتاب · مجانية</span></div><span class="btn" style="margin:0;width:auto;flex:0 0 auto;padding:10px 16px;color:#fff">📖 افتح</span></a>'+h;
  $('bookList').innerHTML=h;renderBookTools();}
 function openDl(id){var b=BOOKD[id];
- var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt=""><div><b>'+b.t+'</b><span>الكتاب '+b.n+'</span></div></div>'
+ var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt="" loading="lazy" decoding="async"><div><b>'+b.t+'</b><span>الكتاب '+b.n+'</span></div></div>'
   +'<p class="mds" style="margin:10px 0">أدخل مفتاحك ليُحمَّل الكتاب مباشرة.</p><div class="kbx" id="kbx"><input id="kIn" placeholder="MEA-XXXX-XXXX" dir="ltr" autocomplete="off" spellcheck="false"><div class="er" id="kEr"></div><button type="button" class="btn" id="kGo" style="width:100%">تفعيل وتحميل</button></div>'+paperBtn(id,b);
  $('bksIn').innerHTML=h;$('bks').hidden=false;document.documentElement.style.overflow='hidden';
  $('kGo').onclick=function(){var kg=$('kGo');kg.disabled=true;$('kEr').textContent='جارٍ التحقق…';window.MEAPATH.activateAll($('kIn').value).then(function(r){kg.disabled=false;
@@ -1295,7 +1297,7 @@ function dlBook(id){if(!own(id))return openDl(id);if(!window.MEAPATH.hasPdf(id))
 function dlBookL(id,lg){toast('⏳ جارٍ تجهيز الكتاب…');window.MEAPATH.pdf(id,lg).then(function(r){if(r.ok){toast('📥 جارٍ تحميل الكتاب');location.href=r.url;}else toast(r.msg);});}
 function ri(icon,t,sub,st,href,cls){return (href?'<a class="ri '+(cls||'')+'" href="'+href+'">':'<div class="ri '+(cls||'')+'" data-lk="1">')+'<i>'+icon+'</i><div class="t">'+t+(sub?'<small>'+sub+'</small>':'')+'</div><span class="st">'+st+'</span>'+(href?'</a>':'</div>');}
 function openBook(id){var b=BOOKD[id],o=own(id),L='🔒';
- var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt=""><div><b>'+b.t+'</b><span>الكتاب '+b.n+' · '+b.rules+' قاعدة · '+b.lv+'</span>'+(o?'<span class="own1">✅ الكتاب لديك: كل شيء مفتوح</span>':'')+'</div></div>';
+ var h='<div class="grab"></div><div class="bh"><img src="'+b.cv+'" alt="" loading="lazy" decoding="async"><div><b>'+b.t+'</b><span>الكتاب '+b.n+' · '+b.rules+' قاعدة · '+b.lv+'</span>'+(o?'<span class="own1">✅ الكتاب لديك: كل شيء مفتوح</span>':'')+'</div></div>';
  if(!o&&id==='course'&&promoOn())h+=giftH();
  if(!o)h+='<div class="row">'+buyBtns(id,b)+'<button type="button" class="btn'+(PLAY?'':' alt')+'" id="haveKey">🔑 لدي مفتاح</button></div>'+paperBtn(id,b)+'<div class="kbx" id="kbx" hidden><input id="kIn" placeholder="MEA-XXXX-XXXX" dir="ltr" autocomplete="off" spellcheck="false"><div class="er" id="kEr"></div><button type="button" class="btn" id="kGo" style="width:100%">فعّل</button></div>';
  h+='<div class="sec2">'+(o?'كل شيء متاح لك':'محتويات الكتاب')+'</div>';
@@ -1404,7 +1406,7 @@ function hbTeach(){var T=ls('meaTeacher')==='1',box=$('hbS');box.hidden=!T;if(!T
  [].forEach.call($('hbL').children,function(el,i){if(!el.classList.contains('pli'))return;el.style.cursor='pointer';var x=(HB||[]).filter(function(y){return y.c===hbC;})[i];if(!x)return;
   if(!el.querySelector('.hbx'))el.firstChild.insertAdjacentHTML('beforeend','<span class="hbx" style="margin-inline-start:auto;font-size:18px">📊</span>');
   el.firstChild.style.width='100%';el.onclick=function(){hbOpen(x.n);};});
- if(HBT[hbC]){hbTDraw();return;}box.innerHTML='<p class="mds">⏳ جارٍ تحميل جميع الطلاب…</p>';
+ if(HBT[hbC]){hbTDraw();return;}box.innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';
  var c0=hbC;Promise.all([admGet('students?course=eq.'+c0+'&select=name,phone,vid,rules_done,total,cur_rule,mistakes,answers,last_seen,finished_at&order=last_seen.desc&limit=300'),admGet('lab_progress?course=eq.'+c0+'&select=id,vid,name,phone,project,best,total,checks,hints,done_at,last_fail,updated_at,has_board:board->>comps&order=updated_at.desc&limit=500').catch(function(){return [];})]).then(function(R){HBT[c0]=Array.isArray(R[0])?R[0]:[];HBL[c0]=Array.isArray(R[1])?R[1]:[];hbTDraw();})
  .catch(function(){box.innerHTML='<p class="mds">سجّل الدخول كمشرف لعرض جميع الطلاب.</p>';});}
 /* نفس الطالب ممكن يعيد الكورس من الأول كذا مرة (كل مرة سطر جديد): منجمعهن بسطر واحد، آخر محاولة، ومعها عدد المحاولات */
@@ -1431,7 +1433,7 @@ function hbOpen(n){var L=HBT[hbC]||[],x=L.filter(function(y){return ppNorm(y.nam
 function hbLoad(){return fetch(SBU+'/rest/v1/rpc/honor_board',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:ls('mea_vid')||null})}).then(function(r){return r.json();}).then(function(j){HB=Array.isArray(j)?j:[];
   var n=HB.length,c=HB.filter(function(x){return x.cert;}).length,me=HB.filter(function(x){return x.me;})[0];
   if(n)$('hbSub').textContent=me?'ترتيبك '+me.r+' 💪 · '+n+' أنهوا الدورة':n+' أنهوا الدورة'+(c?' · '+c+' 🎓':'');return HB;});}
-$('hbOpen').onclick=function(){certLoad().catch(function(){});if(!$('hbBy').dataset.v){$('hbBy').insertAdjacentHTML('beforeend',' '+VB);$('hbBy').dataset.v=1;}$('hbM').hidden=false;$('hbL').innerHTML='<p class="mds" style="text-align:center">⏳</p>';hbLoad().then(hbDraw).catch(function(){$('hbL').innerHTML='<p class="mds">تحقق من اتصال الإنترنت.</p>';});};
+$('hbOpen').onclick=function(){certLoad().catch(function(){});if(!$('hbBy').dataset.v){$('hbBy').insertAdjacentHTML('beforeend',' '+VB);$('hbBy').dataset.v=1;}$('hbM').hidden=false;$('hbL').innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';hbLoad().then(hbDraw).catch(function(){$('hbL').innerHTML='<p class="mds">تحقق من اتصال الإنترنت.</p>';});};
 $('hbT').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;hbC=b.dataset.v;$('hbT').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});hbDraw();};
 setTimeout(function(){hbLoad().catch(function(){});},2000);
 
@@ -1500,7 +1502,7 @@ paths();document.addEventListener('visibilitychange',()=>{if(!document.hidden){p
 
 
 /* ---------- الترحيب بأوّل فتحة: 20 ثانية ---------- */
-var BK={course:['الكهرباء بالمختصر المفيد','../course/cover.jpg?v=1121b','18 قاعدة من الصفر: الأسلاك، ولوحة التوزيع، والقواطع، وكيف تجد العطل.'],classic:['Classic Control بالمختصر المفيد','../classic/cover.jpg?v=1121b','25 قاعدة: Contactor، وOverload، وTimer، وStar-Delta، وATS.'],solar:['الطاقة الشمسية بالمختصر المفيد','../solar/cover.jpg?v=1121b','32 قاعدة: ألواح، وInverters، وبطاريات، وتركيب كامل.']};
+var BK={course:['الكهرباء بالمختصر المفيد','img/cover-course.webp?v=1218','18 قاعدة من الصفر: الأسلاك، ولوحة التوزيع، والقواطع، وكيف تجد العطل.'],classic:['Classic Control بالمختصر المفيد','img/cover-classic.webp?v=1218','25 قاعدة: Contactor، وOverload، وTimer، وStar-Delta، وATS.'],solar:['الطاقة الشمسية بالمختصر المفيد','img/cover-solar.webp?v=1218','32 قاعدة: ألواح، وInverters، وبطاريات، وتركيب كامل.']};
 function prof(){try{return JSON.parse(ls('meaProfile')||'null');}catch(e){return null;}}
 function onb(){var P={},step=0,lead=null;try{lead=JSON.parse(ls('mea_lead')||'null');}catch(e){}
  var box=$('onbBox'),pre=!!(lead&&lead.name&&lead.phone),N=pre?3:4;
@@ -1513,7 +1515,7 @@ function onb(){var P={},step=0,lead=null;try{lead=JSON.parse(ls('mea_lead')||'nu
   if(k===1)h+='<h3>ما مستوى خبرتك في الكهرباء؟</h3><p>أجب بصراحة، لا توجد إجابة خاطئة.</p><div class="opt" data-k="exp"><button data-v="zero"><span>🌱</span><div>من الصفر<small>لا أعرف شيئاً، أو أعرف القليل جداً</small></div></button><button data-v="some"><span>🔧</span><div>لدي بعض الخبرة<small>أقل من سنتين، أو هاوٍ</small></div></button><button data-v="pro"><span>⚡</span><div>فنيّ ممارس<small>سنتان فأكثر في العمل</small></div></button></div><button class="skip" id="oSkip">لاحقاً</button>';
   if(k===2)h+='<h3>ماذا تريد أن تتعلّم؟</h3><p>اختر الأقرب إليك.</p><div class="opt" data-k="want"><button data-v="house"><span>🏠</span><div>كهرباء المنازل<small>أسلاك، لوحات توزيع، قواطع، أعطال</small></div></button><button data-v="classic"><span>🎛️</span><div>Classic Control ولوحات<small>Contactors، محركات، ATS</small></div></button><button data-v="solar"><span>☀️</span><div>طاقة شمسية<small>ألواح، Inverters، بطاريات</small></div></button><button data-v="all"><span>🎓</span><div>كل شيء، خطوة بخطوة<small>من الأساس إلى الاحتراف</small></div></button></div><button class="skip" id="oSkip">لاحقاً</button>';
   if(k===3){var r=rec(),b=BK[r],why=P.exp==='zero'&&P.want!=='house'&&P.want!=='all'?'بما أنك تبدأ من الصفر، ابدأ بالأساس، ثم تنتقل إلى'+(P.want==='solar'?'الطاقة الشمسية':'Classic Control')+'.':P.exp==='pro'&&r!=='course'?'أنت فنيّ، فابدأ مباشرة بما تريده.':'هذا الأنسب لك الآن.';
-   h+='<h3>'+(lead&&lead.name?esc(lead.name.split(' ')[0])+'، ':'')+'هذا يناسبك 👇</h3><p>'+why+'</p><div class="rec"><img src="'+b[1]+'" alt=""><div><b>'+b[0]+'</b><span>'+b[2]+'</span></div></div><p style="margin:10px 0 0;font-size:13.5px">مسارك: الكتاب ← دورة الأسئلة ← التقرير ← المشاريع العملية.</p>'+(promoOn()?'<div style="margin-top:12px">'+giftH()+'</div>':'')+'<button class="go" id="oDone">ابدأ مساري ←</button>';}
+   h+='<h3>'+(lead&&lead.name?esc(lead.name.split(' ')[0])+'، ':'')+'هذا يناسبك 👇</h3><p>'+why+'</p><div class="rec"><img src="'+b[1]+'" alt="" loading="lazy" decoding="async"><div><b>'+b[0]+'</b><span>'+b[2]+'</span></div></div><p style="margin:10px 0 0;font-size:13.5px">مسارك: الكتاب ← دورة الأسئلة ← التقرير ← المشاريع العملية.</p>'+(promoOn()?'<div style="margin-top:12px">'+giftH()+'</div>':'')+'<button class="go" id="oDone">ابدأ مساري ←</button>';}
   box.innerHTML=h;
   var sk=$('oSkip');if(sk)sk.onclick=function(){ls('meaOnb','skip');close();};
   var tb=box.querySelector('.tabs');if(tb)tb.onclick=function(e){var b=e.target.closest('[data-m]');if(!b||b.dataset.m===(P.mode||'lead'))return;P.mode=b.dataset.m;render();};
@@ -1551,7 +1553,7 @@ var CJINTRO='<div class="mdt">📞 مكالمة فيديو مع أنور · 15 �
 
 /* ---------- 📞 الطالب ---------- */
 var CJS=null;
-function callOpen(){cjOpen(CJINTRO+'<div id="cjB"><p class="mds">⏳</p></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">إغلاق</button>');
+function callOpen(){cjOpen(CJINTRO+'<div id="cjB"><div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">إغلاق</button>');
  cjRpc('call_slots',{p_vid:cjId()}).then(function(R){CJS=R;callDraw();}).catch(function(){$('cjB').innerHTML='<p class="mds">تعذّر التحميل، تحقق من الإنترنت وحاول مرة أخرى.</p>';});}
 function callMsg(at,topic,q){var l=cjLead();return 'مرحبا أستاذ أنور 👋 أنا '+(l.name||'')+'\nحاجز مكالمة 15 دقيقة: '+cjWhen(at)+'\nالموضوع: '+(topic||'')+(q?'\nسؤالي: '+q:'');}
 function callDraw(){var R=CJS,B=$('cjB');if(!B)return;
@@ -1604,7 +1606,7 @@ function jobsMine(){return cjRpc('cv_mine',{p_vid:cjId()}).then(function(r){CJME
 function jobsCard(){var c=$('jbCard');if(!c)return;var m=CJME,st=!m?'<small>لم تُنشئ CV بعد</small>':m.status==='approved'?'<small style="color:var(--volt)">✅ مقبول'+(m.badge_until&&new Date(m.badge_until)>=new Date(new Date().toDateString())?' · 🔵':'')+'</small>':m.status==='rejected'?'<small style="color:#e5484d">📝 يحتاج إلى تعديل</small>':'<small>⏳ قيد المراجعة لدى أنور</small>';
  c.innerHTML='<div class="sec2">💼 فرص العمل</div><div class="grid" style="margin-bottom:6px"><button type="button" class="card" data-jb="jobs"><div class="ic">📋</div><div><b>فرص العمل</b><span>قدّم على الفرص الجديدة</span></div></button><button type="button" class="card" data-jb="ppl"><div class="ic">👷</div><div><b>الكهربائيون</b><span>المعتمدون من أنور</span></div></button><button type="button" class="card" data-jb="cv"><div class="ic">📝</div><div><b>الـCV الخاص بي</b><span>'+st+'</span></div></button></div>';
  c.querySelectorAll('[data-jb]').forEach(function(b){b.onclick=function(){var k=b.dataset.jb;if(k==='jobs')jobsOpen();else if(k==='ppl')pplOpen();else cvOpen();};});}
-function jobsOpen(){cjOpen('<div class="mdt">📋 فرص العمل</div><p class="mds">عند قبول الـCV الخاص بك، تتقدّم بضغطة واحدة ويصل طلبك إلى صاحب العمل.</p><div id="jbL"><p class="mds">⏳</p></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">إغلاق</button>');
+function jobsOpen(){cjOpen('<div class="mdt">📋 فرص العمل</div><p class="mds">عند قبول الـCV الخاص بك، تتقدّم بضغطة واحدة ويصل طلبك إلى صاحب العمل.</p><div id="jbL"><div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">إغلاق</button>');
  Promise.all([cjRpc('jobs_list',{p_vid:cjId()}),jobsMine()]).then(function(RR){var L=RR[0]||[],B=$('jbL');if(!B)return;var cs=(CJME&&CJME.status)||'';
   B.innerHTML=L.length?L.map(function(j){return '<div class="cjc"><b>'+esc(j.title)+'</b><small>'+[j.spec,j.area,j.level,j.pay].filter(Boolean).map(esc).join(' · ')+'</small>'+(j.details?'<p class="cjp" style="margin-top:6px">'+esc(j.details).replace(/\n/g,'<br>')+'</p>':'')+(j.direct?'<small>📲 التقديم مباشرة لدى صاحب العمل</small>':'')+(cs==='approved'?'<button type="button" class="btn'+(j.applied?' alt':'')+'" data-ap="'+j.id+'" style="width:100%;margin-top:8px">'+(j.applied?'✔ تم التقديم · إرسال مرة أخرى':'📲 قدّم عبر واتساب')+'</button>':cs==='pending'?'<button type="button" class="btn alt" disabled style="width:100%;margin-top:8px">⏳ غير مؤهل للتقديم حالياً: الـCV الخاص بك قيد المراجعة لدى أنور</button>':cs==='rejected'?'<button type="button" class="btn alt" data-mkcv style="width:100%;margin-top:8px">❌ غير مؤهل للتقديم: الـCV الخاص بك يحتاج إلى تعديل · اعرض السبب</button>':'<button type="button" class="btn" data-mkcv style="width:100%;margin-top:8px">📲 قدّم · أنشئ الـCV الخاص بك أولاً</button>')+'</div>';}).join(''):'<div class="cjc"><b>لا توجد فرص حالياً</b><small>عند نشر فرصة تناسب الـCV الخاص بك، يصلك إشعار 🔔</small></div>';
   B.querySelectorAll('[data-mkcv]').forEach(function(b){b.onclick=cvOpen;});B.querySelectorAll('[data-ap]').forEach(function(b){b.onclick=function(){var j=L.filter(function(x){return String(x.id)===b.dataset.ap;})[0];b.disabled=true;
@@ -1613,12 +1615,12 @@ function jobsOpen(){cjOpen('<div class="mdt">📋 فرص العمل</div><p clas
     var m=CJME||{},cv='\nالاسم: '+(m.name||'')+'\nالواتساب: '+(m.phone||'')+'\n'+(m.level||'')+' · '+(m.specs||[]).join('، ')+' · '+(m.years||0)+' سنوات خبرة'+(m.drawings?' · يقرأ المخططات':'')+'\nالمنطقة: '+(m.area||'')+'\nبقبل إشتغل: '+(m.country||'')+(m.creds?'\n'+m.creds:'')+(m.about?'\nعنّي: '+m.about:'');cjWa(r.wa||CJ.WA,r.wa?'مرحبا 👋 أنا جاي من قبل MrElectroAI ✅ (الـCV الخاص بي مقبول عندهن)\nبدّي قدّم على: '+j.title+cv:'مرحبا أستاذ أنور 👋 بدّي قدّم على فرصة: '+j.title+cv);
    }).catch(function(){b.disabled=false;toast('تعذّر ذلك، تحقق من الإنترنت');});};});
  }).catch(function(){var B=$('jbL');if(B)B.innerHTML='<p class="mds">تعذّر التحميل.</p>';});}
-function pplOpen(){var F='';cjOpen('<div class="mdt">👷 الكهربائيون</div><p class="mds">كل اسم هنا راجع أنور الـCV الخاص به ووافق عليه.</p><div class="chp" id="ppS" style="margin-bottom:8px"><button type="button" class="on" data-s="">الكل</button>'+CJSP.map(function(s){return '<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div><div id="ppL"><p class="mds">⏳</p></div>'
+function pplOpen(){var F='';cjOpen('<div class="mdt">👷 الكهربائيون</div><p class="mds">كل اسم هنا راجع أنور الـCV الخاص به ووافق عليه.</p><div class="chp" id="ppS" style="margin-bottom:8px"><button type="button" class="on" data-s="">الكل</button>'+CJSP.map(function(s){return '<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div><div id="ppL"><div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div></div>'
   +'<div class="cjc" style="margin-top:12px;border-color:rgba(29,155,240,.55)"><b>'+cjBadge()+' تريد أن يظهر اسمك في الأعلى؟</b><small>راسل أنور لتعرف مميزات الشارة الزرقاء.</small><button type="button" class="btn" id="ppBd" style="width:100%;margin-top:8px;background:#1D9BF0;color:#fff">📲 راسل أنور</button></div><button type="button" class="btn alt" data-xsx style="width:100%;margin-top:12px">إغلاق</button>');
  $('ppBd').onclick=function(){cjWa(CJ.WA,'مرحبا أستاذ أنور 👋 بدّي إعرف أكتر عن الشارة الزرقاء ومميزاتها');};
  cjRpc('cv_list',{}).then(function(L){L=L||[];function draw(){var A=L.filter(function(x){return !F||(x.specs||[]).indexOf(F)>=0;}),B=$('ppL');if(!B)return;
    var top=A.filter(function(x){return x.badge;}).slice(0,10),rest=A.filter(function(x){return top.indexOf(x)<0;});
-   function card(x){return '<div class="cjv'+(x.badge?' bd':'')+'"><img src="'+esc(x.photo||'')+'" alt=""><div><b>'+esc(x.name)+' '+(x.badge?cjBadge():'')+'</b><small>'+esc(x.level)+' · '+esc((x.specs||[]).join('، '))+'</small><small>📍 '+esc(x.area)+' · '+esc(x.years)+' سنوات · '+(x.drawings?'يقرأ المخططات ✔':'')+'</small>'+(x.creds?'<small>🎓 '+esc(x.creds)+'</small>':'')+(x.badge&&x.about?'<p class="cjp">'+esc(x.about)+'</p>':'')+'<button type="button" data-want="'+esc(x.k)+'">📲 أريد هذا الكهربائي</button></div></div>';}
+   function card(x){return '<div class="cjv'+(x.badge?' bd':'')+'"><img src="'+esc(x.photo||'')+'" alt="" loading="lazy" decoding="async"><div><b>'+esc(x.name)+' '+(x.badge?cjBadge():'')+'</b><small>'+esc(x.level)+' · '+esc((x.specs||[]).join('، '))+'</small><small>📍 '+esc(x.area)+' · '+esc(x.years)+' سنوات · '+(x.drawings?'يقرأ المخططات ✔':'')+'</small>'+(x.creds?'<small>🎓 '+esc(x.creds)+'</small>':'')+(x.badge&&x.about?'<p class="cjp">'+esc(x.about)+'</p>':'')+'<button type="button" data-want="'+esc(x.k)+'">📲 أريد هذا الكهربائي</button></div></div>';}
    B.innerHTML=A.length?(top.length?'<div class="mdl2">⭐ المميّزون</div>'+top.map(card).join(''):'')+(rest.length?(top.length?'<div class="mdl2">الكل</div>':'')+rest.map(card).join(''):''):'<p class="mds">لا توجد أسماء هنا بعد.</p>';
    B.querySelectorAll('[data-want]').forEach(function(b){b.onclick=function(){var x=L.filter(function(y){return y.k===b.dataset.want;})[0];cjWa(CJ.WA,'مرحبا أستاذ أنور 👋 شفت بالتطبيق الكهربجي '+x.name+' ('+x.level+' · '+(x.specs||[]).join('، ')+' · '+x.area+')، بدّي إتواصل معو لشغل.');};});}
   $('ppS').querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){$('ppS').querySelectorAll('[data-s]').forEach(function(y){y.classList.toggle('on',y===b);});F=b.dataset.s;draw();};});draw();
@@ -1652,7 +1654,7 @@ function cvOpen(){var m=CJME||{},l=cjLead(),S={specs:(m.specs||[]).slice(),level
   .catch(function(){E.textContent='تعذّر ذلك، تحقق من الإنترنت';g.disabled=false;g.textContent='📤 أرسل إلى أنور';});};}
 
 /* ---------- 👨‍🏫 الأستاذ: المكالمات ---------- */
-function tCalls(){$('stT').textContent='📞 المكالمات';$('stM').hidden=false;$('stB').innerHTML='<p class="mds">⏳</p>';
+function tCalls(){$('stT').textContent='📞 المكالمات';$('stM').hidden=false;$('stB').innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';
  var since=new Date(Date.now()-60*60000).toISOString();
  Promise.all([admGet('call_bookings?select=*&status=eq.booked&starts_at=gte.'+since+'&order=starts_at'),admGet('call_closed?select=day')]).then(function(R){var L=R[0]||[],C=(R[1]||[]).map(function(x){return x.day;});
   var h='<div class="mdl2">📋 الحجوزات القادمة</div>'+(L.length?L.map(function(x){return '<div class="cjc"><b>'+esc(x.name||'')+'</b><small>🕕 '+esc(new Date(x.starts_at).toLocaleString('ar-LB',{weekday:'long',day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Beirut'}))+'</small><small>'+esc(x.topic||'')+'</small>'+(x.question?'<p class="cjp" style="margin-top:4px">'+esc(x.question)+'</p>':'')
@@ -1668,7 +1670,7 @@ function tCalls(){$('stT').textContent='📞 المكالمات';$('stM').hidden
 
 /* ---------- 👨‍🏫 الأستاذ: الـCV والفرص ---------- */
 var TCV={f:'pending'};
-function tCvs(){$('stT').textContent='💼 الـCV والفرص';$('stM').hidden=false;$('stB').innerHTML='<p class="mds">⏳</p>';
+function tCvs(){$('stT').textContent='💼 الـCV والفرص';$('stM').hidden=false;$('stB').innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';
  admGet('cv_profiles?select=vid,name,phone,photo,area,country,specs,level,years,drawings,about,creds,status,reason,badge_until,updated_at&order=updated_at.desc&limit=300').then(function(L){L=L||[];TCV.L=L;var today=new Date(new Date().toDateString());
   var cnt=function(s){return L.filter(function(x){return x.status===s;}).length;},nb=L.filter(function(x){return x.badge_until&&new Date(x.badge_until)>=today;}).length;
   var h='<button type="button" class="btn" id="tjNew" style="width:100%;margin-bottom:6px">➕ نشر فرصة عمل</button><button type="button" class="btn alt" id="tjList" style="width:100%;margin-bottom:10px">📋 الفرص والمتقدّمون</button>'
@@ -1680,7 +1682,7 @@ function tCvs(){$('stT').textContent='💼 الـCV والفرص';$('stM').hidde
  }).catch(function(){$('stB').innerHTML='<p class="mds">🔐 سجّل الدخول كمشرف أولاً.</p>';});}
 function tCv(vid){var x=TCV.L.filter(function(y){return y.vid===vid;})[0],today=new Date(new Date().toDateString()),bd=x.badge_until&&new Date(x.badge_until)>=today;
  $('stT').textContent='📝 '+x.name;
- $('stB').innerHTML='<div class="cjv"><img src="'+esc(x.photo||'')+'" alt=""><div><b>'+esc(x.name)+(bd?' '+cjBadge():'')+'</b><small dir="ltr" style="text-align:right">'+esc(x.phone)+'</small><small>'+esc(x.level)+' · '+esc(x.years)+' سنوات خبرة</small><small>'+esc((x.specs||[]).join('، '))+'</small><small>📍 '+esc(x.area)+' · يقبل: '+esc(x.country)+'</small><small>'+(x.drawings?'✔ يقرأ المخططات':'✖ لا يقرأ المخططات')+'</small>'+(x.creds?'<small>🎓 '+esc(x.creds)+'</small>':'')+'<p class="cjp">'+esc(x.about||'')+'</p>'+(bd?'<small>🔵 الشارة حتى '+esc(x.badge_until)+'</small>':'')+(x.reason?'<small style="color:#e5484d">سبب الرفض: '+esc(x.reason)+'</small>':'')+'</div></div>'
+ $('stB').innerHTML='<div class="cjv"><img src="'+esc(x.photo||'')+'" alt="" loading="lazy" decoding="async"><div><b>'+esc(x.name)+(bd?' '+cjBadge():'')+'</b><small dir="ltr" style="text-align:right">'+esc(x.phone)+'</small><small>'+esc(x.level)+' · '+esc(x.years)+' سنوات خبرة</small><small>'+esc((x.specs||[]).join('، '))+'</small><small>📍 '+esc(x.area)+' · يقبل: '+esc(x.country)+'</small><small>'+(x.drawings?'✔ يقرأ المخططات':'✖ لا يقرأ المخططات')+'</small>'+(x.creds?'<small>🎓 '+esc(x.creds)+'</small>':'')+'<p class="cjp">'+esc(x.about||'')+'</p>'+(bd?'<small>🔵 الشارة حتى '+esc(x.badge_until)+'</small>':'')+(x.reason?'<small style="color:#e5484d">سبب الرفض: '+esc(x.reason)+'</small>':'')+'</div></div>'
   +'<div class="row" style="margin-top:10px;gap:6px"><button type="button" class="btn" id="tvOk">✅ موافق</button><button type="button" class="btn alt" id="tvNo">❌ رفض</button></div>'
   +'<div id="tvR" hidden><div class="mdl2">سبب الرفض (يصله)</div><div class="chp" id="tvQ">'+['اخترت مستوى محترف ولا تجيد قراءة المخططات','الصورة غير واضحة، أضف صورة واضحة لوجهك','عرّف بنفسك أكثر: ما الأعمال التي أنجزتها','سنوات الخبرة لا تناسب المستوى'].map(function(t){return '<button type="button">'+t+'</button>';}).join('')+'</div><textarea id="tvT" class="cji" rows="3" style="height:auto;padding:10px 12px;margin-top:6px"></textarea><button type="button" class="btn" id="tvSend" style="width:100%;margin-top:6px">إرسال الرفض</button></div>'
   +'<button type="button" class="btn alt" id="tvBd" style="width:100%;margin-top:8px">'+(bd?'إزالة الشارة الزرقاء':'🔵 منح الشارة الزرقاء (شهر)')+'</button>'
@@ -1705,7 +1707,7 @@ function tJobNew(){var sp=[],lv=[];$('stT').textContent='➕ فرصة عمل';
  $('tjBk').onclick=tCvs;
  $('tjGo').onclick=function(){var t=$('tjT').value.trim(),E=$('tjE');if(!t){E.textContent='اكتب العنوان';return;}if(!sp.length){E.textContent='اختار الاختصاص';return;}var g=this;g.disabled=true;g.textContent='⏳';
   prRpc('job_post',{p:{title:t,spec:sp.indexOf('أي اختصاص')>=0?'أي اختصاص':CJSP.filter(function(x){return sp.indexOf(x)>=0;}).join('، '),level:lv.indexOf('أي مستوى')>=0?'':CJLV.filter(function(x){return lv.indexOf(x)>=0;}).join(' و'),area:$('tjA').value.trim(),pay:$('tjP').value.trim(),details:$('tjD').value.trim(),wa:$('tjW').value.trim(),all:na}}).then(function(r){if(r&&r.ok===false){g.disabled=false;g.textContent='📣 نشر وإرسال إشعار';E.textContent=r.msg||'تعذّر ذلك';return;}toast(r&&r.early?'📣 نُشرت الفرصة · '+r.early+' 🔵 وصلهم الآن، والباقون بعد ساعة':r&&r.now===-1?'📣 نُشرت الفرصة ووصل إشعار لجميع المستخدمين':'📣 نُشرت الفرصة ووصل إشعار إلى'+((r&&r.now)||0)+' CV مناسب');tJobs();}).catch(function(){g.disabled=false;g.textContent='📣 نشر وإرسال إشعار';E.textContent='تعذّر ذلك';});};}
-function tJobs(){$('stT').textContent='📋 الفرص والمتقدّمون';$('stB').innerHTML='<p class="mds">⏳</p>';
+function tJobs(){$('stT').textContent='📋 الفرص والمتقدّمون';$('stB').innerHTML='<div class="skl" aria-label="جارٍ التحميل"><i></i><i></i><i></i></div>';
  Promise.all([admGet('jobs?select=*&order=created_at.desc&limit=60'),admGet('job_applies?select=job_id,vid,created_at&order=created_at.desc&limit=500'),admGet('cv_profiles?select=vid,name,phone,level,specs,area')]).then(function(R){var J=R[0]||[],A=R[1]||[],C={};(R[2]||[]).forEach(function(x){C[x.vid]=x;});
   $('stB').innerHTML=(J.length?J.map(function(j){var ap=A.filter(function(a){return a.job_id===j.id;});return '<div class="cjc'+(j.active?'':' off')+'"><b>'+esc(j.title)+'</b><small>'+[j.spec,j.area,j.level,j.pay].filter(Boolean).map(esc).join(' · ')+'</small>'+(j.wa?'<small>📲 التقديم على: '+esc(j.wa)+'</small>':'')+'<small>👥 '+ap.length+' متقدّم</small>'
    +ap.map(function(a){var c=C[a.vid]||{};return '<button type="button" class="btn alt" data-aw="'+esc(a.vid)+'" data-j="'+esc(j.title)+'" style="width:100%;margin-top:6px;justify-content:space-between"><span>'+esc(c.name||'؟')+' · '+esc(c.level||'')+'</span><span>📲</span></button>';}).join('')
