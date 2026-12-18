@@ -2,12 +2,12 @@
    - مع الإنترنت: دايماً بيجيب آخر نسخة من الموقع (وبيحفظها).
    - بلا إنترنت: بيفتح آخر نسخة محفوظة.
    - ما منحفظ ملفات APK ولا فيديوهات ولا طلبات قاعدة البيانات. */
-const V = 'mea-offline-v2';
+const V = 'mea-offline-v3';
 const BASE = '/mrelectroai/';
 const PRE = [
   'app/', 'app/path.js', 'app/jsQR.js', 'app/icon-192.png', 'app/apple-touch-icon.png', 'app/manifest.webmanifest', 'app/rules.json',
   'glass.css', 'glass.js', 'gloss.js', 'lang.js', 't.js', 'appgate.js', 'open.html',
-  'lab/', 'panel/', 'panel/catalog.js', 'panel/engine.js', 'panel/fix.js', 'panel/parts.js', 'panel/projects.js', 'panel/refs.js',
+  'lab/', 'panel/', 'panel/catalog.js', 'panel/engine.js', 'panel/fix.js', 'panel/parts.js', 'panel/projects.js', 'panel/refs.js', 'panel/guide.js',
   'sim/', 'sim/catalog.js', 'sim/projects.js', 'sim/wire.js',
   'course/', 'course/style.css', 'course/app.js', 'course/questions.js',
   'classic/', 'classic/style.css', 'classic/app.js', 'classic/figs.js', 'classic/questions.js',
