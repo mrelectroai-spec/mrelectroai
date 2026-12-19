@@ -417,6 +417,7 @@ details summary{cursor:pointer;color:var(--volt);font-size:14.5px}
     const bought = new Set(SALES.map((x) => String(x.buyer || '') + ' ' + String(x.note || '')).filter((t) => t.replace(/\D/g, '').length >= 7).map(phoneKey));
     const now = Date.now(), d7 = L.filter((p) => now - new Date(p.at) < 7 * 864e5).length;
     const msg = (p) => { const fn = String(p.name).split(' ')[0]; const b = [...p.books].map((k) => '«' + (LBOOK[k] || k) + '»').join(' و');
+      if (/^عرض KNX/.test(p.src || '')) return `مرحبا ${fn} 👋 معك فريق أنور الجاسم.\nحجزت ${String(p.src).replace(/^عرض KNX \(?|\)$/g, '')} بعرض كتاب KNX نسخة PDF بـ 19$. بدك نكمّل الطلب؟`;
       return b ? `مرحبا ${fn} 👋 أنا أنور.\nشفت إنك نزّلت عيّنة ${b}. شو رأيك فيها؟\nإذا عندك أي سؤال أو بدّك الكتاب كامل، أنا هون 🙏`
         : `مرحبا ${fn} 👋 أنا أنور من MrElectroAI.\nشكراً إنك فتت عالموقع 🙏 شو عم تدوّر عليه؟ كهربا من الصفر، كلاسيك كنترول، أو طاقة شمسية؟\nفيك تشوف العيّنات ببلاش هون:\n${SITE}sample/`; };
     $app.innerHTML = head() + `
