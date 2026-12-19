@@ -78,7 +78,7 @@ body.adm .adm-bar{display:block}
     <input id="pw" type="password" placeholder="password">
     <button class="btn" id="lg" style="font-size:16px;padding:12px">دخول المدير</button>
   </div>
-  <div class="adm-bar" id="admbar">🔧 وضع المدير: اكبس على رقم محجوز لتثبّتو أو تلغيه · ✓ = مثبّت · ⭐ = محظوظ<br>يلي مش مثبّت بيلتغي لحالو بعد 24 ساعة<div class="act" id="act"></div><button id="out">طلاع من وضع المدير</button></div>
+  <div class="adm-bar" id="admbar">🔧 وضع المدير: اكبس على رقم محجوز لتثبّتو أو تلغيه، أو على رقم فاضي لتحجزو لحدا دفع · ✓ = مثبّت · ⭐ = محظوظ<br>يلي مش مثبّت بيلتغي لحالو بعد 24 ساعة<div class="act" id="act"></div><button id="out">طلاع من وضع المدير</button></div>
 
   <div class="tag">🔥 عرض الإطلاق</div>
   <h1>الأوتوميشن و KNX<br>بالمختصر المفيد</h1>
@@ -170,7 +170,7 @@ function btn(){
   b.textContent=sel?"احجز رقم "+sel+" بـ 19$":"اختار رقمك فوق 👆";
 }
 function pick(n){
-  if(adm){if(taken.includes(n))act(n);return}
+  if(adm){if(taken.includes(n))act(n);else actFree(n);return}
   if(over)return;
   if(taken.includes(n)){$("msg").textContent=n===mine?"هيدا رقمك ✓":"رقم "+n+" محجوز، اختار غيرو";return}
   if(need&&mine){$("msg").textContent="إنت حاجز رقم "+mine+"، عبّي اسمك ورقمك لتثبّتو";$("ct").scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -286,6 +286,21 @@ function act(n){
   if(!conf.includes(n)){const k=document.createElement("button");k.className="ok";k.textContent="✓ بعتلي واتساب، ثبّتو";k.onclick=()=>confirmPos(n);a.append(k)}
   const x=document.createElement("button");x.textContent="✕ الغي الرقم";x.onclick=()=>cancel(n);a.append(x);
   $("admbar").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function actFree(n){
+  const a=$("act");a.innerHTML="";
+  const t=document.createElement("div");t.textContent="رقم "+n+" فاضي. بدك تحجزو لحدا دفع؟";a.append(t);
+  const mk=(ph,ty)=>{const i=document.createElement("input");i.placeholder=ph;i.type=ty;i.dir="auto";i.style.cssText="display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #33415c;background:#0b1530;color:#fff;font:inherit";a.append(i);return i};
+  const nm=mk("الاسم (اختياري)","text"),ph=mk("رقم الواتساب (اختياري)","tel");
+  const k=document.createElement("button");k.className="ok";k.textContent="📌 احجز رقم "+n+" (مدفوع)";k.onclick=()=>reservePos(n,nm.value,toLat(ph.value));a.append(k);
+  $("admbar").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function reservePos(n,nm,ph){
+  try{
+    const h=await AH(),j=await rpc("admin_reserve_launch_claim",{p_offer:OFFER,p_pos:n,p_name:nm||null,p_phone:ph||null},h);if(!j.ok)throw 0;
+    if(!taken.includes(n))taken.push(n);if(!conf.includes(n))conf.push(n);info[n]={name:nm,phone:ph,at:new Date().toISOString()};
+    draw();gifts();$("act").textContent="✓ انحجز رقم "+n+" ومثبّت";
+  }catch(e){$("act").textContent="ما زبط الحجز، جرّب كمان مرة"}
 }
 async function confirmPos(n){
   try{
