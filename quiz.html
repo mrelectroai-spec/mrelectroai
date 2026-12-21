@@ -60,7 +60,7 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
  <div class="card fade" id="s0" hidden>
   <h1 id="t0">⚡ اختبار المستوى في الكهرباء</h1>
   <p class="sub" id="t1">21 سؤالًا قصيرًا، تستغرق نحو 4 دقائق.<br>في نهاية الاختبار تعرف مستواك، والكتاب المناسب لك، وأين تحتاج إلى التقوية.<br>إن لم تعرف الإجابة، فاختر «لا أعرف» بدلًا من التخمين 🙏</p>
-  <label for="nm" id="t2">الاسم</label><input id="nm" autocomplete="name" placeholder="اسمك الكامل">
+  <label for="nm" id="t2">الاسم</label><input id="nm" autocomplete="name" placeholder="مثلًا: أنور">
   <label for="ar" id="t3">المنطقة / البلد</label><input id="ar" placeholder="مثلًا: طرابلس، لبنان">
   <label id="t4">خبرتك في الكهرباء</label>
   <div class="opts" id="ex"></div>
@@ -146,9 +146,9 @@ var EN={
  ]};
 var TX={
  ar:{cnt:function(i,n){return 'سؤال '+i+' من '+n;},idk:'🤷 لا أعرف',e1:'⚠️ اكتب اسمك',e2:'⚠️ اكتب منطقتك',e3:'⚠️ اختر خبرتك',total:'المجموع',rec:'✅ الأنسب لك أن تبدأ به:',weak:'⚠️ <b>تحتاج إلى التقوية في:</b>',sep:'، ',top:'مستواك عالٍ في الأقسام الأربعة 👏 تناسبك الكتب الأربعة للمراجعة'},
- en:{cnt:function(i,n){return 'Question '+i+' of '+n;},idk:'🤷 I don\'t know',e1:'⚠️ Enter your name',e2:'⚠️ Enter your area',e3:'⚠️ Choose your experience',total:'Total',rec:'✅ Best for you to start with:',weak:'⚠️ <b>You need to improve in:</b>',sep:', ',top:'Your level is high in all four sections 👏 The four books are good for review',
+ en:{cnt:function(i,n){return 'Question '+i+' of '+n;},idk:'🤷 I don\'t know',e1:'⚠️ Enter your name',e2:'⚠️ Enter your area',e3:'⚠️ Choose your experience',e4:'⚠️ Please write in English letters',total:'Total',rec:'✅ Best for you to start with:',weak:'⚠️ <b>You need to improve in:</b>',sep:', ',top:'Your level is high in all four sections 👏 The four books are good for review',
   ui:{t0:'⚡ Electrical Level Test',t1:'21 short questions, about 4 minutes.<br>At the end you will know your level, the right book for you, and where you need to improve.<br>If you don\'t know the answer, choose «I don\'t know» instead of guessing 🙏',t2:'Name',t3:'Area / Country',t4:'Your electrical experience',go:'Let\'s start 🚀',bk:'← Previous question',t5:'🎯 Your result',send:'📲 Send the result on WhatsApp',t6:'Your result goes to the MrElectroAI team, and we will contact you to guide you on how to start.'},
-  ph:{nm:'Your full name',ar:'e.g. Dubai, UAE'}}
+  ph:{nm:'e.g. Anwar',ar:'e.g. Dubai, UAE'}}
 };
 var LG='ar',L=TX.ar;
 var $=function(i){return document.getElementById(i);};
@@ -170,6 +170,7 @@ document.querySelectorAll('#sL [data-l]').forEach(function(b){b.onclick=function
   Object.keys(L.ui).forEach(function(id){$(id).innerHTML=L.ui[id];});
   Object.keys(L.ph).forEach(function(id){$(id).placeholder=L.ph[id];});
   st.exp=-1;buildExp();
+  ['nm','ar'].forEach(function(id){if(/[\u0600-\u06FF]/.test($(id).value))$(id).value='';});
  }
  $('sL').hidden=true;$('s0').hidden=false;window.scrollTo(0,0);};});
 try{var sv=JSON.parse(localStorage.getItem('meaQz')||'null');if(sv){$('nm').value=sv.n||'';$('ar').value=sv.a||'';}}catch(e){}
@@ -178,6 +179,7 @@ $('go').onclick=function(){var n=$('nm').value.trim(),a=$('ar').value.trim(),E=$
  if(n.length<2){E.textContent=L.e1;$('nm').focus();return;}
  if(a.length<2){E.textContent=L.e2;$('ar').focus();return;}
  if(st.exp<0){E.textContent=L.e3;return;}
+ if(LG==='en'&&/[\u0600-\u06FF]/.test(n+a)){E.textContent=L.e4;$(/[\u0600-\u06FF]/.test(n)?'nm':'ar').focus();return;}
  try{localStorage.setItem('meaQz',JSON.stringify({n:n,a:a}));}catch(e){}
  E.textContent='';st.n=n;st.a=a;$('s0').hidden=true;$('s1').hidden=false;draw();};
 
