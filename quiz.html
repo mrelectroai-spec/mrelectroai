@@ -28,7 +28,7 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
 .sec{display:inline-block;font-size:12.5px;font-weight:600;color:var(--volt);background:rgba(34,199,155,.1);border:1px solid rgba(34,199,155,.3);border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .q{font-size:18.5px;font-weight:600;line-height:1.75;margin-bottom:16px}
 .opts{display:flex;flex-direction:column;gap:10px}
-.opt{text-align:right;width:100%;min-height:54px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--item);color:var(--text);font:500 15.5px/1.6 'Readex Pro',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.opt{text-align:start;width:100%;min-height:54px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--item);color:var(--text);font:500 15.5px/1.6 'Readex Pro',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:active,.opt.sel{border-color:var(--volt);background:rgba(34,199,155,.14)}
 .opt.idk{color:var(--muted);border-style:dashed}
 .en{direction:ltr;unicode-bidi:isolate;font-family:system-ui,sans-serif}
@@ -38,6 +38,7 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
 .rec small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.rec strong{font-size:18px;line-height:1.6}
 .weak{margin-top:14px;font-size:14px;line-height:2;color:var(--muted)}.weak b{color:var(--text)}
 .note{text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px;line-height:1.8}
+.lang{display:flex;flex-direction:column;gap:12px;margin-top:18px}.lang .btn{margin:0}
 .fade{animation:fd .25s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 [hidden]{display:none!important}
 </style>
@@ -46,13 +47,22 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
 <div class="wrap">
  <div class="brand">MrElectro<b>AI</b> ⚡</div>
 
+ <!-- اختيار اللغة -->
+ <div class="card fade" id="sL">
+  <h1 style="text-align:center">🌐 اختر اللغة<br><span class="en">Choose your language</span></h1>
+  <div class="lang">
+   <button class="btn" type="button" data-l="ar">العربية</button>
+   <button class="btn" type="button" data-l="en"><span class="en">English</span></button>
+  </div>
+ </div>
+
  <!-- البداية -->
- <div class="card fade" id="s0">
-  <h1>⚡ اختبار المستوى في الكهرباء</h1>
-  <p class="sub">21 سؤالًا قصيرًا، تستغرق نحو 4 دقائق.<br>في نهاية الاختبار تعرف مستواك، والكتاب المناسب لك، وأين تحتاج إلى التقوية.<br>إن لم تعرف الإجابة، فاختر «لا أعرف» بدلًا من التخمين 🙏</p>
-  <label for="nm">الاسم</label><input id="nm" autocomplete="name" placeholder="اسمك الكامل">
-  <label for="ar">المنطقة / البلد</label><input id="ar" placeholder="مثلًا: طرابلس، لبنان">
-  <label>خبرتك في الكهرباء</label>
+ <div class="card fade" id="s0" hidden>
+  <h1 id="t0">⚡ اختبار المستوى في الكهرباء</h1>
+  <p class="sub" id="t1">21 سؤالًا قصيرًا، تستغرق نحو 4 دقائق.<br>في نهاية الاختبار تعرف مستواك، والكتاب المناسب لك، وأين تحتاج إلى التقوية.<br>إن لم تعرف الإجابة، فاختر «لا أعرف» بدلًا من التخمين 🙏</p>
+  <label for="nm" id="t2">الاسم</label><input id="nm" autocomplete="name" placeholder="اسمك الكامل">
+  <label for="ar" id="t3">المنطقة / البلد</label><input id="ar" placeholder="مثلًا: طرابلس، لبنان">
+  <label id="t4">خبرتك في الكهرباء</label>
   <div class="opts" id="ex"></div>
   <div class="err" id="e0"></div>
   <button class="btn" id="go">لنبدأ 🚀</button>
@@ -68,10 +78,10 @@ input:focus{border-color:var(--volt);box-shadow:0 0 0 3px var(--glow)}
 
  <!-- النتيجة -->
  <div class="card fade" id="s2" hidden>
-  <h1>🎯 نتيجتك</h1>
+  <h1 id="t5">🎯 نتيجتك</h1>
   <div id="res"></div>
   <a class="btn wa" id="send" target="_blank" rel="noopener">📲 أرسل النتيجة عبر واتساب</a>
-  <p class="note">تصل النتيجة إلى فريق MrElectroAI، فنتواصل معك ونرشدك إلى كيفية البدء.</p>
+  <p class="note" id="t6">تصل النتيجة إلى فريق MrElectroAI، فنتواصل معك ونرشدك إلى كيفية البدء.</p>
  </div>
 </div>
 
@@ -105,6 +115,42 @@ var Q=[
  {s:'k',t:'الـ<span class="en">Group Address</span>',q:'ما هو الـ<span class="en">Group Address</span>؟',o:['العنوان الذي يربط الزر بالحمل الذي يشغّله','عنوان خاص بكل قطعة وحدها','عنوان الـ<span class="en">IP</span> الخاص بالـRouter','رقم القاطع في لوحة التوزيع'],a:0},
  {s:'k',t:'برنامج <span class="en">ETS</span>',q:'ما البرنامج الرسمي الذي تُبرمج به قطع <span class="en">KNX</span>؟',o:['<span class="en">ETS</span>','<span class="en">AutoCAD</span>','<span class="en">TIA Portal</span>','<span class="en">Excel</span>'],a:0}
 ];
+
+// ===== English version (same order as Q) =====
+var EN={
+ EXP:['Complete beginner','I know the basics','Working for less than 2 years','Working for 2 to 5 years','Working for more than 5 years (pro)'],
+ SEC:{b:'Electrical Basics',c:'Classic Control',s:'Solar System',k:'Home Automation & KNX'},
+ BOOK:{b:'Book 1: «Electrical Basics»',c:'Book 2: «Classic Control»',s:'Book 3: «Solar System»',k:'Book 4: «Home Automation & KNX»'},
+ Q:[
+ {t:'Voltage & current',q:'What does the ampere (A) measure?',o:['Electric current','Voltage','Power','Resistance']},
+ {t:'Ohm\'s Law',q:'If the voltage is 220V and the resistance is 110Ω, what is the current?',o:['2A','0.5A','330A','24200A']},
+ {t:'RCD',q:'What does an RCD do?',o:['Protects people from current leaking to earth','Protects the cable from overload','Raises the voltage in the house','Lowers the electricity bill']},
+ {t:'Choosing a breaker for the cable',q:'A 2.5mm² circuit feeds the house sockets. Which breaker fits it best?',o:['16A','40A','63A','100A']},
+ {t:'Earth',q:'What is the standard colour of the earth wire?',o:['Green and yellow','Blue','Brown','Black']},
+ {t:'Series / Parallel',q:'Two lamps are connected in series on 220V. If one burns out, what happens?',o:['The other one goes off too','The other one gets brighter','Nothing changes','The breaker trips']},
+ {t:'Contactor',q:'What does a contactor do?',o:['Switches a big load on and off using a small signal on its coil','Protects against short circuit','Measures current','Converts AC to DC']},
+ {t:'Overload Relay',q:'What does an overload relay protect the motor from?',o:['Excess current over time (overload)','Lightning','Current leaking to earth','Power cuts']},
+ {t:'NO / NC contacts',q:'In a start/stop circuit, the Stop button must be:',o:['NC (normally closed)','NO (normally open)','It doesn\'t matter','Connected to earth']},
+ {t:'Self-holding',q:'What does self-holding mean?',o:['A contactor NO contact in parallel with the Start button, so the circuit stays on','An NC contact in series with Stop','A timer that switches the motor off automatically','A breaker that resets itself']},
+ {t:'Star-Delta',q:'Why do we start a large motor with Star-Delta?',o:['To reduce the starting current','To reverse the motor','To increase motor speed','To save on cables']},
+ {t:'Panels in series',q:'4 panels, each Voc = 50V, connected in series. What is the total Voc?',o:['200V','50V','100V','12.5V']},
+ {t:'On-Grid / Off-Grid',q:'What is the difference between On-Grid and Off-Grid?',o:['On-Grid works with the grid without batteries; Off-Grid runs on its own with batteries','No difference, they are the same','Off-Grid works in daytime only','On-Grid is for batteries only']},
+ {t:'MPPT charge controller',q:'What does an MPPT do?',o:['Gets the maximum possible power from the panels','Protects against lightning','Converts DC to AC','Measures battery temperature']},
+ {t:'Battery energy (kWh)',q:'A 48V 100Ah battery stores about how much energy?',o:['4.8kWh','480Wh','48kWh','148Wh']},
+ {t:'PV line protection (DC)',q:'On the panels line (DC), which breaker must you use?',o:['A DC breaker rated for the panels voltage','Any normal AC breaker','No breaker needed','An RCD']},
+ {t:'What is KNX',q:'What is KNX?',o:['An open international standard for home and building automation, where devices from many brands work together','A brand of one company','A type of wireless internet','A phone app']},
+ {t:'KNX cable (Bus)',q:'About what voltage is on the KNX cable (Bus)?',o:['30V DC','220V AC','12V AC','380V AC']},
+ {t:'Actuator',q:'In a KNX system, what does an actuator do?',o:['Executes the command: switches power to the load on or off','Sends the command when the button is pressed','Programs the devices','Protects against short circuit']},
+ {t:'Group Address',q:'What is a Group Address?',o:['The address that links a button to the load it controls','A unique address for each device','The router\'s IP address','The breaker number in the panel']},
+ {t:'ETS software',q:'What is the official software for programming KNX devices?',o:['ETS','AutoCAD','TIA Portal','Excel']}
+ ]};
+var TX={
+ ar:{cnt:function(i,n){return 'سؤال '+i+' من '+n;},idk:'🤷 لا أعرف',e1:'⚠️ اكتب اسمك',e2:'⚠️ اكتب منطقتك',e3:'⚠️ اختر خبرتك',total:'المجموع',rec:'✅ الأنسب لك أن تبدأ به:',weak:'⚠️ <b>تحتاج إلى التقوية في:</b>',sep:'، ',top:'مستواك عالٍ في الأقسام الأربعة 👏 تناسبك الكتب الأربعة للمراجعة'},
+ en:{cnt:function(i,n){return 'Question '+i+' of '+n;},idk:'🤷 I don\'t know',e1:'⚠️ Enter your name',e2:'⚠️ Enter your area',e3:'⚠️ Choose your experience',total:'Total',rec:'✅ Best for you to start with:',weak:'⚠️ <b>You need to improve in:</b>',sep:', ',top:'Your level is high in all four sections 👏 The four books are good for review',
+  ui:{t0:'⚡ Electrical Level Test',t1:'21 short questions, about 4 minutes.<br>At the end you will know your level, the right book for you, and where you need to improve.<br>If you don\'t know the answer, choose «I don\'t know» instead of guessing 🙏',t2:'Name',t3:'Area / Country',t4:'Your electrical experience',go:'Let\'s start 🚀',bk:'← Previous question',t5:'🎯 Your result',send:'📲 Send the result on WhatsApp',t6:'Your result goes to the MrElectroAI team, and we will contact you to guide you on how to start.'},
+  ph:{nm:'Your full name',ar:'e.g. Dubai, UAE'}}
+};
+var LG='ar',L=TX.ar;
 var $=function(i){return document.getElementById(i);};
 var plain=function(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent;};
 var st={exp:-1,ans:[],i:0,order:[]};
@@ -112,24 +158,36 @@ var st={exp:-1,ans:[],i:0,order:[]};
 // خلط الخيارات لكل سؤال (مرّة وحدة) لحتى ما يكون الجواب الصح دايماً أول واحد
 Q.forEach(function(q){var idx=q.o.map(function(_,k){return k;});for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=idx[k];idx[k]=idx[r];idx[r]=t;}q.ord=idx;});
 
-$('ex').innerHTML=EXP.map(function(e,k){return '<button type="button" class="opt" data-x="'+k+'">'+e+'</button>';}).join('');
-$('ex').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){st.exp=+b.dataset.x;$('ex').querySelectorAll('.opt').forEach(function(y){y.classList.toggle('sel',y===b);});};});
+function buildExp(){$('ex').innerHTML=EXP.map(function(e,k){return '<button type="button" class="opt" data-x="'+k+'">'+e+'</button>';}).join('');
+$('ex').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){st.exp=+b.dataset.x;$('ex').querySelectorAll('.opt').forEach(function(y){y.classList.toggle('sel',y===b);});};});}
+buildExp();
+document.querySelectorAll('#sL [data-l]').forEach(function(b){b.onclick=function(){
+ LG=b.dataset.l;L=TX[LG];
+ if(LG==='en'){
+  document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Electrical Level Test | MrElectroAI ⚡';
+  EXP=EN.EXP;SEC=EN.SEC;BOOK=EN.BOOK;
+  Q.forEach(function(q,k){var e=EN.Q[k];q.t=e.t;q.q=e.q;q.o=e.o;});
+  Object.keys(L.ui).forEach(function(id){$(id).innerHTML=L.ui[id];});
+  Object.keys(L.ph).forEach(function(id){$(id).placeholder=L.ph[id];});
+  st.exp=-1;buildExp();
+ }
+ $('sL').hidden=true;$('s0').hidden=false;window.scrollTo(0,0);};});
 try{var sv=JSON.parse(localStorage.getItem('meaQz')||'null');if(sv){$('nm').value=sv.n||'';$('ar').value=sv.a||'';}}catch(e){}
 
 $('go').onclick=function(){var n=$('nm').value.trim(),a=$('ar').value.trim(),E=$('e0');
- if(n.length<2){E.textContent='⚠️ اكتب اسمك';$('nm').focus();return;}
- if(a.length<2){E.textContent='⚠️ اكتب منطقتك';$('ar').focus();return;}
- if(st.exp<0){E.textContent='⚠️ اختر خبرتك';return;}
+ if(n.length<2){E.textContent=L.e1;$('nm').focus();return;}
+ if(a.length<2){E.textContent=L.e2;$('ar').focus();return;}
+ if(st.exp<0){E.textContent=L.e3;return;}
  try{localStorage.setItem('meaQz',JSON.stringify({n:n,a:a}));}catch(e){}
  E.textContent='';st.n=n;st.a=a;$('s0').hidden=true;$('s1').hidden=false;draw();};
 
 function draw(){var q=Q[st.i],B=$('qb');
- $('cnt').textContent='سؤال '+(st.i+1)+' من '+Q.length;$('secn').textContent=SEC[q.s];$('bar').style.width=(st.i/Q.length*100)+'%';
+ $('cnt').textContent=L.cnt(st.i+1,Q.length);$('secn').textContent=SEC[q.s];$('bar').style.width=(st.i/Q.length*100)+'%';
  $('bk').hidden=st.i===0;
  B.className='fade';void B.offsetWidth;
  B.innerHTML='<span class="sec">'+SEC[q.s]+'</span><div class="q">'+q.q+'</div><div class="opts">'
   +q.ord.map(function(k){return '<button type="button" class="opt'+(st.ans[st.i]===k?' sel':'')+'" data-k="'+k+'">'+q.o[k]+'</button>';}).join('')
-  +'<button type="button" class="opt idk'+(st.ans[st.i]===-1?' sel':'')+'" data-k="-1">🤷 لا أعرف</button></div>';
+  +'<button type="button" class="opt idk'+(st.ans[st.i]===-1?' sel':'')+'" data-k="-1">'+L.idk+'</button></div>';
  B.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){st.ans[st.i]=+b.dataset.k;b.classList.add('sel');setTimeout(function(){if(st.i<Q.length-1){st.i++;draw();window.scrollTo(0,0);}else result();},220);};});}
 $('bk').onclick=function(){if(st.i>0){st.i--;draw();}};
 
@@ -139,20 +197,29 @@ function result(){var R={b:[0,0],c:[0,0],s:[0,0],k:[0,0]},W={b:[],c:[],s:[],k:[]
  ['b','c','s','k'].some(function(s){if(!pass(s)){rec=s;return true;}return false;});
  var total=R.b[0]+R.c[0]+R.s[0]+R.k[0];
  var cls=function(s){var p=R[s][0]/R[s][1];return p>=0.7?'ok':p>=0.4?'mid':'no';};
- var recTxt=rec?BOOK[rec]:'مستواك عالٍ في الأقسام الأربعة 👏 تناسبك الدورة الحضورية أو الكتب الأربعة للمراجعة';
+ var recTxt=rec?BOOK[rec]:''+L.top+'';
  var h=['b','c','s','k'].map(function(s){return '<div class="row"><span>'+SEC[s]+'</span><b dir="ltr" class="'+cls(s)+'">'+R[s][0]+' / '+R[s][1]+'</b></div>';}).join('')
-  +'<div class="row"><span>المجموع</span><b dir="ltr">'+total+' / '+Q.length+'</b></div>'
-  +'<div class="rec"><small>✅ الأنسب لك أن تبدأ به:</small><strong>'+recTxt+'</strong></div>';
+  +'<div class="row"><span>'+L.total+'</span><b dir="ltr">'+total+' / '+Q.length+'</b></div>'
+  +'<div class="rec"><small>'+L.rec+'</small><strong>'+recTxt+'</strong></div>';
  var wk=['b','c','s','k'].filter(function(s){return W[s].length;});
- if(wk.length)h+='<div class="weak">⚠️ <b>تحتاج إلى التقوية في:</b><br>'+wk.map(function(s){return '• '+W[s].join('، ');}).join('<br>')+'</div>';
+ if(wk.length)h+='<div class="weak">'+L.weak+'<br>'+wk.map(function(s){return '• '+W[s].join(L.sep);}).join('<br>')+'</div>';
  $('res').innerHTML=h;
- var msg='مرحبًا 👋 أجريت اختبار المستوى في الكهرباء\n'
-  +'الاسم: '+st.n+'\nالمنطقة: '+st.a+'\nالخبرة: '+EXP[st.exp]+'\n\n'
-  +'📊 النتيجة: '+total+'/'+Q.length+'\n'
-  +['b','c','s','k'].map(function(s){return (cls(s)==='ok'?'✅ ':cls(s)==='mid'?'🟡 ':'❌ ')+SEC[s]+': '+R[s][0]+'/'+R[s][1];}).join('\n')+'\n\n'
-  +'📘 الأنسب لي: '+plain(recTxt)+'\n'
-  +(wk.length?'\n⚠️ نقاط الضعف:\n'+wk.map(function(s){return '• '+plain(W[s].join('، '));}).join('\n')+'\n':'')
-  +'\n#اختبار_المستوى '+(rec?'#كتاب'+({b:1,c:2,s:3,k:4})[rec]:'#مستوى_عالي');
+ var bk=rec?({b:1,c:2,s:3,k:4})[rec]:0;
+ var msg=LG==='en'
+  ? 'Hello 👋 I took the electrical level test\n'
+   +'Name: '+st.n+'\nArea: '+st.a+'\nExperience: '+EXP[st.exp]+'\n\n'
+   +'📊 Result: '+total+'/'+Q.length+'\n'
+   +['b','c','s','k'].map(function(s){return (cls(s)==='ok'?'✅ ':cls(s)==='mid'?'🟡 ':'❌ ')+SEC[s]+': '+R[s][0]+'/'+R[s][1];}).join('\n')+'\n\n'
+   +'📘 Best for me: '+plain(recTxt)+'\n\n'
+   +'🇬🇧 اختبار بالإنجليزي · النتيجة '+total+'/'+Q.length+' · '+(bk?'الأنسب: الكتاب '+bk:'مستوى عالي')+'\n'
+   +'#اختبار_المستوى #انجليزي '+(bk?'#كتاب'+bk:'#مستوى_عالي')
+  : 'مرحبًا 👋 أجريت اختبار المستوى في الكهرباء\n'
+   +'الاسم: '+st.n+'\nالمنطقة: '+st.a+'\nالخبرة: '+EXP[st.exp]+'\n\n'
+   +'📊 النتيجة: '+total+'/'+Q.length+'\n'
+   +['b','c','s','k'].map(function(s){return (cls(s)==='ok'?'✅ ':cls(s)==='mid'?'🟡 ':'❌ ')+SEC[s]+': '+R[s][0]+'/'+R[s][1];}).join('\n')+'\n\n'
+   +'📘 الأنسب لي: '+plain(recTxt)+'\n'
+   +(wk.length?'\n⚠️ نقاط الضعف:\n'+wk.map(function(s){return '• '+plain(W[s].join('، '));}).join('\n')+'\n':'')
+   +'\n#اختبار_المستوى '+(bk?'#كتاب'+bk:'#مستوى_عالي');
  $('send').href='https://api.whatsapp.com/send?phone='+PHONE+'&text='+encodeURIComponent(msg);
  $('bar').style.width='100%';$('s1').hidden=true;$('s2').hidden=false;window.scrollTo(0,0);}
 </script>
