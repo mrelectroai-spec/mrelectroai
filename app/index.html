@@ -322,7 +322,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <script src="../glass.js"></script>
 <script src="../t.js" data-page="app" defer></script>
 <script src="../lang.js" defer></script>
-<script src="path.js?v=1217b"></script>
+<script src="path.js?v=1222"></script>
 </head>
 <body>
 <input type="file" id="qrIn" accept="image/*" capture="environment" hidden><input type="file" id="qrPick" accept="image/*" hidden>
@@ -537,7 +537,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.18b";
+var APPV="2026.12.22a";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -590,10 +590,10 @@ function tpDraw(){if(!TPD)return;var q=ppNorm($('tpQ').value||''),L=TPD.filter(f
 $('tpQ').oninput=tpDraw;
 $('tpL').onclick=function(e){var b=e.target.closest('[data-tp]');if(!b)return;var g=TPD[+b.dataset.tp];var P=g.P.slice().sort(function(a,c){return (PJO[a.project]||9)-(PJO[c.project]||9);});
  $('stT').innerHTML='🎛️ '+esc(g.name||'')+(VER[g.vid]?' '+VB:'');$('stM').hidden=false;
- $('stB').innerHTML='<div class="tnl">'+P.map(function(x){return x.has_board?'<button type="button" data-pv="'+x.id+'" data-pu="'+esc(x.updated_at||'')+'"'+(tpSeen(x)?' class="seen"':'')+'><span>'+(tpSeen(x)?'👁️ ':'')+(x.done_at?'✅':'⏳')+' '+esc(PJN[x.project]||x.project)+'</span><small dir="ltr">'+(x.best||0)+'/'+(x.total||'?')+'</small></button>':'<button type="button" disabled style="opacity:.6"><span>'+(x.done_at?'✅':'⏳')+' '+esc(PJN[x.project]||x.project)+'</span><small dir="ltr">'+(x.best||0)+'/'+(x.total||'?')+'</small></button>';}).join('')+'</div>'
+ $('stB').innerHTML='<div class="tnl">'+P.map(function(x){return x.has_board?'<button type="button" data-pv="'+x.id+'" data-pj="'+esc(x.project||'')+'" data-pu="'+esc(x.updated_at||'')+'"'+(tpSeen(x)?' class="seen"':'')+'><span>'+(tpSeen(x)?'👁️ ':'')+(x.done_at?'✅':'⏳')+' '+esc(PJN[x.project]||x.project)+'</span><small dir="ltr">'+(x.best||0)+'/'+(x.total||'?')+'</small></button>':'<button type="button" disabled style="opacity:.6"><span>'+(x.done_at?'✅':'⏳')+' '+esc(PJN[x.project]||x.project)+'</span><small dir="ltr">'+(x.best||0)+'/'+(x.total||'?')+'</small></button>';}).join('')+'</div>'
   +'<button type="button" class="btn alt" id="tpFull" style="width:100%;margin-top:12px">📊 التقرير الكامل عنه</button>';
  $('tpFull').onclick=function(){stOpen({name:g.name,phone:g.phone,vid:g.vid});};
- [].forEach.call($('stB').querySelectorAll('[data-pv]'),function(el){el.onclick=function(){ls('tsP_'+el.dataset.pv,el.dataset.pu||'');location.href='../panel/?v='+((Date.now()/3e5)|0)+'#view='+el.dataset.pv+'&chk';};});};
+ [].forEach.call($('stB').querySelectorAll('[data-pv]'),function(el){el.onclick=function(){ls('tsP_'+el.dataset.pv,el.dataset.pu||'');location.href=(/^knx/.test(el.dataset.pj||'')?'../knx/lab/':'../panel/')+'?v='+((Date.now()/3e5)|0)+'#view='+el.dataset.pv+'&chk';};});};
 var PJO={room:1,flat:2,load:3,dol:1,rev:2,yd:3,ats:4,fire:5};
 function tcLoad(){if(!admTok()){$('tcL').innerHTML='<p class="mds">🔐 سجّل الدخول كمشرف أولاً (المزيد ← دخول).</p>';return;}
  Promise.all([admGet('students?select=vid,name,phone,course,rules_done,total,finished_at,last_seen&order=last_seen.desc&limit=3000'),verLoad(),licLoad()]).then(function(R){var G={},O=[];(R[0]||[]).forEach(function(x){var k=k8(x);var g=G[k];if(!g){g=G[k]={vid:x.vid,name:x.name,phone:x.phone,C:{}};O.push(g);}if(!g.vid&&x.vid)g.vid=x.vid;if(!g.phone&&x.phone)g.phone=x.phone;if(!g.C[x.course])g.C[x.course]=x;if(String(x.last_seen||'')>String(g.ls||''))g.ls=x.last_seen;});TCD=O;tcDraw();}).catch(function(){$('tcL').innerHTML='<p class="mds">تعذّر ذلك، حاول مرة أخرى</p>';});}
@@ -1013,9 +1013,9 @@ function cuDraw(vids,p,L){var bx=$('cuBox');if(!bx)return;var v=vids[0],NM={elec
     else toast('↩️ تم القفل (إن لم يفتح التطبيق بعد)');cuDraw(vids,p,L);}).catch(function(){el.disabled=false;el.textContent='تعذّر ذلك';});};});
  }).catch(function(){bx.innerHTML='<small>تعذّر التحميل</small>';});}
 /* 🧭 موافقة المسار: الطالب بيخلّص الكتاب وبيبعت، وإنت بتوافق لينتقل عالكتاب الجاي */
-function paDraw(vids,p){var bx=$('paBox');if(!bx)return;var v=vids[0],NM={course:'⚡ الكتاب الأول',classic:'⚙️ Classic Control',solar:'☀️ الطاقة الشمسية'};
+function paDraw(vids,p){var bx=$('paBox');if(!bx)return;var v=vids[0],NM={course:'⚡ الكتاب الأول',classic:'⚙️ Classic Control',solar:'☀️ الطاقة الشمسية',knx:'🏠 KNX'};
  admGet('path_approvals?vid=eq.'+encodeURIComponent(v)+'&select=book,status,requested_at').then(function(L){var A={};(L||[]).forEach(function(x){A[x.book]=x;});
-  bx.innerHTML='<b style="font-size:16px">🧭 المسار (موافقتك)</b>'+['course','classic','solar'].map(function(b){var x=A[b],st=x&&x.status;
+  bx.innerHTML='<b style="font-size:16px">🧭 المسار (موافقتك)</b>'+['course','classic','solar','knx'].map(function(b){var x=A[b],st=x&&x.status;
    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>'+NM[b]+(st==='approved'?' · ✅ تمت الموافقة':st==='pending'?' · <span style="color:#ffc93c;font-weight:700">⏳ بانتظار موافقتك</span>':'')+'</span>'
     +(st==='approved'?'<button type="button" class="btn alt" data-pa="'+b+'" data-on="0" style="margin:0;width:auto;padding:6px 10px;font-size:12.5px">↩️ إعادة</button>':'<button type="button" class="btn" data-pa="'+b+'" data-on="1" style="margin:0;width:auto;padding:6px 12px;font-size:13px">✅ وافق</button>')+'</div>';}).join('');
   [].forEach.call(bx.querySelectorAll('[data-pa]'),function(el){el.onclick=function(){el.disabled=true;prRpc('path_approve',{p_vid:v,p_book:el.dataset.pa,p_on:el.dataset.on==='1'}).then(function(){toast(el.dataset.on==='1'?'✅ تمت الموافقة. ينتقل إلى الكتاب التالي':'↩️ تمت الإعادة');paDraw(vids,p);}).catch(function(){el.disabled=false;toast('تعذّر ذلك');});};});
@@ -1024,7 +1024,7 @@ function stHash(){var m=location.hash.match(/st=([A-Za-z0-9-]+)/);if(!m)return;t
  admGet('students?vid=eq.'+m[1]+'&select=name,phone&order=last_seen.desc&limit=1').then(function(R){var y=(R||[])[0]||{};stOpen({name:y.name||'',phone:y.phone||'',vid:m[1]});}).catch(function(){toast('سجّل الدخول كمشرف');});}
 window.addEventListener('hashchange',stHash);setTimeout(stHash,800);
 /* 🎛️ مشاريع مختبر اللوحات الكهربائية لكل طالب */
-var PJN={dol:'تشغيل المحرك وإيقافه',rev:'عكس اتجاه المحرك',yd:'Star-Delta مع Timer',ats:'ATS بـ3 مصادر',fire:'إنذار الحريق ومراوح الشفط',room:'غرفة: إنارة بمفتاحَي درج + مقبس',flat:'لوحة توزيع شقة مع RCD',load:'سخّان ومكيّف: حساب الحمل'};
+var PJN={knx1:'KNX: غرفة نوم',knx2:'KNX: الصالون',knx3:'KNX: المدخل والممر',knx4:'KNX: تكييف وتدفئة',knx5:'KNX: بيت متكامل',dol:'تشغيل المحرك وإيقافه',rev:'عكس اتجاه المحرك',yd:'Star-Delta مع Timer',ats:'ATS بـ3 مصادر',fire:'إنذار الحريق ومراوح الشفط',room:'غرفة: إنارة بمفتاحَي درج + مقبس',flat:'لوحة توزيع شقة مع RCD',load:'سخّان ومكيّف: حساب الحمل'};
 function fnm(name){var nw=String(name||'').trim().split(/\s+/);return (/^(ابو|أبو|عبد|ام|أم|ابن)$/.test(nw[0])&&nw[1]?nw[0]+' '+nw[1]:nw[0])||'يا بطل';}
 function wltr(s){return String(s||'').replace(/[A-Za-z0-9][A-Za-z0-9.\-\/() ]*[A-Za-z0-9)]|[A-Za-z0-9]/g,function(m){return '\u2066'+m+'\u2069';});}
 /* رسالة واتساب جاهزة لكل مشروع: برافو إذا أنهى، أو الأغلاط مع التصحيح */
@@ -1039,7 +1039,7 @@ function labHTML(LB,name,wp){if(!LB||!LB.length)return '<div class="pli" style="
    +'<small>فحص '+(x.checks||0)+' مرة · تلميح '+(x.hints||0)+' مرة · آخر مرة '+ppAgo(x.updated_at)+(x.done_at?' · أنهاه 🎉':'')+'</small>'
    +(!x.done_at&&lf.length?'<div style="font-size:13px;margin-top:4px;color:#e5484d">❌ عالق حالياً في: '+lf.map(esc).join(' · ')+'</div>':'')
    +(K.length?'<div style="font-size:13px;margin-top:4px;opacity:.85">أخطأ فيها: '+K.slice(0,5).map(function(k){return esc(k)+' <span style="font-weight:700">'+F[k]+'×</span>';}).join(' · ')+'</div>':'')
-   +(x.board?'<a class="btn alt" style="display:block;text-align:center;margin:8px 0 0;padding:10px" href="../panel/?v='+((Date.now()/3e5)|0)+'#view='+x.id+'&chk">👀 افتح لوحته كما وصّلها</a>':'<small style="display:block;opacity:.7;margin-top:6px">👀 تظهر لوحته بعد أن يفحص مرة بعد التحديث</small>')
+   +(x.board?'<a class="btn alt" style="display:block;text-align:center;margin:8px 0 0;padding:10px" href="'+(/^knx/.test(x.project||'')?'../knx/lab/':'../panel/')+'?v='+((Date.now()/3e5)|0)+'#view='+x.id+'&chk">👀 افتح لوحته كما وصّلها</a>':'<small style="display:block;opacity:.7;margin-top:6px">👀 تظهر لوحته بعد أن يفحص مرة بعد التحديث</small>')
    +(wp?'<a class="btn" style="display:block;text-align:center;margin:8px 0 0;padding:10px;background:#25D366;color:#fff" href="https://api.whatsapp.com/send?phone='+wp+'&text='+encodeURIComponent(labMsg(x,name))+'">'+(x.done_at?'👏 أرسل له «أحسنت»':'🛠️ أرسل له أخطاءه والتصحيح')+'</a>':'')+'</div>';}).join('')+'</div>';}
 /* 📷 مسح QR الكتاب من جوّا التطبيق: هيك بيضلّ المفتاح فعّال (الكاميرا برّا بتفتح المتصفّح، والمفتاح مربوط بالتطبيق) */
 function qrLib(){return new Promise(function(ok,no){if(window.jsQR)return ok();var sc=document.createElement('script');sc.src='jsQR.js';sc.onload=ok;sc.onerror=function(){var s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';s2.onload=ok;s2.onerror=no;document.head.appendChild(s2);};document.head.appendChild(sc);});}
@@ -1231,8 +1231,8 @@ var BOOKD={
  solar:{n:3,t:'الطاقة الشمسية بالمختصر المفيد',cv:'img/cover-solar.webp?v=1218',lv:'لفنيي التركيب',price:'',rules:32,q:320,sample:'../sample/#solar',
   proj:{n:6,t:'مختبر الطاقة الشمسية',u:'../sim/#projects'},parts:[['pv','اللوح الشمسي',1],['mc4','وصلة MC4'],['gpv','فيوز gPV'],['dciso','عازل DC'],['dcspd','الـSPD'],['lfp','بطارية الليثيوم'],['hybrid','الـHybrid Inverter']],
   tools:[['حساب المنظومة','../tools/load/'],['عرض السعر للزبون','../tools/quote/']]},
- knx:{n:4,t:'Home Automation و KNX بالمختصر المفيد',cv:'img/cover-knx.webp?v=1218',lv:'للكهربائي الذي يريد تركيب KNX',price:'29$',rules:22,q:0,sample:'../sample/#knx',noCourse:1,
-  proj:{n:0,t:'',u:''},parts:[],tools:[]}};
+ knx:{n:4,t:'Home Automation و KNX بالمختصر المفيد',cv:'img/cover-knx.webp?v=1218',lv:'للكهربائي الذي يريد تركيب KNX',price:'29$',rules:22,q:220,sample:'../sample/#knx',
+  proj:{n:5,t:'مختبر KNX',u:'../knx/lab/'},parts:[],tools:[]}};
 var BORD=['course','classic','solar','knx'];
 function own(id){return window.MEAPATH?window.MEAPATH.owned(id):false;}
 /* نسخة غوغل بلاي (التطبيق الأصلي): ما في أسعار ولا «اشتري» للـPDF؛ بس «اطلب المطبوع» (شي ملموس) و«اسأل أنور» */
@@ -1241,7 +1241,7 @@ function buyBtns(id,b){if(!PLAY)return '<a class="btn" href="'+buyU(b)+'" data-b
  return '';}/* جوّا التطبيق: ما في شرا رقمي برّا Google Play، بس «لدي مفتاح» و«اطلب المطبوع» */
 function paperBtn(id,b){return PLAY?'<a class="btn alt" href="'+buyU(b)+'" data-buy="'+id+'" data-kind="paper" style="display:block;width:100%;margin-top:8px;text-align:center">📕 اطلب النسخة المطبوعة'+(b.price?' · <span dir="ltr">'+b.price+'</span>':'')+'<small style="display:block;font-weight:500;font-size:12px;opacity:.8">في لبنان · توصيل مجاني · الدفع عند الاستلام</small></a>':'';}
 function buyU(b){return WA+encodeURIComponent('مرحبا أنور 👋 بدي كتاب «'+b.t+'»');}
-function contents(id){var b=BOOKD[id];if(b.noCourse)return [['📖','الكتاب PDF',b.rules+' قاعدة · صور حقيقية'],['📄','عيّنة مجانية','الفهرس وأول قاعدتين'],['🔜','دورة الأسئلة والمشاريع','قريباً']];return [['📖','الكتاب PDF',b.rules+' قاعدة'],['🎯','دورة أسئلة',b.q+' سؤال'],['📊','تقرير بنقاط ضعفك','مع أرقام الصفحات'],['🛠️',b.proj.n+' مشاريع عملية',b.proj.t],['🧩','قطع 3D',b.parts.length+' قطعة'],['🧰','أدوات',b.tools.map(function(x){return x[0];}).join('، ')],['🎓','شهادة من أنور','إذا أنهيت الدورة بخمسة أخطاء أو أقل']];}
+function contents(id){var b=BOOKD[id];if(b.noCourse)return [['📖','الكتاب PDF',b.rules+' قاعدة · صور حقيقية'],['📄','عيّنة مجانية','الفهرس وأول قاعدتين'],['🔜','دورة الأسئلة والمشاريع','قريباً']];return [['📖','الكتاب PDF',b.rules+' قاعدة'],['🎯','دورة أسئلة',b.q+' سؤال'],['📊','تقرير بنقاط ضعفك','مع أرقام الصفحات'],['🛠️',b.proj.n+' مشاريع عملية',b.proj.t]].concat(b.parts.length?[['🧩','قطع 3D',b.parts.length+' قطعة']]:[],b.tools.length?[['🧰','أدوات',b.tools.map(function(x){return x[0];}).join('، ')]]:[],[['🎓','شهادة من أنور','إذا أنهيت الدورة بخمسة أخطاء أو أقل']]);}
 /* 🎁 عرض بلاك نوفمبر: الكتاب الأول مجاناً حتى نهاية الشهر. الشخص بيبعت طلب عبر واتساب وأنور بيعطيه مفتاح */
 var PROMO_END='2026-11-30';
 function promoOn(){return new Date().toISOString().slice(0,10)<=PROMO_END&&!own('course')&&ls('meaPromoNo')!=='1';}
@@ -1385,7 +1385,7 @@ function uid16(v){return crypto.subtle.digest('SHA-256',new TextEncoder().encode
 setTimeout(function(){var v=ls('mea_vid');if(v&&CAP)uid16(v).then(function(u){return nat('sub',{topic:'u_'+u});}).catch(function(){});},3500);
 /* إذا يستحق شهادة وما طلبها، منذكّرو جوّا التطبيق (مرة باليوم) */
 function certNudge(){if(!window.MEAPATH)return;var day=new Date().toISOString().slice(0,10);if(ls('meaCertNudge')===day)return;
- var ids=['course','classic','solar'].filter(function(id){var st=window.MEAPATH.status(id);return st&&st.cert&&!certOf(id==='course'?'electro':id);});
+ var ids=['course','classic','solar','knx'].filter(function(id){var st=window.MEAPATH.status(id);return st&&st.cert&&!certOf(id==='course'?'electro':id);});
  if(!ids.length)return;ls('meaCertNudge',day);var c=ids[0]==='course'?'electro':ids[0];
  var d=document.createElement('div');d.className='mdl';d.style.zIndex=80;
  d.innerHTML='<div class="set mdb" style="text-align:center"><div style="font-size:46px">🎓</div><div class="mdt">تستحق شهادة!</div><p class="mds">أنهيت الدورة بخمسة أخطاء أو أقل 👏 اطلب شهادتك الموقّعة من أنور.</p><button type="button" class="btn" style="width:100%" data-certreq="'+c+'">🎓 اطلب شهادتي</button><button type="button" class="btn alt" style="width:100%;margin-top:8px" data-x>لاحقاً</button></div>';
@@ -1426,7 +1426,7 @@ function hbLab(){var R=HBL[hbC]||[],G={},O=[];R.forEach(function(x){var g=G[x.vi
   return '<div class="pli" data-hbl="'+i+'" style="cursor:pointer;display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(g.name||'بدون اسم')+'</b><span style="font-size:18px">📊</span></div>'
   +'<small><span dir="ltr">'+esc(g.phone||'')+'</span> · أنهى '+d+' مشروع'+(st?' · ⏳ '+esc(PJN[st.project]||st.project)+' '+(st.best||0)+'/'+(st.total||'?'):'')+' · '+ppAgo(g.last)+'</small>'
   +(st&&(st.last_fail||[]).length?'<small style="display:block;color:#e5484d">❌ عالق في: '+esc(st.last_fail[0])+'</small>':'')
-  +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+g.P.slice().sort(function(a,b){return String(a.project).localeCompare(b.project);}).map(function(x){return x.has_board?'<a href="../panel/?v='+((Date.now()/3e5)|0)+'#view='+x.id+'&chk" style="padding:6px 10px;border-radius:14px;background:var(--line);color:inherit;text-decoration:none;font-size:13px">'+(x.done_at?'✅':'⏳')+' 👀 '+esc(PJN[x.project]||x.project)+'</a>':'';}).join('')+'</div></div>';}).join(''):'<p class="mds">لم يفحص أحد أي مشروع بعد.</p>');}
+  +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+g.P.slice().sort(function(a,b){return String(a.project).localeCompare(b.project);}).map(function(x){return x.has_board?'<a href="'+(/^knx/.test(x.project||'')?'../knx/lab/':'../panel/')+'?v='+((Date.now()/3e5)|0)+'#view='+x.id+'&chk" style="padding:6px 10px;border-radius:14px;background:var(--line);color:inherit;text-decoration:none;font-size:13px">'+(x.done_at?'✅':'⏳')+' 👀 '+esc(PJN[x.project]||x.project)+'</a>':'';}).join('')+'</div></div>';}).join(''):'<p class="mds">لم يفحص أحد أي مشروع بعد.</p>');}
 function hbOpen(n){var L=HBT[hbC]||[],x=L.filter(function(y){return ppNorm(y.name)===ppNorm(n);})[0];
  if(x){stOpen({name:x.name,phone:x.phone,vid:x.vid});return;}
  admGet('students?course=eq.'+hbC+'&name=eq.'+encodeURIComponent(n)+'&select=name,phone,vid&limit=1').then(function(R2){var y=(R2||[])[0];if(y)stOpen(y);else toast('لم أجد تفاصيله');}).catch(function(){toast('سجّل الدخول كمشرف');});}
@@ -1444,9 +1444,9 @@ function APPR(){try{return JSON.parse(ls('meaAppr')||'{}')||{};}catch(e){return 
 function apprSync(){const v=ls('mea_vid');if(!v)return;fetch(SBU+'/rest/v1/rpc/path_status',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v})}).then(r=>r.json()).then(L=>{if(!Array.isArray(L))return;const A={};L.forEach(x=>{A[x.b]=x.s;});const o=ls('meaAppr')||'{}',n=JSON.stringify(A);if(o!==n){ls('meaAppr',n);paths();}}).catch(()=>{});}
 setTimeout(apprSync,1200);
 function paths(){const M=window.MEAPATH;if(!M)return;M.rules().then(RJ=>{const box=$('paths');let h='';
- const AP=APPR(),ALL=['course','classic','solar'],cur=ALL.find(x=>AP[x]!=='approved'),pr=null;
- if(!cur){box.innerHTML='<div class="pth"><div class="hd"><div class="ic">🏆</div><div><b>أنهيت المسار كاملاً 🎉</b><span>الكتب الثلاثة، والدورات، والمشاريع. أصبحت محترفاً!</span></div></div></div>';return;}
- h+=`<p class="mds" style="margin:0 2px 8px">📍 الكتاب ${ALL.indexOf(cur)+1} من 3</p>`;
+ const AP=APPR(),ALL=['course','classic','solar','knx'],cur=ALL.find(x=>AP[x]!=='approved'),pr=null;
+ if(!cur){box.innerHTML='<div class="pth"><div class="hd"><div class="ic">🏆</div><div><b>أنهيت المسار كاملاً 🎉</b><span>الكتب الأربعة، والدورات، والمشاريع. أصبحت محترفاً!</span></div></div></div>';return;}
+ h+=`<p class="mds" style="margin:0 2px 8px">📍 الكتاب ${ALL.indexOf(cur)+1} من ${ALL.length}</p>`;
  for(const id of [cur]){const s=M.status(id),c=s.c,R=(RJ[id]||{}).rules||[];const T=n=>{const r=R.find(x=>x.n===n);return r?r.t:'';};
   if(!s.owned){const b=BOOKD[id];h+=`<div class="pth lkc"><div class="hd"><div class="ic">🔒</div><div><b>${c.title}</b><span>يُفتح مع كتاب «${c.book}»</span><span class="byl" style="font-size:12.5px">أنور الجاسم ${VB}</span></div></div><div class="ul">${contents(id).map(x=>`<div><span>${x[0]}</span><span><b>${x[1]}</b> · ${x[2]}</span></div>`).join('')}</div><div class="row">${buyBtns(id,b)}<button type="button" class="btn alt" data-bk="${id}">🔑 لدي مفتاح</button></div></div>`;continue;}
   const pct=Math.round(100*((s.read?1:0)+s.passed/s.total*2+(s.finished?1:0)+(s.unlocked?1:0))/5);
