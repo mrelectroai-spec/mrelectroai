@@ -88,7 +88,7 @@ const device=()=>`<div class="dev"><div class="leds">${['DC','AC','Normal','Alar
 const fitRO=new ResizeObserver(es=>{for(const e of es){const w=e.contentRect.width,l=e.target.firstElementChild;l.style.transform=`scale(${w/560})`}draw()});
 function mount(){fitRO.disconnect();const f=$('.fit');if(!f)return;f.style.aspectRatio='560/340';const w=f.clientWidth;f.firstElementChild.style.transform=`scale(${w/560})`;fitRO.observe(f)}
 const nav=id=>{V.scr=id;draw();V.onNav&&V.onNav(id)};
-const setv=(k,v)=>{if(V.S.lock&&k!='lock')return toast('التعديل مقفول. بتفكّو من صفحة Reset');put(V.S,k,v);V.live&&V.flow();draw();V.changed&&V.changed()};
+const setv=(k,v)=>{if(window.DEMO)return noSave();if(V.S.lock&&k!='lock')return toast('التعديل مقفول. بتفكّو من صفحة Reset');put(V.S,k,v);V.live&&V.flow();draw();V.changed&&V.changed()};
 // ربط الأزرار
 app.addEventListener('click',ev=>{
   const t=ev.target,box=t.closest('.lcd'),key=t.closest('[data-key]');
@@ -106,8 +106,8 @@ app.addEventListener('click',ev=>{
   if(t.closest('[data-ro]'))return toast('هيدي قراءة بس');
   if(t.closest('[data-act]')){V.S.ctdone=true;V.S.ctcheck=true;return draw()}
   const f=t.closest('[data-k]');if(!f)return;const k=f.dataset.k,ty=f.dataset.t;
-  if(k=='_reset')return keypad('كلمة سر Factory Reset','',v=>{if(v!='9999')return'كلمة السر غلط';const fl=V.S.flow,fa=V.S.faults;V.S=clone(FACTORY);V.S.flow=fl;V.S.faults=fa;V.live&&V.flow();draw();V.changed&&V.changed();toast('رجع لإعدادات المصنع')});
-  if(k=='_lock')return keypad('كلمة سر القفل','',v=>{if(v!='7777')return'كلمة السر غلط';V.S.lock=!V.S.lock;draw();V.changed&&V.changed();toast(V.S.lock?'انقفل التعديل':'انفكّ القفل')});
+  if(k=='_reset')return keypad('كلمة سر Factory Reset','',v=>{if(v!='9999')return'كلمة السر غلط';if(window.DEMO)return void noSave();const fl=V.S.flow,fa=V.S.faults;V.S=clone(FACTORY);V.S.flow=fl;V.S.faults=fa;V.live&&V.flow();draw();V.changed&&V.changed();toast('رجع لإعدادات المصنع')});
+  if(k=='_lock')return keypad('كلمة سر القفل','',v=>{if(v!='7777')return'كلمة السر غلط';if(window.DEMO)return void noSave();V.S.lock=!V.S.lock;draw();V.changed&&V.changed();toast(V.S.lock?'انقفل التعديل':'انفكّ القفل')});
   if(ty=='c')return setv(k,!get(V.S,k));if(ty=='r')return setv(k,f.dataset.v);
   if(ty=='cyc'){const c=f.dataset.c.split(',');return setv(k,c[(c.indexOf(get(V.S,k))+1)%c.length])}
   if(CYCLE[k]){const c=CYCLE[k];return setv(k,c[(c.indexOf(get(V.S,k))+1)%c.length])}
@@ -178,13 +178,15 @@ function back(){on('[data-h=home]',()=>go(home))}
 // العينة المجانية: باقي الدروس مش موجودة بالملف أصلاً، بس أساميها
 const DM=window.DEMO, LOCK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const lockLi=n=>`<button class="li pay" data-pay="1"><i>${LOCK}</i><b>${ar(n)}</b></button>`;
-function pay(){
+// العينة: بيتفرّج وبيغيّر، بس الحفظ بالنسخة الكاملة
+const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="ما انحفظ"><h2>ما انحفظ التعديل</h2><p>${ar(k?'فيك تتفرّج عكل شي بالجهاز. الحفظ بدّو مفتاح.':'فيك تتفرّج عكل شي بالجهاز. لتحفظ وتبرمج، لازم تكون مشترك بالنسخة الكاملة.')}</p><div class="row"><button class="btn go" data-c="buy">${k?'معي مفتاح':'بدي النسخة الكاملة'}</button><button class="btn" data-c="x">كمّل تفرّج</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
+function pay(why){
   const all=nDone()==LESSONS.length,er=Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
   const t=`مرحبا، ${D.name?'أنا '+D.name+'. ':''}${all?'خلّصت':'جرّبت'} عينة تعلّم برمجة Deye 125 kW (${nDone()} من ${LESSONS.length}، أغلاط ${er}) وبدي النسخة الكاملة.`;
   const G=window.GATE,buy=`<a class="btn go" id="buy" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}">بدي النسخة الكاملة</a><p class="dim" style="text-align:center">بيفتح واتساب مع أنور.</p>`,
     key=!G?'':G.web?`<a class="btn" href="${G.openUrl}">معك مفتاح؟ افتحو بالتطبيق</a>`:`<label>معك مفتاح؟ حطّو هون<input class="tx" id="ky" dir="ltr" placeholder="MEA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center"></label><p id="kyE" class="miss" style="border:0" hidden></p><div class="row"><button class="btn go" id="kyG">افتح النسخة الكاملة</button></div>`;
   // جوّا التطبيق: ما في شراء ولا روابط دفع (Google Play)
-  app.innerHTML=top_('النسخة الكاملة')+`<h1 style="margin:18px 0 8px">${all?'خلّصت العينة':G?.inapp?'هيدا الدرس بدّو مفتاح':'هيدا الدرس بالنسخة المدفوعة'}</h1><p>${ar(DM.pitch)}</p><ul class="pl">${DM.get.map(x=>`<li>${ar(x)}</li>`).join('')}</ul>${G?.inapp?'':buy}${key}${all?'':'<div class="row"><button class="btn" id="cn">كمّل العينة</button></div>'}`;
+  app.innerHTML=top_('النسخة الكاملة')+`<h1 style="margin:18px 0 8px">${why=='save'?(G?.inapp?'الحفظ بدّو مفتاح':'الحفظ بالنسخة المدفوعة'):all?'خلّصت العينة':G?.inapp?'هيدا الدرس بدّو مفتاح':'هيدا الدرس بالنسخة المدفوعة'}</h1><p>${ar(DM.pitch)}</p><ul class="pl">${DM.get.map(x=>`<li>${ar(x)}</li>`).join('')}</ul>${G?.inapp?'':buy}${key}${all?'':'<div class="row"><button class="btn" id="cn">كمّل العينة</button></div>'}`;
   $('#kyG')?.addEventListener('click',async()=>{const b=$('#kyG'),e=$('#kyE');b.disabled=true;b.textContent='عم نفحص المفتاح…';const x=await G.unlock($('#ky').value);if(x.ok)return location.reload();b.disabled=false;b.textContent='افتح النسخة الكاملة';e.hidden=false;e.innerHTML=ar(x.msg)});
   back();$('#cn')?.addEventListener('click',()=>go(learn,LESSONS.findIndex(l=>!D.done[l.id])))}
 const GROUPS=[['الواجهة',['main','batread','grid','setting']],['Basic Setup',['basic','time','lang','display','reset']],['Grid Setup',['gridsetup','gtype','connect','reconnect','ip','ipf','fw','fwu','vw','vq','pq','ppf','lvrt']],['Battery Setup',['battery','battype','batparam','charge','chparam','shutdown']],['System Mode',['system','limited','tou','sysmode']],['المولّد والأعطال والشبكة',['gen','quick','fault','net']],['Advance',['advance','multi','pshave','wind','ct']]];

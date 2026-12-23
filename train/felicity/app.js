@@ -56,7 +56,7 @@ function press(k,rep){
   if(V.mode=='info'){if(k=='up'||k=='down')V.i=(V.i-d+12)%12;else if(k=='enter')toast(HOLD>1e3?'ضلّ كابس ENTER 3 ثواني لتفوت عالبرمجة':'');}
   else if(V.mode=='set'){if(k=='esc')V.mode='info';else if(k=='enter'){if(!V.p)V.mode='info';else if(locked(P,V.p))toast('هالبرنامج مسكّر. بينفتح لمّا برنامج 08 يكون USE أو LIb');else{V.v=P[V.p];V.mode='edit'}}
     else V.p=PROG[(PROG.indexOf(V.p)-d+PROG.length)%PROG.length]}
-  else{if(k=='esc'){V.v=null;V.mode='set';toast('ما انحفظ شي')}else if(k=='enter'){P[V.p]=V.v;V.v=null;V.mode='set';toast('انحفظ');step(P,V.f);V.flow&&V.flow();V.changed&&V.changed()}else V.v=shift(V.p,V.v,d)}
+  else{if(k=='esc'){V.v=null;V.mode='set';toast('ما انحفظ شي')}else if(k=='enter'){if(window.DEMO&&V.ro!==0&&V.ro!==V.p){V.v=null;V.mode='set';draw();return noSave()}P[V.p]=V.v;V.v=null;V.mode='set';toast('انحفظ');step(P,V.f);V.flow&&V.flow();V.changed&&V.changed()}else V.v=shift(V.p,V.v,d)}
   draw()}
 let hold=null;const stop=()=>{if(!hold)return;clearTimeout(hold.t);hold.b.classList.remove('hd','ent');const h=hold;hold=null;if(h.k=='enter'&&!h.done)press('enter')};
 const down=(b)=>{const k=b.dataset.key;stop();if(V.block)return;b.classList.add('hd');hold={k,b};
@@ -94,7 +94,7 @@ setInterval(()=>{if(!V.live||document.hidden)return;const f=V.f;step(V.P,f,.05,1
   V.flow&&V.flow();draw()},1000);
 
 /* ---------- الصفحات ---------- */
-const go=(f,...a)=>{stop();Object.assign(V,{live:false,lim:0,tap:null,nums:null,pick:null,changed:null,flow:null,demo:false,ex:null,block:false});$('#pop').innerHTML='';f(...a);scrollTo(0,0)};
+const go=(f,...a)=>{stop();Object.assign(V,{live:false,lim:0,tap:null,nums:null,pick:null,changed:null,flow:null,demo:false,ex:null,block:false,ro:-1});$('#pop').innerHTML='';f(...a);scrollTo(0,0)};
 const top_=(t,sub)=>`<div class="top"><button class="x" data-h="home" aria-label="رجوع">›</button><h2>${ar(t)}</h2>${sub?`<small>${ar(sub)}</small>`:''}</div>`;
 const NL=LESSONS.length,isOpen=i=>(D.coach&&!window.DEMO)||i==0||D.done[LESSONS[i-1].id],nDone=()=>LESSONS.filter(l=>D.done[l.id]).length,pDone=()=>PROJECTS.filter(p=>D.pr[p.id]?.ok).length;
 const pOpen=i=>D.coach||(nDone()==NL&&(i==0||D.pr[PROJECTS[i-1].id]?.ok));
@@ -103,13 +103,15 @@ const on=(s,f)=>app.querySelectorAll(s).forEach(b=>b.addEventListener('click',()
 // العينة المجانية: باقي الدروس مش موجودة بالملف أصلاً، بس أساميها
 const DM=window.DEMO, LOCK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const lockLi=n=>`<button class="li pay" data-pay="1"><i>${LOCK}</i><b>${ar(n)}</b></button>`;
-function pay(){
+// العينة: بيتفرّج وبيغيّر، بس الحفظ بالنسخة الكاملة
+const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="ما انحفظ"><h2>ما انحفظ التعديل</h2><p>${ar(k?'فيك تتفرّج عكل شي بالجهاز. الحفظ بدّو مفتاح.':'فيك تتفرّج عكل شي بالجهاز. لتحفظ وتبرمج، لازم تكون مشترك بالنسخة الكاملة.')}</p><div class="row"><button class="btn go" data-c="buy">${k?'معي مفتاح':'بدي النسخة الكاملة'}</button><button class="btn" data-c="x">كمّل تفرّج</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
+function pay(why){
   const all=nDone()==LESSONS.length,er=Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
   const t=`مرحبا، ${D.name?'أنا '+D.name+'. ':''}${all?'خلّصت':'جرّبت'} عينة ${NAME} (${nDone()} من ${LESSONS.length}، أغلاط ${er}) وبدي النسخة الكاملة.`;
   const G=window.GATE,buy=`<a class="btn go" id="buy" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}">بدي النسخة الكاملة</a><p class="dim" style="text-align:center">بيفتح واتساب مع أنور.</p>`,
     key=!G?'':G.web?`<a class="btn" href="${G.openUrl}">معك مفتاح؟ افتحو بالتطبيق</a>`:`<label>معك مفتاح؟ حطّو هون<input class="tx" id="ky" dir="ltr" placeholder="MEA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center"></label><p id="kyE" class="miss" style="border:0" hidden></p><div class="row"><button class="btn go" id="kyG">افتح النسخة الكاملة</button></div>`;
   // جوّا التطبيق: ما في شراء ولا روابط دفع (Google Play)
-  app.innerHTML=top_('النسخة الكاملة')+`<h1 style="margin:18px 0 8px">${all?'خلّصت العينة':G?.inapp?'هيدا الدرس بدّو مفتاح':'هيدا الدرس بالنسخة المدفوعة'}</h1><p>${ar(DM.pitch)}</p><ul class="pl">${DM.get.map(x=>`<li>${ar(x)}</li>`).join('')}</ul>${G?.inapp?'':buy}${key}${all?'':'<div class="row"><button class="btn" id="cn">كمّل العينة</button></div>'}`;
+  app.innerHTML=top_('النسخة الكاملة')+`<h1 style="margin:18px 0 8px">${why=='save'?(G?.inapp?'الحفظ بدّو مفتاح':'الحفظ بالنسخة المدفوعة'):all?'خلّصت العينة':G?.inapp?'هيدا الدرس بدّو مفتاح':'هيدا الدرس بالنسخة المدفوعة'}</h1><p>${ar(DM.pitch)}</p><ul class="pl">${DM.get.map(x=>`<li>${ar(x)}</li>`).join('')}</ul>${G?.inapp?'':buy}${key}${all?'':'<div class="row"><button class="btn" id="cn">كمّل العينة</button></div>'}`;
   $('#kyG')?.addEventListener('click',async()=>{const b=$('#kyG'),e=$('#kyE');b.disabled=true;b.textContent='عم نفحص المفتاح…';const x=await G.unlock($('#ky').value);if(x.ok)return location.reload();b.disabled=false;b.textContent='افتح النسخة الكاملة';e.hidden=false;e.innerHTML=ar(x.msg)});
   back();$('#cn')?.addEventListener('click',()=>go(learn,LESSONS.findIndex(l=>!D.done[l.id])))}
 function home(){
@@ -133,12 +135,12 @@ function learn(i){
   V.pick=n=>{V.sel=n;const x=l.n[n];if(x[3]||!l.demo)setEx(x[3]);if(x[3]?.e)Object.assign(V.f,{out:0,line:false,bat:0,pv:0,uc:false});else if(l.n.some(y=>y[3]?.e))step(V.P,V.f);draw(1);$('#exp').innerHTML=`<i>${n+1}</i><div><b>${ar(x[1])}</b><small>${n+1} من ${N}</small><p>${ar(x[2])}</p></div>`;$('#pv').disabled=!n;$('#nt').disabled=n==N-1};
   V.pick(0);$('#pv').onclick=()=>V.pick(V.sel-1);$('#nt').onclick=()=>V.pick(V.sel+1);
   $('#tryit').onclick=()=>go(free,i);$('#quiz').onclick=()=>go(quiz,i)}
-function free(i){const l=LESSONS[i];reset();app.innerHTML=top_(l.name,'جرّب')+panel()+device()+`<div class="row"><button class="btn go" id="quiz">هات الأسئلة</button><button class="btn" id="b2">ارجع للشرح</button></div>`;back();if(l.p){V.mode='set';V.p=l.p}power();draw(1);$('#quiz').onclick=()=>go(quiz,i);$('#b2').onclick=()=>go(learn,i)}
+function free(i){const l=LESSONS[i];reset();V.ro=l.p||(l.id=='enter'?4:-1);app.innerHTML=top_(l.name,'جرّب')+panel()+device()+`<div class="row"><button class="btn go" id="quiz">هات الأسئلة</button><button class="btn" id="b2">ارجع للشرح</button></div>`;back();if(l.p){V.mode='set';V.p=l.p}power();draw(1);$('#quiz').onclick=()=>go(quiz,i);$('#b2').onclick=()=>go(learn,i)}
 const near_=(v,w)=>Array.isArray(w)?v>=w[0]&&v<=w[1]:same(v,w);
 function quiz(i){
   const l=LESSONS[i],old=LESSONS.slice(0,i).flatMap(o=>o.q.filter(q=>q.a||q.i).map(t=>({t,l:o,rev:1})));
   const qs=[...shuffle(l.q.map(t=>({t,l}))),...shuffle(old).slice(0,i<7?1:2)];let k=0,bad=[];
-  const next=()=>{if(k>=qs.length)return end();const it=qs[k],t=it.t,L=it.l;go(()=>{});
+  const next=()=>{if(k>=qs.length)return end();const it=qs[k],t=it.t,L=it.l;go(()=>{});V.ro=0;
     reset(t.s&&!t.s.p&&!('i'in t.s)?t.s:{},t.c,t.f);if(t.s?.p){V.mode='set';V.p=t.s.p}if(t.s&&'i'in t.s)V.i=t.s.i;
     if((t.a&&!t.st&&!it.rev)||t.pr)V.mode='set';V.demo=!!(L.demo&&t.k);
     app.innerHTML=top_(l.name,`سؤال ${k+1} / ${qs.length}`)+`<div class="bar"><i style="width:${k/qs.length*100}%"></i></div>${it.rev?'<span class="tag">مراجعة من درس قديم</span>':''}<p class="q">${ar(t.q)}</p>`+(t.t?panel():'')+device()+(t.c_?`<div class="row"><input class="tx" id="cd" inputmode="numeric" maxlength="2" placeholder="الكود" aria-label="الكود" dir="ltr"><button class="btn go" id="ck">افحص</button></div>`:t.k?'<p class="dim">اكبس عالمحل الصح بالجهاز.</p>':'<div class="row"><button class="btn go" id="ck">خلص، افحص</button></div>')+'<div id="fb" aria-live="polite"></div>';
