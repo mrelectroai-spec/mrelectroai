@@ -46,7 +46,18 @@ async function unlock(id,code){code=clean(code);if(code.length<8)return{ok:false
  catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
  if(r&&r.ok){keep(id,code,r);return{ok:true,name:r.name,expires:r.expires,pdf:!!r.pdf};}return{ok:false,msg:(r&&r.msg)||'المفتاح غير صحيح.'};}
 // مفتاح واحد بيفتح كل الكتب يلي فيه: بيرجّع {ok,books:[ids],name,msg}
-async function activateAll(code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
+const SIMS={sim_deye:{t:'تعلّم برمجة Deye',u:'train/deye/'},sim_fel:{t:'تعلّم برمجة Felicity',u:'train/felicity/'}};
+const POST=(u,b)=>fetch(SB+u,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+async function simGet(id,code,head){return POST('/functions/v1/mea-sim',{code,device:await fp(),sim:id,head:!!head});}
+async function simReport(id,code,d){return POST('/rest/v1/rpc/sim_report',{p_code:code,p_device:await fp(),p_sim:id,p_lessons:d.lessons,p_total:d.total,p_projects:d.projects,p_mistakes:d.mistakes,p_data:d.data});}
+// المفتاح ممكن يكون لكتب أو لمحاكيات الإنفرترات أو للتنين
+async function activateAll(code){const r=await activateBooks(code);code=clean(code);const sims=[];
+ if(r.ok?/sim_/.test(r.tools):/لا يشمل/.test(r.msg||''))for(const id of Object.keys(SIMS)){if(r.ok&&!r.tools.split(',').includes(id))continue;
+  try{const x=await simGet(id,code,true);if(x&&x.ok){set('meaKey_'+id,x.code);sims.push(id);r.name=r.name||x.name;}}catch(e){}}
+ if(!r.ok&&!sims.length)return r;
+ const names=(r.books||[]).map(id=>C[id].book).concat(sims.map(id=>SIMS[id].t));
+ return{ok:true,books:r.books||[],sims,names,name:r.name};}
+async function activateBooks(code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
  const ids=Object.keys(C);let first;try{first=await verify(code,C[ids[0]].tool);}catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
  const got=[];let r0=first;
  if(first&&first.ok){keep(ids[0],code,first);got.push(ids[0]);}
@@ -54,7 +65,7 @@ async function activateAll(code){code=clean(code);if(code.length<8)return{ok:fal
  for(const id of ids.slice(1)){if(first&&first.ok&&!tl.includes(C[id].tool))continue;
   try{const r=await verify(code,C[id].tool);if(r&&r.ok){keep(id,code,r);got.push(id);r0=r;}else if(!(first&&first.ok))r0=r;}catch(e){}}
  if(!got.length)return{ok:false,msg:(r0&&r0.msg)||(first&&first.msg)||'المفتاح غير صحيح.'};
- return{ok:true,books:got,name:(r0&&r0.name)||(first&&first.name)};}
+ return{ok:true,books:got,tools:String((r0&&r0.tools)||(first&&first.tools)||'').replace(/\s/g,''),name:(r0&&r0.name)||(first&&first.name)};}
 // كل يوم منتأكد إنو المفتاح بعدو شغّال عهالتلفون. إذا أنور وقّفو أو انفتح عتلفون تاني، بيتسكّر الكتاب.
 async function recheck(force){const out=[];for(const id of Object.keys(C)){const code=get('meaKey_'+id);if(!code)continue;
   const last=+get('meaChk_'+id)||0;if(!force&&Date.now()-last<20*3600e3)continue;
@@ -82,5 +93,5 @@ function srvUnl(){const v=get('mea_vid')||'';let ph='';try{ph=(JSON.parse(get('m
  Object.keys(C).forEach(id=>{if(!CC[id])return;const s=status(id);if(s.unlocked||!s.owned)return;
   fetch(SB+'/rest/v1/rpc/course_passed',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v,p_course:CC[id],p_phone:ph})}).then(r=>r.json()).then(ok=>{if(ok===true){set('meaUnl_'+id,'1');try{window.dispatchEvent(new Event('mea-unl'));}catch(e){}}}).catch(()=>{});});}
 setTimeout(srvUnl,800);
-window.MEAPATH={C,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
+window.MEAPATH={C,SIMS,simGet,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
 })();
