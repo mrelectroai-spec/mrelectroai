@@ -592,7 +592,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.24j";
+var APPV="2026.12.24k";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1409,7 +1409,7 @@ function toolsGate(){var d=FREEL(),T=ls('meaTeacher')==='1',any=BORD.some(own),o
  $('frH').textContent=d>0&&!T?'🎁 كل الأدوات مجانية لك · متبقٍّ '+d+' '+(d===1?'يوم':'أيام'):open?'🧰 أدواتك':'🔒 انتهت الأيام المجانية · تُفتح مع أي كتاب';
  [].forEach.call($('frG').querySelectorAll('a.smt'),function(a){if(a.dataset.nw)return;a.style.opacity=open?'':'.55';a.classList.toggle('lkd',!open);a.onclick=open?null:function(e){e.preventDefault();toast('🔒 تُفتح مع أي كتاب');show('books');};});}
 $('frG').querySelector('[data-nw]').onclick=function(e){e.preventDefault();if(NEWS.length)$('nb').click();else toast('لا توجد أخبار حالياً.');};
-var TLI={wirephase:'⚡',transformer:'🔌',load:'☀️',quote:'🧾'},TLIMG={wirephase:1,transformer:1,quote:1};
+var TLI={wirephase:'⚡',transformer:'🔌',load:'☀️',quote:'🧾'},TLIMG={wirephase:1,transformer:1,quote:1,load:1};
 function renderBookTools(){var h='';toolsGate();BORD.forEach(function(id){var b=BOOKD[id],o=own(id)||(FREEL()>0);
  b.tools.forEach(function(t){var k=t[1].split('/')[2],pic=TLIMG[k]?'<img src="img/tl-'+k+'.webp" alt="" loading="lazy" decoding="async" width="320" height="320">':'<span class="smP" style="background:radial-gradient(circle at 50% 42%,#1f7a62,#06120f 72%)">'+(TLI[k]||'🧰')+'</span>';
   h+=o?'<a class="smt" href="'+t[1]+'">'+pic+'<b>'+t[0]+'</b><small>'+(own(id)?'مع كتاب '+b.n:'🎁 مجانية الآن')+'</small></a>'
