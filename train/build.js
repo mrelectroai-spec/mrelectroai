@@ -45,7 +45,7 @@ function device(js,c,tier){
  const D={total:all.length,pr:pj.map(nm),more:seg?rest.map(e=>[g(e),nm(e)]):Object.fromEntries(rest.map(e=>[id(e),nm(e)])),pitch:'',get:[]};
  return `window.DEMO=${J(D)};window.NOSAVE=${tier?0:1};\n`+js}
 function multi(js,c,tier,k){
- if(k=='agri'){js=must(js,'app.innerHTML=`<div class="lgs"','app.innerHTML=`<a class="bk2" href="../../app/#tools">› التطبيق</a><div class="lgs"');
+ if(k=='agri'){js=must(js,'<button class="bc" data-b="${b.k}">${unit(b.k)}','<button class="bc" data-b="${b.k}"><img src="d-${b.k}.webp" alt="" width="200" height="200" style="width:100%;height:auto;border-radius:14px;display:block">');js=must(js,'app.innerHTML=`<div class="lgs"','app.innerHTML=`<a class="bk2" href="../../app/#tools">› التطبيق</a><div class="lgs"');
   js=must(js,'window.T_={',"if(GATE.name&&!ST.name){ST.name=GATE.name.slice(0,40);save()}window.SIMSTAT=()=>{const k0=B?.k,r={lessons:0,total:0,projects:0,mistakes:0,data:{text:''}};for(const b of Object.values(BR)){use(b.k);const e=Object.values(D.err||{}).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);r.total+=LS.length;r.lessons+=nDone();r.projects+=pDone();r.mistakes+=e;if(nDone()||pDone()||e)r.data.text+=reportText()+'\\n\\n'}k0&&use(k0);r.data.text=r.data.text.slice(0,6000);return r};window.T_={")}
  else js=must(js,'window.T_={',"if(GATE.name&&!D.name){D.name=GATE.name.slice(0,40);save()}window.SIMSTAT=()=>{const r={lessons:0,total:0,projects:0,mistakes:0,data:{text:''}};for(const b of Object.keys(BR)){let L;try{L=les(b)}catch{continue}const e=Object.values(B(b).err||{}).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);r.total+=L.length;r.lessons+=nD(b);r.projects+=pD(b);r.mistakes+=e;if(nD(b)||pD(b)||e)r.data.text+=repText(b)+'\\n\\n'}r.data.text=r.data.text.slice(0,6000);return r};window.T_={");
  if(tier==2)return js;
@@ -54,8 +54,12 @@ function multi(js,c,tier,k){
  js=must(js,/pOpen=(\(b,i\)|i)=>/,m=>m+'true||');
  if(k=='agri'){js=must(js,'LS=lessonsOf(B)','LS=lessonsOf(B).filter(l=>l.g!=5)');js=must(js,"on('[data-fx]',b=>tog(F.find(x=>x[0]==b.dataset.fx)))","on('[data-fx]',()=>GATE.lock('fault'))")}
  return js}
+// الفصحى: train/fusha.bin مشفّر ([[قديم,جديد],...]) بينطبّق عالمصدر، والمفاتيح تبع الترجمة (الأحرف اللاتينية والأرقام = #) كمان
+const TK=/[A-Za-z0-9]+(?:[.,:\/_-][A-Za-z0-9]+)*%?/g,nrm=x=>x.trim().replace(TK,'#');
+const FU=fs.existsSync(path.join(__dirname,'fusha.bin'))?(f=>{const d=C.createDecipheriv('aes-256-gcm',K,f.subarray(0,12));d.setAuthTag(f.subarray(-16));return JSON.parse(Buffer.concat([d.update(f.subarray(12,-16)),d.final()]))})(fs.readFileSync(path.join(__dirname,'fusha.bin'))).sort((x,y)=>y[0].length-x[0].length):[];
+const fusha=js=>{for(const[a,b]of FU){js=js.split(a).join(b);const na=nrm(a);if(na!=a)js=js.split(J(na)+':').join(J(nrm(b))+':')}return js};
 for(const[k,c]of Object.entries(S)){if(ONLY&&ONLY!=k)continue;
- const h=fs.readFileSync(path.join(SRC,k+'.html'),'utf8'),js=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n;\n'),o=path.join(__dirname,c.dir);
+ const h=fs.readFileSync(path.join(SRC,k+'.html'),'utf8'),js=fusha([...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n;\n')),o=path.join(__dirname,c.dir);
  fs.mkdirSync(o,{recursive:true});const mk=t=>c.multi?multi(js,c,t,k):device(js,c,t),t2=mk(2),t1=mk(1);
  for(const x of[t1,t2])A.parse(x,{ecmaVersion:'latest'});
  fs.writeFileSync(path.join(o,'t2.bin'),seal(t2));fs.writeFileSync(path.join(o,'t1.bin'),seal(t1));
