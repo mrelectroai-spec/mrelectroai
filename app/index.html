@@ -592,7 +592,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.24e";
+var APPV="2026.12.24f";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1314,7 +1314,7 @@ function own(id){return window.MEAPATH?window.MEAPATH.owned(id):false;}
 var PLAY=!!CAP;if(PLAY)[].forEach.call(document.querySelectorAll('button'),function(x){if(x.textContent==='كيف أحصل على كتاب؟')x.hidden=true;});
 function buyBtns(id,b){if(!PLAY)return '<a class="btn" href="'+buyU(b)+'" data-buy="'+id+'">💬 اطلب الكتاب</a>';
  return '';}/* جوّا التطبيق: ما في شرا رقمي برّا Google Play، بس «لدي مفتاح» و«اطلب المطبوع» */
-function paperBtn(id,b){return PLAY?'<a class="btn alt" href="'+buyU(b)+'" data-buy="'+id+'" data-kind="paper" style="display:block;width:100%;margin-top:8px;text-align:center">📕 اطلب النسخة المطبوعة'+(b.price?' · <span dir="ltr">'+b.price+'</span>':'')+'<small style="display:block;font-weight:500;font-size:12px;opacity:.8">في لبنان · توصيل مجاني · الدفع عند الاستلام</small></a>':'';}
+function paperBtn(id,b){return PLAY?'<a class="btn alt" href="'+buyU(b)+'" data-buy="'+id+'" data-kind="paper" style="display:block;width:100%;margin-top:8px;text-align:center">📕 اطلب النسخة المطبوعة<small style="display:block;font-weight:500;font-size:12px;opacity:.8">في لبنان · توصيل مجاني · الدفع عند الاستلام</small></a>':'';}
 function buyU(b){return WA+encodeURIComponent('مرحبا أنور 👋 بدي كتاب «'+b.t+'»');}
 function contents(id){var b=BOOKD[id];if(b.noCourse)return [['📖','الكتاب PDF',b.rules+' قاعدة · صور حقيقية'],['📄','عيّنة مجانية','الفهرس وأول قاعدتين'],['🔜','دورة الأسئلة والمشاريع','قريباً']];return [['📖','الكتاب PDF',b.rules+' قاعدة'],['🎯','دورة أسئلة',b.q+' سؤال'],['📊','تقرير بنقاط ضعفك','مع أرقام الصفحات'],['🛠️',b.proj.n+' مشاريع عملية',b.proj.t]].concat(b.parts.length?[['🧩','قطع 3D',b.parts.length+' قطعة']]:[],b.tools.length?[['🧰','أدوات',b.tools.map(function(x){return x[0];}).join('، ')]]:[],[['🎓','شهادة من أنور','إذا أنهيت الدورة بخمسة أخطاء أو أقل']]);}
 /* 🎁 عرض بلاك نوفمبر: الكتاب الأول مجاناً حتى نهاية الشهر. الشخص بيبعت طلب عبر واتساب وأنور بيعطيه مفتاح */
