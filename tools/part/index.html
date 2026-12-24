@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كاميرا القطع | MrElectroAI</title>
-<meta name="description" content="صوّر أي قطعة كهربائية، بيقلّك شو هيّي وبيجيبلك الداتا شيت والكاتالوج.">
+<meta name="description" content="صوّر أي قطعة كهربائية، فيخبرك ما هي ويجلب لك الـDatasheet والكاتالوج.">
 <meta name="theme-color" content="#06110e">
 <link rel="icon" href="../../app/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,22 +57,22 @@ ul{padding-inline-start:20px}li{font-size:14px;line-height:1.8}
 </head>
 <body>
 <div class="wrap">
-  <header class="hb"><a class="mea-glass" href="../../app/#tools" aria-label="رجوع">→</a><div><h1>📷 كاميرا القطع</h1><p>صوّر القطعة · بيقلّك شو هيّي وبيجيبلك الداتا شيت</p></div></header>
+  <header class="hb"><a class="mea-glass" href="../../app/#tools" aria-label="رجوع">→</a><div><h1>📷 كاميرا القطع</h1><p>صوّر القطعة · يخبرك ما هي ويجلب لك الـDatasheet</p></div></header>
 
   <section id="start">
-    <label class="shot mea-glass"><input type="file" id="cam" accept="image/*" capture="environment" hidden><i>📷</i><b>صوّر القطعة</b><span>قرّب عالكتابة يلي عليها (الماركة والموديل) وخلّي الصورة واضحة</span></label>
-    <div class="row2"><label class="btn alt"><input type="file" id="gal" accept="image/*" hidden>🖼️ اختار صورة من التلفون</label></div>
-    <p class="note">للقطع الكهربائية بس: قواطع، كونتاكتورات، ريليهات، أوفرلود، إنفرترات، ألواح، بطاريات، عدّادات، حسّاسات، PLC، موتورات…</p>
+    <label class="shot mea-glass"><input type="file" id="cam" accept="image/*" capture="environment" hidden><i>📷</i><b>صوّر القطعة</b><span>قرّب الكاميرا من الكتابة التي عليها (الماركة والموديل) واجعل الصورة واضحة</span></label>
+    <div class="row2"><label class="btn alt"><input type="file" id="gal" accept="image/*" hidden>🖼️ اختر صورة من الهاتف</label></div>
+    <p class="note">للقطع الكهربائية فقط: قواطع، كونتاكتورات، ريليهات، أوفرلود، إنفرترات، ألواح، بطاريات، عدّادات، حسّاسات، PLC، موتورات…</p>
     <div id="histBox" hidden style="margin-top:14px"><h3>🕘 آخر القطع</h3><div class="hist" id="hist"></div></div>
   </section>
 
   <section id="work" hidden>
-    <div class="box mea-glass"><img id="pv" alt=""><div class="wait" id="wait"><div class="spin"></div><span id="waitT">عم نتعرّف على القطعة…</span></div></div>
+    <div class="box mea-glass"><img id="pv" alt=""><div class="wait" id="wait"><div class="spin"></div><span id="waitT">جارٍ التعرّف على القطعة…</span></div></div>
     <div id="res"></div>
-    <div class="row2"><button type="button" class="btn" id="again">📷 صوّر قطعة تانية</button></div>
+    <div class="row2"><button type="button" class="btn" id="again">📷 صوّر قطعة أخرى</button></div>
   </section>
 
-  <p class="foot">من <a href="https://wa.me/96179434479">أنور · MrElectroAI</a> · الجواب من الذكاء الاصطناعي، تأكد دايماً من الداتا شيت</p>
+  <p class="foot">من <a href="https://wa.me/96179434479">أنور · MrElectroAI</a> · الجواب من الذكاء الاصطناعي، تحقّق دائماً من الـDatasheet</p>
 </div>
 <script>
 (function(){
@@ -97,48 +97,48 @@ var BR=[[/schneider|telemecanique|square ?d/i,'se.com',function(m){return 'https
  [/felicity/i,'felicitysolar.com'],[/victron/i,'victronenergy.com'],[/huawei/i,'solar.huawei.com'],[/jinko/i,'jinkosolar.com'],[/longi/i,'longi.com'],[/fluke/i,'fluke.com'],[/danfoss/i,'danfoss.com'],[/weg/i,'weg.net'],[/tibox|ti-box/i,'tibox.com']];
 function brandLinks(p){var out=[],b=p.brand||'',m=(p.model||'').trim();if(!b)return out;
  for(var i=0;i<BR.length;i++){if(BR[i][0].test(b)){if(m&&BR[i][2])out.push({title:'صفحة القطعة على موقع '+b,url:BR[i][2](m)});
-  out.push({title:'فتّش بموقع '+b+' الرسمي',url:'https://www.google.com/search?q='+encodeURIComponent('site:'+BR[i][1]+' '+(m||p.type_en||'')+' datasheet')});break;}}
+  out.push({title:'ابحث في موقع '+b+' الرسمي',url:'https://www.google.com/search?q='+encodeURIComponent('site:'+BR[i][1]+' '+(m||p.type_en||'')+' datasheet')});break;}}
  return out;}
 function domain(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}}
 function md(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');}
 function show(p){P=p;chat=[];var h='';
- if(!p.electrical){h='<div class="box mea-glass"><h2>🤔 هيدي مش قطعة كهربا</h2><p class="what">'+esc(p.what_ar||'هالأداة للقطع الكهربائية بس. صوّر قطعة كهربا وجرّب كمان مرة.')+'</p></div>';$('res').innerHTML=h;return;}
- var cf={high:['h','✅ متأكد'],medium:['','🟡 تقريباً'],low:['l','⚠️ مش متأكد']}[p.confidence]||['',''];
- h+='<div class="box mea-glass"><h2>'+esc(p.type_ar||p.type_en||'قطعة كهربا')+'</h2>';
+ if(!p.electrical){h='<div class="box mea-glass"><h2>🤔 هذه ليست قطعة كهربائية</h2><p class="what">'+esc(p.what_ar||'هذه الأداة للقطع الكهربائية فقط. صوّر قطعة كهربائية وحاول مرة أخرى.')+'</p></div>';$('res').innerHTML=h;return;}
+ var cf={high:['h','✅ متأكد'],medium:['','🟡 تقريباً'],low:['l','⚠️ غير متأكد']}[p.confidence]||['',''];
+ h+='<div class="box mea-glass"><h2>'+esc(p.type_ar||p.type_en||'قطعة كهربائية')+'</h2>';
  if(p.brand||p.model)h+='<div class="mdl">'+esc([p.brand,p.model].filter(Boolean).join(' · '))+'</div>';
  if(cf[1])h+='<span class="tag '+cf[0]+'">'+cf[1]+'</span>';
  if(p.type_en)h+='<span class="tag" dir="ltr">'+esc(p.type_en)+'</span>';
  if(p.what_ar)h+='<p class="what">'+esc(p.what_ar)+'</p>';
  if(p.specs&&p.specs.length)h+='<h3>📋 المواصفات</h3><ul>'+p.specs.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>';
- if(p.tips_ar&&p.tips_ar.length)h+='<h3>🛠️ نصايح التركيب</h3><ul>'+p.tips_ar.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>';
+ if(p.tips_ar&&p.tips_ar.length)h+='<h3>🛠️ نصائح التركيب</h3><ul>'+p.tips_ar.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>';
  h+='</div>';
  var q=p.q||[p.brand,p.model,p.type_en,'datasheet pdf'].filter(Boolean).join(' ');
- h+='<div class="box mea-glass"><h2>📄 الداتا شيت والكاتالوج</h2>';
+ h+='<div class="box mea-glass"><h2>📄 الـDatasheet والكاتالوج</h2>';
  var LK=(p.links||[]).concat(brandLinks(p));
  LK.forEach(function(l){var d=domain(l.url);h+='<a class="lk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><i>'+(/\.pdf(\?|$)/i.test(l.url)?'📕':'🌐')+'</i><div><b>'+esc(l.title||d)+'</b><small>'+esc(d)+'</small></div><span>←</span></a>';});
- if(!LK.length)h+='<p class="what">'+(p.model?'ما لقينا رابط رسمي مباشر. جرّب التفتيش تحت 👇':'ما قدرنا نقرا الموديل من الصورة. قرّب عالكتابة يلي عالقطعة وصوّر كمان مرة، أو فتّش بالنوع 👇')+'</p>';
- h+='<a class="lk" href="https://www.google.com/search?q='+encodeURIComponent(q+' filetype:pdf')+'" target="_blank" rel="noopener"><i>🔍</i><div><b>فتّش على الداتا شيت بـ Google</b><small>'+esc(q)+'</small></div><span>←</span></a>';
+ if(!LK.length)h+='<p class="what">'+(p.model?'لم نجد رابطاً رسمياً مباشراً. جرّب البحث في الأسفل 👇':'لم نتمكّن من قراءة الموديل من الصورة. قرّب الكاميرا من الكتابة التي على القطعة وصوّر مرة أخرى، أو ابحث بالنوع 👇')+'</p>';
+ h+='<a class="lk" href="https://www.google.com/search?q='+encodeURIComponent(q+' filetype:pdf')+'" target="_blank" rel="noopener"><i>🔍</i><div><b>ابحث عن الـDatasheet في Google</b><small>'+esc(q)+'</small></div><span>←</span></a>';
  h+='</div>';
- h+='<div class="box mea-glass"><h2>💬 اسأل عن هالقطعة</h2><div class="qs" id="qs"><button type="button">كيف بوصّلها؟</button><button type="button">شو بديلها إذا ما لقيتها؟</button><button type="button">شو أعطالها المعروفة؟</button><button type="button">شو معنى الأرقام يلي عليها؟</button></div><div class="msgs" id="msgs"></div>';
- h+='<form class="ask" id="ask"><input id="askIn" placeholder="اكتب سؤالك…" autocomplete="off"><button type="submit" aria-label="ابعت">↑</button></form></div>';
+ h+='<div class="box mea-glass"><h2>💬 اسأل عن هذه القطعة</h2><div class="qs" id="qs"><button type="button">كيف أوصّلها؟</button><button type="button">ما البديل إذا لم أجدها؟</button><button type="button">ما أعطالها المعروفة؟</button><button type="button">ما معنى الأرقام المكتوبة عليها؟</button></div><div class="msgs" id="msgs"></div>';
+ h+='<form class="ask" id="ask"><input id="askIn" placeholder="اكتب سؤالك…" autocomplete="off"><button type="submit" aria-label="إرسال">↑</button></form></div>';
  $('res').innerHTML=h;
  $('qs').onclick=function(e){var b=e.target.closest('button');if(b)ask(b.textContent);};
  $('ask').onsubmit=function(e){e.preventDefault();var t=$('askIn').value.trim();if(t){$('askIn').value='';ask(t);}};}
 function ask(t){chat.push({role:'user',text:t});var box=$('msgs');box.insertAdjacentHTML('beforeend','<div class="m u">'+esc(t)+'</div><div class="m a" id="typing">…</div>');
  var p=Object.assign({},P);delete p.links;
- call({mode:'partq',part:p,messages:chat}).then(function(j){var el=$('typing');if(el)el.remove();var a=j.text||'ما زبط الجواب، جرّب كمان مرة.';chat.push({role:'model',text:a});box.insertAdjacentHTML('beforeend','<div class="m a">'+md(a)+'</div>');})
- .catch(function(){var el=$('typing');if(el)el.textContent='تأكد من الإنترنت وجرّب كمان مرة.';});}
-function go(file){if(!file)return;$('start').hidden=true;$('work').hidden=false;$('res').innerHTML='';$('wait').hidden=false;$('waitT').textContent='عم نتعرّف على القطعة…';
+ call({mode:'partq',part:p,messages:chat}).then(function(j){var el=$('typing');if(el)el.remove();var a=j.text||'لم يصل الجواب، حاول مرة أخرى.';chat.push({role:'model',text:a});box.insertAdjacentHTML('beforeend','<div class="m a">'+md(a)+'</div>');})
+ .catch(function(){var el=$('typing');if(el)el.textContent='تحقّق من الإنترنت وحاول مرة أخرى.';});}
+function go(file){if(!file)return;$('start').hidden=true;$('work').hidden=false;$('res').innerHTML='';$('wait').hidden=false;$('waitT').textContent='جارٍ التعرّف على القطعة…';
  var thumb='';
  shrink(file,1280,0.82).then(function(d){$('pv').src=d;return shrink(file,180,0.6).then(function(t){thumb=t;return d;});})
- .then(function(d){var t2=setTimeout(function(){$('waitT').textContent='عم نفتّش عالداتا شيت…';},6000);
+ .then(function(d){var t2=setTimeout(function(){$('waitT').textContent='جارٍ البحث عن الـDatasheet…';},6000);
   return call({mode:'part',mime:'image/jpeg',image:d.split(',')[1]}).then(function(j){clearTimeout(t2);return j;});})
  .then(function(j){$('wait').hidden=true;
-  if(j.error==='limit'){$('res').innerHTML='<div class="box mea-glass"><p class="what">وصلت لـ25 صورة باليوم 🙂 جرّب بكرا.</p></div>';return;}
-  if(j.error){$('res').innerHTML='<div class="box mea-glass"><p class="what">ما زبط هالمرة. جرّب كمان مرة، أو صوّر أوضح.</p></div>';return;}
+  if(j.error==='limit'){$('res').innerHTML='<div class="box mea-glass"><p class="what">وصلت إلى حد 25 صورة في اليوم 🙂 حاول غداً.</p></div>';return;}
+  if(j.error){$('res').innerHTML='<div class="box mea-glass"><p class="what">لم ينجح ذلك هذه المرة. حاول مرة أخرى، أو التقط صورة أوضح.</p></div>';return;}
   show(j);if(j.electrical&&thumb){saveHist(j,thumb);drawHist();}
   if(window.meaTrack)try{meaTrack(j.electrical?'ok':'no');}catch(e){}})
- .catch(function(){$('wait').hidden=true;$('res').innerHTML='<div class="box mea-glass"><p class="what">ما قدرنا نوصل. تأكد من الإنترنت وجرّب كمان مرة.</p></div>';});}
+ .catch(function(){$('wait').hidden=true;$('res').innerHTML='<div class="box mea-glass"><p class="what">تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.</p></div>';});}
 $('cam').onchange=function(){go(this.files[0]);this.value='';};
 $('gal').onchange=function(){go(this.files[0]);this.value='';};
 $('again').onclick=function(){$('work').hidden=true;$('start').hidden=false;window.scrollTo(0,0);};

@@ -47,36 +47,36 @@ input{width:100%;height:50px;border-radius:14px;border:1px solid var(--g-edge);b
   <div class="seg mea-glass" role="tablist"><button type="button" data-t="colors" class="on">🎨 الألوان</button><button type="button" data-t="size">📏 السماكة</button></div>
 
   <section id="colors">
-    <div class="box mea-glass"><h2>⚡ كهربا البيت والتابلو (AC)</h2>
-      <div class="cl"><i class="wire" style="background:#8B4A1E"></i><div><b>بنّي: فاز (L)</b><span>الفاز الوحيد بخط مونوفاز، أو L1 بالتري فاز</span></div></div>
-      <div class="cl"><i class="wire" style="background:#1a1a1a"></i><div><b>أسود: فاز (L2)</b><span>الفاز التاني بالتري فاز</span></div></div>
-      <div class="cl"><i class="wire" style="background:#8c9196"></i><div><b>رمادي: فاز (L3)</b><span>الفاز التالت بالتري فاز</span></div></div>
-      <div class="cl"><i class="wire" style="background:#2a6fd6"></i><div><b>أزرق: نوتر (N)</b><span>الراجع. ما بينقطع لحالو بلا الفاز</span></div></div>
-      <div class="cl"><i class="wire" style="background:repeating-linear-gradient(90deg,#2fa84f 0 10px,#f2d21b 10px 20px)"></i><div><b>أخضر وأصفر: أرض (PE)</b><span>للحماية بس. ممنوع يستعمل لأي شي تاني</span></div></div>
-      <p class="note">⚠️ بالشغل القديم بلبنان بتلاقي الفازات أحمر وأصفر وأزرق، والنوتر أسود. لا تعتمد عاللون: افحص بالفاحص قبل ما تلمس.</p>
+    <div class="box mea-glass"><h2>⚡ كهرباء المنزل واللوحة (AC)</h2>
+      <div class="cl"><i class="wire" style="background:#8B4A1E"></i><div><b>بنّي: فاز (L)</b><span>الفاز الوحيد في خط Single-phase، أو L1 في الـThree-phase</span></div></div>
+      <div class="cl"><i class="wire" style="background:#1a1a1a"></i><div><b>أسود: فاز (L2)</b><span>الفاز الثاني في الـThree-phase</span></div></div>
+      <div class="cl"><i class="wire" style="background:#8c9196"></i><div><b>رمادي: فاز (L3)</b><span>الفاز الثالث في الـThree-phase</span></div></div>
+      <div class="cl"><i class="wire" style="background:#2a6fd6"></i><div><b>أزرق: نوتر (N)</b><span>الراجع. لا يُقطع وحده من دون الفاز</span></div></div>
+      <div class="cl"><i class="wire" style="background:repeating-linear-gradient(90deg,#2fa84f 0 10px,#f2d21b 10px 20px)"></i><div><b>أخضر وأصفر: أرض (PE)</b><span>للحماية فقط. يُمنع استعماله لأي غرض آخر</span></div></div>
+      <p class="note">⚠️ في التمديدات القديمة في لبنان تجد الفازات أحمر وأصفر وأزرق، والنوتر أسود. لا تعتمد على اللون: افحص بالفاحص قبل أن تلمس.</p>
     </div>
     <div class="box mea-glass"><h2>☀️ الطاقة الشمسية والبطاريات (DC)</h2>
-      <div class="cl"><i class="wire" style="background:#d62f2f"></i><div><b>أحمر: موجب (+)</b><span>من الألواح والبطارية عالإنفرتر</span></div></div>
+      <div class="cl"><i class="wire" style="background:#d62f2f"></i><div><b>أحمر: موجب (+)</b><span>من الألواح والبطارية إلى الإنفرتر</span></div></div>
       <div class="cl"><i class="wire" style="background:#1a1a1a"></i><div><b>أسود: سالب (−)</b><span>الراجع للألواح والبطارية</span></div></div>
       <div class="cl"><i class="wire" style="background:repeating-linear-gradient(90deg,#2fa84f 0 10px,#f2d21b 10px 20px)"></i><div><b>أخضر وأصفر: أرض</b><span>لهيكل الألواح وجسم الإنفرتر</span></div></div>
-      <p class="note">⚠️ كابل الألواح لازم يكون سولار (PV1-F) بيتحمّل الشمس. والـDC ما بينطفى بسهولة: استعمل عازل وفيوز DC.</p>
+      <p class="note">⚠️ يجب أن يكون كابل الألواح من نوع Solar (PV1-F) يتحمّل الشمس. والـDC لا ينطفئ بسهولة: استعمل عازلاً وفيوز DC.</p>
     </div>
   </section>
 
   <section id="size" hidden>
     <div class="box mea-glass">
-      <h2>📏 قديش لازم يكون الكابل؟</h2>
+      <h2>📏 ما المقطع المناسب للكابل؟</h2>
       <label>نوع الخط</label>
-      <div class="chips" id="sys"><button type="button" data-v="1" class="on">220V مونوفاز</button><button type="button" data-v="3">380V تري فاز</button><button type="button" data-v="48">48V DC</button><button type="button" data-v="24">24V DC</button><button type="button" data-v="12">12V DC</button></div>
+      <div class="chips" id="sys"><button type="button" data-v="1" class="on">220V Single-phase</button><button type="button" data-v="3">380V Three-phase</button><button type="button" data-v="48">48V DC</button><button type="button" data-v="24">24V DC</button><button type="button" data-v="12">12V DC</button></div>
       <label for="amp">التيار (أمبير)</label><input id="amp" type="number" inputmode="decimal" min="0" placeholder="مثلاً: 20" value="20">
-      <label for="len">طول الكابل (متر، رايح بس)</label><input id="len" type="number" inputmode="decimal" min="0" placeholder="مثلاً: 25" value="25">
+      <label for="len">طول الكابل (بالمتر، ذهاباً فقط)</label><input id="len" type="number" inputmode="decimal" min="0" placeholder="مثلاً: 25" value="25">
       <div class="res"><div><small>مقطع الكابل</small><b id="rS">—</b></div><div><small>القاطع</small><b id="rB">—</b></div></div>
       <p class="why" id="why"></p>
     </div>
-    <p class="note">هيدا حساب تقريبي لكابل نحاس بقلب بوري. إذا الكابل طويل كتير، أو بمحل شوب، أو في كذا كابل بنفس البوري، خود مقاس أكبر.</p>
+    <p class="note">هذا حساب تقريبي لكابل نحاس داخل أنبوب. إذا كان الكابل طويلاً جداً، أو في مكان حار، أو كانت عدة كابلات في الأنبوب نفسه، فاختر مقاساً أكبر.</p>
   </section>
 
-  <p class="foot">من <a href="https://wa.me/96179434479">أنور · MrElectroAI</a> · بدك تتعلّم أكتر؟ <a href="../../app/#books">شوف الكتب</a></p>
+  <p class="foot">من <a href="https://wa.me/96179434479">أنور · MrElectroAI</a> · تريد أن تتعلّم أكثر؟ <a href="../../app/#books">تصفّح الكتب</a></p>
 </div>
 <script>
 (function(){
@@ -95,10 +95,10 @@ function calc(){var I=parseFloat($('amp').value),L=parseFloat($('len').value);if
  var need=dc?I:br,pick=null,why='';
  for(var i=0;i<CAB.length;i++){var A=CAB[i][0],cap=CAB[i][1];var dv=sys==='3'?Math.sqrt(3)*L*I*rho/A:2*L*I*rho/A;
   if(cap>=need&&dv<=V*drop){pick=CAB[i];why=(dv/V*100);break;}}
- if(!pick){$('rS').textContent='أكبر من 240';$('rB').textContent=dc?'—':br+'A';$('why').innerHTML='التيار أو الطول كبار كتير. قسّم الخط أو قرّب المصدر، واسأل أنور.';return;}
+ if(!pick){$('rS').textContent='أكبر من 240';$('rB').textContent=dc?'—':br+'A';$('why').innerHTML='التيار أو الطول كبير جداً. قسّم الخط أو قرّب المصدر، واسأل أنور.';return;}
  $('rS').innerHTML=pick[0]+' <small style="display:inline">مم²</small>';$('rB').textContent=dc?'فيوز '+br+'A':br+'A';
  var byDrop=pick[1]>need*1.5;
- $('why').innerHTML='الكابل <b>'+pick[0]+' مم²</b> بيتحمّل لحد <b>'+pick[1]+'A</b>، وهبوط الفولت عـ'+L+' متر بيكون <b>'+why.toFixed(1)+'%</b> (المسموح '+(drop*100)+'%).'+(byDrop?' كبّرنا المقطع بسبب <b>طول الكابل</b>، مش بسبب الأمبير.':'')+(dc?' بالـDC الفولت واطي، فالطول بيأثّر كتير.':' القاطع لازم يكون أصغر من تحمّل الكابل، لحتى يفصل قبل ما يسخن الكابل.');}
+ $('why').innerHTML='الكابل <b>'+pick[0]+' مم²</b> يتحمّل حتى <b>'+pick[1]+'A</b>، وهبوط الجهد على '+L+' متر يبلغ <b>'+why.toFixed(1)+'%</b> (المسموح '+(drop*100)+'%).'+(byDrop?' كبّرنا المقطع بسبب <b>طول الكابل</b>، لا بسبب الأمبير.':'')+(dc?' في الـDC يكون الجهد منخفضاً، فيؤثّر الطول كثيراً.':' يجب أن يكون القاطع أصغر من تحمّل الكابل، حتى يفصل قبل أن يسخن الكابل.');}
 $('amp').oninput=calc;$('len').oninput=calc;calc();
 })();
 </script>

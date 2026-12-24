@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شهادة | MrElectroAI</title>
-<meta name="description" content="شهادة إتمام كورس من MrElectroAI · أنور الجاسم. امسح الرمز لتتأكد إنها صحيحة.">
+<meta name="description" content="شهادة إتمام كورس من MrElectroAI · أنور الجاسم. امسح الرمز لتتأكد من صحتها.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06110e">
 <link rel="icon" href="../app/icon-192.png">
@@ -63,14 +63,14 @@ body{font-family:'Readex Pro',system-ui,sans-serif;background:#0b1512;color:#e9f
     <div class="in">
       <div class="logo"><i><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#22C79B" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>MrElectroAI</div>
       <div class="t1">شهادة إتمام</div>
-      <div class="t2">بتشهد MrElectroAI إنو</div>
+      <div class="t2">تشهد MrElectroAI بأنّ</div>
       <div class="name" id="nm"></div>
       <p class="txt" id="tx"></p>
       <div class="stats"><div>الفهم <b id="ac"></b></div><div>الأغلاط <b id="mi"></b></div><div>التاريخ <b id="dt"></b></div></div>
       <div class="foot">
         <div class="qr"><div id="q"></div><div style="margin-top:4px">رقم الشهادة <b id="cd"></b></div></div>
         <div class="seal">🎓<br>بإشراف<br>أنور الجاسم</div>
-        <div class="sig"><div class="s">أنور الجاسم</div><div class="l">أنور الحسن الجاسم <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1D9BF0"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg></div><small>كهربجي ومدرّب · 13 سنة خبرة</small></div>
+        <div class="sig"><div class="s">أنور الجاسم</div><div class="l">أنور الحسن الجاسم <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1D9BF0"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.4l3 3 5.8-6.2"/></svg></div><small>كهربائي ومدرّب · 13 سنة خبرة</small></div>
       </div>
     </div>
   </div>
@@ -79,25 +79,25 @@ body{font-family:'Readex Pro',system-ui,sans-serif;background:#0b1512;color:#e9f
 <script>
 (function(){
 var SBU='https://utjpvjnhffapbwpbkkuc.supabase.co',SBK='sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK';
-var CN={electro:['كورس الكهربا','الكهرباء بالمختصر المفيد',18],classic:['كورس الكلاسيك كنترول','الكلاسيك كنترول بالمختصر المفيد',25],solar:['كورس الطاقة الشمسية','الطاقة الشمسية بالمختصر المفيد',32]};
+var CN={electro:['كورس الكهرباء','الكهرباء بالمختصر المفيد',18],classic:['كورس الكلاسيك كنترول','الكلاسيك كنترول بالمختصر المفيد',25],solar:['كورس الطاقة الشمسية','الطاقة الشمسية بالمختصر المفيد',32]};
 var code=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 var $=function(i){return document.getElementById(i);};
 function fit(){var w=$('wrap').clientWidth,c=$('cert');var s=Math.min(1,w/1123);c.style.transform='scale('+s+')';$('wrap').style.height=(794*s)+'px';}
-if(!code){$('msg').textContent='ما في رقم شهادة.';return;}
+if(!code){$('msg').textContent='لا يوجد رقم شهادة.';return;}
 fetch(SBU+'/rest/v1/rpc/cert_get',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})})
 .then(function(r){return r.json();}).then(function(j){
- if(!j||!j.ok){$('msg').innerHTML='❌ ما لقينا شهادة بهالرقم <b dir="ltr">'+code+'</b>.<br>يا إمّا الرقم غلط، يا إمّا الشهادة لسّا ما انوافق عليها.';$('bar').hidden=false;$('ver').className='ok bad';$('ver').textContent='❌ شهادة مش موجودة';$('pdf').hidden=true;$('wa').hidden=true;return;}
+ if(!j||!j.ok){$('msg').innerHTML='❌ لم نجد شهادة بهذا الرقم <b dir="ltr">'+code+'</b>.<br>إمّا أن الرقم خاطئ، وإمّا أن الشهادة لم تُعتمد بعد.';$('bar').hidden=false;$('ver').className='ok bad';$('ver').textContent='❌ الشهادة غير موجودة';$('pdf').hidden=true;$('wa').hidden=true;return;}
  var c=CN[j.course]||['الكورس','',0];
  document.title='شهادة '+j.name+' | MrElectroAI';
  $('nm').textContent=j.name;
- $('tx').innerHTML='خلّص <b>'+c[0]+'</b> ('+c[2]+' قاعدة) المبني على كتاب «'+c[1]+'»، ونجح بأسئلة كل القواعد بتفوّق.';
+ $('tx').innerHTML='أتمّ <b>'+c[0]+'</b> ('+c[2]+' قاعدة) المبني على كتاب «'+c[1]+'»، ونجح في أسئلة جميع القواعد بتفوّق.';
  $('ac').textContent=(j.accuracy!=null?j.accuracy:'—')+'%';$('mi').textContent=j.mistakes;$('dt').textContent=String(j.date).split('-').reverse().join('/');
  $('cd').textContent=j.code;
  try{new QRCode($('q'),{text:location.origin+location.pathname+'?c='+j.code,width:92,height:92,correctLevel:QRCode.CorrectLevel.M});}catch(e){}
  $('ver').textContent='✅ شهادة صحيحة: '+j.name+' · '+c[0];
- $('wa').href='https://wa.me/?text='+encodeURIComponent('🎓 خلّصت '+c[0]+' مع أنور الجاسم!\nشهادتي: '+location.origin+location.pathname+'?c='+j.code);
+ $('wa').href='https://wa.me/?text='+encodeURIComponent('🎓 أتممت '+c[0]+' مع أنور الجاسم!\nشهادتي: '+location.origin+location.pathname+'?c='+j.code);
  $('msg').hidden=true;$('bar').hidden=false;$('wrap').hidden=false;fit();})
-.catch(function(){$('msg').textContent='ما قدرنا نوصل. تأكد من الإنترنت.';});
+.catch(function(){$('msg').textContent='تعذّر الاتصال. تحقّق من الإنترنت.';});
 $('pdf').onclick=function(){window.print();};
 window.addEventListener('resize',function(){if(!$('wrap').hidden)fit();});
 })();
