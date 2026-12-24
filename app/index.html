@@ -332,7 +332,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 .fc{flex:0 0 74%;max-width:290px;scroll-snap-align:start;border-radius:24px;padding:14px 14px 12px;min-height:220px;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-decoration:none;color:inherit;gap:6px}
 .fc>b{font-size:17px;line-height:1.4}.fc>small{color:var(--muted);font-size:12.5px;line-height:1.6}
 .fc img{width:100%;height:118px;object-fit:contain;margin-top:auto}
-.smB{display:block;text-decoration:none;position:relative;border-radius:24px;overflow:hidden;margin:4px 0 12px;background:#070F0D}.smB img{display:block;width:100%;height:auto}.smB div{position:absolute;inset:0 0 auto;padding:14px 16px 30px;background:linear-gradient(#070f0de6,#070f0d00);color:#fff}.smB b{display:block;font:700 20px/1.4 "Readex Pro",sans-serif}.smB span{font-size:13.5px;color:#cfe5dc}#smG{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:14px}.smt{text-decoration:none;color:inherit;text-align:center}.smt img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 4px 14px #0003}.smt b{display:block;font:600 13.5px/1.5 "Readex Pro",sans-serif;margin-top:6px}#frG{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:14px}.smt{position:relative}.smP{display:grid;place-items:center;aspect-ratio:1;border-radius:22px;font-size:46px;box-shadow:0 4px 14px #0003}.smt.lkd:after{content:"🔒";position:absolute;top:6px;left:6px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#000a;font-size:15px}.smA img{width:56px;height:56px;border-radius:15px;flex:none}.simH{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:6px}
+.smB{display:block;text-decoration:none;position:relative;border-radius:24px;overflow:hidden;margin:4px 0 12px;background:#070F0D}.smB img{display:block;width:100%;height:auto}.smB div{position:absolute;inset:0 0 auto;padding:14px 16px 30px;background:linear-gradient(#070f0de6,#070f0d00);color:#fff}.smB b{display:block;font:700 20px/1.4 "Readex Pro",sans-serif}.smB span{font-size:13.5px;color:#cfe5dc}#smG{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:14px}.smt{text-decoration:none;color:inherit;text-align:center}.smt img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 4px 14px #0003}.smt b{display:block;font:600 13.5px/1.5 "Readex Pro",sans-serif;margin-top:6px}#frG,#bkG{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:14px}.smt{position:relative}.smt small{display:block;font-size:12px;color:var(--muted);margin-top:-2px}.smP{display:grid;place-items:center;aspect-ratio:1;border-radius:22px;font-size:46px;box-shadow:0 4px 14px #0003}.smt.lkd:after{content:"🔒";position:absolute;top:6px;left:6px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#000a;font-size:15px}.smA img{width:56px;height:56px;border-radius:15px;flex:none}.simH{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:6px}
 .fc .pl{display:flex;gap:6px;flex-wrap:wrap}.fc .pl button{font:600 12.5px 'Readex Pro',sans-serif;padding:7px 10px;border-radius:99px;background:var(--g-chip);border:1px solid var(--g-edge2);color:inherit;cursor:pointer}
 .tr2{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 10px;border-radius:20px;text-decoration:none;color:inherit;width:100%}
 .tr2 .ti{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:0 0 auto;border:1px solid var(--g-edge2)}
@@ -592,7 +592,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.24h";
+var APPV="2026.12.24i";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1409,11 +1409,13 @@ function toolsGate(){var d=FREEL(),T=ls('meaTeacher')==='1',any=BORD.some(own),o
  $('frH').textContent=d>0&&!T?'🎁 كل الأدوات مجانية لك · متبقٍّ '+d+' '+(d===1?'يوم':'أيام'):open?'🧰 أدواتك':'🔒 انتهت الأيام المجانية · تُفتح مع أي كتاب';
  [].forEach.call($('frG').querySelectorAll('a.smt'),function(a){if(a.dataset.nw)return;a.style.opacity=open?'':'.55';a.classList.toggle('lkd',!open);a.onclick=open?null:function(e){e.preventDefault();toast('🔒 تُفتح مع أي كتاب');show('books');};});}
 $('frG').querySelector('[data-nw]').onclick=function(e){e.preventDefault();if(NEWS.length)$('nb').click();else toast('لا توجد أخبار حالياً.');};
-function renderBookTools(){var h='';toolsGate();BORD.forEach(function(id){var b=BOOKD[id],o=own(id)||(FREEL()>0);if(!b.tools.length)return;h+='<div class="sec2">'+(o?'✅':'🔒')+' مع كتاب '+b.n+': '+b.t+'</div><div class="grid">';
- b.tools.forEach(function(t){h+=o?'<a class="card" href="'+t[1]+'"><div class="ic">🧰</div><div><b>'+t[0]+'</b><span>'+(own(id)?'مفتوحة مع كتابك':'🎁 مجانية الآن')+'</span></div><div class="go">←</div></a>'
-  :'<button type="button" class="card" data-bk="'+id+'" style="width:100%;text-align:start;opacity:.75"><div class="ic">🔒</div><div><b>'+t[0]+'</b><span>تُفتح مع كتاب «'+b.t+'»</span></div><div class="go">←</div></button>';});h+='</div>';});
- $('bookTools').innerHTML=h;}
-$('bookTools').onclick=function(e){var b=e.target.closest('[data-bk]');if(b)openBook(b.dataset.bk);};
+var TLI={wirephase:'⚡',transformer:'🔌',load:'☀️',quote:'🧾'},TLIMG={};
+function renderBookTools(){var h='';toolsGate();BORD.forEach(function(id){var b=BOOKD[id],o=own(id)||(FREEL()>0);
+ b.tools.forEach(function(t){var k=t[1].split('/')[2],pic=TLIMG[k]?'<img src="img/tl-'+k+'.webp" alt="" loading="lazy" decoding="async" width="320" height="320">':'<span class="smP" style="background:radial-gradient(circle at 50% 42%,#1f7a62,#06120f 72%)">'+(TLI[k]||'🧰')+'</span>';
+  h+=o?'<a class="smt" href="'+t[1]+'">'+pic+'<b>'+t[0]+'</b><small>'+(own(id)?'مع كتاب '+b.n:'🎁 مجانية الآن')+'</small></a>'
+  :'<a class="smt lkd" href="#" data-bk="'+id+'" style="opacity:.55">'+pic+'<b>'+t[0]+'</b><small>مع كتاب '+b.n+'</small></a>';});});
+ $('bookTools').innerHTML=h?'<div class="sec2">🧰 أدوات الكتب</div><div id="bkG">'+h+'</div>':'';}
+$('bookTools').onclick=function(e){var b=e.target.closest('[data-bk]');if(b){e.preventDefault();openBook(b.dataset.bk);}};
 renderBooks();
 /* مفتاح جايي من رابط التفعيل (k.html أو mrelectroai://open?key=) */
 (function(){var m=(location.search+'&'+location.hash).match(/[?&#]key=([A-Za-z0-9-]+)/);if(!m||!window.MEAPATH)return;var code=decodeURIComponent(m[1]);
