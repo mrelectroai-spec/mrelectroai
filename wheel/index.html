@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دولاب خصومات MrElectroAI</title>
+<meta name="claude:search" content="Arabic New Year prize wheel (spin the wheel, lucky wheel) for the MrElectroAI electrical PDF books, open until 31 December 2026. The visitor spins once, wins one of three book discounts, and opens a ready WhatsApp message to claim it. Dark green page with a large three-slice wheel.">
+<meta property="og:title" content="عرض رأس السنة: لفّ الدولاب واربح خصم">
+<meta property="og:description" content="خصم حتى 50% على كتب الكهرباء PDF من MrElectroAI، لليلة 31 كانون الأول.">
+<link rel="icon" href="../app/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070F0D;--ink:#EFFAF6;--soft:#A9C7BD;--mint:#22C79B;--deep:#0F4A3B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro","Noto Sans Arabic",sans-serif;overflow-x:clip;text-align:center}
+main{max-width:520px;margin:auto;padding:24px 16px 40px}
+h1{font-size:clamp(32px,9vw,42px);line-height:1.25;margin:6px 0 4px}
+p{margin:0}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.brand{font-weight:700;color:var(--mint);font-size:18px}
+.sub{color:var(--soft)}
+#left{display:inline-block;margin-top:12px;padding:5px 16px;border-radius:99px;background:#FF5A3C;color:#1c0500;font-weight:700}
+.box{position:relative;width:min(100%,430px);margin:22px auto 0}
+.box svg{display:block;width:100%}
+#rot{transform-origin:200px 200px;transition:transform 4.8s cubic-bezier(.12,.72,.08,1)}
+#rot text{font-family:"Readex Pro","Noto Sans Arabic",sans-serif;text-anchor:middle;direction:rtl}
+#spin{position:absolute;inset:0;margin:auto;width:24%;aspect-ratio:1;border-radius:50%;border:5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 24px "Readex Pro",sans-serif;cursor:pointer}
+#spin:disabled{cursor:default;color:var(--soft)}
+#win{margin-top:20px;padding:20px 16px;border-radius:18px;background:var(--ink);color:#07251d}
+#win h2{margin:0 0 4px;font-size:25px;line-height:1.35}
+#win a{display:block;margin-top:16px;padding:14px;border-radius:12px;background:#0B6B52;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+#win small{display:block;margin-top:10px;font-size:14px}
+</style>
+<p class="brand" dir="ltr">MrElectroAI</p>
+<h1>عرض رأس السنة<br>لفّ الدولاب واربح</h1>
+<p class="sub">خصم على كتب الكهرباء <bdi>PDF</bdi>، ولفّة وحدة لكل شخص</p>
+<p id="left"></p>
+<div class="box">
+<svg viewBox="0 0 400 400" role="img" aria-label="دولاب فيه ثلاثة خصومات">
+<circle cx="200" cy="200" r="194" fill="#EFFAF6"/>
+<g id="rot"></g>
+<path d="M176 2h48l-24 46z" fill="#FF5A3C" stroke="#070F0D" stroke-width="4" stroke-linejoin="round"/>
+</svg>
+<button id="spin" type="button">لفّ</button>
+</div>
+<section id="win" hidden aria-live="polite">
+<p>مبروك! ربحت:</p>
+<h2 id="name"></h2>
+<p id="info"></p>
+<a id="wa" target="_blank" rel="noopener">اطلب خصمك على واتساب</a>
+<small>أو ابعت صورة عن الشاشة على <bdi dir="ltr">+961 79 434 479</bdi></small>
+</section>
+
+<style>
+.books{margin-top:34px;text-align:start}
+.books h2{font-size:20px;margin:0 0 6px}
+.books ol{list-style:none;margin:0;padding:0}
+.books li{padding:11px 0;border-bottom:1px solid #1d3a32;font-weight:600}
+.rules{margin:22px 0 0;padding-inline-start:20px;text-align:start;color:var(--soft);font-size:14px}
+</style>
+<section class="books">
+<h2>الكتب الأربعة، نسخة <bdi>PDF</bdi></h2>
+<ol>
+<li>الكهرباء بالمختصر المفيد</li>
+<li>الكلاسيك كنترول</li>
+<li>الطاقة الشمسية</li>
+<li>هوم أوتوميشن <bdi>KNX</bdi></li>
+</ol>
+<ul class="rules">
+<li>العرض على نسخ <bdi>PDF</bdi> حصراً، مش على المطبوع.</li>
+<li>ينتهي العرض ليلة 31 كانون الأول 2026، الساعة 12 بتوقيت لبنان.</li>
+<li>ما فيك تجمع الخصم مع عرض تاني.</li>
+</ul>
+</section>
+</main>
+<script>
+{
+const P=[
+ {a:'خصم \u206650%\u2069',b:'على الكتب الأربعة',n:'خصم \u206650%\u2069 على الكتب الأربعة',i:'بتاخد الأربعة سوا بنص السعر.',f:'#22C79B',c:'#06231b'},
+ {a:'خصم \u206630%\u2069',b:'على أي كتابين',n:'خصم \u206630%\u2069 على أي كتابين',i:'اختار الكتابين اللي بدك ياهن.',f:'#0F4A3B',c:'#fff'},
+ {a:'خصم \u206620%\u2069',b:'على أي كتاب',n:'خصم \u206620%\u2069 على أي كتاب',i:'اختار الكتاب اللي بدك ياه.',f:'#D9F3EA',c:'#06231b'}];
+const $=i=>document.getElementById(i),K='mrelectro-wheel-ny27',test=location.hash==='#test';
+$('rot').innerHTML=P.map((p,i)=>`<g transform="rotate(${i*120} 200 200)"><path d="M200 200L41.3 108.4A183.3 183.3 0 0 1 358.7 108.4Z" fill="${p.f}" stroke="#070F0D" stroke-width="3"/><text x="200" y="88" font-size="28" font-weight="700" fill="${p.c}">${p.a}</text><text x="200" y="120" font-size="19" font-weight="600" fill="${p.c}">${p.b}</text></g>`).join('');
+let turn=0;
+const END=Date.parse('2027-01-01T00:00:00+02:00'),over=()=>Date.now()>=END;
+const tick=()=>{
+ const h=Math.ceil((END-Date.now())/36e5),d=Math.ceil(h/24);
+ $('left').textContent=over()?'خلص العرض':h<=24?'آخر يوم بالعرض':d===2?'باقي يومين':d<=10?`باقي ${d} أيام`:`باقي ${d} يوم`;
+ if(over()){$('spin').disabled=true;$('win').hidden=true}
+};
+const rnd=n=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]%n};
+const show=(i,d)=>{
+ const p=P[i];$('name').textContent=p.n;$('info').textContent=p.i;
+ const m=`مرحباً، لفّيت دولاب رأس السنة من MrElectroAI وربحت: ${p.n} (نسخة PDF)\nتاريخ اللفّة: ${d}\nبدي استفيد من الخصم.`.replace(/[\u2066\u2069]/g,'');
+ $('wa').href='https://wa.me/96179434479?text='+encodeURIComponent(m);
+ $('win').hidden=false;$('spin').disabled=!test;
+};
+const go=()=>{
+ if(over())return tick();
+ const i=rnd(3),t=new Date(),d=`${t.getDate()}/${t.getMonth()+1}/${t.getFullYear()}`;
+ $('spin').disabled=true;$('win').hidden=true;
+ turn=(Math.floor(turn/360)+7)*360-i*120+rnd(81)-40;
+ $('rot').style.transform=`rotate(${turn}deg)`;
+ if(!test)try{localStorage.setItem(K,JSON.stringify({i,d}))}catch(e){}
+ setTimeout(()=>{show(i,d);$('win').scrollIntoView({block:'center',behavior:'smooth'})},matchMedia('(prefers-reduced-motion:reduce)').matches?50:4950);
+};
+$('spin').addEventListener('click',go);
+let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!test&&s&&P[s.i]){$('rot').style.transition='none';$('rot').style.transform=`rotate(${-s.i*120}deg)`;show(s.i,s.d)}
+tick();setInterval(tick,60000);
+}
+</script>
+</body>
+</html>
