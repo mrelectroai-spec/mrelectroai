@@ -54,12 +54,25 @@ function multi(js,c,tier,k){
  js=must(js,/pOpen=(\(b,i\)|i)=>/,m=>m+'true||');
  if(k=='agri'){js=must(js,'LS=lessonsOf(B)','LS=lessonsOf(B).filter(l=>l.g!=5)');js=must(js,"on('[data-fx]',b=>tog(F.find(x=>x[0]==b.dataset.fx)))","on('[data-fx]',()=>GATE.lock('fault'))")}
  return js}
-// الفصحى: train/fusha.bin مشفّر ([[قديم,جديد],...]) بينطبّق عالمصدر، والمفاتيح تبع الترجمة (الأحرف اللاتينية والأرقام = #) كمان
+// الفصحى: train/fusha.bin مشفّر: [قديم,جديد] = السلسلة كلها، [قديم,جديد,'s'] = جزء جوّا سلسلة.
+// بيبدّل بس النص جوّا السلاسل والـ template والـ regex (مش التعليقات ولا الكود)، ومفاتيح الترجمة (اللاتيني والأرقام = #) كمان.
 const TK=/[A-Za-z0-9]+(?:[.,:\/_-][A-Za-z0-9]+)*%?/g,nrm=x=>x.trim().replace(TK,'#');
-const FU=fs.existsSync(path.join(__dirname,'fusha.bin'))?(f=>{const d=C.createDecipheriv('aes-256-gcm',K,f.subarray(0,12));d.setAuthTag(f.subarray(-16));return JSON.parse(Buffer.concat([d.update(f.subarray(12,-16)),d.final()]))})(fs.readFileSync(path.join(__dirname,'fusha.bin'))).sort((x,y)=>y[0].length-x[0].length):[];
-const fusha=js=>{for(const[a,b]of FU){js=js.split(a).join(b);const na=nrm(a);if(na!=a)js=js.split(J(na)+':').join(J(nrm(b))+':')}return js};
+const FU=fs.existsSync(path.join(__dirname,'fusha.bin'))?(f=>{const d=C.createDecipheriv('aes-256-gcm',K,f.subarray(0,12));d.setAuthTag(f.subarray(-16));return JSON.parse(Buffer.concat([d.update(f.subarray(12,-16)),d.final()]))})(fs.readFileSync(path.join(__dirname,'fusha.bin'))):{};
+// fusha.bin: {"اسم المحاكي":[...], "*":[...لكل المحاكيات]}. كل محاكي لائحتو لحالو، لحتى ما يتغيّر محاكي ما انجرّب.
+function fusha(src,k){const P=[...(FU['*']||[]),...(FU[k]||[])];if(!P.length)return src;const ed=[];
+ const FW=new Map(),FS=[];for(const[a,b,f]of P){const add=(x,y)=>f=='s'?FS.push([x,y]):FW.set(x,y);add(a,b);if(nrm(a)!=a)add(nrm(a),nrm(b))}FS.sort((x,y)=>y[0].length-x[0].length);
+ const seg=(s,e,raw,whole)=>{if(FW.has(raw)){if(FW.get(raw)!=raw)ed.push([s,e,FW.get(raw)]);return true}if(whole)return false;let t=raw;for(const[a,b]of FS)if(t.includes(a))t=t.split(a).join(b);if(t!=raw)ed.push([s,e,t]);return false};
+ const walk=n=>{if(!n||typeof n.type!='string')return;
+  if(n.type=='TemplateLiteral'&&seg(n.start+1,n.end-1,src.slice(n.start+1,n.end-1),true))return;
+  if(n.type=='TemplateElement')return void seg(n.start,n.end,src.slice(n.start,n.end));
+  if(n.type=='Literal'&&typeof n.value=='string')return void seg(n.start+1,n.end-1,src.slice(n.start+1,n.end-1));
+  if(n.type=='Literal'&&n.regex)return void seg(n.start,n.end,n.raw);
+  for(const k in n){if(k=='type'||k=='start'||k=='end')continue;const v=n[k];if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v.type=='string')walk(v)}};
+ walk(A.parse(src,{ecmaVersion:'latest'}));ed.sort((x,y)=>y[0]-x[0]);
+ for(let i=1;i<ed.length;i++)if(ed[i][1]>ed[i-1][0])throw Error('fusha: تداخل');
+ for(const[s,e,t]of ed)src=src.slice(0,s)+t+src.slice(e);A.parse(src,{ecmaVersion:'latest'});return src}
 for(const[k,c]of Object.entries(S)){if(ONLY&&ONLY!=k)continue;
- const h=fs.readFileSync(path.join(SRC,k+'.html'),'utf8'),js=fusha([...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n;\n')),o=path.join(__dirname,c.dir);
+ const h=fs.readFileSync(path.join(SRC,k+'.html'),'utf8'),js=fusha([...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n;\n'),k),o=path.join(__dirname,c.dir);
  fs.mkdirSync(o,{recursive:true});const mk=t=>c.multi?multi(js,c,t,k):device(js,c,t),t2=mk(2),t1=mk(1);
  for(const x of[t1,t2])A.parse(x,{ecmaVersion:'latest'});
  fs.writeFileSync(path.join(o,'t2.bin'),seal(t2));fs.writeFileSync(path.join(o,'t1.bin'),seal(t1));
