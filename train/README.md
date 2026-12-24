@@ -1,25 +1,22 @@
-# محاكيات «تعلّم برمجة الـInverter»
+# محاكيات الـ Inverter
 
-| المجلد | الجهاز | اسم المحاكي عالمفتاح |
+| المجلد | الاسم بالمفتاح | ضمن الباكيج `sim_all` |
 |---|---|---|
-| `deye/` | Deye 125 kW (شاشة لمس، بنيتو غير شكل) | `sim_deye` |
-| `felicity/` | Felicity IVEM5048 (LCD + 4 كبسات). **القالب للأجهزة الجديدة** | `sim_fel` |
+| `deye/` `deye5/` `deye110/` | `sim_deye` `sim_deye5` `sim_deye110` | نعم |
+| `felicity/` `growatt/` `voltronic/` `must/` | `sim_fel` `sim_gro` `sim_vol` `sim_must` | نعم |
+| `parallel/` `battery/` | `sim_par` `sim_bat` | نعم |
+| `agri/` | `sim_agri` | **لا**، بينباع لحالو |
 
-## كيف ماشية
-- `demo.js`: العينة المجانية وأسامي الباقي. `full.bin`: كل الدروس والمشاريع، مشفّرة AES-256-GCM (المستودع مفتوح للكل، فما بينرفع أي درس مدفوع بلا تشفير).
-- `gate.js`: بيقرا المفتاح، وبيجيب الدروس من Supabase Edge Function `mea-sim`، وبيكتب اسم الزبون ومفتاحو عالشاشة، وبيبعت النتيجة لـ `sim_report`.
-- `SIMS_KEY`: بجدول `app_secrets` بـ Supabase. ما بينكتب بأي ملف ولا بأي رد.
-- جوّا التطبيق (`MrElectroAIApp` بالـ user agent): ما في واتساب شراء ولا كلمة «مدفوعة» (قوانين Google Play).
+## المستويات
+- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الأجهزة التسعة.
+- بلا مفتاح: عينة (`t0.js`، أول 4 دروس). وتجربة 24 ساعة: محاكي واحد، مرة وحدة لكل تلفون (جدول `sim_trials`)، بمستوى الدروس.
+- `t1.bin` و`t2.bin` مشفّرين AES-256-GCM لأن المستودع مفتوح للكل. بيفكّهم Edge Function `mea-sim` بعد `sim_check` أو `sim_trial`. المفتاح `SIMS_KEY` بـ `app_secrets`، وما بينكتب بأي ملف ولا رد.
+- `full.bin` للنسخ القديمة المحفوظة عالتلفونات. فيك تمحيه بعد شهر.
+- جوّا التطبيق: لا سعر ولا شراء ولا واتساب شراء (قوانين Google Play).
 
-## الدروس (`lessons.js`)
-`LESSONS`: `{id,g:رقم المجموعة,name,p?:رقم البرنامج,n:[[مكان عالجهاز,عنوان,شرح,حالة؟]],q:[سؤال]}`
-الأسئلة بلا اختيارات: `k` اكبس وين، `a` برمج {برنامج:قيمة}، `i` روح عصفحة القراءة، `pr` وصّل عالبرنامج، `m` فوت/اطلع، `c_` اكتب كود العطل، `t` اعمل بالجهاز.
-`PROJECTS`: `{id,name,goal,story,data,init,c,f,ck:[[برنامج,قيمة أو [من,لـ],شو بيصير إذا غلط]]}`. آخر مشروع `blind:1`.
+## تعديل محاكي
+المصدر صفحة HTML وحدة لكل محاكي (Artifacts تبع أنور)، وما بتنرفع هون أبداً.
+`SIMS_KEY=… ACORN=… node train/build.js <مجلد المصدر> <نسخة> [اسم]`، وبعدها زيد `APPV` بـ `app/index.html` و`app/version.json` سوا.
 
-## زيادة جهاز جديد
-1. خود `felicity/index.html` و`app.js` و`device.js` قالب. `node train/build.js --open felicity` بيفرجيك الدروس.
-2. غيّر بـ `app.js`: `KEY` و`NAME`. وبـ `index.html`: العنوان و`window.SIM` و`window.SIMDIR`. وارسم وجّ الجهاز وشاشتو بـ `device.js` من كتاب الجهاز الرسمي بس.
-3. ابني: `SIMS_KEY=… node train/build.js <مصدر> <مجلد> <نسخة>`.
-4. زيد الاسم `sim_xxx` بـ: دالتين SQL `sim_check` و`sim_report`، و`DIR` بالـ Edge Function `mea-sim` (الكود عـ Supabase)، و`SIMS` بـ `app/path.js`، وبـ `app/index.html`: أزرار `kT` و`keB`، `KT`، `BN`، بطاقة بـ `#smG`، واسم الجهاز بـ `tmSim`، وبـ `sw.js`.
-5. زيد `APPV` بـ `app/index.html` و`app/version.json` سوا، ورقم `?v=` لـ `path.js`.
-6. جرّب كل الدروس والمشاريع بالكبس قبل ما ترفع.
+## محاكي جديد
+زيدو بـ `S` بـ `build.js`، وبـ `sim_known` (SQL)، و`DIR` بـ `mea-sim`، و`SIMS` بـ `app/path.js`، و`SMN` و`KT` وبطاقتو بـ `app/index.html`، وبـ `sw.js`.

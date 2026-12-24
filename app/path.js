@@ -46,16 +46,20 @@ async function unlock(id,code){code=clean(code);if(code.length<8)return{ok:false
  catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
  if(r&&r.ok){keep(id,code,r);return{ok:true,name:r.name,expires:r.expires,pdf:!!r.pdf};}return{ok:false,msg:(r&&r.msg)||'المفتاح غير صحيح.'};}
 // مفتاح واحد بيفتح كل الكتب يلي فيه: بيرجّع {ok,books:[ids],name,msg}
-const SIMS={sim_deye:{t:'تعلّم برمجة Deye',u:'train/deye/'},sim_fel:{t:'تعلّم برمجة Felicity',u:'train/felicity/'}};
+const SIMS={sim_deye:{t:'محاكي Deye 125 kW',u:'train/deye/'},sim_deye5:{t:'محاكي Deye 5 kW',u:'train/deye5/'},sim_deye110:{t:'محاكي Deye On-Grid 110 kW',u:'train/deye110/'},sim_fel:{t:'محاكي Felicity',u:'train/felicity/'},sim_gro:{t:'محاكي Growatt',u:'train/growatt/'},sim_vol:{t:'محاكي Voltronic',u:'train/voltronic/'},sim_must:{t:'محاكي MUST',u:'train/must/'},sim_par:{t:'محاكي ربط Parallel',u:'train/parallel/'},sim_bat:{t:'محاكي البطاريات',u:'train/battery/'},sim_agri:{t:'محاكي الإنفرترات الزراعية',u:'train/agri/'}};
 const POST=(u,b)=>fetch(SB+u,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
-async function simGet(id,code,head){return POST('/functions/v1/mea-sim',{code,device:await fp(),sim:id,head:!!head});}
+async function simGet(id,code,head){return POST('/functions/v1/mea-sim',{v:2,code,device:await fp(),sim:id,head:!!head});}
+async function simTrial(id,name,phone){return POST('/functions/v1/mea-sim',{v:2,trial:{name,phone},device:await fp(),sim:id});}
 async function simReport(id,code,d){return POST('/rest/v1/rpc/sim_report',{p_code:code,p_device:await fp(),p_sim:id,p_lessons:d.lessons,p_total:d.total,p_projects:d.projects,p_mistakes:d.mistakes,p_data:d.data});}
 // المفتاح ممكن يكون لكتب أو لمحاكيات الإنفرترات أو للتنين
 async function activateAll(code){const r=await activateBooks(code);code=clean(code);const sims=[];
- if(r.ok?/sim_/.test(r.tools):/لا يشمل/.test(r.msg||''))for(const id of Object.keys(SIMS)){if(r.ok&&!r.tools.split(',').includes(id))continue;
-  try{const x=await simGet(id,code,true);if(x&&x.ok){set('meaKey_'+id,x.code);sims.push(id);r.name=r.name||x.name;}}catch(e){}}
+ if(r.ok?/sim_/.test(r.tools):/لا يشمل/.test(r.msg||'')){
+  // sim_x كامل، sim_x_l دروس وإعدادات، sim_all باكيج الأجهزة (بلا الزراعي)
+  const has=id=>!r.ok||r.tools.split(',').some(t=>t===id||t===id+'_l'||(t==='sim_all'&&id!=='sim_agri'));
+  const got=await Promise.all(Object.keys(SIMS).filter(has).map(async id=>{try{const x=await simGet(id,code,true);if(x&&x.ok){set('meaKey_'+id,x.code);r.name=r.name||x.name;return id;}}catch(e){}}));
+  sims.push(...got.filter(Boolean));}
  if(!r.ok&&!sims.length)return r;
- const names=(r.books||[]).map(id=>C[id].book).concat(sims.map(id=>SIMS[id].t));
+ const names=(r.books||[]).map(id=>C[id].book).concat(sims.length>=9?['باكيج المحاكيات ('+sims.length+')']:sims.map(id=>SIMS[id].t));
  return{ok:true,books:r.books||[],sims,names,name:r.name};}
 async function activateBooks(code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
  const ids=Object.keys(C);let first;try{first=await verify(code,C[ids[0]].tool);}catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
@@ -93,5 +97,5 @@ function srvUnl(){const v=get('mea_vid')||'';let ph='';try{ph=(JSON.parse(get('m
  Object.keys(C).forEach(id=>{if(!CC[id])return;const s=status(id);if(s.unlocked||!s.owned)return;
   fetch(SB+'/rest/v1/rpc/course_passed',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v,p_course:CC[id],p_phone:ph})}).then(r=>r.json()).then(ok=>{if(ok===true){set('meaUnl_'+id,'1');try{window.dispatchEvent(new Event('mea-unl'));}catch(e){}}}).catch(()=>{});});}
 setTimeout(srvUnl,800);
-window.MEAPATH={C,SIMS,simGet,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
+window.MEAPATH={C,SIMS,simGet,simTrial,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
 })();

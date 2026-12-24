@@ -1,16 +1,68 @@
-// بيبني محاكي إنفرتر: عينة مفتوحة + دروس كاملة مشفّرة. الشرح بـ train/README.md
-// SIMS_KEY=<hex> node train/build.js <مجلد المصدر> <اسم المجلد بالموقع> <النسخة>
-//   مجلد المصدر: index.html app.js device.js lessons.js demo.json   (المصدر ما بينرفع عـ GitHub أبداً)
-//   demo.json: {"id":"sim_xxx","title":"تعلّم برمجة ...","keep":["face","icons","enter","p01"],"pitch":"...","get":["..."]}
-// فكّ محاكي موجود لتشوف شكل الدروس:  SIMS_KEY=<hex> node train/build.js --open felicity > /tmp/lessons.js
-const fs=require('fs'),C=require('crypto'),path=require('path'),K=Buffer.from(process.env.SIMS_KEY||'','hex'),[,,a,b,V='1']=process.argv;
+// بيبني محاكيات الـ Inverter من ملفات HTML الأصلية (صفحة وحدة لكل محاكي). الشرح بـ train/README.md
+// SIMS_KEY=<hex> ACORN=<مسار acorn> node train/build.js <مجلد الملفات الأصلية> <النسخة> [اسم محاكي واحد]
+//   الملفات الأصلية ما بتنرفع عـ GitHub أبداً: المستودع مفتوح للكل.
+// فكّ ملف مشفّر:  SIMS_KEY=<hex> node train/build.js --open deye/t2.bin
+// t0.js = العينة المفتوحة (أول كم درس، بلا أي محتوى مدفوع) | t1.bin = دروس وإعدادات | t2.bin = كامل
+const fs=require('fs'),C=require('crypto'),path=require('path'),K=Buffer.from(process.env.SIMS_KEY||'','hex'),[,,SRC,V='1',ONLY]=process.argv;
 if(K.length!==32)throw Error('SIMS_KEY ناقص (app_secrets بـ Supabase)');
-if(a==='--open'){const f=fs.readFileSync(path.join(__dirname,b,'full.bin')),d=C.createDecipheriv('aes-256-gcm',K,f.subarray(0,12));d.setAuthTag(f.subarray(-16));process.stdout.write(Buffer.concat([d.update(f.subarray(12,-16)),d.final()]));process.exit()}
-const J=JSON.stringify,ser=o=>typeof o=='function'?o.toString():Array.isArray(o)?'['+o.map(x=>ser(x)??'null').join()+']':o&&typeof o=='object'?'{'+Object.entries(o).map(([k,v])=>J(k)+':'+ser(v)).join()+'}':J(o);
-const S=f=>fs.readFileSync(path.join(a,f),'utf8'),cf=JSON.parse(S('demo.json')),o=path.join(__dirname,b),full=S('lessons.js');
-const x=new Function('window',S('device.js')+'\n'+full+';return{LESSONS,PROJECTS,GROUPS}')({}),kept=x.LESSONS.filter(l=>cf.keep.includes(l.id)),rest=x.LESSONS.filter(l=>!cf.keep.includes(l.id));
-fs.mkdirSync(o,{recursive:true});for(const f of['app.js','device.js'])fs.writeFileSync(path.join(o,f),S(f));
-fs.writeFileSync(path.join(o,'demo.js'),`window.DEMO=${J({total:x.LESSONS.length,more:rest.map(l=>[l.g,l.name]),pr:x.PROJECTS.map(p=>p.name),pitch:cf.pitch,get:cf.get})};\nconst LESSONS=${ser(kept)};\nconst PROJECTS=[];const GROUPS=${J(x.GROUPS)};`);
-const iv=C.randomBytes(12),c=C.createCipheriv('aes-256-gcm',K,iv);fs.writeFileSync(path.join(o,'full.bin'),Buffer.concat([iv,c.update(full,'utf8'),c.final(),c.getAuthTag()]));
-fs.writeFileSync(path.join(o,'index.html'),S('index.html').replace(/\?v=[\w.]+"/g,`?v=${V}"`).replace(/window\.SIMV='[^']*'/,`window.SIMV='${V}'`));
-console.log(b,'العينة',kept.length,'المدفوع',rest.length,'أسئلة',x.LESSONS.reduce((n,l)=>n+l.q.length,0));
+if(SRC==='--open'){const f=fs.readFileSync(path.join(__dirname,V)),d=C.createDecipheriv('aes-256-gcm',K,f.subarray(0,12));d.setAuthTag(f.subarray(-16));process.stdout.write(Buffer.concat([d.update(f.subarray(12,-16)),d.final()]));process.exit()}
+const A=require(process.env.ACORN||'acorn'),J=JSON.stringify;
+const seal=t=>{const iv=C.randomBytes(12),c=C.createCipheriv('aes-256-gcm',K,iv);return Buffer.concat([iv,c.update(t,'utf8'),c.final(),c.getAuthTag()])};
+const PAR=['التوصيل والبرمجة وترتيب التشغيل لـ 3 ماركات','15 مشروع: مونوفازي وتريفازي وشغل مخربط','نتيجتك بتوصل لأنور ليشوف وين عم تغلط'],BAT=['High Voltage وLow Voltage: توصيل وBMS وبرمجة','15 مشروع بطاريات من الأول للآخر','نتيجتك بتوصل لأنور ليشوف وين عم تغلط'],AGR=['3 أجهزة مضخّات، كل واحد بكبساتو وبرامجو','الأعطال كلها: كبسة بتعطّل، وكبسة بتصلّح','15 مشروع عند المزارع','عربي وفرنسي وإنجليزي'];
+// keep = دروس العينة | flt = دروس الأعطال (بالنسخة الكاملة بس)
+const S={
+ deye125:{id:'sim_deye',dir:'deye',n:'Deye 125 kW',keep:['main','batread','grid','setting'],flt:['fault']},
+ deye5:{id:'sim_deye5',dir:'deye5',n:'Deye 5 kW',keep:['main','solar','gridr','setup'],flt:['info','codes1','codes2']},
+ deye110:{id:'sim_deye110',dir:'deye110',n:'Deye On-Grid 110 kW',keep:['face','home','input','menu'],flt:['codes1','codes2','codes3']},
+ felicity:{id:'sim_fel',dir:'felicity',n:'Felicity 5 kW',keep:['face','icons','enter','p04'],flt:['warn','flt1','flt2']},
+ growatt:{id:'sim_gro',dir:'growatt',n:'Growatt 5 kW',keep:['face','icons','enter','p01'],flt:['warn','flt1','flt2']},
+ voltronic:{id:'sim_vol',dir:'voltronic',n:'Voltronic 5 kW',keep:['face','leds','enter','p01'],flt:['warn','flt1','flt2']},
+ must:{id:'sim_must',dir:'must',n:'MUST 5 kW',keep:['face','icons','enter','p01'],flt:['warn','flt1','flt2']},
+ parallel:{id:'sim_par',dir:'parallel',n:'ربط Parallel',multi:1,get:PAR},
+ battery:{id:'sim_bat',dir:'battery',n:'البطاريات',multi:1,get:BAT},
+ agri:{id:'sim_agri',dir:'agri',n:'الانفرترات الزراعية',multi:1,get:AGR}};
+const parse=js=>{const T={},go=b=>{for(const n of b){if(n.type=='VariableDeclaration')for(const d of n.declarations)if(d.id.name)T[d.id.name]??=[n,d];if(n.type=='FunctionDeclaration')T[n.id.name]??=[n,n];if(n.type=='BlockStatement')go(n.body)}};go(A.parse(js,{ecmaVersion:'latest'}).body);return T};
+const edit=(js,E)=>{for(const[a,b,t]of E.sort((x,y)=>y[0]-x[0]))js=js.slice(0,a)+t+js.slice(b);return js};
+const must=(js,a,b,min=1)=>{const n=typeof a=='string'?js.split(a).length-1:(js.match(a)||[]).length;if(n<min)throw Error('ما لقيت: '+a);return typeof a=='string'?js.split(a).join(b):js.replace(a,b)};
+// قائمة الأعطال مقفولة: الاسم والصورة بس، بلا كود ولا شرح
+const LFX=L=>`const FX=(()=>{const L=${J(L)},h0=home;home=(...a)=>{h0(...a);$('.pan').insertAdjacentHTML('afterend','<section class="flt" aria-label="الأعطال"><div class="flh"><h2>الأعطال <small>بالنسخة الكاملة</small></h2></div><div class="fls">'+L.map(x=>'<button class="fch" data-fx="'+x[0]+'" style="opacity:.6">'+FXI[x[2]]+'<span>'+ar(x[1])+'</span></button>').join('')+'</div></section>');app.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>GATE.lock('fault')));$('.fls').scrollLeft=0};return{}})();`;
+function device(js,c,tier){
+ js=js.replace(/LESSONS\.find\(l=>l\.id==id\)\.name/g,'(LESSONS.find(l=>l.id==id)||{name:id}).name');
+ js=must(js,/window\.DEMO(?=(\)return (void )?noSave|&&!V\.free|&&V\.ro))/g,'window.NOSAVE');
+ let T=parse(js);const el=a=>T[a][1].init.elements,id=e=>e.properties.find(p=>p.key.name=='id').value.value,nm=e=>e.properties.find(p=>p.key.name=='name').value.value,g=e=>e.properties.find(p=>p.key.name=='g')?.value.value;
+ const all=el('LESSONS'),pj=el('PROJECTS'),val=n=>new Function('return '+js.slice(T[n][1].init.start,T[n][1].init.end))();
+ for(const x of[...(c.keep||[]),...c.flt])if(!all.some(e=>id(e)==x))throw Error(c.dir+': ما في درس '+x);
+ const FXL=val('FXL'),FXD=val('FXD');c.info={les:all.length,flt:FXD.list.length};
+ c.get=[`${all.length} درس على كل إعدادات الجهاز`,`${FXD.list.length} عطل: كبسة بتعطّل، وكبسة بتصلّح`,'5 مشاريع زباين بتبرمجها بإيدك','نتيجتك بتوصل لأنور ليشوف وين عم تغلط'];
+ const E=[[T.pay[0].start,T.pay[0].end,`function pay(why){home();GATE.lock(why||(nDone()==LESSONS.length?'end':'lesson'))}`]];
+ if(tier==2)return edit(js,E);
+ const keep=all.filter(e=>tier==1?!c.flt.includes(id(e)):c.keep.includes(id(e))),rest=all.filter(e=>!keep.includes(e)),seg=g(all[0])!==undefined;
+ const put=(n,t)=>E.push([T[n][1].init.start,T[n][1].init.end,t]);
+ put('LESSONS','['+keep.map(e=>js.slice(e.start,e.end)).join(',\n')+']');put('PROJECTS','[]');
+ put('FXL','{}');put('FXD','{}');E.push([T.FX[0].start,T.FX[0].end,LFX(FXD.list.map(([i])=>[i,FXL[i][0],FXL[i][1]]))]);
+ if(tier==0){put('SHD','{}');put('SHT','{}')}
+ js=edit(js,E);js=must(js,'عينة مجانية',"'+GATE.tag+'");
+ const D={total:all.length,pr:pj.map(nm),more:seg?rest.map(e=>[g(e),nm(e)]):Object.fromEntries(rest.map(e=>[id(e),nm(e)])),pitch:'',get:[]};
+ return `window.DEMO=${J(D)};window.NOSAVE=${tier?0:1};\n`+js}
+function multi(js,c,tier,k){
+ if(k=='agri'){js=must(js,'app.innerHTML=`<div class="lgs"','app.innerHTML=`<a class="bk2" href="../../app/#tools">› التطبيق</a><div class="lgs"');
+  js=must(js,'window.T_={',"if(GATE.name&&!ST.name){ST.name=GATE.name.slice(0,40);save()}window.SIMSTAT=()=>{const k0=B?.k,r={lessons:0,total:0,projects:0,mistakes:0,data:{text:''}};for(const b of Object.values(BR)){use(b.k);const e=Object.values(D.err||{}).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);r.total+=LS.length;r.lessons+=nDone();r.projects+=pDone();r.mistakes+=e;if(nDone()||pDone()||e)r.data.text+=reportText()+'\\n\\n'}k0&&use(k0);r.data.text=r.data.text.slice(0,6000);return r};window.T_={")}
+ else js=must(js,'window.T_={',"if(GATE.name&&!D.name){D.name=GATE.name.slice(0,40);save()}window.SIMSTAT=()=>{const r={lessons:0,total:0,projects:0,mistakes:0,data:{text:''}};for(const b of Object.keys(BR)){let L;try{L=les(b)}catch{continue}const e=Object.values(B(b).err||{}).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);r.total+=L.length;r.lessons+=nD(b);r.projects+=pD(b);r.mistakes+=e;if(nD(b)||pD(b)||e)r.data.text+=repText(b)+'\\n\\n'}r.data.text=r.data.text.slice(0,6000);return r};window.T_={");
+ if(tier==2)return js;
+ // دروس وإعدادات: المشاريع (والأعطال بالزراعي) مقفولة
+ js=must(js,/function project\((b,i|i)\)\{/,m=>m+"if(1){"+(k=='agri'?'home()':'brand(b)')+";return GATE.lock('project')}");
+ js=must(js,/pOpen=(\(b,i\)|i)=>/,m=>m+'true||');
+ if(k=='agri'){js=must(js,'LS=lessonsOf(B)','LS=lessonsOf(B).filter(l=>l.g!=5)');js=must(js,"on('[data-fx]',b=>tog(F.find(x=>x[0]==b.dataset.fx)))","on('[data-fx]',()=>GATE.lock('fault'))")}
+ return js}
+for(const[k,c]of Object.entries(S)){if(ONLY&&ONLY!=k)continue;
+ const h=fs.readFileSync(path.join(SRC,k+'.html'),'utf8'),js=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n;\n'),o=path.join(__dirname,c.dir);
+ fs.mkdirSync(o,{recursive:true});const mk=t=>c.multi?multi(js,c,t,k):device(js,c,t),t2=mk(2),t1=mk(1);
+ for(const x of[t1,t2])A.parse(x,{ecmaVersion:'latest'});
+ fs.writeFileSync(path.join(o,'t2.bin'),seal(t2));fs.writeFileSync(path.join(o,'t1.bin'),seal(t1));
+ if(!c.multi){const t0=mk(0);A.parse(t0,{ecmaVersion:'latest'});fs.writeFileSync(path.join(o,'t0.js'),t0)}
+ let hd=h.match(/<head>([\s\S]*?)<\/head>/)?.[1]||h.slice(0,h.indexOf('<body>')).replace(/^[\s\S]*?<head>/,'');
+ hd=hd.replace(/<title>[\s\S]*?<\/title>/,`<title>محاكي ${c.n} | MrElectroAI</title><link rel="icon" href="icon.webp">`);
+ if(!/viewport/.test(hd))throw Error(k+' viewport');
+ const W={id:c.id,dir:c.dir,name:'محاكي '+c.n,get:c.get,t0:!c.multi,v:V};
+ fs.writeFileSync(path.join(o,'index.html'),`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head>${hd}</head><body><main id="app"><h1>${W.name}</h1></main><div id="toast" role="status"></div><div id="pop"></div><script>window.SIMC=${J(W)}</script><script src="../../app/path.js?v=${V}"></script><script src="../gate.js?v=${V}"></script></body></html>\n`);
+ console.log(k,'t1',t1.length,'t2',t2.length,c.info||'')}

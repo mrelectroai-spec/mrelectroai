@@ -332,6 +332,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 .fc{flex:0 0 74%;max-width:290px;scroll-snap-align:start;border-radius:24px;padding:14px 14px 12px;min-height:220px;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-decoration:none;color:inherit;gap:6px}
 .fc>b{font-size:17px;line-height:1.4}.fc>small{color:var(--muted);font-size:12.5px;line-height:1.6}
 .fc img{width:100%;height:118px;object-fit:contain;margin-top:auto}
+.smB{position:relative;border-radius:24px;overflow:hidden;margin:4px 0 12px;background:#070F0D}.smB img{display:block;width:100%;height:auto}.smB div{position:absolute;inset:0 0 auto;padding:14px 16px 30px;background:linear-gradient(#070f0de6,#070f0d00);color:#fff}.smB b{display:block;font:700 20px/1.4 "Readex Pro",sans-serif}.smB span{font-size:13.5px;color:#cfe5dc}#smG{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:14px}.smt{text-decoration:none;color:inherit;text-align:center}.smt img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 4px 14px #0003}.smt b{display:block;font:600 13.5px/1.5 "Readex Pro",sans-serif;margin-top:6px}.smA img{width:56px;height:56px;border-radius:15px;flex:none}.simH{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:6px}
 .fc .pl{display:flex;gap:6px;flex-wrap:wrap}.fc .pl button{font:600 12.5px 'Readex Pro',sans-serif;padding:7px 10px;border-radius:99px;background:var(--g-chip);border:1px solid var(--g-edge2);color:inherit;cursor:pointer}
 .tr2{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 10px;border-radius:20px;text-decoration:none;color:inherit;width:100%}
 .tr2 .ti{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:0 0 auto;border:1px solid var(--g-edge2)}
@@ -376,7 +377,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <script src="../glass.js"></script>
 <script src="../t.js" data-page="app" defer></script>
 <script src="../lang.js" defer></script>
-<script src="path.js?v=1223"></script>
+<script src="path.js?v=1224b"></script>
 </head>
 <body>
 <input type="file" id="qrIn" accept="image/*" capture="environment" hidden><input type="file" id="qrPick" accept="image/*" hidden>
@@ -407,7 +408,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <div id="kForm"><input id="kN" class="pin" maxlength="60" placeholder="اسم الشخص"><input id="kP" class="pin" type="tel" inputmode="tel" dir="ltr" placeholder="📱 رقمه على واتساب: 70123456 أو +963…"><input id="kI" class="pin" maxlength="120" placeholder="📝 معلومات (اختياري): من أين، طريقة الدفع…">
 <div class="mdl2">ماذا اشترى؟</div><div class="chp" id="kQ"><button type="button" data-v="1" class="on">📘 نسخة</button><button type="button" data-v="2">📚 نسختان</button><button type="button" data-v="3">🎁 نسخة كاملة (3)</button></div>
 <div class="mdl2">💵 كم دفع؟ <small style="font-weight:500;opacity:.75">(أدِر العجلة)</small></div><div class="whl"><div class="whl-in" id="kWh"></div><div class="whl-c"></div></div><input type="hidden" id="kPr" value="">
-<div class="mdl2">أي كتب؟ <small style="font-weight:500;opacity:.75" id="kQn"></small></div><div class="chp" id="kT"><button type="button" data-v="book" class="on">📘 كتاب 1</button><button type="button" data-v="book2">📗 كتاب 2</button><button type="button" data-v="book3">📙 كتاب 3</button><button type="button" data-v="book4">🏠 كتاب 4</button><button type="button" data-v="sim_deye">🎛️ محاكي Deye</button><button type="button" data-v="sim_fel">🎛️ محاكي Felicity</button><button type="button" data-v="all">🧰 كل الأدوات</button></div>
+<div class="mdl2">أي كتب؟ <small style="font-weight:500;opacity:.75" id="kQn"></small></div><div class="chp" id="kT"><button type="button" data-v="book" class="on">📘 كتاب 1</button><button type="button" data-v="book2">📗 كتاب 2</button><button type="button" data-v="book3">📙 كتاب 3</button><button type="button" data-v="book4">🏠 كتاب 4</button><button type="button" data-v="all">🧰 كل الأدوات</button><span class="simH">🎛️ المحاكيات: ضغطة = كامل، ضغطتان = دروس وإعدادات فقط</span><button type="button" data-v="sim_all">📦 الباكيج (9 أجهزة)</button></div>
 <div class="mdl2">PDF أم ورقي؟</div><div class="chp" id="kF"><button type="button" data-v="1" class="on">📄 مع PDF</button><button type="button" data-v="0">📕 نسخة ورقية فقط</button></div>
 <div class="mdl2">المدة؟</div><div class="chp" id="kD"><button type="button" data-v="3">🧪 تجربة 3 أيام</button><button type="button" data-v="30">📅 شهري</button><button type="button" data-v="365">🗓️ سنوي</button><button type="button" data-v="0" class="on">💎 مدى الحياة</button></div>
 <div id="kErr" class="mde"></div><div class="row"><button type="button" class="btn" id="kMake">إنشاء المفتاح</button><button type="button" class="btn alt" data-close>إلغاء</button></div></div>
@@ -426,7 +427,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <input id="klQ" class="pin" placeholder="🔍 ابحث بالاسم أو الرقم أو المفتاح" autocomplete="off"><div id="klS" class="mds" style="margin-top:6px"></div><div id="klL"></div>
 <div class="row" style="margin-top:10px"><button type="button" class="btn alt" data-close>إغلاق</button></div></div></div>
 <div id="keM" hidden class="mdl" style="z-index:62"><div class="set mdb"><div class="mdt" id="keT"></div><div class="kc"><b id="keC"></b><button type="button" id="keCp" aria-label="نسخ">📋</button></div>
-<div class="mdl2">الكتب المفعّلة</div><div class="chp" id="keB"><button type="button" data-v="book">📘 كتاب 1</button><button type="button" data-v="book2">📗 كتاب 2</button><button type="button" data-v="book3">📙 كتاب 3</button><button type="button" data-v="book4">🏠 كتاب 4</button><button type="button" data-v="sim_deye">🎛️ محاكي Deye</button><button type="button" data-v="sim_fel">🎛️ محاكي Felicity</button><button type="button" data-v="all">🧰 كل الأدوات</button></div>
+<div class="mdl2">الكتب المفعّلة</div><div class="chp" id="keB"><button type="button" data-v="book">📘 كتاب 1</button><button type="button" data-v="book2">📗 كتاب 2</button><button type="button" data-v="book3">📙 كتاب 3</button><button type="button" data-v="book4">🏠 كتاب 4</button><button type="button" data-v="all">🧰 كل الأدوات</button><span class="simH">🎛️ المحاكيات: ضغطة = كامل، ضغطتان = دروس وإعدادات فقط</span><button type="button" data-v="sim_all">📦 الباكيج (9 أجهزة)</button></div>
 <div class="mdl2">المدة</div><div class="mds" id="keX"></div><div class="chp" id="keD"><button type="button" data-v="keep" class="on">بلا تغيير</button><button type="button" data-v="30">+ شهر</button><button type="button" data-v="365">+ سنة</button><button type="button" data-v="0">💎 مدى الحياة</button></div>
 <div class="mdl2">💵 المبلغ المدفوع ($)</div><input id="kePr" type="number" inputmode="decimal" min="0" step="0.5" placeholder="فارغ = غير مسجّل" style="width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 12px;font:inherit;font-size:16px">
 <div class="mdl2">نسخة PDF</div><div class="chp" id="keP"><button type="button" data-v="1">📄 مع PDF</button><button type="button" data-v="0">📕 بدون PDF</button></div>
@@ -526,9 +527,10 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
   <input class="tsr2" id="tlQ" type="search" placeholder="ابحث عن أداة…" autocomplete="off" aria-label="ابحث عن أداة">
   <div class="fsc" id="tlF">
     <div class="card fc" id="jbCard"></div>
-    <a class="card fc" href="../train/deye/"><b>تعلّم برمجة Deye</b><small>جهاز 125 kW كأنه أمامك: اضغط، برمِج، وحُلّ مشاريع زبائن. عيّنة مجانية</small><img src="img/tl-deye.webp" alt="" loading="lazy" decoding="async"></a>
-    <a class="card fc" href="../train/felicity/"><b>تعلّم برمجة Felicity</b><small>جهاز IVEM 5 kW بالأزرار والشاشة نفسها، من أول برنامج حتى الأعطال. عيّنة مجانية</small><img src="img/tl-felicity.webp" alt="" loading="lazy" decoding="async"></a>
   </div>
+  <div class="smB" id="smB"><img src="img/sims.webp" alt="" loading="lazy" decoding="async"><div><b>محاكيات الـInverter</b><span>اضغط، برمِج، وأصلح الأعطال. جرّب جهازاً 24 ساعة مجاناً</span></div></div>
+  <div id="smG"><a class="smt" href="../train/deye/"><img src="../train/deye/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye 125 kW</b></a><a class="smt" href="../train/deye5/"><img src="../train/deye5/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye 5 kW</b></a><a class="smt" href="../train/deye110/"><img src="../train/deye110/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye On-Grid</b></a><a class="smt" href="../train/felicity/"><img src="../train/felicity/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Felicity</b></a><a class="smt" href="../train/growatt/"><img src="../train/growatt/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Growatt</b></a><a class="smt" href="../train/voltronic/"><img src="../train/voltronic/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Voltronic</b></a><a class="smt" href="../train/must/"><img src="../train/must/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>MUST</b></a><a class="smt" href="../train/parallel/"><img src="../train/parallel/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>ربط Parallel</b></a><a class="smt" href="../train/battery/"><img src="../train/battery/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>البطاريات</b></a></div>
+  <a class="card tr2 smA" href="../train/agri/"><img src="../train/agri/icon.webp" alt="" loading="lazy" decoding="async"><div class="tx"><b>الإنفرترات الزراعية</b><span>3 أجهزة مضخّات بالطاقة الشمسية، بثلاث لغات</span></div><span class="go2">←</span></a>
   <div class="sec2" id="frH">🎁 مجانية للجميع</div><div id="frG"><a class="card tr2" href="../tools/part/"><span class="ti" style="background:linear-gradient(135deg,#3b4bd8,#c23bd0)">📷</span><div class="tx"><b>كاميرا القطع <em>جديد</em></b><span>صوّر أي قطعة كهربائية: يتعرّف عليها ويجلب لك الـDatasheet</span></div><span class="go2">←</span></a><a class="card tr2" href="../tools/roof/"><span class="ti" style="background:linear-gradient(135deg,#1c6fa8,#2bb3c9)">🛰️</span><div class="tx"><b>قياس السطح <em>مجاني</em></b><span>ارسم السطح واعرف عدد الألواح التي يتّسع لها</span></div><span class="go2">←</span></a><a class="card tr2" href="../tools/cables/#colors"><span class="ti" style="background:linear-gradient(135deg,#5b2bbf,#c2408a)">🎨</span><div class="tx"><b>ألوان الكابلات <em>مجاني</em></b><span>Phase وNeutral وEarth وDC: دلالة كل لون</span></div><span class="go2">←</span></a><a class="card tr2" href="../tools/cables/#size"><span class="ti" style="background:linear-gradient(135deg,#b97a14,#f0c040)">📏</span><div class="tx"><b>مقاطع الكابلات</b><span>أدخل التيار والطول، لتحصل على المقطع والقاطع المناسبين</span></div><span class="go2">←</span></a><a class="card tr2" href="../tools/jarde/"><span class="ti" style="background:linear-gradient(135deg,#8a5a24,#e0a050)">📋</span><div class="tx"><b>الجرد</b><span>جرد كامل للمحل عبر واتساب</span></div><span class="go2">←</span></a></div>
   <div id="bookTools"></div>
   <div class="card tcon"><b>تواصل مع أنور</b><a href="https://wa.me/96179434479">💬 واتساب</a></div>
@@ -591,7 +593,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.24b";
+var APPV="2026.12.24d";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -669,7 +671,7 @@ function cartBadge(){admGet('buy_requests?select=id&sent_at=is.null&created_at=g
  M.insertAdjacentHTML('beforeend','<button type="button" id="tmHb"><i>🏆</i>لوحة الشرف</button><button type="button" id="tmAdm"><i>🔐</i>دخول المشرف</button><button type="button" id="tmPw"><i>🔒</i>تغيير كلمة المرور</button><button type="button" id="tmSet"><i>⚙️</i>الإعدادات</button><button type="button" id="tmOut"><i>👤</i>العودة كطالب</button>');
  M.insertAdjacentHTML('afterbegin','<button type="button" id="tmSim" class="pri"><i>🎛️</i>نتائج المحاكي</button>');$('tmSim').onclick=function(){$('siM').hidden=false;$('siE').textContent='⏳';$('siL').innerHTML='';
   admin().then(function(a){return fetch(SBU+'/rest/v1/sim_results?select=*&order=updated_at.desc&limit=300',{headers:{apikey:SBK,Authorization:'Bearer '+a}});}).then(function(r){return r.json();}).then(function(L){if(!Array.isArray(L)){$('siE').textContent='تعذّر ذلك.';return;}
-   $('siE').textContent=L.length?'':'لم يبدأ أحد بعد.';$('siL').innerHTML=L.map(function(x){return '<details class="pli" style="display:block"><summary style="cursor:pointer;min-height:44px"><b>'+esc(x.name||'بدون اسم')+'</b><small>'+(x.sim==='sim_deye'?'Deye':'Felicity')+' · الدروس '+x.lessons+'/'+x.total+' · المشاريع '+x.projects+'/5 · '+x.mistakes+' خطأ · '+new Date(x.updated_at).toLocaleDateString('ar-LB',{day:'numeric',month:'short'})+'</small></summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.8;margin-top:8px">'+esc((x.data&&x.data.text)||'')+'</pre></details>';}).join('');}).catch(function(){$('siE').textContent='تعذّر ذلك. تحقق من اتصال الإنترنت.';});};
+   $('siE').textContent=L.length?'':'لم يبدأ أحد بعد.';$('siL').innerHTML=L.map(function(x){return '<details class="pli" style="display:block"><summary style="cursor:pointer;min-height:44px"><b>'+esc(x.name||'بدون اسم')+'</b><small>'+(SMN[x.sim]||x.sim)+' · الدروس '+x.lessons+'/'+x.total+' · المشاريع '+x.projects+(/par|bat|agri/.test(x.sim)?'/15 · ':'/5 · ')+x.mistakes+' خطأ · '+new Date(x.updated_at).toLocaleDateString('ar-LB',{day:'numeric',month:'short'})+'</small></summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.8;margin-top:8px">'+esc((x.data&&x.data.text)||'')+'</pre></details>';}).join('');}).catch(function(){$('siE').textContent='تعذّر ذلك. تحقق من اتصال الإنترنت.';});};
  $('tmHb').onclick=function(){$('hbOpen').click();};$('tmPw').onclick=cpOpen;$('tmSet').onclick=function(){show('settings');};
  $('tmOut').onclick=function(){tchSet(false);toast('👤 عدتَ طالباً عادياً');};
  $('tmAdm').onclick=function(){admin().then(function(){toast('✅ مسجّل كمشرف');var t=document.querySelector('.nav button.on');show('tp');}).catch(function(){});};})();
@@ -791,6 +793,11 @@ chp('kD');chp('kF');
 /* الكتب: اختيار متعدد */
 function chpMulti(id){$(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;b.classList.toggle('on');};}
 chpMulti('kT');chp('kQ');
+/* المحاكيات بالمفاتيح: sim_x كامل، sim_x_l دروس وإعدادات، sim_all باكيج الأجهزة التسعة */
+var SMN={sim_deye:'Deye 125',sim_deye5:'Deye 5',sim_deye110:'Deye On-Grid',sim_fel:'Felicity',sim_gro:'Growatt',sim_vol:'Voltronic',sim_must:'MUST',sim_par:'Parallel',sim_bat:'البطاريات',sim_agri:'🌾 الزراعي'};
+function smSet(b,v){b.classList.toggle('on',v>0);b.dataset.v=b.dataset.s+(v===1?'_l':'');b.textContent=(v===2?'🎛️ ':v===1?'📖 ':'')+SMN[b.dataset.s]+(v===2?' كامل':v===1?' دروس':'');}
+function smChips(id){Object.keys(SMN).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.s=k;smSet(b,0);$(id).appendChild(b);b.addEventListener('click',function(e){e.stopPropagation();smSet(b,!b.classList.contains('on')?2:/_l$/.test(b.dataset.v)?0:1);});});}
+smChips('kT');smChips('keB');
 var BKS=['book','book2','book3','book4'];
 function kQsync(){var on=vals('kT').filter(function(x){return BKS.indexOf(x)>=0;}).length;[].forEach.call($('kQ').children,function(b){b.classList.toggle('on',+b.dataset.v===on);});$('kQn').textContent=on?'('+on+' '+(on===1?'كتاب':'كتب')+')':'';}
 $('kQ').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=+b.dataset.v,cur=vals('kT').filter(function(x){return BKS.indexOf(x)>=0;});
@@ -808,7 +815,8 @@ function vals(id){return [].map.call($(id).querySelectorAll('.on'),function(b){r
 function val(id){var b=$(id).querySelector('.on');return b?b.dataset.v:'';}
 $('keyBtn').onclick=function(){$('kErr').textContent='';$('kForm').hidden=false;$('kOut').hidden=true;$('keyM').hidden=false;setTimeout(function(){kWhSet($('kPr').value);kQsync();},30);};
 function code8(){var C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint32Array(8);crypto.getRandomValues(a);var p=[].map.call(a,function(x){return C[x%C.length];}).join('');return 'MEA-'+p.slice(0,4)+'-'+p.slice(4);}
-var KT={book:['📘','كتاب «الكهرباء بالمختصر المفيد»'],book2:['📗','كتاب «Classic Control بالمختصر المفيد»'],book3:['📙','كتاب «الطاقة الشمسية بالمختصر المفيد»'],book4:['🏠','كتاب «Home Automation و KNX بالمختصر المفيد»'],sim_deye:['🎛️','محاكي «تعلّم برمجة Deye 125 kW»'],sim_fel:['🎛️','محاكي «تعلّم برمجة Felicity 5 kW»'],all:['🧰','كل أدوات MrElectroAI']};
+var KT={book:['📘','كتاب «الكهرباء بالمختصر المفيد»'],book2:['📗','كتاب «Classic Control بالمختصر المفيد»'],book3:['📙','كتاب «الطاقة الشمسية بالمختصر المفيد»'],book4:['🏠','كتاب «Home Automation و KNX بالمختصر المفيد»'],sim_all:['📦','باكيج محاكيات الإنفرترات (9 أجهزة كاملة)'],all:['🧰','كل أدوات MrElectroAI']};
+[['sim_deye','Deye 125 kW'],['sim_deye5','Deye 5 kW'],['sim_deye110','Deye On-Grid 110 kW'],['sim_fel','Felicity'],['sim_gro','Growatt'],['sim_vol','Voltronic'],['sim_must','MUST'],['sim_par','ربط Parallel'],['sim_bat','البطاريات'],['sim_agri','الإنفرترات الزراعية']].forEach(function(x){KT[x[0]]=['🎛️','محاكي '+x[1]+' (كامل)'];KT[x[0]+'_l']=['📖','محاكي '+x[1]+' (دروس وإعدادات)'];});
 function hasBk(t){return String(t||'').split(',').some(function(x){return BKS.indexOf(x)>=0;});}
 var KD={'3':'تجربة 3 أيام','30':'شهر','365':'سنة','0':'مدى الحياة'};
 function kNames(tools){return String(tools||'').split(',').filter(function(x){return KT[x];}).map(function(x){return KT[x][0]+' '+KT[x][1];});}
@@ -902,7 +910,7 @@ function wlDraw(){var L=WL.L.filter(function(x){return inR(x.created_at);}),E=WL
  var sale=L.reduce(function(a,x){return a+(+x.price||0);},0),cost=E.reduce(function(a,x){return a+(+x.amount||0);},0),cnt=L.filter(function(x){return +x.price>0;}).reduce(function(a,x){return a+(String(x.tools).indexOf('all')>=0?3:String(x.tools).split(',').filter(function(t){return /^book/.test(t);}).length);},0);
  var bx=function(t,v,c){return '<div style="text-align:center;padding:10px 4px;border-radius:14px;background:'+c+'"><small style="font-size:12px">'+t+'</small><b style="display:block;font-size:19px;direction:ltr">'+v+'</b></div>';};
  $('wlS').innerHTML=bx('💵 المبيعات ('+cnt+' كتاب)',money(sale),'rgba(34,199,155,.18)')+bx('🖨️ الطباعة',money(cost),'rgba(255,176,32,.18)')+bx('✅ الربح',money(sale-cost),'rgba(29,155,240,.18)');
- var BN={book:'1',book2:'2',book3:'3',book4:'4',sim_deye:'🎛️ Deye',sim_fel:'🎛️ Felicity',all:'🧰'};
+ var BN={book:'1',book2:'2',book3:'3',book4:'4',sim_all:'📦 باكيج المحاكيات',all:'🧰'};Object.keys(SMN).forEach(function(k){BN[k]='🎛️ '+SMN[k];BN[k+'_l']='📖 '+SMN[k];});
  $('wlL').innerHTML=L.length?L.map(function(x){return '<div class="pli" style="gap:8px"><div style="flex:1;min-width:0"><b>'+esc(x.name||'بدون اسم')+'</b><small>📚 '+String(x.tools||'').split(',').map(function(t){return BN[t]||t;}).join('،')+(x.pdf?' · 📄':' · 📕')+' · '+String(x.created_at).slice(0,10)+'</small></div><input data-pr="'+esc(x.code)+'" type="number" inputmode="decimal" min="0" step="0.5" value="'+(x.price==null?'':x.price)+'" placeholder="$" style="width:78px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 8px;font:inherit;font-weight:700;direction:ltr"></div>';}).join(''):'<p class="mds">لا توجد مبيعات في هذه الفترة. جرّب «♾️ منذ البداية».</p>';
  $('exL').innerHTML=E.map(function(x){return '<div class="pli"><div style="flex:1"><b>'+esc(x.title)+'</b><small>'+(x.qty?x.qty+' نسخة · ':'')+x.at+'</small></div><b style="direction:ltr">'+money(x.amount)+'</b><button type="button" data-exd="'+x.id+'" aria-label="حذف">✕</button></div>';}).join('');}
 function wlLoad(){$('wlE').textContent='⏳';admin().then(function(a){var H={apikey:SBK,Authorization:'Bearer '+a};
@@ -1194,7 +1202,7 @@ $('pdfL').onchange=function(e){var inp=e.target.closest('[data-up]');if(!inp||!i
 $('klQ').oninput=klRender;
 $('klL').onclick=function(e){var b=e.target.closest('[data-k]');if(b)keOpen(KL[+b.dataset.k]);};
 chpMulti('keB');chp('keD');chp('keA');chp('keP');
-function setOn(id,vs){[].forEach.call($(id).children,function(x){x.classList.toggle('on',vs.indexOf(x.dataset.v)>=0);});}
+function setOn(id,vs){[].forEach.call($(id).children,function(x){if(x.dataset.s)return smSet(x,vs.indexOf(x.dataset.s)>=0?2:vs.indexOf(x.dataset.s+'_l')>=0?1:0);x.classList.toggle('on',vs.indexOf(x.dataset.v)>=0);});}
 function keOpen(x){KE={code:x.code,unbind:false,x:x};$('keT').textContent='✏️ '+(x.name||'')+(x.phone?' · '+x.phone:'');$('keC').textContent=x.code;
  setOn('keB',String(x.tools||'').split(','));setOn('keD',['keep']);setOn('keA',[x.active?'1':'0']);setOn('keP',[x.pdf?'1':'0']);$('kePr').value=(x.price==null?'':x.price);$('keX').textContent='الآن: '+kExp(x);
  $('keV').textContent=x.device?'📱 مرتبط بهاتف · استُخدم '+(x.uses||0)+' مرة':'📱 لم يرتبط بأي هاتف بعد';$('keR').hidden=!x.device;$('keR').textContent='📱 فكّ ربطه بالهاتف (إذا غيّر هاتفه)';$('keE').textContent='';keWa();$('keM').hidden=false;}
@@ -1243,7 +1251,7 @@ $('share').onclick=function(){var u='https://mrelectroai-spec.github.io/mrelectr
 
 /* 🔎 بحث الأدوات */
 (function(){var q=$('tlQ');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
- [].forEach.call(document.querySelectorAll('#t-tools .tr2,#t-tools .fc,#bookTools .card'),function(c){c.style.display=!v||c.textContent.toLowerCase().indexOf(v)>=0?'':'none';});});})();
+ [].forEach.call(document.querySelectorAll('#t-tools .tr2,#t-tools .fc,#smB,#smG .smt,#bookTools .card'),function(c){c.style.display=!v||c.textContent.toLowerCase().indexOf(v)>=0?'':'none';});});})();
 /* ---------- المساعد ---------- */
 var FN='https://utjpvjnhffapbwpbkkuc.supabase.co/functions/v1/mea-ai',HK='aiChat1',H=[];
 try{H=JSON.parse(ls(HK)||'[]')||[];}catch(e){H=[];}

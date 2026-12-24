@@ -1,6 +1,157 @@
+window.DEMO={"total":27,"pr":["بطارية ليثيوم جديدة","تخفيف فاتورة الدولة","عيادة Backup","اشتراك موتور 10A","الجهاز المتخبّط"],"more":[[0,"قراءة الدولة والشمس"],[0,"قراءة البطارية"],[0,"قراءة سحب البيت"],[2,"02 Output frequency"],[2,"03 Utility range"],[2,"05 Charger priority"],[3,"06 Max charging current"],[3,"07 Utility charging current"],[3,"08 Battery type"],[3,"09 Bulk charging voltage"],[3,"10 Floating voltage"],[3,"11 Low DC cut-off"],[4,"12 Back to utility"],[4,"13 Back to battery"],[4,"14 Overload bypass"],[4,"15 Overload restart"],[4,"16 Temperature restart"],[5,"17 Backlight"],[5,"18 Return to first page"],[5,"19 Buzzer"],[6,"التنبيهات 01 و02 و03"],[6,"أعطال بتحلّها بإيدك"],[6,"أعطال الحرارة والصيانة"]],"pitch":"","get":[]};window.NOSAVE=1;
+// Felicity IVEM5048: البرامج، الشاشة، والطاقة. الأرقام من كتاب الجهاز (IVEM3024/IVEM5048)
+const FACT={2:50,3:'APL',4:'USb',5:'CSO',6:60,7:30,8:'AGN',9:56.4,10:54,11:42,12:46,13:54,14:'dIS',15:'dIS',16:'dIS',17:'ENA',18:'ENA',19:'ENA'};
+const PROG=[0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+const MN={0:'',2:'OPF',3:'AC ',4:'OPS',5:'CHS',6:'bCC',7:'CHC',8:'bAt',9:'Cu ',10:'FLu',11:'bCu',12:'bUu',13:'bbu',14:'LbP',15:'OLr',16:'Otr',17:'bL ',18:'bFP',19:'bEP'};
+const OPT={2:[50,60],3:['APL','UPS'],4:['USb','SUb','SbU'],5:['CSO','SNU','OSO'],8:['AGN','FLd','USE','LIb'],14:['dIS','ENA'],15:['dIS','ENA'],16:['dIS','ENA'],17:['dIS','ENA'],18:['dIS','ENA'],19:['dIS','ENA']};
+const RNG={6:[10,100,1],7:[10,100,1],9:[48,60,.1],10:[48,60,.1],11:[42,54,.1],12:[44,54,.1],13:[48,60,.1]};
+const UNIT={2:'Hz',6:'A',7:'A',9:'V',10:'V',11:'V',12:'V',13:'V'};
+const locked=(P,n)=>(n==9||n==10||n==11)&&P[8]!='LIb'&&P[8]!='USE';
+const shift=(n,v,d)=>{ // d: +1 = UP
+  if(OPT[n]){const o=OPT[n];return o[(o.indexOf(v)-d+o.length)%o.length]}
+  const[a,b,s]=RNG[n];if(n==13&&v=='FUL')return d>0?a:b;
+  const x=+(v+d*s).toFixed(1);if(x>b)return n==13?'FUL':b;if(x<a)return n==13?'FUL':a;return x};
+const show=(n,v)=>typeof v=='number'?(n==2||n==6||n==7?String(v).padStart(3):v.toFixed(1)):v;
+const same=(a,b)=>typeof a=='number'&&typeof b=='number'?Math.abs(a-b)<.05:a===b;
+
+/* ---------- الطاقة ---------- kW، والبطارية 48V / 10 kWh ---------- */
+const KWH=10,RC=.03,RD=.015,EFF=.93;
+const OC=[[0,41],[5,44],[10,46],[20,47.8],[50,49.8],[80,51.6],[100,53.4]];
+const ocv=s=>{for(let i=1;i<OC.length;i++)if(s<=OC[i][0]){const[a,b]=OC[i-1],[c,d]=OC[i];return b+(d-b)*(s-a)/(c-a)}return 53.4};
+const newF=(c={},f={})=>({on:true,soc:70,full:false,ac:undefined,sbu:false,down:false,fault:0,warn:0,ov:0,rs:0,ctl:{pv:2,load:1.2,vac:230,grid:true,gen:false,bms:true,...c},...f});
+function step(P,f,dt=0,rt=0){
+  const c=f.ctl,ld=c.load,o=ocv(f.soc);
+  Object.assign(f,{vin:c.grid?c.vac:c.gen?230:0,pv:0,bat:0,grid:0,out:0,line:false,uc:false,pc:false,pl:0,cm:P[8]=='LIb'&&c.bms&&f.on,a:0,U:o,note:''});
+  if(!f.on){Object.assign(f,{fault:0,warn:0,ov:0,rs:0,down:false,ac:undefined,sbu:false});f.note='الجهاز مطفي من كبستو. البيت بلا كهربا';return f}
+  const ups=P[3]=='UPS',v=f.vin;f.ac=f.ac?v>(ups?170:90)&&v<280:v>=(ups?180:100)&&v<=270;
+  const self=!locked(P,9),cv=self?P[9]:P[8]=='FLd'?58.4:56.4,fl=self?P[10]:54,cut=self?P[11]:ld<2.5?43:42;
+  if(f.soc>=99.5)f.full=true;else if(f.soc<95)f.full=false;
+  const mA=f.full?0:Math.min(P[6],Math.max(0,(cv-o)/RC)),kw=a=>a*Math.min(cv,o+a*RC)/1000,mK=kw(mA),amp=k=>{let u=o;for(let i=0;i<4;i++)u=o+k*1000/u*RC;return k*1000/u};
+  const N=[];
+  if(f.fault){if(f.fault==10&&P[15]=='ENA'){f.rs+=rt;if(f.rs>=6){f.fault=0;f.rs=0;f.ov=0}}
+    if(f.fault){f.warn=0;f.note=f.fault==10?(P[15]=='ENA'?'عطل 10: الحمل زاد وطوّل. رح يرجع يجرّب لحالو':'عطل 10: الحمل زاد وطوّل، والبيت انقطع. خفّف الحمل، وطفّي الجهاز وشغّلو'):'الجهاز واقف على عطل';return f}}
+  // مين بيغذّي البيت
+  let line=false,U0=f.Ul??o;
+  if(f.ac){if(P[4]!='SbU')line=true;else{if(f.sbu){if(P[13]=='FUL'?f.full:U0>=P[13])f.sbu=false}else if(U0<=P[12])f.sbu=true;line=f.sbu;if(P[13]!='FUL'&&P[12]>=P[13]){N.push('برنامج 12 أعلى من 13، فالجهاز عم ينطّ بين الدولة والبطارية')}}
+    if(f.down){line=true}
+    if(!line&&ld>5.25&&P[14]=='ENA')f.obp=true;if(ld<=5)f.obp=false;if(f.obp){line=true;N.push('الحمل زاد، فنقل البيت عالدولة (برنامج 14)')}}else f.obp=false;
+  let pl=0,pc=0,uc=0,d=0;const pv=c.pv<.05?0:c.pv;
+  if(line){
+    if(P[4]=='SUb'){pl=Math.min(pv,ld);pc=Math.min(pv-pl,mK)}else{pc=Math.min(pv,mK);pl=P[4]=='SbU'?Math.min(pv-pc,ld):0}
+    const left=Math.max(0,mA-amp(pc));
+    if(P[5]=='SNU'||(P[5]=='CSO'&&!pv))uc=kw(Math.min(P[7],left));
+    f.grid=ld-pl+uc/EFF;f.out=v;f.ov=0;
+  }else{
+    const L=ld/EFF+.04;pl=Math.min(pv,L);d=L-pl;pc=Math.min(pv-pl,mK);f.out=230;
+    if(f.down){const u=o+amp(Math.min(pv,mK))*RC;if(u>=Math.max(46,cut+3))f.down=false;else{pc=Math.min(pv,mK);pl=0;d=0;f.out=0;N.push(f.ac?'':'البطارية فضيت والجهاز وقّف. بدها شمس أو دولة أو موتور لترجع')}}
+    if(f.out&&ld>5.25){f.ov+=rt;if(f.ov>=(ld>=7.5?5:10)){f.fault=10;f.rs=0;f.out=0;f.warn=0;f.note='عطل 10: الحمل زاد وطوّل، والبيت انقطع';f.Ul=o;return f}}else f.ov=0;
+  }
+  f.line=line;f.pv=pl+pc;f.bat=d-pc-uc;f.pc=pc>.01;f.uc=uc>.01;f.pl=f.out?pl:0;
+  if(f.bat<-.005){f.a=amp(-f.bat);f.U=Math.min(cv,o+f.a*RC)}else if(f.bat>.005){f.a=f.bat*1000/o;f.a=f.bat*1000/(o-f.a*RD);f.U=o-f.a*RD}else f.U=f.full&&(pv||line)?fl:o;
+  if(!line&&f.out&&d>.01&&f.U<=cut){f.down=true;f.out=0;f.bat=0;f.pv=0;f.a=0;N.push('البطارية وصلت لحد القطع، والجهاز وقّف')}
+  if(line&&f.down&&f.U>=Math.max(46,cut+3))f.down=false;
+  const al=Math.max(ld<2.5?45:44,self?cut+1:0),low=!line&&(f.down||(f.bat>.01&&(f.warn==3?f.U<al+2:f.U<=al)));
+  f.warn=!line&&f.out&&ld>5.25?2:low?3:0;f.Ul=f.U;
+  if(dt)f.soc=Math.max(0,Math.min(100,f.soc-f.bat*dt/KWH*100));
+  if((c.grid||c.gen)&&!f.ac)N.push(`${c.grid?'الدولة':'الموتور'} ${v}V، والجهاز رافضها ${v>=270?'لأنها عالية':ups?'لأن برنامج 03 على UPS':'لأنها واطية كتير'}`);
+  if(c.gen&&c.grid)N.push('الموتور داير عالفاضي، لأن الـ ATS عالدولة');
+  if(f.warn==2)N.push(`تنبيه 02: الحمل فوق 5 kW. بعد ثواني بيقطع`);if(f.warn==3&&!f.down)N.push('تنبيه 03: البطارية واطية');
+  if(P[8]=='LIb'&&!c.bms)N.push('ما في Communication مع البطارية، لأن كيبل الـ BMS مفصول');
+  if(!N.join('')){const src=c.grid?'الدولة':'الموتور';
+    N.push(line?(pl>.05?`الشمس و${src} عم يغذّوا البيت`:`${src} عم ${c.grid?'تغذّي':'يغذّي'} البيت`):d>.03?(pl>.05?'الشمس والبطارية عم يغذّوا البيت':'البطارية لحالها عم تغذّي البيت'):'الشمس عم تغذّي البيت');
+    if(f.pc&&f.uc)N.push(`الشمس و${src} عم يشحنوا`);else if(f.pc)N.push('والشمس عم تشحن البطارية');else if(f.uc)N.push(`و${src} عم ${c.grid?'تشحن':'يشحن'} البطارية`);else if(f.full&&line)N.push('البطارية مليانة')}
+  f.note=N.filter(Boolean).join('. ');return f}
+
+/* ---------- صفحات القراءة ---------- [يسار، وحدة، كلمة | يمين، وحدة، كلمة] ---------- */
+const d3=x=>x>=100?String(Math.round(x)).padStart(3):x.toFixed(1),k3=x=>x.toFixed(2);
+const INFO=[
+ f=>[d3(f.vin),'V','INPUT',d3(f.out),'V','OUTPUT'], f=>[f.vin?'50.0':'0.0','Hz','INPUT',d3(f.out),'V','OUTPUT'],
+ f=>[f.ctl.pv>.05?d3(340+f.ctl.pv*6):'0.0','V','PV',d3(f.out),'V','OUTPUT'], f=>[k3(f.pv),'kW','PV',d3(f.out),'V','OUTPUT'],
+ f=>[d3(f.U),'V','BAT',d3(f.out),'V','OUTPUT'], f=>[f.bat<0?String(Math.round(f.a)).padStart(3):'  0','A','BAT',d3(f.out),'V','OUTPUT'],
+ (f,P)=>[d3(f.U),'V','BAT',f.out?(f.line?'50.0':P[2].toFixed(1)):'0.0','Hz','OUTPUT'], f=>[d3(f.U),'V','BAT',String(f.out?Math.round(f.ctl.load/5*100):0).padStart(3),'%','LOAD'],
+ f=>[d3(f.U),'V','BAT',k3(f.out?f.ctl.load/.95:0),'kVA','LOAD'], f=>[d3(f.U),'V','BAT',k3(f.out?f.ctl.load:0),'kW','LOAD'],
+ f=>[d3(f.U),'V','BAT',f.bat>0?String(Math.round(f.a)).padStart(3):'  0','A','BAT'], ()=>['uEr','','','100','','','1']];
+
+/* ---------- رسم الشاشة ---------- */
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abfgcd',A:'abcefg',b:'fgecd',C:'afed',d:'bgecd',E:'afged',F:'afge',H:'fbgec',I:'bc',L:'fed',N:'abcef',O:'abcdef',P:'afbge',S:'afgcd',U:'fbcde',r:'eg',t:'fged',u:'fgb','-':'g',' ':''};
+const SP={a:'M5 0H31L25 7H11z',b:'M32 2V29L28 32 25 28V9z',c:'M32 35V62L25 55V36L28 32z',d:'M5 64H31L25 57H11z',e:'M4 35V62L11 55V36L8 32z',f:'M4 2V29L8 32 11 28V9z',g:'M9 32 13 28.500H23L27 32 23 35.500H13z'};
+const dg=(x,y,ch,k=1)=>`<g transform="translate(${x} ${y}) scale(${k}) skewX(-4)">${'abcdefg'.split('').map(s=>`<path d="${SP[s]}" class="${(SEG[ch]??'').includes(s)?'':'g0'}"/>`).join('')}</g>`;
+function num3(x,y,s){s=String(s);let h='',i=0;for(const ch of s){if(ch=='.'){h+=`<rect x="${x+i*44-9}" y="${y+58}" width="7" height="7"/>`;continue}h+=dg(x+i*44,y,ch);i++}return h}
+// o: {L:[نص,وحدة,كلمة], R:[..], C:نص, gear, tri, err, on:{pv,mppt,inv,uc,bat,chg,byp,load,tow,mute}, lvl, blink}
+function lcdSVG(o){
+  const w=(k,b,s,x,y)=>`<text x="${x}" y="${y}" class="${b==s?'':'g0'}">${s}</text>`,
+  side=(k,x,a,words)=>`<g data-p="${k}"><rect class="hit" x="${x-8}" y="4" width="172" height="98"/>${words.map((s,i)=>w(k,a[2],s,x+[0,54,92][i]+(k=='R'&&i?12:0),20)).join('')}<g class="${o.blink==k?'bl':''}">${num3(x,28,a[0])}</g>${['kW','kVA','V','A','%','Hz'].filter(u=>u==a[1]||(!a[1]&&u=='V')).map(u=>`<text x="${x+130}" y="${u=='V'||u=='A'||u=='%'?66:u=='Hz'?92:44}" class="un ${a[1]?'':'g0'}">${u}</text>`).join('')}</g>`,
+  g=(k,on,x,y,bw,bh,s,cl='')=>`<g data-p="${k}" class="${on?'':'g0'} ${cl}"><rect class="hit" x="${x}" y="${y}" width="${bw}" height="${bh}"/>${s}</g>`, n=o.on;
+  const box=(x,fill,t)=>`<rect x="${x}" y="136" width="54" height="38" fill="${fill?'currentColor':'var(--lc)'}" stroke="currentColor" stroke-width="3"/><path d="M${x} 174 ${x+54} 136" stroke="${fill?'var(--lc)':'currentColor'}" stroke-width="2.500"/>${t.map(([a,b,s])=>`<path d="${s=='='?`M${a} ${b}h13m-13 5h13`:`M${a} ${b+2}q3.500-6 7 0t7 0`}" fill="none" stroke="${fill?'var(--lc)':'currentColor'}" stroke-width="2.200"/>`).join('')}`;
+  const dash=(on,d)=>`<path d="${d}" class="ds ${on?'':'g0'}"/>`;
+  return `<svg viewBox="0 0 560 292" aria-hidden="true">
+  ${side('L',24,o.L,['INPUT','BAT','PV'])}
+  <g data-p="C"><rect class="hit" x="200" y="16" width="${160}" height="96"/><path class="${o.C?'':'g0'}" d="M232 104H218Q206 104 207 92L211 34Q212 22 224 22H318Q328 22 327 32M318 88 316 104H300" fill="none" stroke="currentColor" stroke-width="7"/><g class="${o.blink=='C'?'bl':''}">${dg(222,31,(o.C||'  ')[0],.95)}${dg(266,31,(o.C||'  ')[1],.95)}</g></g>
+  <g data-p="gear" class="${o.gear?'':'g0'}"><circle cx="266" cy="108" r="9" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="m260 113 12-10" stroke="currentColor" stroke-width="3"/></g>
+  <g data-p="tri" class="${o.tri?'':'g0'} ${o.blink=='C'?'bl':''}"><path d="M348 56 334 80H362z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M348 64v8M348 75v2" stroke="currentColor" stroke-width="3"/></g>
+  <g data-p="err" class="${o.err?'':'g0'}"><rect x="330" y="86" width="42" height="14"/><text x="333" y="97" style="font-size:11px;fill:var(--lc)">ERROR</text></g>
+  ${side('R',392,o.R,['OUTPUT','BAT','LOAD'])}
+  ${dash(n.pv,'M84 155H116')}${dash(n.mppt,'M182 155H240V190')}${dash(n.d,'M326 155H240V190')}${dash(n.load,'M382 155H416V186')}${dash(n.tow,'M416 155H470')}
+  <g class="fd">${(o.fl||[]).map(([d,p])=>`<path d="${d}" data-ph="${p}" fill="none"/>`).join('')}</g>
+  ${g('pv',n.pv,16,126,66,58,'<path d="M34 130H80L66 180H20z" fill="currentColor"/><path d="M49 130 35 180M65 130 51 180M30 146H76M25 163H71" stroke="var(--lc)" stroke-width="2.500"/>')}
+  ${g('mppt',n.mppt,120,132,62,46,box(124,0,[[130,142,'='],[158,162,'=']]))}
+  
+  ${g('bat',n.bat,214,190,52,62,`<path d="M234 193h12v5h11v50H223v-50h11z" fill="none" stroke="currentColor" stroke-width="3"/>${[0,1,2,3].map(i=>`<rect x="228" y="${236-i*11}" width="24" height="8" class="${o.lvl>i?'':'g0'}"/>`).join('')}`)}
+  ${[['cm','C',192],['li','Li',219]].map(([k,t,y])=>g(k,n[k],262,y-2,30,26,`<rect x="264" y="${y}" width="25" height="22" rx="3" fill="var(--lc)" stroke="currentColor" stroke-width="2.500"/><text x="276.500" y="${y+16.5}" text-anchor="middle" style="font-size:15px">${t}</text>`)).join('')}
+  ${g('chg',n.chg,196,256,90,26,'<text x="240" y="275" text-anchor="middle">CHARGING</text>')}
+  ${g('inv',n.inv||n.uc,322,130,62,48,box(326,n.uc,[[332,142,n.uc?'~':'='],[360,162,n.uc?'=':'=']]))}
+  
+  ${g('load',n.load,394,188,44,78,'<path d="M405 190h22v38h-22zM412 190v38M420 190v38M409 228h14v10h-14zM412 238h8l-1 9h-6z" fill="none" stroke="currentColor" stroke-width="2.600"/>')}
+  ${g('byp',n.byp,440,176,72,24,'<rect x="442" y="180" width="66" height="17"/><text x="446" y="194" style="font-size:14px;fill:var(--lc)">BYPASS</text>')}
+  ${g('tow',n.tow,472,120,48,56,'<path d="M482 176 493 122h6l11 54M476 138h40M474 152h44M485 160l22 16M507 160l-22 16M489 142l14 10M503 142l-14 10" fill="none" stroke="currentColor" stroke-width="2.800"/>')}
+  ${g('mute',n.mute,520,206,36,36,'<rect x="523" y="209" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M528 219h6l8-6v21l-8-6h-6zM528 234l20-20" stroke="currentColor" stroke-width="2.500"/>')}
+  </svg>`}
+
+;
+// n:[مكان عالجهاز، العنوان، الشرح، حالة الشاشة؟]   q: سؤال  {k: اكبس وين | a: برمج | i: صفحة القراءة | c: اكتب الكود | t: اعمل بالجهاز}
+const YN=(n,off,on)=>[['R','dIS',off,{p:n,v:'dIS'}],['R','ENA',on,{p:n,v:'ENA'}]];
+const LESSONS=[{id:'face',g:0,name:'وجّ الجهاز',
+ n:[['lcd','الشاشة','بتقرا منها، وبتبرمج منها. ما بتشتغل باللمس، كل الشغل بالكبسات.'],
+ ['led0','لمبة البطارية','عم ترفّ يعني عم تشحن. ضاوية ثابتة يعني مليانة. مطفية يعني ما عم تشحن.'],
+ ['led1','لمبة الدولة','ضاوية يعني البيت عم ياكل من مدخل الـ AC (دولة أو موتور).'],
+ ['led2','لمبة الـ Inverter','ضاوية يعني البيت شغّال من الجهاز نفسو: شمس وبطارية.'],
+ ['led3','لمبة العطل','ثابتة يعني عطل والبيت انقطع. عم ترفّ يعني تنبيه، والبيت بعدو شغّال.'],
+ ['esc','ESC','بيطلّعك من البرمجة، أو بيلغي التعديل.'],
+ ['up','UP','يلّي قبل. وبالأرقام بيزيد.'],
+ ['down','DOWN','يلّي بعد. وبالأرقام بينقّص.'],
+ ['enter','ENTER','3 ثواني بيفوّتك عالبرمجة. وجوّا، كبسة بتفتح البرنامج وكبسة بتحفظ.'],
+ ['sw','كبسة ON / OFF','بجنب الجهاز. بعد عطل، طفّي وشغّل من هون.']],
+ q:[{k:'led3',q:'البيت انقطع. أي لمبة بتقلّك إنو السبب عطل؟'},{k:'led0',q:'وين بتعرف إنو البطارية مليانة بلا ما تقرا رقم؟'},{k:'led2',q:'الدولة مقطوعة والبيت شغّال. أي لمبة لازم تكون ضاوية؟'},{k:'led1',q:'الموتور عم يغذّي البيت. أي لمبة بتضوي؟'},{k:'enter',q:'شو الكبسة يلّي بتفوّتك عالبرمجة؟'},{k:'esc',q:'فتحت برنامج بالغلط، وما بدّك تغيّر شي. شو بتكبس؟'},{k:'sw',q:'الجهاز وقف على عطل وحلّيت السبب. وين بتكبس ليرجع؟'},{k:'down',q:'انت ببرنامج 05 وبدّك 06. شو بتكبس؟'}]},
+{id:'icons',g:0,name:'رموز الشاشة',demo:1,
+ n:[['L','رقم الشمال','شو فايت: فولت الدولة، الشمس، أو البطارية. الكلمة فوقو بتقلّك لمين.'],
+ ['C','رقم النص','رقم البرنامج وقت البرمجة. وبالعطل بيصير كود العطل.'],
+ ['tri','المثلث','مع رقم عم يرفّ: تنبيه. مع ERROR: عطل.'],
+ ['R','رقم اليمين','شو طالع: فولت البيت، سحبو، أو أمبير التفريغ.'],
+ ['pv','الألواح','الألواح واصلة وفيها فولت.'],
+ ['mppt','شاحن الشمس','الـ MPPT شغّال، يعني الشمس عم تعطي.'],
+ ['bat','البطارية','4 خطوط، كل خط ربع. خط واحد يعني تحت 25%.'],
+ ['li','Li','البطارية ليثيوم. بيطلع لمّا برنامج 08 يكون LIb.'],
+ ['cm','C','في Communication بين الجهاز والبطارية. إذا ما طلع، افحص كيبل الـ BMS.'],
+ ['chg','CHARGING','البطارية عم تشحن هلّق.'],
+ ['inv','الـ Inverter','الجهاز شغّال. وإذا المربّع صار غامق، يعني الدولة عم تشحن البطارية.'],
+ ['load','البيت','في كهربا طالعة عالبيت.'],
+ ['byp','BYPASS','الدولة رايحة دغري عالبيت.'],
+ ['tow','الدولة','في كهربا عمدخل الـ AC، والجهاز قابلها.'],
+ ['mute','الصفّارة مسكّرة','برنامج 19 مطفي، وما رح تسمع تنبيه.']],
+ q:[{k:'mute',q:'الزبون بيقول: «ما زمّر أبداً قبل ما يطفي». أي رمز بتدوّر عليه؟'},{k:'byp',q:'أي كلمة بتقلّك إنو البيت عم ياكل من الدولة دغري؟'},{k:'mppt',q:'الألواح واصلة، بس كيف بتعرف إنو شاحن الشمس عم يشتغل؟'},{k:'bat',q:'وين بتشوف قديش باقي بالبطارية بنظرة وحدة؟'},{k:'C',q:'في عطل. وين بيطلع الكود؟'},{k:'cm',q:'وصّلت كيبل الـ BMS. أي رمز بيأكّدلك إنو البطارية والجهاز عم يحكوا مع بعض؟'},{k:'li',q:'أي رمز بيقلّك إنو الجهاز مبرمج على بطارية ليثيوم؟'},{k:'inv',q:'أي مربّع بيصير غامق لمّا الدولة تشحن البطارية؟'},{k:'tow',q:'الجيران عندن دولة. وين بتعرف إذا الجهاز قابلها؟'},{k:'R',q:'وين بتقرا سحب البيت؟'}]},
+{id:'enter',g:1,name:'كيف بتفوت وبتحفظ',
+ n:[['enter','فوت عالبرمجة','من أي صفحة، ضلّ كابس ENTER 3 ثواني.',{i:0}],['C','رقم البرنامج','بيبلّش من 00. تحتو دولاب صغير يعني انت بالبرمجة.',{p:0}],['down','نقّل','DOWN للبرنامج يلّي بعدو، وUP للّي قبلو.',{p:4}],['enter','افتح البرنامج','كبسة ENTER. القيمة يمين بتصير ترفّ.',{p:4,v:'USb',b:1}],['up','غيّر','UP أو DOWN لتختار. ضلّ كابس ليمشي أسرع.',{p:4,v:'SbU',b:1}],['enter','احفظ','ENTER مرّة تانية. إذا كبست ESC بدالها، ما بينحفظ شي.',{p:4,v:'SbU'}],['esc','اطلع','ESC بترجّعك لصفحات القراءة. وENTER عـ 00 كمان.',{p:0}]],
+ q:[{m:'set',q:'فوت عالبرمجة.'},{pr:8,q:'وصّل على برنامج 08، بلا ما تفتحو.'},{a:{4:'SbU'},st:'i',q:'حط برنامج 04 على SbU واحفظ.'},{m:'info',s:{p:4},q:'انت جوّا البرمجة. ارجع لصفحات القراءة بلا ما تغيّر شي.'}]},
+{id:'p04',g:2,p:4,name:'04 Output source',n:[['L','OPS','مين بيغذّي البيت أول. أهم برنامج بالجهاز.',{p:4,v:'USb'}],['R','USb','الدولة أول. الشمس والبطارية بس لمّا تقطع.',{p:4,v:'USb'}],['R','SUb','الشمس أول، والدولة بتكمّل. البطارية بس لمّا تقطع الدولة.',{p:4,v:'SUb'}],['R','SbU','الشمس، بعدها البطارية. الدولة بس لمّا البطارية تنزل لبرنامج 12.',{p:4,v:'SbU'}]],
+ q:[{a:{4:'SbU'},q:'زبون عندو بطارية ليثيوم كبيرة، وبدّو يدفع أقل شي للدولة.'},{a:{4:'SUb'},q:'زبون بدّو يستفيد من الشمس بالنهار، بس البطارية تضلّ مليانة للقطعة.'},{s:{4:'SbU'},a:{4:'USb'},q:'مختبر عندو دولة 24 ساعة ببلاش. ما بدّو يلمس البطارية إلا بالطوارئ، والشمس بس تشحنها.'}]}];
+const GROUPS=['قراءة الجهاز','الدخول','مين بيغذّي ومين بيشحن','البطارية','التنقّل والحماية','الشاشة والصوت','الأعطال'];
+// ck: [برنامج، القيمة أو [من، لـ]، شو بيصير إذا غلط]
+const PROJECTS=[];
+
+;
 var HOLD=3000; // مدّة كبسة ENTER
 {
-const $=s=>document.querySelector(s),app=$('#app'),WA='96179434479',KEY='ivem5048-v1',NAME='تعلّم برمجة Felicity IVEM5048';
+const $=s=>document.querySelector(s),app=$('#app'),WA='96179434479',KEY='ivem5048-v1',NAME='محاكي Felicity IVEM5048';
 const clone=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=s=>esc(s).replace(/(?:‎?-)?[A-Za-z0-9](?:(?:&amp;|[A-Za-z0-9.,:%()\/_+×=@ −-])*[A-Za-z0-9%)])?/g,m=>{const x=m.endsWith(')')&&!m.includes('(')?')':'';return `<bdi dir="ltr">${x?m.slice(0,-1):m}</bdi>${x}`});
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -56,7 +207,7 @@ function press(k,rep){
   if(V.mode=='info'){if(k=='up'||k=='down')V.i=(V.i-d+12)%12;else if(k=='enter')toast(HOLD>1e3?'ضلّ كابس ENTER 3 ثواني لتفوت عالبرمجة':'');}
   else if(V.mode=='set'){if(k=='esc')V.mode='info';else if(k=='enter'){if(!V.p)V.mode='info';else if(locked(P,V.p))toast('هالبرنامج مسكّر. بينفتح لمّا برنامج 08 يكون USE أو LIb');else{V.v=P[V.p];V.mode='edit'}}
     else V.p=PROG[(PROG.indexOf(V.p)-d+PROG.length)%PROG.length]}
-  else{if(k=='esc'){V.v=null;V.mode='set';toast('ما انحفظ شي')}else if(k=='enter'){if(window.DEMO&&V.ro!==0&&V.ro!==V.p){V.v=null;V.mode='set';draw();return noSave()}P[V.p]=V.v;V.v=null;V.mode='set';toast('انحفظ');step(P,V.f);V.flow&&V.flow();V.changed&&V.changed()}else V.v=shift(V.p,V.v,d)}
+  else{if(k=='esc'){V.v=null;V.mode='set';toast('ما انحفظ شي')}else if(k=='enter'){if(window.NOSAVE&&V.ro!==0&&V.ro!==V.p){V.v=null;V.mode='set';draw();return noSave()}P[V.p]=V.v;V.v=null;V.mode='set';toast('انحفظ');step(P,V.f);V.flow&&V.flow();V.changed&&V.changed()}else V.v=shift(V.p,V.v,d)}
   draw()}
 let hold=null;const stop=()=>{if(!hold)return;clearTimeout(hold.t);hold.b.classList.remove('hd','ent');const h=hold;hold=null;if(h.k=='enter'&&!h.done)press('enter')};
 const down=(b)=>{const k=b.dataset.key;stop();if(V.block)return;b.classList.add('hd');hold={k,b};
@@ -105,18 +256,10 @@ const DM=window.DEMO, LOCK='<svg width="16" height="16" viewBox="0 0 24 24" fill
 const lockLi=n=>`<button class="li pay" data-pay="1"><i>${LOCK}</i><b>${ar(n)}</b></button>`;
 // العينة: بيتفرّج وبيغيّر، بس الحفظ بالنسخة الكاملة
 const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="ما انحفظ"><h2>ما انحفظ التعديل</h2><p>${ar(k?'فيك تتفرّج عكل شي بالجهاز. الحفظ بدّو مفتاح.':'فيك تتفرّج عكل شي بالجهاز. لتحفظ وتبرمج، لازم تكون مشترك بالنسخة الكاملة.')}</p><div class="row"><button class="btn go" data-c="buy">${k?'معي مفتاح':'بدي النسخة الكاملة'}</button><button class="btn" data-c="x">كمّل تفرّج</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
-function pay(why){
-  const all=nDone()==LESSONS.length,er=Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
-  const t=`مرحبا، ${D.name?'أنا '+D.name+'. ':''}${all?'خلّصت':'جرّبت'} عينة ${NAME} (${nDone()} من ${LESSONS.length}، أغلاط ${er}) وبدي النسخة الكاملة.`;
-  const G=window.GATE,buy=`<a class="btn go" id="buy" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}">بدي النسخة الكاملة</a><p class="dim" style="text-align:center">بيفتح واتساب مع أنور.</p>`,
-    key=!G?'':G.web?`<a class="btn" href="${G.openUrl}">معك مفتاح؟ افتحو بالتطبيق</a>`:`<label>معك مفتاح؟ حطّو هون<input class="tx" id="ky" dir="ltr" placeholder="MEA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center"></label><p id="kyE" class="miss" style="border:0" hidden></p><div class="row"><button class="btn go" id="kyG">افتح النسخة الكاملة</button></div>`;
-  // جوّا التطبيق: ما في شراء ولا روابط دفع (Google Play)
-  app.innerHTML=top_('النسخة الكاملة')+`<h1 style="margin:18px 0 8px">${why=='save'?(G?.inapp?'الحفظ بدّو مفتاح':'الحفظ بالنسخة المدفوعة'):all?'خلّصت العينة':G?.inapp?'هيدا الدرس بدّو مفتاح':'هيدا الدرس بالنسخة المدفوعة'}</h1><p>${ar(DM.pitch)}</p><ul class="pl">${DM.get.map(x=>`<li>${ar(x)}</li>`).join('')}</ul>${G?.inapp?'':buy}${key}${all?'':'<div class="row"><button class="btn" id="cn">كمّل العينة</button></div>'}`;
-  $('#kyG')?.addEventListener('click',async()=>{const b=$('#kyG'),e=$('#kyE');b.disabled=true;b.textContent='عم نفحص المفتاح…';const x=await G.unlock($('#ky').value);if(x.ok)return location.reload();b.disabled=false;b.textContent='افتح النسخة الكاملة';e.hidden=false;e.innerHTML=ar(x.msg)});
-  back();$('#cn')?.addEventListener('click',()=>go(learn,LESSONS.findIndex(l=>!D.done[l.id])))}
+function pay(why){home();GATE.lock(why||(nDone()==LESSONS.length?'end':'lesson'))}
 function home(){
   const d=nDone(),p=pDone(),nx=LESSONS.findIndex(l=>!D.done[l.id]);reset();
-  app.innerHTML=`${window.GATE?'<a class="bk2" href="../../app/#tools">› التطبيق</a>':''}<h1 id="ttl">${ar(NAME)}</h1>${DM?'<p class="tag" style="margin:0 0 4px">عينة مجانية</p>':''}${panel()}${device()}
+  app.innerHTML=`${window.GATE?'<a class="bk2" href="../../app/#tools">› التطبيق</a>':''}<h1 id="ttl">${ar(NAME)}</h1>${DM?'<p class="tag" style="margin:0 0 4px">'+GATE.tag+'</p>':''}${panel()}${device()}
   ${!D.name?`<div id="who" hidden><label>اسمك<input class="tx" id="nm" autocomplete="name"></label><label>رقم الواتساب (إذا بدّك)<input class="tx" id="ph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div><div class="row"><button class="btn go" id="start">بلّش التعلّم</button></div>`:
   `<div class="row"><button class="btn go" id="cont">${nx>=0?'كمّل: '+ar(LESSONS[nx].name):DM?'افتح النسخة الكاملة':p<5?'كمّل المشاريع':'شوف نتيجتك'}</button></div><div class="row"><button class="btn" id="rep">نتيجتي</button></div>`}
   <div class="bar" style="margin-top:20px"><i style="width:${(d+p)/((DM?DM.total:NL)+5)*100}%"></i></div>
@@ -176,7 +319,7 @@ function project(i){
     else{save();const names=!q.blind||P.tries>2;$('#res').innerHTML=`<h2 style="margin-top:20px">صح ${tot-bad} من ${tot}</h2>${names?(ex.length?`<div class="miss"><b>${ar(`غيّرت برنامج ${ex.map(n=>n.padStart(2,'0')).join(' و ')} وما كان مطلوب`)}</b></div>`:'')+fail.map(([c])=>`<details class="grp"><summary><b>${ar(c[2])}</b><span></span></summary><p class="dim">${ar(c[0]=='bms'?'شوف كبسة كيبل BMS من فوق':'راجع برنامج '+String(c[0]).padStart(2,'0'))}</p></details>`).join(''):'<p>بعد في أغلاط، والزبون رح يرجع يتصل. فتّش أكتر. بعد 3 محاولات بيطلعلك وين.</p>'}`}
     $('#res').scrollIntoView({block:'start'})}}
 function reportText(){
-  const nm=id=>LESSONS.find(l=>l.id==id).name,E=Object.entries(D.err).map(([id,o])=>[id,Object.values(o).reduce((a,b)=>a+b,0),o]).sort((a,b)=>b[1]-a[1]);
+  const nm=id=>(LESSONS.find(l=>l.id==id)||{name:id}).name,E=Object.entries(D.err).map(([id,o])=>[id,Object.values(o).reduce((a,b)=>a+b,0),o]).sort((a,b)=>b[1]-a[1]);
   const L=['نتيجة '+NAME,'الاسم: '+D.name];if(D.phone)L.push('الرقم: '+D.phone);
   L.push(`الدروس: ${nDone()} من ${NL}`,`المشاريع: ${pDone()} من 5`,`أغلاط الأسئلة: ${E.reduce((a,b)=>a+b[1],0)}`);if(D.coachUsed)L.push('ملاحظة: انفتح وضع المدرّب');
   if(E.length){L.push('','أكتر دروس خربط فيها:');for(const[id,n,o]of E.slice(0,6)){L.push(`- ${nm(id)}: ${n}`);const w=Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0];L.push('  '+(w.length>70?w.slice(0,70)+'…':w))}}
@@ -189,5 +332,34 @@ function report(){
 addEventListener('resize',badges);if(window.GATE?.name&&!D.name){D.name=GATE.name.slice(0,40);save()}
 window.SIMSTAT=()=>({lessons:nDone(),total:NL,projects:pDone(),mistakes:Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0),data:{text:reportText()}});
 window.V_=V;
+const FXD={};
+// [الاسم، الرسمة، الاسم بالإنجليزي، شو صار، شو بتعمل، صيانة؟]
+const FXL={};
+const FXI=(()=>{const s=(c,b)=>`<svg class="fi ${c}" viewBox="0 0 64 44" aria-hidden="true">${b}</svg>`,sp='<path class="sp" d="M32 6l3 9 9-3-5 8 9 4-9 3 4 8-9-4-3 9-3-9-9 4 5-8-9-3 9-4-5-8 9 3z"/>';
+return{
+short:s('i-sh',`<g class="wa"><path class="r" d="M2 14H18Q26 14 29 20"/><path class="cu" d="M29 20l3 4"/></g><g class="wb"><path class="b" d="M62 34H46Q38 34 35 28"/><path class="cu" d="M35 28l-3-4"/></g>${sp}`),
+over:s('i-ov','<path d="M12 36a20 20 0 1 1 40 0"/><path class="r" d="M45 21a20 20 0 0 1 7 15"/><path class="nd" d="M32 36V20"/><circle cx="32" cy="36" r="3" class="f"/>'),
+surge:s('i-su','<path class="dm" d="M4 38H60"/><path class="wv" d="M4 30h14l5-4 6-20 6 28 5-6h20"/>'),
+fan:s('i-fa','<rect x="13" y="3" width="38" height="38" rx="5"/><g class="bl"><circle cx="32" cy="22" r="3" class="f"/><path d="M32 19q-7-9 1-13 7 4-1 13M35 22q9-7 13 1-4 7-13-1M32 25q7 9-1 13-7-4 1-13M29 22q-9 7-13-1 4-7 13 1"/></g><path class="x" d="M20 10l24 24M44 10 20 34"/>'),
+heat:s('i-he','<path d="M27 26V8a5 5 0 0 1 10 0v18a9 9 0 1 1-10 0z"/><path class="mr" d="M32 33V12"/><circle class="rf" cx="32" cy="33" r="5"/><path class="dm" d="M42 10h6M42 17h6M42 24h6"/>'),
+low:s('i-lo','<path class="dm" d="M6 22H58" stroke-dasharray="4 4"/><path class="wl" d="M6 22q6.500-26 13 0t13 0 13 0 13 0"/>'),
+high:s('i-hi','<path class="dm" d="M6 22H58" stroke-dasharray="4 4"/><path class="wh" d="M6 22q6.500-14 13 0t13 0 13 0 13 0"/>'),
+freq:s('i-fr','<path class="wf" d="M4 22q4-20 8 0t8 0 8 0 8 0 8 0 8 0 8 0"/>'),
+blow:s('i-bl','<rect x="10" y="10" width="40" height="24" rx="4"/><path d="M54 18v8"/><path class="lv" d="M15 15v14M22 15v14M29 15v14M36 15v14M43 15v14"/>'),
+bhigh:s('i-bh','<rect x="10" y="10" width="40" height="24" rx="4"/><path d="M54 18v8M30 16v12M24 22h12"/><path class="up" d="M10 6l6-4 6 4M42 6l6-4 6 4"/>'),
+bcut:s('i-bc','<rect x="4" y="12" width="26" height="20" rx="4"/><path d="M34 18v8"/><path class="r cl" d="M34 22h10"/><path class="r" d="M50 22h12"/><path class="x" d="M44 14l6 16M50 14l-6 16"/>'),
+pv:s('i-pv','<path d="M16 8H54L46 34H8zM29 8l-8 26M41 8l-8 26M12 21H50"/><path class="x" d="M50 24l10 14M60 24 50 38"/>'),
+iso:s('i-is','<path class="r" d="M4 14H60"/><path class="dr" d="M32 14c-6 8-6 12 0 12s6-4 0-12"/><path d="M22 34h20M26 38h12M30 42h4"/>'),
+arc:s('i-ar',`<path class="r" d="M2 22h20M20 16v12M42 22h20M44 16v12"/>${sp}`),
+bus:s('i-bu',`<rect x="6" y="6" width="52" height="32" rx="3"/><rect x="24" y="15" width="16" height="14" rx="2"/><path d="M28 15V6M36 15V6M28 29v9M36 29v9M24 22H6M40 22h18"/><circle cx="14" cy="13" r="3"/><circle cx="50" cy="31" r="3"/>${sp}`),
+sens:s('i-se','<circle cx="32" cy="22" r="15"/><circle cx="32" cy="22" r="7"/><path class="r" d="M2 22h23M39 22h23"/><path class="x" d="M20 10l24 24M44 10 20 34"/>'),
+relay:s('i-re','<rect x="8" y="6" width="48" height="32" rx="3"/><path d="M8 28h14M42 28h14"/><path class="ct" d="M22 28 42 28"/><path d="M26 12h12v6H26z"/>'),
+comm:s('i-co','<rect x="2" y="12" width="16" height="20" rx="3"/><rect x="46" y="12" width="16" height="20" rx="3"/><path class="g c1" d="M18 22h9"/><path class="g c2" d="M46 22h-9"/><path class="x" d="M27 15l10 14M37 15 27 29"/>'),
+stop:s('i-st','<circle cx="32" cy="22" r="17"/><circle class="rf" cx="32" cy="22" r="10"/>')}})();
+/* ---------- قسم الأعطال: كل كبسة بتعمل عطل، وكبسة تانية بتصلّح السبب ---------- */
+const FX=(()=>{const L=[["short","شورت: شريطين ببعض","short"],["over","Overload","over"],["uv","Under voltage","low"],["ov","Over voltage","high"],["fan","المروحة وقفت","fan"],["heat","الجهاز حامي","heat"],["bus","بورد الـ DC: فولت عالي","bus"],["buslo","بورد الـ DC: فولت واطي","bus"],["busst","بورد الـ DC ما أقلع","bus"],["blow","البطارية فضيت","blow"],["bhigh","البطارية فولتها عالي","bhigh"],["pvhi","الألواح فولتها عالي","pv"],["pvshort","شورت عالألواح","arc"],["pvpw","قدرة الألواح زايدة","pv"],["pvoc","أمبير الألواح عالي","surge"],["outhi","خرج البيت عالي","high"],["outlo","خرج البيت واطي","low"],["sens","حسّاس الأمبير خربان","sens"]],h0=home;home=(...a)=>{h0(...a);$('.pan').insertAdjacentHTML('afterend','<section class="flt" aria-label="الأعطال"><div class="flh"><h2>الأعطال <small>بالنسخة الكاملة</small></h2></div><div class="fls">'+L.map(x=>'<button class="fch" data-fx="'+x[0]+'" style="opacity:.6">'+FXI[x[2]]+'<span>'+ar(x[1])+'</span></button>').join('')+'</div></section>');app.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>GATE.lock('fault')));$('.fls').scrollLeft=0};return{}})();
+const SHD={};
+/* ---------- ورقة البطارية وورقة الزبون ---------- */
+const SHT={};
 home();
 }
