@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قياس السطح | MrElectroAI</title>
-<meta name="description" content="قيس سطح أي بناية من القمر الصناعي واحسب توزيع الألواح الشمسية.">
+<meta name="description" content="قِس سطح أي بناية من صور القمر الصناعي واحسب توزيع الألواح الشمسية.">
 <meta name="theme-color" content="#F5F8F7">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -234,7 +234,7 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
 
 <div class="livearea" id="live"></div>
 <div class="loading" id="loading"><div class="lbox">
-  <div class="spin"></div><div class="ltxt" id="ltxt">عم نحمّل الخريطة...</div></div></div>
+  <div class="spin"></div><div class="ltxt" id="ltxt">جارٍ تحميل الخريطة...</div></div></div>
 
 <div class="wrap">
   <div class="prog" id="prog"></div>
@@ -242,7 +242,7 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
   <!-- 0 الورشة -->
   <section class="scr on" data-k="0">
     <h1>ورشة جديدة</h1>
-    <p class="lede">اسم الورشة بس — والباقي بيجي خطوة خطوة.</p>
+    <p class="lede">اسم الورشة فقط — والباقي يأتي خطوة بخطوة.</p>
     <div class="card">
       <label class="lbl">اسم الورشة أو الزبون</label>
       <input id="jName" placeholder="بناية أبو خالد — صيدا">
@@ -255,25 +255,25 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
 
   <!-- 1 الموقع -->
   <section class="scr" data-k="1">
-    <h1>وين البناية؟</h1>
+    <h1>أين تقع البناية؟</h1>
     <p class="lede">اكتب اسم المنطقة، أو الصق الإحداثيات من الخرائط.</p>
     <div class="card">
       <label class="lbl">المنطقة أو الإحداثيات</label>
       <input id="loc" class="mb" placeholder="الحمرا بيروت — أو 33.8956, 35.5025">
       <div class="brow">
-        <button class="btn main" id="goBtn">🔍 روح عالموقع</button>
+        <button class="btn main" id="goBtn">🔍 انتقل إلى الموقع</button>
         <button class="btn" id="meBtn">📍 موقعي</button>
       </div>
       <div id="results"></div>
     </div>
     <div class="card">
-      <label class="lbl">عدد الطوابق <span class="opt">(اختياري — بيحدد دقة القياس)</span></label>
+      <label class="lbl">عدد الطوابق <span class="opt">(اختياري — يحدّد دقة القياس)</span></label>
       <select id="floors">
-        <option value="">— ما بعرف —</option>
+        <option value="">— لا أعرف —</option>
         <option value="1">أرضي أو طابق</option>
         <option value="3">2 – 3 طوابق</option>
         <option value="6">4 – 6 طوابق</option>
-        <option value="10">7 طوابق أو أكتر</option>
+        <option value="10">7 طوابق أو أكثر</option>
       </select>
       <div id="accNote"></div>
       <div id="elevNote"></div>
@@ -283,12 +283,12 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
   <!-- 2 الرسم -->
   <section class="scr" data-k="2">
     <h1>ارسم السطح</h1>
-    <div class="hint"><b>الرسم سهل:</b> اضغط على زوايا السطح وحدة وحدة.<br>
-      • <b>سحب النقطة</b> بيظبّط مكانها &nbsp;• <b>النقطة الصغيرة بنص الضلع</b> بتضيف زاوية جديدة<br>
-      • من اللائحة تحت بتحذف أي نقطة أو بتروح عليها</div>
+    <div class="hint"><b>الرسم سهل:</b> اضغط على زوايا السطح واحدة تلو الأخرى.<br>
+      • <b>سحب النقطة</b> يضبط مكانها &nbsp;• <b>النقطة الصغيرة في منتصف الضلع</b> تضيف زاوية جديدة<br>
+      • من القائمة في الأسفل تحذف أي نقطة أو تنتقل إليها</div>
     <div class="mapwrap">
       <div class="msearch">
-        <input id="mq" placeholder="🔍 دوّر عن منطقة أو الصق إحداثيات..." autocomplete="off">
+        <input id="mq" placeholder="🔍 ابحث عن منطقة أو الصق إحداثيات..." autocomplete="off">
         <button id="mqBtn">بحث</button>
       </div>
       <div class="mres" id="mres"></div>
@@ -328,10 +328,10 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
         <div><label class="lbl">قدرة اللوح (واط)</label><input id="cp" type="number" value="550"></div>
         <div><label class="lbl">طريقة التركيب</label>
           <select id="tilt">
-            <option value="0" selected>نايمة على المنصّة (بدون ميل)</option>
-            <option value="30">مايلة 30°</option>
-            <option value="40">مايلة 40°</option>
-            <option value="45">مايلة 45°</option>
+            <option value="0" selected>أفقية على المنصّة (بلا ميل)</option>
+            <option value="30">مائلة 30°</option>
+            <option value="40">مائلة 40°</option>
+            <option value="45">مائلة 45°</option>
           </select></div>
       </div>
       <div class="two" style="margin-top:10px" id="orientBox">
@@ -353,9 +353,9 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
       <div style="margin-top:10px">
         <label class="lbl">نمط الممرات بين الألواح <span class="opt">(للتنظيف والصيانة)</span></label>
         <select id="rowGroup">
-          <option value="0">بلا ممرات — الألواح متلاصقة بالكامل (أكبر عدد)</option>
-          <option value="1">ممر بعد كل صف — أريح تنظيف، أقل عدد</option>
-          <option value="2" selected>ممر كل صفّين — توازن جيد (موصى فيه)</option>
+          <option value="0">بلا ممرات — الألواح متلاصقة تماماً (أكبر عدد)</option>
+          <option value="1">ممر بعد كل صف — تنظيف أسهل، وعدد أقل</option>
+          <option value="2" selected>ممر كل صفّين — توازن جيد (موصى به)</option>
           <option value="3">ممر كل 3 صفوف</option>
           <option value="4">ممر كل 4 صفوف — أكبر عدد مع ممرات</option>
         </select>
@@ -377,16 +377,16 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
 <div class="ask" id="ask">
   <div class="abox">
     <button class="ax" id="askX">×</button>
-    <h3>بدك تركّب ألواح على هالسطح؟</h3>
-    <p>إذا إي، حطّ قياس اللوح وبنضيف حساب الألواح للمخطط.</p>
+    <h3>هل تريد تركيب ألواح على هذا السطح؟</h3>
+    <p>إذا نعم، أدخل قياس اللوح وسنضيف حساب الألواح إلى المخطط.</p>
     <div class="three">
       <div><label class="lbl">الطول (م)</label><input id="aL" type="number" step="0.01" value="2.27"></div>
       <div><label class="lbl">العرض (م)</label><input id="aW" type="number" step="0.01" value="1.13"></div>
       <div><label class="lbl">القدرة (واط)</label><input id="aP" type="number" value="550"></div>
     </div>
-    <p class="std">القياس القياسي: <b>2.27 × 1.13 م</b> — بدّلو إذا لوحك مختلف.</p>
-    <button class="btn main" id="askYes">إي — احسب الألواح</button>
-    <button class="btn" id="askNo">لأ — قياسات السطح فقط</button>
+    <p class="std">القياس القياسي: <b>2.27 × 1.13 م</b> — غيّره إذا كان لوحك مختلفاً.</p>
+    <button class="btn main" id="askYes">نعم — احسب الألواح</button>
+    <button class="btn" id="askNo">لا — قياسات السطح فقط</button>
   </div>
 </div>
 
@@ -417,8 +417,8 @@ function say(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); set
 
 /* ─── الخريطة ─── */
 if(typeof L === 'undefined'){
-  $('map').outerHTML = '<div class="alert"><b>الخريطة ما حمّلت:</b> افتح الأداة من رابط الموقع '
-    + 'بالمتصفح مباشرة — المعاينة داخل التطبيقات بتحجب مكتبة الخرائط.</div>';
+  $('map').outerHTML = '<div class="alert"><b>لم تُحمَّل الخريطة:</b> افتح الأداة من رابط الموقع '
+    + 'في المتصفح مباشرة — المعاينة داخل التطبيقات تحجب مكتبة الخرائط.</div>';
 } else {
   map = L.map('map',{center:[33.8938,35.5018],zoom:18,zoomSnap:.5,wheelPxPerZoomLevel:80});
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -474,7 +474,7 @@ function redraw(){
       const mid = [(p[0]+q[0])/2, (p[1]+q[1])/2];
       const mm = L.marker(mid,{icon:L.divIcon({className:'',iconSize:[24,24],
         html:'<div style="width:14px;height:14px;border-radius:50%;background:#0E8F6E;opacity:.55;'
-          + 'border:2px solid #fff;margin:5px;cursor:copy" title="ضيف زاوية هون"></div>'})}).addTo(map);
+          + 'border:2px solid #fff;margin:5px;cursor:copy" title="أضف زاوية هنا"></div>'})}).addTo(map);
       mm.on('click', ev => { L.DomEvent.stopPropagation(ev);
         pts.splice(i+1,0,mid); redraw(); });
       marks.push(mm);
@@ -491,7 +491,7 @@ function drawPtList(){
     ? pts.map((p,i)=>'<span class="p" data-i="'+i+'"><b>'+(i+1)+'</b>'
         + '<span>'+(i<pts.length-1||pts.length>2 ? sidesLen(i)+' م' : '')+'</span>'
         + '<button data-x="'+i+'" title="احذف النقطة">×</button></span>').join('')
-      + '<span class="p" style="border-style:dashed"><span>اسحب أي نقطة على الخريطة لتظبّطها</span></span>'
+      + '<span class="p" style="border-style:dashed"><span>اسحب أي نقطة على الخريطة لضبطها</span></span>'
     : '';
 }
 function sidesLen(i){
@@ -510,8 +510,8 @@ $('ptlist').onclick = e => {
 $('addOn').onchange = () => {
   const on = $('addOn').checked;
   document.querySelector('.toggle').classList.toggle('off', !on);
-  $('tgTxt').textContent = on ? 'وضع التحديد مفتوح' : 'وضع التحديد مقفول';
-  $('tgSub').textContent = on ? 'اضغط على زوايا السطح لتضيف نقاط' : 'فيك تحرّك وتكبّر الخريطة بأمان';
+  $('tgTxt').textContent = on ? 'وضع التحديد مفتوح' : 'وضع التحديد مغلق';
+  $('tgSub').textContent = on ? 'اضغط على زوايا السطح لتضيف نقاط' : 'يمكنك تحريك الخريطة وتكبيرها بأمان';
   if(map) map.getContainer().style.cursor = on ? 'crosshair' : '';
 };
 $('undoBtn').onclick = () => { pts.pop(); redraw(); };
@@ -610,7 +610,7 @@ function go(k){
   $('prog').innerHTML = FLOW.map((_,i)=>'<i class="'+(i<=k?'on':'')+'"></i>').join('');
   $('stepTxt').textContent = (k+1)+' / '+FLOW.length;
   $('back').style.visibility = k ? 'visible' : 'hidden';
-  $('next').textContent = k===0?'التالي ←' : k===1?'ارسم السطح ←' : k===2?'شوف النتيجة ←' : '🖨️ مخطط PDF';
+  $('next').textContent = k===0?'التالي ←' : k===1?'ارسم السطح ←' : k===2?'اعرض النتيجة ←' : '🖨️ مخطط PDF';
   $('live').classList.toggle('on', k===2 && area(pts)>1);
   if(k===2 && map) setTimeout(()=>map.invalidateSize(),120);
   if(k===3) calc();
@@ -631,7 +631,7 @@ function drawJobs(){
     + '<small>'+j.date+' · '+j.pts.length+' نقاط</small></span>'
     + '<span class="jv">'+j.area.toFixed(0)+' م²</span>'
     + '<button class="x" data-del="'+j.id+'">×</button></div>').join('')
-    : '<div class="empty">ما في ورش محفوظة بعد.</div>';
+    : '<div class="empty">لا توجد ورش محفوظة بعد.</div>';
 }
 $('jobs').onclick = e => {
   const d = e.target.closest('[data-del]');
@@ -669,7 +669,7 @@ function suggestTilt(){
   const el = $('elevNote');
   if(el) el.innerHTML = '<div class="note"><b>الارتفاع عن سطح البحر: '+Math.round(ELEV)+' متر</b> — '+zone+'.<br>'
     + 'الزاوية المقترحة: <b>'+t+'°</b>'
-    + (t==='45' ? ' — الشمس أوطى بالشتا، والثلج بينزلق عن اللوح بدل ما يتراكم.' : '')
+    + (t==='45' ? ' — الشمس أخفض في الشتاء، والثلج ينزلق عن اللوح بدلاً من أن يتراكم.' : '')
     + '</div>';
   if($('tilt') && !$('tilt').dataset.touched){ $('tilt').value = t; if(scr===3) calc(); }
 }
@@ -679,7 +679,7 @@ const ACC = { '':10, '1':4, '3':8, '6':15, '10':25 };
 $('floors').onchange = () => {
   const e = ACC[$('floors').value];
   $('accNote').innerHTML = $('floors').value
-    ? (e>=15 ? '<div class="alert"><b>بناية عالية:</b> نسبة الخطأ بتوصل ±'+e+'% لأن البناية بتبيّن مايلة بصورة القمر الصناعي. الزيارة ضرورية قبل أي التزام بسعر.</div>'
+    ? (e>=15 ? '<div class="alert"><b>بناية عالية:</b> قد تصل نسبة الخطأ إلى ±'+e+'% لأن البناية تظهر مائلة في صورة القمر الصناعي. الزيارة ضرورية قبل أي التزام بسعر.</div>'
              : '<div class="note"><b>نسبة الخطأ المتوقعة:</b> ±'+e+'%</div>')
     : '';
 };
@@ -692,15 +692,15 @@ $('goBtn').onclick = async () => {
   if(m && map){ map.setView([+m[1],+m[2]],20); $('results').innerHTML='';
     fetchElev(+m[1],+m[2]); return say('وصلنا'); }
   if(!t) return say('اكتب اسم المنطقة');
-  $('results').innerHTML = '<div class="note">عم ندوّر...</div>';
+  $('results').innerHTML = '<div class="note">جارٍ البحث...</div>';
   try{
     const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(t));
     const d = await r.json();
     $('results').innerHTML = d.length ? d.map(x =>
       '<button class="btn" data-la="'+x.lat+'" data-lo="'+x.lon+'" style="text-align:right;justify-content:flex-start">'
       + '📍 '+x.display_name.split(',').slice(0,3).join('،')+'</button>').join('')
-      : '<div class="note">ما لقينا المكان — جرّب اسم أوضح أو الصق الإحداثيات.</div>';
-  }catch(e){ $('results').innerHTML = '<div class="note">ما قدرنا ندوّر — الصق الإحداثيات بدل الاسم.</div>'; }
+      : '<div class="note">لم نجد المكان — جرّب اسماً أوضح أو الصق الإحداثيات.</div>';
+  }catch(e){ $('results').innerHTML = '<div class="note">تعذّر البحث — الصق الإحداثيات بدلاً من الاسم.</div>'; }
 };
 $('results').onclick = e => { const b = e.target.closest('[data-la]'); if(!b||!map) return;
   map.setView([+b.dataset.la,+b.dataset.lo],20); $('results').innerHTML='';
@@ -708,8 +708,8 @@ $('results').onclick = e => { const b = e.target.closest('[data-la]'); if(!b||!m
 /* جوّا التطبيق ما منطلب الموقع (سياسة Google Play): بتكتب المنطقة أو بتحرّك الخريطة */
 if(/MrElectroAIApp/.test(navigator.userAgent)&&$('meBtn'))$('meBtn').style.display='none';
 $('meBtn').onclick = () => {
-  if(!navigator.geolocation||!map) return say('ما بيدعم تحديد الموقع');
-  say('عم نحدّد موقعك...');
+  if(!navigator.geolocation||!map) return say('لا يدعم تحديد الموقع');
+  say('جارٍ تحديد موقعك...');
   /* أول قراءة سريعة (تقريبية) لننتقل فوراً */
   navigator.geolocation.getCurrentPosition(p=>{
     map.setView([p.coords.latitude,p.coords.longitude],19);
@@ -719,7 +719,7 @@ $('meBtn').onclick = () => {
       map.setView([q.coords.latitude,q.coords.longitude],20);
       say('ضبطنا الموقع بدقة '+Math.round(q.coords.accuracy)+' م');
     }, ()=>{}, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
-  }, ()=>say('ما قدرنا نحدّد موقعك — اكتب المنطقة أو الصق الإحداثيات'),
+  }, ()=>say('تعذّر تحديد موقعك — اكتب المنطقة أو الصق الإحداثيات'),
      {enableHighAccuracy:false, timeout:5000, maximumAge:60000});
 };
 
@@ -766,7 +766,7 @@ $('pathW').addEventListener('input', calc);
 
 function calc(){
   const A = area(pts);
-  if(A<1 || !map){ $('out').innerHTML = '<div class="card"><div class="empty">ارسم السطح أول.</div></div>'; return; }
+  if(A<1 || !map){ $('out').innerHTML = '<div class="card"><div class="empty">ارسم السطح أولاً.</div></div>'; return; }
   const pl = parseFloat($('cl').value)||2.27, pwd = parseFloat($('cw').value)||1.13, w = parseFloat($('cp').value)||550;
   const tilt = parseFloat($('tilt').value)||0;
   const orientVal = $('orient').value;
@@ -786,10 +786,10 @@ function calc(){
 
   /* نصيحة الميل */
   $('tiltNote').innerHTML = tilt
-    ? '<div class="note" style="margin-top:10px"><b>ميل '+tilt+'°:</b> بتخسر عدد ألواح مقابل إنتاج أعلى للوح الواحد. '
-      + '<b>بالمناطق الجبلية بلبنان 45° أفضل</b> — الشمس أوطى بالشتا، والثلج بينزلق عن اللوح بدل ما يتراكم.</div>'
-    : '<div class="note" style="margin-top:10px"><b>نايمة:</b> أكبر عدد ألواح بنفس المساحة، بدون ظل بين الصفوف. '
-      + 'بالمقابل الإنتاج للوح أقل ~10–15% والتنظيف بدو اهتمام أكتر.</div>';
+    ? '<div class="note" style="margin-top:10px"><b>ميل '+tilt+'°:</b> تخسر عدداً من الألواح مقابل إنتاج أعلى للوح الواحد. '
+      + '<b>في المناطق الجبلية في لبنان 45° أفضل</b> — الشمس أخفض في الشتاء، والثلج ينزلق عن اللوح بدلاً من أن يتراكم.</div>'
+    : '<div class="note" style="margin-top:10px"><b>أفقية:</b> أكبر عدد ألواح في المساحة نفسها، بلا ظل بين الصفوف. '
+      + 'في المقابل، إنتاج اللوح أقل بنحو 10–15%، والتنظيف يحتاج إلى عناية أكبر.</div>';
 
   layers.forEach(l=>map.removeLayer(l)); layers = [];
 
@@ -802,7 +802,7 @@ function calc(){
     + '<div class="ring">'+ring(A.toFixed(0),'م² مساحة','#0E8F6E',Math.min(1,A/500))
       + '<div class="cap">من ' + (A*(1-err/100)).toFixed(0) + ' لـ ' + (A*(1+err/100)).toFixed(0) + ' م²</div></div>'
     + '<div class="ring">'+ring(kwp.toFixed(1),'kWp قدرة','#B7791F',Math.min(1,kwp/40))
-      + '<div class="cap">إنتاج ~' + (kwp*4.5*(tilt?1.12:1)).toFixed(0) + ' kWh باليوم</div></div>'
+      + '<div class="cap">إنتاج ~' + (kwp*4.5*(tilt?1.12:1)).toFixed(0) + ' kWh في اليوم</div></div>'
     + '<div class="ring wide">'+ring(n,'لوح '+w+'W','#2B6CB0',Math.min(1,n/80))
       + '<div class="cap">المدى المتوقع: ' + lo + ' – ' + hi + ' لوح</div></div>'
     + '</div>';
@@ -810,28 +810,28 @@ function calc(){
   /* دوائر ساعات الشمس */
   h2 += '<div class="card"><h2>☀️ ساعات الشمس الفعّالة</h2><div class="rings" style="margin:0">'
     + '<div class="ring">'+ring(sun.summer.toFixed(1),'ساعة صيفاً','#E2622C',sun.summer/8)
-      + '<div class="cap">إنتاج ~'+(kwp*sun.summer).toFixed(0)+' kWh باليوم</div></div>'
+      + '<div class="cap">إنتاج ~'+(kwp*sun.summer).toFixed(0)+' kWh في اليوم</div></div>'
     + '<div class="ring">'+ring(sun.winter.toFixed(1),'ساعة شتاءً','#2B6CB0',sun.winter/8)
-      + '<div class="cap">إنتاج ~'+(kwp*sun.winter).toFixed(0)+' kWh باليوم</div></div>'
+      + '<div class="cap">إنتاج ~'+(kwp*sun.winter).toFixed(0)+' kWh في اليوم</div></div>'
     + '<div class="ring wide">'+ring(sun.year.toFixed(1),'ساعة معدّل السنة','#B7791F',sun.year/8)
       + '<div class="cap">إنتاج سنوي ~'+Math.round(kwp*sun.year*365).toLocaleString('en-US')+' kWh</div></div>'
     + '</div>'
-    + '<div class="note" style="margin-top:11px"><b>ملاحظة:</b> هالأرقام متوسطات لخط عرض '
-    + lat0.toFixed(1) + '° ' + (tilt?('وميل '+tilt+'°'):'وألواح نايمة')
-    + '. الغيم والغبار والظل بيقلّلوها فعلياً 5–15%.</div></div>';
+    + '<div class="note" style="margin-top:11px"><b>ملاحظة:</b> هذه الأرقام متوسطات لخط عرض '
+    + lat0.toFixed(1) + '° ' + (tilt?('وميل '+tilt+'°'):'وألواح أفقية')
+    + '. الغيوم والغبار والظل تقلّلها فعلياً بنسبة 5–15%.</div></div>';
 
   /* مقارنة */
-  if(tilt) h2 += '<div class="card"><h2>⚖️ نايمة ولا مايلة؟</h2>'
+  if(tilt) h2 += '<div class="card"><h2>⚖️ أفقية أم مائلة؟</h2>'
     + '<div class="cmp">'
-    + '<div class="c'+(tilt?'':' win')+'"><b>نايمة</b><span class="n">'+nFlat+' لوح</span>'
+    + '<div class="c'+(tilt?'':' win')+'"><b>أفقية</b><span class="n">'+nFlat+' لوح</span>'
       + '<small>'+kwFlat.toFixed(1)+' kWp · إنتاج ~'+(kwFlat*4.5).toFixed(0)+' kWh/يوم</small></div>'
-    + '<div class="c win"><b>مايلة '+tilt+'°</b><span class="n">'+n+' لوح</span>'
+    + '<div class="c win"><b>مائلة '+tilt+'°</b><span class="n">'+n+' لوح</span>'
       + '<small>'+kwp.toFixed(1)+' kWp · إنتاج ~'+(kwp*4.5*1.12).toFixed(0)+' kWh/يوم</small></div>'
     + '</div>'
     + '<div class="note" style="margin-top:11px"><b>الخلاصة:</b> '
     + (kwFlat*4.5 > kwp*4.5*1.12
-        ? 'على هالسطح، <b>النايمة بتعطي إنتاج أكبر</b> لأن عدد الألواح الزيادة بيغطي فرق الكفاءة.'
-        : 'على هالسطح، <b>المايلة بتعطي إنتاج أكبر</b> رغم قلة العدد.')
+        ? 'على هذا السطح، <b>الأفقية تعطي إنتاجاً أكبر</b> لأن الألواح الإضافية تعوّض فرق الكفاءة.'
+        : 'على هذا السطح، <b>المائلة تعطي إنتاجاً أكبر</b> رغم قلة العدد.')
     + '</div></div>';
 
   h2 += '<div class="card" style="padding:12px">'
@@ -842,9 +842,9 @@ function calc(){
     + '<div class="row"><span class="k">المساحة</span><span class="v">'+A.toFixed(0)+' م²</span></div>'
     + '<div class="row"><span class="k">المحيط</span><span class="v">'+S.reduce((a,b)=>a+b,0).toFixed(1)+' م</span></div>'
     + '<div class="row"><span class="k">قياس اللوح</span><span class="v">'+pl+' × '+pwd+' م</span></div>'
-    + '<div class="row"><span class="k">طريقة التركيب</span><span class="v">'+(tilt?'مايلة '+tilt+'°':'نايمة')+'</span></div>'
+    + '<div class="row"><span class="k">طريقة التركيب</span><span class="v">'+(tilt?'مائلة '+tilt+'°':'أفقية')+'</span></div>'
     + '<div class="row"><span class="k">بين لوح ولوح</span><span class="v">2 سم</span></div>'
-    + (tilt ? '<div class="row"><span class="k">بين صف وصف<small>لتفادي ظل الشتا</small></span><span class="v">'
+    + (tilt ? '<div class="row"><span class="k">بين صف وصف<small>لتفادي ظل الشتاء</small></span><span class="v">'
         + shadowGap(pl,tilt).toFixed(2)+' م</span></div>'
       : '')
     + (rowGroup>0 ? '<div class="row"><span class="k">ممر التنظيف<small>كل '+rowGroup+' صف'+(rowGroup>1?'وف':'')+'</small></span><span class="v">'+Math.round(PATH*100)+' سم</span></div>'
@@ -856,15 +856,15 @@ function calc(){
     + '</div></div>';
 
   h2 += '<div class="card"><h2>⚠️ انتبه</h2>'
-    + (err>=15 ? '<div class="alert"><b>بناية عالية — الخطأ ±'+err+'%:</b> صورة القمر الصناعي بتبيّن البناية مايلة، فحواف السطح مزحوطة عن مكانها الحقيقي.</div>' : '')
-    + '<div class="alert"><b>تقدير أوّلي:</b> الأداة ما بتشوف ارتفاع الجدران ولا الظل من بناية جارة ولا وضع السطح. الزيارة ضرورية قبل التنفيذ.</div>'
+    + (err>=15 ? '<div class="alert"><b>بناية عالية — الخطأ ±'+err+'%:</b> تُظهر صورة القمر الصناعي البناية مائلة، فتكون حواف السطح منزاحة عن مكانها الحقيقي.</div>' : '')
+    + '<div class="alert"><b>تقدير أوّلي:</b> لا ترى الأداة ارتفاع الجدران ولا الظل من بناية مجاورة ولا حالة السطح. الزيارة ضرورية قبل التنفيذ.</div>'
     + '</div>';
 
   const msg = 'قياس سطح — ' + ($('jName').value.trim()||'ورشة') + '\n'
     + '• المساحة: ' + A.toFixed(0) + ' م² (±' + err + '%)\n'
-    + '• الألواح: ' + n + ' لوح ' + w + 'W (' + kwp.toFixed(1) + ' kWp)' + (tilt?' — ميل '+tilt+'°':' — نايمة') + '\n'
+    + '• الألواح: ' + n + ' لوح ' + w + 'W (' + kwp.toFixed(1) + ' kWp)' + (tilt?' — ميل '+tilt+'°':' — أفقية') + '\n'
     + '• الموقع: https://maps.google.com/?q=' + lat0.toFixed(6) + ',' + lng0.toFixed(6);
-  h2 += '<a class="btn main" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">📲 ابعت القياس</a>';
+  h2 += '<a class="btn main" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">📲 أرسل القياس</a>';
 
   $('out').innerHTML = h2;
   LAST = { A, S, n, w, kwp, err, lo, hi, P, xy, lat0, lng0, pl, pwd, tilt, nFlat, kwFlat, orientDeg: orientVal==='auto'?null:(+orientVal), rowGroup, pathW: PATH };
@@ -911,7 +911,7 @@ function planSVG(screen, mode){
        + '<line x1="118" y1="88" x2="'+(x0+prj*1.6)+'" y2="'+(baseY-hgt-8)+'" stroke="#F5B301" stroke-width="2" stroke-dasharray="6 5"/>';
     /* التسميات */
     lbl = '<text x="'+(W/2)+'" y="34" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#0D1A17">'
-        + (t ? 'مقطع جانبي — ميل '+t+'°' : 'مقطع جانبي — ألواح نايمة') + '</text>';
+        + (t ? 'مقطع جانبي — ميل '+t+'°' : 'مقطع جانبي — ألواح أفقية') + '</text>';
     if(t) lbl += '<text x="'+(x0+prj+gap/2)+'" y="'+(baseY+38)+'" text-anchor="middle" font-family="monospace" font-size="12" fill="#E2622C">'
         + shadowGap(pl,t).toFixed(2)+' م</text>'
         + '<line x1="'+(x0+prj)+'" y1="'+(baseY+28)+'" x2="'+(x0+prj+gap)+'" y2="'+(baseY+28)+'" stroke="#E2622C" stroke-width="1.5"/>'
@@ -1064,7 +1064,7 @@ $('askYes').onclick = () => {
 $('askX').onclick = () => $('ask').classList.remove('on');
 
 function printPlan(withPanels){
-  if(!LAST) return say('ما في نتيجة بعد');
+  if(!LAST) return say('لا توجد نتيجة بعد');
   const { A, S, n, w, kwp, err, lo, hi, lat0, lng0, pl, pwd, tilt, orientDeg, rowGroup, pathW } = LAST;
   const per = S.reduce((a,b)=>a+b,0);
   const ORIENT_NAMES = {0:'شمال',45:'شمال-شرقي',90:'شرق',135:'جنوب-شرقي',180:'جنوب',225:'جنوب-غربي',270:'غرب',315:'شمال-غربي'};
@@ -1108,8 +1108,8 @@ function printPlan(withPanels){
     + '<tr><td>قياس اللوح</td><td>'+pl+' × '+pwd+' م</td></tr>'
     + '<tr><td>قدرة اللوح</td><td>'+w+' واط</td></tr>'
     + '<tr class="hi"><td>القدرة الإجمالية</td><td>'+kwp.toFixed(1)+' kWp</td></tr>'
-    + '<tr><td>طريقة التركيب</td><td>'+(tilt?('مايلة '+tilt+'° · بين الصفوف '+shadowGap(pl,tilt).toFixed(2)+' م')
-        :'نايمة · 2 سم بين لوح ولوح')+'</td></tr>'
+    + '<tr><td>طريقة التركيب</td><td>'+(tilt?('مائلة '+tilt+'° · بين الصفوف '+shadowGap(pl,tilt).toFixed(2)+' م')
+        :'أفقية · 2 سم بين لوح ولوح')+'</td></tr>'
     + '<tr><td>نمط الممرات</td><td>'+(rowGroup>0 ? ('كل '+rowGroup+' صف'+(rowGroup>1?'وف':'')+' · عرض الممر '+Math.round(pathW*100)+' سم') : 'بلا ممرات — الألواح متلاصقة')+'</td></tr>'
     + (tilt ? '<tr><td>اتجاه الميل</td><td>'+(orientDeg==null?'تلقائي (أكبر عدد)':ORIENT_NAMES[orientDeg])+'</td></tr>' : '')
     + '</tbody></table>';
