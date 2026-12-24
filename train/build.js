@@ -8,7 +8,7 @@ if(K.length!==32)throw Error('SIMS_KEY ناقص (app_secrets بـ Supabase)');
 if(SRC==='--open'){const f=fs.readFileSync(path.join(__dirname,V)),d=C.createDecipheriv('aes-256-gcm',K,f.subarray(0,12));d.setAuthTag(f.subarray(-16));process.stdout.write(Buffer.concat([d.update(f.subarray(12,-16)),d.final()]));process.exit()}
 const A=require(process.env.ACORN||'acorn'),J=JSON.stringify;
 const seal=t=>{const iv=C.randomBytes(12),c=C.createCipheriv('aes-256-gcm',K,iv);return Buffer.concat([iv,c.update(t,'utf8'),c.final(),c.getAuthTag()])};
-const PAR=['التوصيل والبرمجة وترتيب التشغيل لـ 3 ماركات','15 مشروع: مونوفازي وتريفازي وشغل مخربط','نتيجتك بتوصل لأنور ليشوف وين عم تغلط'],BAT=['High Voltage وLow Voltage: توصيل وBMS وبرمجة','15 مشروع بطاريات من الأول للآخر','نتيجتك بتوصل لأنور ليشوف وين عم تغلط'],AGR=['3 أجهزة مضخّات، كل واحد بكبساتو وبرامجو','الأعطال كلها: كبسة بتعطّل، وكبسة بتصلّح','15 مشروع عند المزارع','عربي وفرنسي وإنجليزي'];
+const PAR=['التوصيل والبرمجة وترتيب التشغيل لـ3 ماركات','15 مشروعاً: Single-phase وThree-phase وحالات معقّدة','تصل نتيجتك إلى أنور ليرى أين تخطئ'],BAT=['High Voltage وLow Voltage: التوصيل والـBMS والبرمجة','15 مشروع بطاريات من البداية حتى النهاية','تصل نتيجتك إلى أنور ليرى أين تخطئ'],AGR=['3 أجهزة للمضخّات، لكلٍّ منها أزراره وبرامجه','جميع الأعطال: ضغطة تُحدث العطل، وضغطة تُصلحه','15 مشروعاً لدى المزارعين','بالعربية والفرنسية والإنجليزية'];
 // keep = دروس العينة | flt = دروس الأعطال (بالنسخة الكاملة بس)
 const S={
  deye125:{id:'sim_deye',dir:'deye',n:'Deye 125 kW',keep:['main','batread','grid','setting'],flt:['fault']},
@@ -20,7 +20,7 @@ const S={
  must:{id:'sim_must',dir:'must',n:'MUST 5 kW',keep:['face','icons','enter','p01'],flt:['warn','flt1','flt2']},
  parallel:{id:'sim_par',dir:'parallel',n:'ربط Parallel',multi:1,get:PAR},
  battery:{id:'sim_bat',dir:'battery',n:'البطاريات',multi:1,get:BAT},
- agri:{id:'sim_agri',dir:'agri',n:'الانفرترات الزراعية',multi:1,get:AGR}};
+ agri:{id:'sim_agri',dir:'agri',n:'الإنفرترات الزراعية',multi:1,get:AGR}};
 const parse=js=>{const T={},go=b=>{for(const n of b){if(n.type=='VariableDeclaration')for(const d of n.declarations)if(d.id.name)T[d.id.name]??=[n,d];if(n.type=='FunctionDeclaration')T[n.id.name]??=[n,n];if(n.type=='BlockStatement')go(n.body)}};go(A.parse(js,{ecmaVersion:'latest'}).body);return T};
 const edit=(js,E)=>{for(const[a,b,t]of E.sort((x,y)=>y[0]-x[0]))js=js.slice(0,a)+t+js.slice(b);return js};
 const must=(js,a,b,min=1)=>{const n=typeof a=='string'?js.split(a).length-1:(js.match(a)||[]).length;if(n<min)throw Error('ما لقيت: '+a);return typeof a=='string'?js.split(a).join(b):js.replace(a,b)};
@@ -33,7 +33,7 @@ function device(js,c,tier){
  const all=el('LESSONS'),pj=el('PROJECTS'),val=n=>new Function('return '+js.slice(T[n][1].init.start,T[n][1].init.end))();
  for(const x of[...(c.keep||[]),...c.flt])if(!all.some(e=>id(e)==x))throw Error(c.dir+': ما في درس '+x);
  const FXL=val('FXL'),FXD=val('FXD');c.info={les:all.length,flt:FXD.list.length};
- c.get=[`${all.length} درس على كل إعدادات الجهاز`,`${FXD.list.length} عطل: كبسة بتعطّل، وكبسة بتصلّح`,'5 مشاريع زباين بتبرمجها بإيدك','نتيجتك بتوصل لأنور ليشوف وين عم تغلط'];
+ c.get=[`${all.length} درساً في جميع إعدادات الجهاز`,`${FXD.list.length} عطلاً: ضغطة تُحدث العطل، وضغطة تُصلحه`,'5 مشاريع زبائن تبرمجها بنفسك','تصل نتيجتك إلى أنور ليرى أين تخطئ'];
  const E=[[T.pay[0].start,T.pay[0].end,`function pay(why){home();GATE.lock(why||(nDone()==LESSONS.length?'end':'lesson'))}`]];
  if(tier==2)return edit(js,E);
  const keep=all.filter(e=>tier==1?!c.flt.includes(id(e)):c.keep.includes(id(e))),rest=all.filter(e=>!keep.includes(e)),seg=g(all[0])!==undefined;
@@ -64,5 +64,5 @@ for(const[k,c]of Object.entries(S)){if(ONLY&&ONLY!=k)continue;
  hd=hd.replace(/<title>[\s\S]*?<\/title>/,`<title>محاكي ${c.n} | MrElectroAI</title><link rel="icon" href="icon.webp">`);
  if(!/viewport/.test(hd))throw Error(k+' viewport');
  const W={id:c.id,dir:c.dir,name:'محاكي '+c.n,get:c.get,t0:!c.multi,v:V};
- fs.writeFileSync(path.join(o,'index.html'),`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head>${hd}</head><body><main id="app"><h1>${W.name}</h1></main><div id="toast" role="status"></div><div id="pop"></div><script>window.SIMC=${J(W)}</script><script src="../../app/path.js?v=${V}"></script><script src="../gate.js?v=${V}"></script></body></html>\n`);
+ fs.writeFileSync(path.join(o,'index.html'),`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head>${hd}</head><body><main id="app"><h1>${W.name}</h1></main><div id="toast" role="status"></div><div id="pop"></div><script>window.SIMC=${J(W)}</script><script src="../../app/path.js?v=${V}"></script><script src="../gate.js?v=${V}c"></script></body></html>\n`);
  console.log(k,'t1',t1.length,'t2',t2.length,c.info||'')}
