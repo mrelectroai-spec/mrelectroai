@@ -220,7 +220,7 @@ body.storying .dock,body.storying #zbx,body.storying #ptb,body.storying #task{op
 <script src="catalog.js"></script>
 <script src="engine.js?v=1130c"></script>
 <script src="projects.js?v=1130c"></script>
-<script src="guide.js?v=1218a"></script>
+<script src="guide.js?v=1224f"></script>
 <script>
 (function(){
 'use strict';
@@ -422,10 +422,10 @@ function cardOpen(c){const g=PG()[c.type]||{},d=P[c.type],T=g.terms||{};ptbHide(
  const ws=wiresOf(c);let note='';try{note=localStorage.getItem('pnote_'+c.type)||'';}catch(e){}
  let h=`<div class="ch"><div class="ci">${partIcon(c)}</div><div><b>${esc(d.name)} <span style="color:var(--volt)">${esc(c.label||'')}</span></b><small>${esc(c.model?c.brand+' '+c.model:'')}</small></div><button type="button" class="cx" data-cx aria-label="إغلاق">✕</button></div>`;
  if(g.what)h+=`<p class="cw">${esc(g.what)}</p>`;
- if(d.terms.length)h+=`<div class="cs">🔌 الأطراف · كبسة على طرف لتشوفو</div><div class="ctg">${tl}</div>`;
+ if(d.terms.length)h+=`<div class="cs">🔌 الأطراف · اضغط على طرف لتراه</div><div class="ctg">${tl}</div>`;
  if(g.tip)h+=`<div class="ctip">💡 ${esc(g.tip)}</div>`;
- if(d.terms.length)h+=`<div class="cs">🔗 بلوحتك</div>`+(ws.length?`<ul class="cl">${ws.slice(0,10).map(x=>`<li>${esc(x.t)} → ${esc(x.to)}</li>`).join('')}${ws.length>10?`<li>+${ws.length-10}</li>`:''}</ul>`:`<p style="margin:0;font-size:13px;opacity:.7">لسّا ما وصلت شرايط على هالقطعة.</p>`);
- h+=`<div class="cs">📝 ملاحظتك</div><textarea id="cNote" placeholder="اكتب ملاحظة لحالك عن هالقطعة…">${esc(note)}</textarea>`;
+ if(d.terms.length)h+=`<div class="cs">🔗 بلوحتك</div>`+(ws.length?`<ul class="cl">${ws.slice(0,10).map(x=>`<li>${esc(x.t)} → ${esc(x.to)}</li>`).join('')}${ws.length>10?`<li>+${ws.length-10}</li>`:''}</ul>`:`<p style="margin:0;font-size:13px;opacity:.7">لم تصل أسلاكاً بهذه القطعة بعد.</p>`);
+ h+=`<div class="cs">📝 ملاحظتك</div><textarea id="cNote" placeholder="اكتب ملاحظة لنفسك عن هذه القطعة…">${esc(note)}</textarea>`;
  h+=`<div class="cb"><button type="button" class="pri" data-cst>▶ شاهد مثالاً</button><button type="button" data-cset>⚙️ الإعدادات</button></div>`;
  const K=$('pcard');K.innerHTML=h;K.dataset.c=c.id;K.hidden=false;K.scrollTop=0;requestAnimationFrame(()=>K.classList.add('show'));
  $('cNote').oninput=e=>{try{localStorage.setItem('pnote_'+c.type,e.target.value);}catch(x){}};}
@@ -436,7 +436,7 @@ $('pcard').addEventListener('click',e=>{const K=$('pcard'),c=B.comps.find(x=>x.i
  if(e.target.closest('[data-cst]')){storyStart(c);return;}
  if(e.target.closest('[data-cset]')){cardClose();chipFor(c);}});
 function storyStart(c){cardClose();ptbHide();closeSheets();pend=null;const g=PG()[c.type]||{},T=g.terms||{};const steps=(g.story&&g.story.length?g.story:[{t:[],say:g.what||P[c.type].name}]).map(x=>({t:x.t.slice(),say:x.say}));
- const ws=wiresOf(c);if(ws.length){const L=ws.slice(0,4).map(x=>`${x.t} → ${x.to}`).join(' · ');steps.push({t:[...new Set(ws.map(x=>x.t))],say:'وهيك موصولة بلوحتك: '+L+(ws.length>4?' …':'')});}
+ const ws=wiresOf(c);if(ws.length){const L=ws.slice(0,4).map(x=>`${x.t} → ${x.to}`).join(' · ');steps.push({t:[...new Set(ws.map(x=>x.t))],say:'وهكذا هي موصولة في لوحتك: '+L+(ws.length>4?' …':'')});}
  ST={c,steps,i:0,cam0:{...cam},play:true,tm:0};document.body.classList.add('storying');$('story').hidden=false;$('stN').textContent=P[c.type].name+(c.label?' '+c.label:'');
  $('stD').innerHTML=steps.map(()=>'<i></i>').join('');storyGo(0,true);}
 function storyGo(i,first){if(!ST)return;clearTimeout(ST.tm);i=Math.max(0,Math.min(ST.steps.length-1,i));ST.i=i;const s=ST.steps[i],c=ST.c;
@@ -462,7 +462,7 @@ function helpSVG(){let s='';
    s+=`<circle class="sring" cx="${q.x}" cy="${q.y}" r="${r}"/><g class="stag"><rect x="${q.x-w/2}" y="${ty}" width="${w}" height="22" rx="11"/><text x="${q.x}" y="${ty+16}">${esc(n)}</text></g>`;}}
  else if(EXPL&&!B.on){for(const c of B.comps){if(P[c.type].mount)continue;const b=cbox(c);s+=`<g class="qb" data-q="${c.id}"><circle cx="${b.x+b.w+4}" cy="${b.y-4}" r="14"/><text x="${b.x+b.w+4}" y="${b.y+1.5}">؟</text></g>`;}}
  return s;}
-$('bHelp').onclick=()=>{$('bHelp').classList.remove('new');EXPL=!EXPL;$('bHelp').classList.toggle('on',EXPL);try{localStorage.setItem('pExpl',EXPL?'1':'0');}catch(e){}if(!EXPL)cardClose();draw();toast(EXPL?'؟ وضع الشرح: كبسة على أي قطعة لتعرف شو بتعمل وتشوف مثال':'خلص الشرح');};
+$('bHelp').onclick=()=>{$('bHelp').classList.remove('new');EXPL=!EXPL;$('bHelp').classList.toggle('on',EXPL);try{localStorage.setItem('pExpl',EXPL?'1':'0');}catch(e){}if(!EXPL)cardClose();draw();toast(EXPL?'؟ وضع الشرح: اضغط على أي قطعة لتعرف وظيفتها وترى مثالاً':'انتهى الشرح');};
 try{if(localStorage.getItem('pExpl')==='1'){EXPL=true;$('bHelp').classList.add('on');}if(!localStorage.getItem('pExpl'))$('bHelp').classList.add('new');}catch(e){}
 function zoomBy(k){const cx=cam.x+cam.w/2,cy=cam.y+cam.h/2,nw=Math.max(40,Math.min(20000,cam.w*k)),nh=nw*cam.h/cam.w;cam={x:cx-nw/2,y:cy-nh/2,w:nw,h:nh};applyCam();}
 function applyCam(){svg.setAttribute('viewBox',`${cam.x} ${cam.y} ${cam.w} ${cam.h}`);ptbPos();}
