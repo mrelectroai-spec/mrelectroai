@@ -74,7 +74,7 @@ jobs:
           cp $GITHUB_WORKSPACE/mrelectroai-android/java/*.java $PKG_DIR/
           mkdir -p app/src/main/res/drawable
           cp $GITHUB_WORKSPACE/mrelectroai-android/ic_stat_bolt.xml app/src/main/res/drawable/
-          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "androidx.work:work-runtime:2.9.1"\n    implementation "com.google.firebase:firebase-messaging:24.1.0"/' app/build.gradle
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "androidx.work:work-runtime:2.9.1"\n    implementation "com.google.firebase:firebase-messaging:24.1.0"\n    implementation "com.google.android.gms:play-services-auth-blockstore:16.4.0"/' app/build.gradle
           # Firebase: ملف المشروع + خدمة الإشعار الفوري
           cp $GITHUB_WORKSPACE/mrelectroai-android/google-services.json app/google-services.json
           grep -n "google-services" build.gradle app/build.gradle || echo "no gms lines"
