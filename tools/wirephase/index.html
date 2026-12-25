@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WirePhase ID | MrElectroAI</title>
-<meta name="description" content="أداة توزيع الفازات على الدارات حسب الترقيم التسلسلي، مع دعم عدة معايير ترميز عالمية.">
+<title>توزيع الـPhases | MrElectroAI</title>
+<meta name="description" content="أداة توزيع الدارات على الـPhases الثلاث حسب الترقيم المتسلسل، مع عدّة معايير لألوان الأسلاك.">
 <meta name="theme-color" content="#081311">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@ body{background:var(--void);color:var(--text);font-family:'Readex Pro',system-ui
   padding:24px 20px;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
   background:linear-gradient(to left,var(--volt),var(--arc) 60%,transparent)}
-h1{font-family:'Readex Pro',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.01em;direction:ltr;text-align:right}
+h1{font-family:'Readex Pro',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.01em}
 .sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.15em;color:var(--muted);margin-bottom:14px}
 .intro{font-size:13.5px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);
   border-radius:11px;padding:13px 15px;margin-bottom:20px}
@@ -80,6 +80,21 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .foot{text-align:center;margin-top:22px;font-size:12.5px;color:var(--muted)}
 .foot a{color:var(--volt);text-decoration:none;font-weight:600;font-family:'JetBrains Mono',monospace;direction:ltr;display:inline-block}
 .foot p{margin-top:6px;font-size:11.5px}
+.tr{display:flex;align-items:center;gap:8px}
+#langSlot{display:inline-flex}
+.stp{display:flex;gap:8px;margin-bottom:16px}
+.stp input{margin:0;text-align:center;font-size:20px;font-weight:700}
+.stp button{flex:0 0 52px;height:52px;border-radius:11px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:24px;cursor:pointer;touch-action:manipulation}
+.stp button:active{border-color:var(--volt);color:var(--volt)}
+.plan{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.plan h2{font-size:16px;margin-bottom:10px}
+.cnt{display:flex;gap:7px;margin-bottom:12px}
+.cnt div{flex:1;text-align:center;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:12.5px;color:var(--muted)}
+.cnt b{display:block;font-size:17px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.grid div{border:1px solid var(--line);border-radius:10px;background:var(--panel-2);text-align:center;padding:6px 2px;font-size:12px;color:var(--muted)}
+.grid b{display:block;font-size:15px;color:var(--text)}
+.grid i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-inline-end:4px;border:1px solid rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="../../lang.js" defer></script>
@@ -89,24 +104,24 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 
   <div class="top">
     <a class="brand" href="../../"><span>⚡</span><b>MrElectroAI</b></a>
-    <button class="tbtn" id="theme" aria-label="تبديل الثيم">☀</button>
+    <div class="tr"><span id="langSlot"></span><button class="tbtn" id="theme" aria-label="تبديل الوضع الفاتح والغامق">☀</button></div>
   </div>
 
   <div class="card">
-    <h1>WirePhase ID</h1>
-    <div class="sub">PHASE DISTRIBUTION HELPER</div>
+    <h1>توزيع الـPhases</h1>
+    <div class="sub">WIREPHASE ID</div>
 
-    <p class="intro">بتعطي رقم الدارة، وبتطلعلك على أي فاز بتركّبها حسب التوزيع التسلسلي (1→L1، 2→L2، 3→L3، 4→L1…) — لتوزيع الأحمال بالتساوي على الفازات التلاتة.</p>
+    <p class="intro">اكتب رقم الدارة، فتعرف على أي Phase تركّبها حسب التوزيع المتسلسل (الدارة 1 على L1، و2 على L2، و3 على L3، و4 على L1 من جديد)، فتتوزّع الأحمال بالتساوي على الـPhases الثلاث.</p>
 
-    <label for="std">معيار الترميز اللوني</label>
+    <label for="std">معيار ألوان الأسلاك</label>
     <select id="std">
-      <option value="old">قديم — أحمر / أصفر / أزرق</option>
-      <option value="iec">IEC حديث — بني / أسود / رمادي</option>
-      <option value="us">أمريكي 208V — أسود / أحمر / أزرق</option>
+      <option value="old">قديم: أحمر / أصفر / أزرق</option>
+      <option value="iec">IEC حديث: بني / أسود / رمادي</option>
+      <option value="us">أمريكي 208V: أسود / أحمر / أزرق</option>
     </select>
 
     <label for="num">رقم الدارة أو الخط</label>
-    <input id="num" type="number" inputmode="numeric" min="1" max="1000" placeholder="مثلاً: 7">
+    <div class="stp"><button type="button" id="dn" aria-label="الدارة السابقة">−</button><input id="num" type="number" inputmode="numeric" min="1" max="1000" placeholder="مثلاً: 7"><button type="button" id="up" aria-label="الدارة التالية">+</button></div>
 
     <div class="out" id="out">
       <div class="phase">
@@ -122,8 +137,15 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
       <div class="tip"><b>💡 نصيحة:</b> <span id="tip"></span></div>
     </div>
 
+    <div class="plan">
+      <h2>📋 خطّة اللوحة كاملة</h2>
+      <label for="tot">عدد الدارات في اللوحة</label>
+      <input id="tot" type="number" inputmode="numeric" min="1" max="120" placeholder="مثلاً: 12">
+      <div id="pl"></div>
+    </div>
+
     <div class="warn">
-      <b>مهم:</b> هالأداة بتخطّط التوزيع، وما بتحدّد فاز موجود. أي كابل مركّب لازم يتفحص بجهاز قياس أو Phase Sequence Meter قبل التوصيل — الألوان بتنغلط بالتركيب.
+      <b>مهم:</b> هذه الأداة تخطّط التوزيع، ولا تحدّد Phase موجودة. افحص أي كابل مركّب بجهاز قياس أو Phase Sequence Meter قبل التوصيل، فقد تُخطئ الألوان عند التركيب.
     </div>
   </div>
 
@@ -141,11 +163,11 @@ const STD = {
   us:  [["L1","أسود","#2B2B2B"],["L2","أحمر","#E23B3B"],["L3","أزرق","#2E86E0"]]
 };
 const TIPS = [
-  "وزّع الأحمال الكبيرة على فازات مختلفة لتقليل عدم الاتزان.",
-  "أحكم شدّ البراغي — أغلب حالات السخونة سببها توصيلة رخوة.",
-  "افحص الفولتية قبل ما تبلّش أي صيانة، حتى لو القاطع مفصول.",
-  "علّم الكابلات على الطرفين، مش على طرف واحد.",
-  "بالأماكن الرطبة، دقّق بالعزل وبدرجة حماية الصندوق."
+  "وزّع الأحمال الكبيرة على Phases مختلفة، لتقليل عدم التوازن بينها.",
+  "أحكم شدّ البراغي، فأغلب حالات السخونة سببها توصيلة مرتخية.",
+  "افحص الجهد قبل أن تبدأ أي صيانة، حتى لو كان القاطع مفصولاً.",
+  "علّم الكابلات على الطرفين، لا على طرف واحد.",
+  "في الأماكن الرطبة، تأكّد من العزل ومن درجة حماية الصندوق."
 ];
 
 const $ = id => document.getElementById(id);
@@ -168,8 +190,8 @@ function render() {
   $('sw').style.background = hex;
   $('sw').style.color = (idx === 1 && $('std').value !== 'old') || cname === 'أسود' ? '#fff' : '#0A0C10';
   $('sw').textContent = ph;
-  $('pname').textContent = 'الفاز ' + ph;
-  $('pcolor').textContent = 'اللون: ' + cname + ' — الدارة رقم ' + n;
+  $('pname').textContent = 'الدارة ' + n + ' على ' + ph;
+  $('pcolor').textContent = 'لون السلك: ' + cname;
 
   $('seq').innerHTML = [-1, 0, 1].map(d => {
     const m = n + d;
@@ -181,9 +203,54 @@ function render() {
   $('tip').textContent = TIPS[n % TIPS.length];
   out.classList.add('on');
 }
+function plan() {
+  const t = parseInt($('tot').value, 10), box = $('pl');
+  if (!(t >= 1 && t <= 120)) { box.innerHTML = ''; return; }
+  const set = STD[$('std').value], c = [0, 0, 0];
+  let g = '';
+  for (let m = 1; m <= t; m++) { const i = (m - 1) % 3; c[i]++; g += '<div><b>' + m + '</b><i style="background:' + set[i][2] + '"></i>' + set[i][0] + '</div>'; }
+  box.innerHTML = '<div class="cnt">' + set.map((p, i) => '<div><b>' + c[i] + '</b>' + p[0] + ' · ' + p[1] + '</div>').join('') + '</div><div class="grid">' + g + '</div>';
+}
+function step(d) { const n = parseInt($('num').value, 10) || 0; $('num').value = Math.min(1000, Math.max(1, n + d)); render(); }
 $('num').addEventListener('input', render);
-$('std').addEventListener('change', render);
+$('std').addEventListener('change', () => { render(); plan(); });
+$('tot').addEventListener('input', plan);
+$('up').onclick = () => step(1);
+$('dn').onclick = () => step(-1);
+window.HELP = {
+  id: 'wirephase', at: '.sub',
+  ar: { t: 'توزيع الـPhases', s: [
+    ['🎨', 'اختر معيار الألوان', 'اختر ألوان الأسلاك المستعملة عندك: القديم (أحمر وأصفر وأزرق)، أو IEC الحديث، أو الأمريكي.'],
+    ['🔢', 'اكتب رقم الدارة', 'اكتب رقم الدارة أو الخط في اللوحة، أو اضغط + و− للانتقال بين الدارات.'],
+    ['⚡', 'اقرأ النتيجة', 'تظهر لك الـPhase ولون سلكها، مع الدارة السابقة والتالية، فتبقى الأحمال موزّعة بالتساوي.'],
+    ['📋', 'خطّة اللوحة كاملة', 'اكتب عدد الدارات في اللوحة، فتظهر كل الدارات مع Phase كلٍّ منها، وعدد الدارات على كل Phase.']],
+    ex: 'الدارة 7 على المعيار القديم: الدارة 1 على L1، و2 على L2، و3 على L3، ثم نعيد من L1. فالدارة 7 على L1، وسلكها أحمر.' },
+  en: { t: 'Phase distribution', s: [
+    ['🎨', 'Pick the colour standard', 'Choose the wire colours you use: old (red, yellow, blue), modern IEC, or American.'],
+    ['🔢', 'Type the circuit number', 'Type the circuit or line number in the panel, or tap + and − to move between circuits.'],
+    ['⚡', 'Read the result', 'You see the phase and its wire colour, with the previous and next circuits, so the load stays balanced.'],
+    ['📋', 'Whole panel plan', 'Type how many circuits the panel has to see every circuit with its phase, and how many circuits sit on each phase.']],
+    ex: 'Circuit 7 on the old standard: circuit 1 is on L1, 2 on L2, 3 on L3, then it starts again at L1. So circuit 7 is on L1, with a red wire.' },
+  demo: () => { $('std').value = 'old'; $('num').value = 7; $('tot').value = 12; render(); plan(); $('num').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+};
 </script>
+<script>
+window.MEA_EN={"تبديل الوضع الفاتح والغامق":"Switch light and dark mode","توزيع الـPhases":"Phase distribution",
+"اكتب رقم الدارة، فتعرف على أي Phase تركّبها حسب التوزيع المتسلسل (الدارة 1 على L1، و2 على L2، و3 على L3، و4 على L1 من جديد)، فتتوزّع الأحمال بالتساوي على الـPhases الثلاث.":"Type the circuit number to see which phase it goes on in sequential distribution (circuit 1 on L1, 2 on L2, 3 on L3, and 4 back on L1), so the load is shared equally across the three phases.",
+"معيار ألوان الأسلاك":"Wire colour standard","قديم: أحمر / أصفر / أزرق":"Old: red / yellow / blue","IEC حديث: بني / أسود / رمادي":"Modern IEC: brown / black / grey","أمريكي 208V: أسود / أحمر / أزرق":"American 208V: black / red / blue",
+"رقم الدارة أو الخط":"Circuit or line number","الدارة السابقة":"Previous circuit","الدارة التالية":"Next circuit","مثلاً: 7":"e.g. 7","مثلاً: 12":"e.g. 12",
+"💡 نصيحة:":"💡 Tip:","📋 خطّة اللوحة كاملة":"📋 Whole panel plan","عدد الدارات في اللوحة":"Number of circuits in the panel","مهم:":"Important:",
+"هذه الأداة تخطّط التوزيع، ولا تحدّد Phase موجودة. افحص أي كابل مركّب بجهاز قياس أو Phase Sequence Meter قبل التوصيل، فقد تُخطئ الألوان عند التركيب.":"This tool plans the distribution; it does not identify an existing phase. Check any installed cable with a meter or a Phase Sequence Meter before connecting, because colours can be wrong on site.",
+"للتواصل والدعم الفني:":"Contact and technical support:",
+"وزّع الأحمال الكبيرة على Phases مختلفة، لتقليل عدم التوازن بينها.":"Spread large loads over different phases to reduce imbalance.",
+"أحكم شدّ البراغي، فأغلب حالات السخونة سببها توصيلة مرتخية.":"Tighten the screws well: most overheating comes from a loose connection.",
+"افحص الجهد قبل أن تبدأ أي صيانة، حتى لو كان القاطع مفصولاً.":"Check the voltage before any maintenance, even when the breaker is off.",
+"علّم الكابلات على الطرفين، لا على طرف واحد.":"Label cables at both ends, not just one.",
+"في الأماكن الرطبة، تأكّد من العزل ومن درجة حماية الصندوق.":"In damp places, check the insulation and the enclosure protection rating."};
+window.MEA_ENP=[[/^الدارة (\d+) على (L\d)$/,"Circuit $1 is on $2"],[/^لون السلك: (.+)$/,function(m,c){return "Wire colour: "+({"أحمر":"red","أصفر":"yellow","أزرق":"blue","بني":"brown","أسود":"black","رمادي":"grey"}[c]||c)}],
+[/^(L\d) · (.+)$/,function(m,l,c){return l+" · "+({"أحمر":"red","أصفر":"yellow","أزرق":"blue","بني":"brown","أسود":"black","رمادي":"grey"}[c]||c)}]];
+</script>
+  <script src="../help.js"></script>
   <script src="../lock.js" data-tool="wirephase"></script>
 </body>
 </html>

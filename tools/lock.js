@@ -269,7 +269,7 @@
   function freeBanner(d){ const b=document.createElement('div');
     b.style.cssText='position:fixed;bottom:0;inset-inline:0;z-index:9998;background:#22C79B;color:#04140F;font-family:Readex Pro,sans-serif;font-size:12.5px;font-weight:700;padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;direction:rtl';
     b.textContent='🎁 كل الأدوات مجانية لك · متبقٍّ '+d+' '+(d===1?'يوم':'أيام'); document.body.appendChild(b); }
-  function gate(){ const o=document.createElement('div');
+  function gate(){ const o=document.createElement('div');o.id='meaGate';
     o.style.cssText='position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(4,12,10,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);direction:rtl;font-family:Readex Pro,sans-serif';
     o.innerHTML='<div style="max-width:340px;width:100%;background:#0E1D19;border:1px solid rgba(34,199,155,.45);border-radius:22px;padding:22px;text-align:center;color:#fff"><div style="font-size:42px">🔒</div><b style="display:block;font-size:18px;margin:8px 0">انتهت الأيام المجانية</b><p style="color:#9FB8B0;line-height:1.8;font-size:14px;margin:0 0 14px">تُفتح هذه الأداة مع '+(BOOK_OF[TOOL]?'كتابها':'أي كتاب')+' من كتب MrElectroAI.</p><a href="'+SITE+'app/#books" style="display:block;padding:12px;border-radius:14px;background:#22C79B;color:#04140F;font-weight:700;text-decoration:none">📚 تصفّح الكتب</a></div>';
     document.body.appendChild(o); }

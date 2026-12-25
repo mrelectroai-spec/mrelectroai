@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../glass.css">
 <script src="../../glass.js"></script>
+<script src="../../lang.js" defer></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -145,6 +146,19 @@ $('again').onclick=function(){$('work').hidden=true;$('start').hidden=false;wind
 drawHist();
 })();
 </script>
+<script>window.MEA_EN={"رجوع": "Back", "📷 كاميرا القطع": "📷 Parts camera", "صوّر القطعة · يخبرك ما هي ويجلب لك الـDatasheet": "Snap the part · it tells you what it is and finds the datasheet", "صوّر القطعة": "Snap the part", "قرّب الكاميرا من الكتابة التي عليها (الماركة والموديل) واجعل الصورة واضحة": "Bring the camera close to the writing on it (brand and model) and keep the photo sharp", "🖼️ اختر صورة من الهاتف": "🖼️ Pick a photo from the phone", "للقطع الكهربائية فقط: قواطع، كونتاكتورات، ريليهات، أوفرلود، إنفرترات، ألواح، بطاريات، عدّادات، حسّاسات، PLC، موتورات…": "Electrical parts only: breakers, contactors, relays, overloads, inverters, panels, batteries, meters, sensors, PLCs, motors…", "🕘 آخر القطع": "🕘 Recent parts", "جارٍ التعرّف على القطعة…": "Recognising the part…", "جارٍ البحث عن الـDatasheet…": "Looking for the datasheet…", "📷 صوّر قطعة أخرى": "📷 Snap another part", "من": "By", "أنور · MrElectroAI": "Anwar · MrElectroAI", "· الجواب من الذكاء الاصطناعي، تحقّق دائماً من الـDatasheet": "· Answers come from AI, always check the datasheet", "🤔 هذه ليست قطعة كهربائية": "🤔 This is not an electrical part", "هذه الأداة للقطع الكهربائية فقط. صوّر قطعة كهربائية وحاول مرة أخرى.": "This tool is for electrical parts only. Snap an electrical part and try again.", "✅ متأكد": "✅ Sure", "🟡 تقريباً": "🟡 Probably", "⚠️ غير متأكد": "⚠️ Not sure", "قطعة كهربائية": "Electrical part", "📋 المواصفات": "📋 Specs", "🛠️ نصائح التركيب": "🛠️ Installation tips", "📄 الـDatasheet والكاتالوج": "📄 Datasheet and catalogue", "لم نجد رابطاً رسمياً مباشراً. جرّب البحث في الأسفل 👇": "No direct official link found. Try the search below 👇", "لم نتمكّن من قراءة الموديل من الصورة. قرّب الكاميرا من الكتابة التي على القطعة وصوّر مرة أخرى، أو ابحث بالنوع 👇": "We couldn’t read the model in the photo. Bring the camera closer to the writing on the part and snap again, or search by type 👇", "ابحث عن الـDatasheet في Google": "Search Google for the datasheet", "💬 اسأل عن هذه القطعة": "💬 Ask about this part", "كيف أوصّلها؟": "How do I wire it?", "ما البديل إذا لم أجدها؟": "What can replace it if I can’t find it?", "ما أعطالها المعروفة؟": "What are its common faults?", "ما معنى الأرقام المكتوبة عليها؟": "What do the numbers on it mean?", "اكتب سؤالك…": "Type your question…", "إرسال": "Send", "لم يصل الجواب، حاول مرة أخرى.": "No answer came back, try again.", "تحقّق من الإنترنت وحاول مرة أخرى.": "Check the internet and try again.", "وصلت إلى حد 25 صورة في اليوم 🙂 حاول غداً.": "You reached the limit of 25 photos a day 🙂 Try tomorrow.", "لم ينجح ذلك هذه المرة. حاول مرة أخرى، أو التقط صورة أوضح.": "That didn’t work this time. Try again, or take a sharper photo.", "تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.": "Couldn’t connect. Check the internet and try again."};window.MEA_ENP=[[/^صفحة القطعة على موقع (.+)$/,"Part page on the $1 website"],[/^ابحث في موقع (.+) الرسمي$/,"Search the official $1 website"]];
+window.HELP={id:'part',at:'.hb',
+ ar:{t:'كاميرا القطع',s:[['📷','صوّر القطعة','اضغط «صوّر القطعة» وقرّب الكاميرا من الكتابة التي عليها (الماركة والموديل)، أو اختر صورة من الهاتف.'],
+  ['🔎','انتظر ثوانٍ','يظهر نوع القطعة وموديلها ومواصفاتها ونصائح تركيبها، مع درجة التأكّد من الجواب.'],
+  ['📄','افتح الـDatasheet','اضغط رابط موقع الشركة، أو «ابحث عن الـDatasheet في Google» بضغطة واحدة.'],
+  ['💬','اسأل عن القطعة','اضغط سؤالاً جاهزاً مثل «كيف أوصّلها؟»، أو اكتب سؤالك عن القطعة نفسها.']],
+  ex:'صوّرت قاطعاً مكتوباً عليه C32: يظهر أنه قاطع 32A من النوع C، مع مواصفاته ورابط الـDatasheet. وآخر القطع تبقى محفوظة في الأسفل.'},
+ en:{t:'Parts camera',s:[['📷','Snap the part','Tap “Snap the part” and bring the camera close to the writing on it (brand and model), or pick a photo from the phone.'],
+  ['🔎','Wait a few seconds','You get the part type, model, specs and installation tips, with how sure the answer is.'],
+  ['📄','Open the datasheet','Tap the maker’s website link, or “Search Google for the datasheet” in one tap.'],
+  ['💬','Ask about the part','Tap a ready question like “How do I wire it?”, or type your own question about this part.']],
+  ex:'You snap a breaker marked C32: it shows a 32A type C breaker with its specs and the datasheet link. Recent parts stay saved at the bottom.'}};</script>
+<script src="../help.js"></script>
 <script src="../../t.js" data-page="tool-part" defer></script>
 <script src="../lock.js" data-tool="part"></script>
 </body>

@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../glass.css">
 <script src="../../glass.js"></script>
+<script src="../../lang.js" defer></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -68,10 +69,11 @@ input{width:100%;height:50px;border-radius:14px;border:1px solid var(--g-edge);b
       <h2>📏 ما المقطع المناسب للكابل؟</h2>
       <label>نوع الخط</label>
       <div class="chips" id="sys"><button type="button" data-v="1" class="on">220V Single-phase</button><button type="button" data-v="3">380V Three-phase</button><button type="button" data-v="48">48V DC</button><button type="button" data-v="24">24V DC</button><button type="button" data-v="12">12V DC</button></div>
+      <label for="watt">لا تعرف الأمبير؟ اكتب القدرة (واط)</label><input id="watt" type="number" inputmode="decimal" min="0" placeholder="مثلاً: 4400">
       <label for="amp">التيار (أمبير)</label><input id="amp" type="number" inputmode="decimal" min="0" placeholder="مثلاً: 20" value="20">
       <label for="len">طول الكابل (بالمتر، ذهاباً فقط)</label><input id="len" type="number" inputmode="decimal" min="0" placeholder="مثلاً: 25" value="25">
       <div class="res"><div><small>مقطع الكابل</small><b id="rS">—</b></div><div><small>القاطع</small><b id="rB">—</b></div></div>
-      <p class="why" id="why"></p>
+      <p class="why" id="why" translate="no"></p>
     </div>
     <p class="note">هذا حساب تقريبي لكابل نحاس داخل أنبوب. إذا كان الكابل طويلاً جداً، أو في مكان حار، أو كانت عدة كابلات في الأنبوب نفسه، فاختر مقاساً أكبر.</p>
   </section>
@@ -88,20 +90,39 @@ window.addEventListener('hashchange',function(){tab(location.hash.slice(1)==='si
 /* مقاسات نحاس بقلب بوري: المقطع ← أقصى أمبير تقريبي */
 var CAB=[[1.5,16],[2.5,25],[4,32],[6,40],[10,63],[16,80],[25,100],[35,125],[50,160],[70,200],[95,250],[120,280],[150,320],[185,360],[240,420]];
 var BRK=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,320,400];
-var sys='1';$('sys').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;sys=b.dataset.v;document.querySelectorAll('#sys button').forEach(function(x){x.classList.toggle('on',x===b);});calc();};
-function calc(){var I=parseFloat($('amp').value),L=parseFloat($('len').value);if(!(I>0)||!(L>=0)){$('rS').textContent='—';$('rB').textContent='—';$('why').textContent='';return;}
- var V=sys==='1'?220:sys==='3'?380:+sys,dc=sys!=='1'&&sys!=='3',drop=dc?0.02:0.03,rho=0.0178;
+var EN=false;try{EN=localStorage.getItem('siteLang')==='en';}catch(e){}
+var sys='1';$('sys').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;sys=b.dataset.v;document.querySelectorAll('#sys button').forEach(function(x){x.classList.toggle('on',x===b);});fromW();calc();};
+function volts(){return sys==='1'?220:sys==='3'?380:+sys;}
+/* لا يعرف الأمبير؟ من الواط: Single-phase وDC: I=P÷V، وThree-phase: I=P÷(√3×380) */
+function fromW(){var W=parseFloat($('watt').value);if(!(W>0))return;var I=sys==='3'?W/(Math.sqrt(3)*380):W/volts();$('amp').value=Math.round(I*10)/10;}
+function calc(){var I=parseFloat($('amp').value),L=parseFloat($('len').value);if(!(I>0)||!(L>=0)){$('rS').textContent='—';$('rB').textContent='—';$('why').textContent=EN?'Type the current and the length.':'اكتب التيار وطول الكابل.';return;}
+ var V=volts(),dc=sys!=='1'&&sys!=='3',drop=dc?0.02:0.03,rho=0.0178;
  var br=BRK.find(function(b){return b>=I;})||BRK[BRK.length-1];
- var need=dc?I:br,pick=null,why='';
- for(var i=0;i<CAB.length;i++){var A=CAB[i][0],cap=CAB[i][1];var dv=sys==='3'?Math.sqrt(3)*L*I*rho/A:2*L*I*rho/A;
-  if(cap>=need&&dv<=V*drop){pick=CAB[i];why=(dv/V*100);break;}}
- if(!pick){$('rS').textContent='أكبر من 240';$('rB').textContent=dc?'—':br+'A';$('why').innerHTML='التيار أو الطول كبير جداً. قسّم الخط أو قرّب المصدر، واسأل أنور.';return;}
- $('rS').innerHTML=pick[0]+' <small style="display:inline">مم²</small>';$('rB').textContent=dc?'فيوز '+br+'A':br+'A';
- var byDrop=pick[1]>need*1.5;
- $('why').innerHTML='الكابل <b>'+pick[0]+' مم²</b> يتحمّل حتى <b>'+pick[1]+'A</b>، وهبوط الجهد على '+L+' متر يبلغ <b>'+why.toFixed(1)+'%</b> (المسموح '+(drop*100)+'%).'+(byDrop?' كبّرنا المقطع بسبب <b>طول الكابل</b>، لا بسبب الأمبير.':'')+(dc?' في الـDC يكون الجهد منخفضاً، فيؤثّر الطول كثيراً.':' يجب أن يكون القاطع أصغر من تحمّل الكابل، حتى يفصل قبل أن يسخن الكابل.');}
-$('amp').oninput=calc;$('len').oninput=calc;calc();
+ var need=dc?I:br,pick=null,pct=0,first=-1,pi=-1;
+ for(var i=0;i<CAB.length;i++){var A=CAB[i][0],cap=CAB[i][1];if(cap<need)continue;if(first<0)first=i;var dv=sys==='3'?Math.sqrt(3)*L*I*rho/A:2*L*I*rho/A;
+  if(dv<=V*drop){pick=CAB[i];pi=i;pct=dv/V*100;break;}}
+ if(!pick){$('rS').textContent=EN?'Over 240':'أكبر من 240';$('rB').textContent=dc?'—':br+'A';$('why').textContent=EN?'The current or the length is too large. Split the line or move the source closer, and ask Anwar.':'التيار أو الطول كبير جداً. قسّم الخط أو قرّب المصدر، واسأل أنور.';return;}
+ $('rS').innerHTML=pick[0]+' <small style="display:inline">'+(EN?'mm²':'مم²')+'</small>';$('rB').textContent=dc?(EN?'Fuse ':'فيوز ')+br+'A':br+'A';
+ var byDrop=pi>first;
+ $('why').innerHTML=EN?('The <b>'+pick[0]+' mm²</b> cable carries up to <b>'+pick[1]+'A</b>, and the voltage drop over '+L+' m is <b>'+pct.toFixed(1)+'%</b> (allowed '+(drop*100)+'%).'+(byDrop?' We went up a size because of the <b>cable length</b>, not the current.':'')+(dc?' DC voltage is low, so length matters a lot.':' The breaker must be smaller than the cable rating, so it trips before the cable heats up.'))
+  :('الكابل <b>'+pick[0]+' مم²</b> يتحمّل حتى <b>'+pick[1]+'A</b>، وهبوط الجهد على '+L+' متر يبلغ <b>'+pct.toFixed(1)+'%</b> (المسموح '+(drop*100)+'%).'+(byDrop?' كبّرنا المقطع بسبب <b>طول الكابل</b>، لا بسبب الأمبير.':'')+(dc?' في الـDC يكون الجهد منخفضاً، فيؤثّر الطول كثيراً.':' يجب أن يكون القاطع أصغر من تحمّل الكابل، حتى يفصل قبل أن يسخن الكابل.'));}
+$('amp').oninput=function(){$('watt').value='';calc();};$('len').oninput=calc;$('watt').oninput=function(){fromW();calc();};calc();
+window.HELP={id:'cables',at:'.seg',
+ ar:{t:'الكابلات',s:[['🎨','الألوان','في تبويب «الألوان» تجد لون كل سلك ووظيفته، في كهرباء المنزل (AC) وفي الطاقة الشمسية والبطاريات (DC).'],
+  ['⚡','اختر نوع الخط','في تبويب «السماكة» اختر نوع الخط: 220V Single-phase أو 380V Three-phase أو DC.'],
+  ['🔢','اكتب التيار والطول','اكتب التيار بالأمبير، أو اكتب القدرة بالواط فيُحسب الأمبير وحده. ثم اكتب طول الكابل ذهاباً فقط.'],
+  ['✅','اقرأ النتيجة','يظهر مقطع الكابل والقاطع المناسب، مع السبب: هل كبّرنا المقطع بسبب الأمبير أم بسبب طول الكابل.']],
+  ex:'سخّان 4400 واط على 220V، والكابل 25 متراً: التيار 20A، فيظهر كابل 4 مم² وقاطع 20A، لأن الطول يرفع هبوط الجهد.'},
+ en:{t:'Cables',s:[['🎨','Colours','The “Colours” tab shows each wire colour and its job, for house wiring (AC) and for solar and batteries (DC).'],
+  ['⚡','Pick the line type','In the “Size” tab pick the line type: 220V single-phase, 380V three-phase, or DC.'],
+  ['🔢','Type current and length','Type the current in amps, or type the power in watts and the amps are worked out for you. Then type the cable length, one way only.'],
+  ['✅','Read the result','You get the cable size and the right breaker, with the reason: did we go up a size because of the current or because of the length.']],
+  ex:'A 4400 W water heater on 220V with a 25 m cable: the current is 20A, so you get a 4 mm² cable and a 20A breaker, because the length raises the voltage drop.'},
+ demo:function(){tab('size');document.querySelector('#sys [data-v="1"]').click();$('watt').value=4400;fromW();$('len').value=25;calc();$('rS').scrollIntoView({block:'center',behavior:'smooth'});}};
 })();
 </script>
+<script>window.MEA_EN={"رجوع": "Back", "الكابلات": "Cables", "الألوان والسماكة · مجانية": "Colours and size · free", "🎨 الألوان": "🎨 Colours", "📏 السماكة": "📏 Size", "⚡ كهرباء المنزل واللوحة (AC)": "⚡ House wiring and panel (AC)", "بنّي: فاز (L)": "Brown: phase (L)", "الفاز الوحيد في خط Single-phase، أو L1 في الـThree-phase": "The only phase in a single-phase line, or L1 in three-phase", "أسود: فاز (L2)": "Black: phase (L2)", "الفاز الثاني في الـThree-phase": "The second phase in three-phase", "رمادي: فاز (L3)": "Grey: phase (L3)", "الفاز الثالث في الـThree-phase": "The third phase in three-phase", "أزرق: نوتر (N)": "Blue: neutral (N)", "الراجع. لا يُقطع وحده من دون الفاز": "The return. Never switch it off on its own without the phase", "أخضر وأصفر: أرض (PE)": "Green and yellow: earth (PE)", "للحماية فقط. يُمنع استعماله لأي غرض آخر": "For protection only. Never use it for anything else", "⚠️ في التمديدات القديمة في لبنان تجد الفازات أحمر وأصفر وأزرق، والنوتر أسود. لا تعتمد على اللون: افحص بالفاحص قبل أن تلمس.": "⚠️ In old wiring in Lebanon the phases are red, yellow and blue, and the neutral is black. Don’t trust the colour: test with a tester before you touch.", "☀️ الطاقة الشمسية والبطاريات (DC)": "☀️ Solar and batteries (DC)", "أحمر: موجب (+)": "Red: positive (+)", "من الألواح والبطارية إلى الإنفرتر": "From the panels and battery to the inverter", "أسود: سالب (−)": "Black: negative (−)", "الراجع للألواح والبطارية": "The return for the panels and battery", "أخضر وأصفر: أرض": "Green and yellow: earth", "لهيكل الألواح وجسم الإنفرتر": "For the panel frames and the inverter body", "⚠️ يجب أن يكون كابل الألواح من نوع Solar (PV1-F) يتحمّل الشمس. والـDC لا ينطفئ بسهولة: استعمل عازلاً وفيوز DC.": "⚠️ Panel cable must be Solar type (PV1-F), made to take the sun. DC arcs don’t go out easily: use an isolator and a DC fuse.", "📏 ما المقطع المناسب للكابل؟": "📏 Which cable size do I need?", "نوع الخط": "Line type", "لا تعرف الأمبير؟ اكتب القدرة (واط)": "Don’t know the amps? Type the power (watts)", "مثلاً: 4400": "e.g. 4400", "التيار (أمبير)": "Current (amps)", "مثلاً: 20": "e.g. 20", "طول الكابل (بالمتر، ذهاباً فقط)": "Cable length (metres, one way)", "مثلاً: 25": "e.g. 25", "مقطع الكابل": "Cable size", "القاطع": "Breaker", "هذا حساب تقريبي لكابل نحاس داخل أنبوب. إذا كان الكابل طويلاً جداً، أو في مكان حار، أو كانت عدة كابلات في الأنبوب نفسه، فاختر مقاساً أكبر.": "This is an estimate for copper cable in conduit. If the cable is very long, in a hot place, or shares the conduit with several cables, choose a bigger size.", "من": "By", "أنور · MrElectroAI": "Anwar · MrElectroAI", "· تريد أن تتعلّم أكثر؟": "· Want to learn more?", "تصفّح الكتب": "Browse the books"};</script>
+<script src="../help.js"></script>
 <script src="../../t.js" data-page="tool-cables" defer></script>
 <script src="../lock.js" data-tool="cables"></script>
 </body>
