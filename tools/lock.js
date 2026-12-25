@@ -254,7 +254,7 @@
     b.innerHTML='🎁 تجربة مجانية — باقي '+days+' '+(days===1?'يوم':'أيام')
       +(INAPP?'':' <a href="'+ask(P.n,'سنة',P.y)+'" target="_blank" style="background:#04140F;color:#22C79B;'
       +'border-radius:8px;padding:5px 12px;text-decoration:none">اشترك بـ'+P.y+'$</a>');
-    document.body.appendChild(b);
+    document.body.appendChild(b); lift(b);
   }
 
   /* مجانية دايماً (أنور): الكابلات والجرد وكاميرا القطع. وأدوات الكتب بتنفتح بمفتاح الكتاب من التطبيق */
@@ -268,7 +268,14 @@
   function anyBook(){ try{ return ['course','classic','solar'].some(function(b){ return valid(localStorage.getItem('meaBook_'+b)); }); }catch(e){ return false; } }
   function freeBanner(d){ const b=document.createElement('div');
     b.style.cssText='position:fixed;bottom:0;inset-inline:0;z-index:9998;background:#22C79B;color:#04140F;font-family:Readex Pro,sans-serif;font-size:12.5px;font-weight:700;padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;direction:rtl';
-    b.textContent='🎁 كل الأدوات مجانية لك · متبقٍّ '+d+' '+(d===1?'يوم':'أيام'); document.body.appendChild(b); }
+    b.textContent='🎁 كل الأدوات مجانية لك · متبقٍّ '+d+' '+(d===1?'يوم':'أيام'); document.body.appendChild(b); lift(b); }
+  /* الشريط الأخضر تحت ما يغطّي أزرار الأداة الثابتة تحت (التالي…) ولا زر EN: بنرفعهن فوقه */
+  function lift(b){ function go(){ const h=b.offsetHeight; if(!h) return;
+      [].forEach.call(document.body.querySelectorAll('*'),function(el){ if(el===b||b.contains(el)||el.dataset.meaLift) return;
+        const cs=getComputedStyle(el); if(cs.position!=='fixed'||cs.top==='0px') return; const bt=parseFloat(cs.bottom);
+        if(isNaN(bt)||bt>=h) return; el.dataset.meaLift='1'; el.style.bottom=(bt+h)+'px'; });
+      if(!document.body.dataset.meaLift){ document.body.dataset.meaLift='1'; document.body.style.paddingBottom=((parseFloat(getComputedStyle(document.body).paddingBottom)||0)+h)+'px'; } }
+    requestAnimationFrame(go); window.addEventListener('load',function(){ setTimeout(go,50); }); setTimeout(go,1500); }
   function gate(){ const o=document.createElement('div');o.id='meaGate';
     o.style.cssText='position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(4,12,10,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);direction:rtl;font-family:Readex Pro,sans-serif';
     o.innerHTML='<div style="max-width:340px;width:100%;background:#0E1D19;border:1px solid rgba(34,199,155,.45);border-radius:22px;padding:22px;text-align:center;color:#fff"><div style="font-size:42px">🔒</div><b style="display:block;font-size:18px;margin:8px 0">انتهت الأيام المجانية</b><p style="color:#9FB8B0;line-height:1.8;font-size:14px;margin:0 0 14px">تُفتح هذه الأداة مع '+(BOOK_OF[TOOL]?'كتابها':'أي كتاب')+' من كتب MrElectroAI.</p><a href="'+SITE+'app/#books" style="display:block;padding:12px;border-radius:14px;background:#22C79B;color:#04140F;font-weight:700;text-decoration:none">📚 تصفّح الكتب</a></div>';

@@ -134,6 +134,8 @@ select:focus,input:focus{border-color:var(--volt)}
 footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
   font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
 footer b{color:var(--text)}
+.row .v{direction:ltr;unicode-bidi:isolate}
+html[dir="ltr"] #back{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="../../lang.js" defer></script>
@@ -142,72 +144,72 @@ footer b{color:var(--text)}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="../../"><span>⚡</span><b id="brandName">MrElectroAI</b></a>
-    <button class="tbtn" id="theme" aria-label="تبديل الثيم">☀</button>
+    <span style="display:flex;align-items:center;gap:8px"><span id="langSlot"></span><button type="button" class="tbtn" id="theme" aria-label="تبديل المظهر">☀</button></span>
   </div>
   <div class="prog" id="prog"></div>
 
   <!-- 0 نوع المنظومة -->
   <section class="scr on" data-k="0">
-    <h1>منظومتك شو نوعها؟</h1>
-    <p class="lede">تلات أسئلة سريعة ومنبلّش.</p>
+    <h1>ما نوع منظومتك؟</h1>
+    <p class="lede">أربعة اختيارات سريعة ونبدأ.</p>
     <div class="card">
-      <div class="mb"><label class="lbl">نوع الفاز</label>
-        <select id="phase"><option value="mono">1 فاز (مونو) — الأغلب بالبيوت</option>
-          <option value="three">3 فاز — بيوت كبيرة أو مصعد ومضخات</option></select></div>
+      <div class="mb"><label class="lbl">نوع التغذية (Phase)</label>
+        <select id="phase"><option value="mono">Phase واحد (Mono): الأكثر في البيوت</option>
+          <option value="three">3 Phase: للبيوت الكبيرة أو مع مصعد ومضخّات</option></select></div>
       <div class="mb"><label class="lbl">نوع البطارية</label>
-        <select id="bt"><option value="li">ليثيوم LiFePO4 — أغلى بس بتعمر أكتر</option>
-          <option value="acid">أسيد / تيوبيلار — أرخص بس عمرها أقصر</option></select></div>
-      <div class="mb"><label class="lbl">وين منطقتك؟</label>
+        <select id="bt"><option value="li">ليثيوم LiFePO4: أغلى لكنّها تدوم أطول</option>
+          <option value="acid">أسيد / Tubular: أرخص لكن عمرها أقصر</option></select></div>
+      <div class="mb"><label class="lbl">ما منطقتك؟</label>
         <select id="area">
-          <option value="">— اختار منطقتك —</option>
-          <option>بيروت</option><option>الضاحية</option><option>المتن</option><option>بعبدا</option>
-          <option>عاليه</option><option>كسروان / جونية</option><option>جبيل</option><option>الشوف</option>
-          <option>صيدا</option><option>صور</option><option>النبطية</option><option>جزين</option>
-          <option>طرابلس</option><option>الكورة</option><option>زغرتا</option><option>البترون</option>
-          <option>عكار</option><option>المنية / الضنية</option>
-          <option>زحلة</option><option>البقاع الغربي</option><option>بعلبك / الهرمل</option>
+          <option value="">— اختر منطقتك —</option>
+          <option value="بيروت">بيروت</option><option value="الضاحية">الضاحية</option><option value="المتن">المتن</option><option value="بعبدا">بعبدا</option>
+          <option value="عاليه">عاليه</option><option value="كسروان / جونية">كسروان / جونية</option><option value="جبيل">جبيل</option><option value="الشوف">الشوف</option>
+          <option value="صيدا">صيدا</option><option value="صور">صور</option><option value="النبطية">النبطية</option><option value="جزين">جزين</option>
+          <option value="طرابلس">طرابلس</option><option value="الكورة">الكورة</option><option value="زغرتا">زغرتا</option><option value="البترون">البترون</option>
+          <option value="عكار">عكار</option><option value="المنية / الضنية">المنية / الضنية</option>
+          <option value="زحلة">زحلة</option><option value="البقاع الغربي">البقاع الغربي</option><option value="بعلبك / الهرمل">بعلبك / الهرمل</option>
         </select></div>
-      <div><label class="lbl">فولت النظام</label>
-        <select id="sysv"><option value="48">48 فولت — الأشيع</option>
-          <option value="24">24 فولت — للمنظومات الصغيرة</option></select></div>
+      <div><label class="lbl">جهد النظام</label>
+        <select id="sysv"><option value="48">48 فولت: الأكثر شيوعاً</option>
+          <option value="24">24 فولت: للمنظومات الصغيرة</option></select></div>
     </div>
   </section>
 
   <!-- 1 طريقة الإدخال -->
   <section class="scr" data-k="1">
-    <h1>بتعرف استهلاكك؟</h1>
-    <p class="lede">إذا ما بتعرف، ما تشيل هم — منحسبو سوا من أجهزة بيتك.</p>
-    <button class="pick" data-m="know"><i>🔢</i><span><b>إي، بعرف بالوات أو الأمبير</b>
-      <small>بتدخّل الرقم مباشرة وبنكمّل.</small></span></button>
-    <button class="pick" data-m="list"><i>🏠</i><span><b>لأ، ما بعرف — خدني على أجهزة بيتي</b>
-      <small>لائحة كاملة: براد، غسالة، تلفزيون، AC، سخّان… بتحدد كم واحد وكم ساعة.</small></span></button>
+    <h1>هل تعرف استهلاكك؟</h1>
+    <p class="lede">إذا لم تكن تعرفه فلا تقلق، نحسبه معاً من أجهزة بيتك.</p>
+    <button type="button" class="pick" data-m="know"><i>🔢</i><span><b>نعم، أعرفه بالواط أو الأمبير</b>
+      <small>تُدخل الرقم مباشرة ونكمل.</small></span></button>
+    <button type="button" class="pick" data-m="list"><i>🏠</i><span><b>لا أعرفه، خذني إلى أجهزة بيتي</b>
+      <small>قائمة كاملة: براد، غسّالة، تلفزيون، مكيّف، سخّان… تحدّد العدد وعدد الساعات.</small></span></button>
   </section>
 
   <!-- 2أ إدخال مباشر -->
   <section class="scr" data-k="2">
     <h1>استهلاكك</h1>
-    <p class="lede">فرّق بين النهار والليل — هيدا اللي بيحدد حجم البطارية.</p>
+    <p class="lede">افصل بين النهار والليل، فهذا ما يحدّد حجم البطارية.</p>
     <div class="card">
       <div class="mb"><label class="lbl">الوحدة</label>
-        <select id="unit"><option value="w">وات (W)</option><option value="a">أمبير (A)</option></select></div>
+        <select id="unit"><option value="w">واط (W)</option><option value="a">أمبير (A)</option></select></div>
       <div class="two mb">
-        <div><label class="lbl">الحمل بالنهار</label><input type="number" id="dW" min="0" placeholder="مثلاً 2000"></div>
-        <div><label class="lbl">عدد ساعات النهار</label><input type="number" id="dH" min="0" max="24" value="10"></div>
+        <div><label class="lbl">الحمل في النهار</label><input type="number" inputmode="decimal" id="dW" min="0" placeholder="مثلاً 2000"></div>
+        <div><label class="lbl">عدد ساعات النهار</label><input type="number" inputmode="decimal" id="dH" min="0" max="24" value="10"></div>
       </div>
       <div class="two mb">
-        <div><label class="lbl">الحمل بالليل</label><input type="number" id="nW" min="0" placeholder="مثلاً 800"></div>
-        <div><label class="lbl">عدد ساعات الليل</label><input type="number" id="nH" min="0" max="24" value="10"></div>
+        <div><label class="lbl">الحمل في الليل</label><input type="number" inputmode="decimal" id="nW" min="0" placeholder="مثلاً 800"></div>
+        <div><label class="lbl">عدد ساعات الليل</label><input type="number" inputmode="decimal" id="nH" min="0" max="24" value="10"></div>
       </div>
-      <div><label class="lbl">أكبر حمل بيشتغل مرة وحدة (ذروة)</label>
-        <input type="number" id="pk" min="0" placeholder="اتركها فاضية لنحسبها إلك"></div>
+      <div><label class="lbl">أكبر حمل يعمل في وقت واحد (الذروة)</label>
+        <input type="number" inputmode="decimal" id="pk" min="0" placeholder="اتركه فارغاً لنحسبه لك"></div>
     </div>
   </section>
 
   <!-- 2ب أجهزة البيت -->
   <section class="scr" data-k="3">
     <h1>أجهزة بيتك</h1>
-    <p class="lede">حدّد العدد، وعدّل ساعات النهار والليل إذا بدك.</p>
-    <div class="card">
+    <p class="lede">حدّد العدد، وعدّل ساعات النهار والليل إذا أردت.</p>
+    <div class="card" translate="no">
       <div class="tabs" id="dtabs"></div>
       <div id="devs"></div>
     </div>
@@ -216,15 +218,15 @@ footer b{color:var(--text)}
   <!-- 3 النتيجة -->
   <section class="scr" data-k="4">
     <h1>حجم منظومتك</h1>
-    <p class="lede" id="resSub"></p>
-    <div id="result"></div>
+    <p class="lede" id="resSub" translate="no"></p>
+    <div id="result" translate="no"></div>
   </section>
 </div>
 
 <div class="nav">
-  <button class="btn back" id="back" aria-label="رجوع">→</button>
-  <div class="cnt" id="cntWrap" style="display:none"><b id="tot">0</b>وات</div>
-  <button class="btn main" id="next">التالي</button>
+  <button type="button" class="btn back" id="back" aria-label="العودة">→</button>
+  <div class="cnt" id="cntWrap" style="display:none"><b id="tot">0</b>واط</div>
+  <button type="button" class="btn main" id="next" translate="no">التالي</button>
 </div>
 
 <script>
@@ -235,46 +237,47 @@ const BRAND = { name:"MrElectroAI", person:"أنور الحسن الجاسم",
   instagram:"https://www.instagram.com/mrelectroai",
   facebook:"https://www.facebook.com/mrelectroai" };
 const INSTALLER = { name:"AZEEC", wa:"96171941921", phone:"+961 71 941 921",
-  note:"تركيب منظومات طاقة — كل لبنان" };
+  note:"تركيب منظومات الطاقة في كل لبنان" };
 /* ══════ نهاية التخصيص ══════ */
-
-/* الأجهزة: [الاسم, وات, أيقونة, ساعات نهار, ساعات ليل, ملاحظة] */
+let EN = false; try { EN = localStorage.getItem('siteLang') === 'en'; } catch(e) {}
+const T = (a, e) => EN ? e : a;
+/* الأجهزة: [الاسم, وات, أيقونة, ساعات نهار, ساعات ليل, ملاحظة, الاسم بالإنجليزي, الملاحظة بالإنجليزي] */
 const DEVS = [
- { t:"الأساسيات", items:[
-   ["براد",150,"🧊",9,7,"بيشتغل متقطّع — الساعات هون فعلية مش 24"],
-   ["فريزر",200,"🧊",9,7,""],
-   ["إنارة LED",10,"💡",1,5,"لكل نقطة إنارة"],
-   ["تلفزيون",100,"📺",2,4,""],
-   ["راوتر إنترنت",15,"📶",12,12,"بيضل شغال"],
-   ["شاحن موبايل",10,"🔌",2,4,""],
-   ["مروحة",70,"🌀",5,5,""]]},
- { t:"المطبخ", items:[
-   ["غسالة صحون",1200,"🍽️",1,0,"دورة كاملة"],
-   ["ميكروويف",1000,"📡",0.3,0.2,""],
-   ["فرن كهربائي",2000,"🔥",0.5,0.3,"حمل كبير — بيرفع الذروة"],
-   ["خلاط / أدوات صغيرة",500,"🥤",0.3,0.1,""],
-   ["غلاية ماء",1500,"☕",0.3,0.2,""],
-   ["شفاط",100,"💨",1,0.5,""]]},
- { t:"الغسيل والتنظيف", items:[
-   ["غسالة ملابس",500,"🧺",1.5,0,"استهلاكها بيرتفع مع الماء الساخن"],
-   ["نشافة",2500,"♨️",1,0,"من أعلى الأحمال"],
-   ["مكنسة كهربائية",1000,"🧹",0.3,0,""],
-   ["مكواة",1200,"👔",0.5,0.2,""]]},
- { t:"التبريد والتدفئة", items:[
-   ["مكيّف 1 طن (Inverter)",900,"❄️",4,6,"النوع العادي بيسحب ضعف هيك"],
-   ["مكيّف 1.5 طن (Inverter)",1300,"❄️",4,6,""],
-   ["مكيّف عادي (مش إنفرتر)",1800,"❄️",4,6,"تيار إقلاعه عالي — انتبه للذروة"],
-   ["دفاية كهربائية",2000,"🔥",2,4,"أثقل حمل بالبيت عادةً"]]},
- { t:"الماء", items:[
-   ["سخّان ماء كهربائي",1500,"🚿",1.5,0.5,"الأفضل تشغيلو بالنهار على الشمس"],
-   ["مضخة ماء (خزان)",750,"💧",0.7,0.3,"تيار إقلاع عالي"],
-   ["مضخة ضغط",370,"💧",0.5,0.3,""]]},
- { t:"إضافي", items:[
-   ["كمبيوتر / لابتوب",150,"💻",4,3,""],
-   ["مصعد",3000,"🛗",1,0.5,"بدو 3 فاز غالباً"],
-   ["كاميرات مراقبة",50,"📹",12,12,""],
-   ["جهاز طبي / أوكسجين",300,"🏥",8,8,"حمل حسّاس — لازم استمرارية"],
-   ["ورشة / معدات",1500,"🔧",2,0,""]]}
+ { t:"الأساسيات", e:"Basics", items:[
+   ["براد",150,"🧊",9,7,"يعمل بشكل متقطّع، والساعات هنا فعلية وليست 24","Fridge","Runs on and off, so these are real hours, not 24"],
+   ["فريزر",200,"🧊",9,7,"","Freezer",""],
+   ["إنارة LED",10,"💡",1,5,"لكل نقطة إنارة","LED light","Per light point"],
+   ["تلفزيون",100,"📺",2,4,"","TV",""],
+   ["راوتر إنترنت",15,"📶",12,12,"يبقى يعمل دائماً","Internet router","Always on"],
+   ["شاحن موبايل",10,"🔌",2,4,"","Phone charger",""],
+   ["مروحة",70,"🌀",5,5,"","Fan",""]]},
+ { t:"المطبخ", e:"Kitchen", items:[
+   ["غسّالة صحون",1200,"🍽️",1,0,"دورة كاملة","Dishwasher","One full cycle"],
+   ["ميكروويف",1000,"📡",0.3,0.2,"","Microwave",""],
+   ["فرن كهربائي",2000,"🔥",0.5,0.3,"حمل كبير يرفع الذروة","Electric oven","Big load, raises the peak"],
+   ["خلّاط / أدوات صغيرة",500,"🥤",0.3,0.1,"","Blender / small appliances",""],
+   ["غلّاية ماء",1500,"☕",0.3,0.2,"","Kettle",""],
+   ["شفّاط",100,"💨",1,0.5,"","Cooker hood",""]]},
+ { t:"الغسيل والتنظيف", e:"Laundry and cleaning", items:[
+   ["غسّالة ملابس",500,"🧺",1.5,0,"يرتفع استهلاكها مع الماء الساخن","Washing machine","Uses more with hot water"],
+   ["نشّافة",2500,"♨️",1,0,"من أعلى الأحمال","Dryer","One of the biggest loads"],
+   ["مكنسة كهربائية",1000,"🧹",0.3,0,"","Vacuum cleaner",""],
+   ["مكواة",1200,"👔",0.5,0.2,"","Iron",""]]},
+ { t:"التبريد والتدفئة", e:"Cooling and heating", items:[
+   ["مكيّف 1 طن (Inverter)",900,"❄️",4,6,"النوع العادي يسحب ضعف ذلك","AC 1 ton (inverter)","A non-inverter AC draws twice this"],
+   ["مكيّف 1.5 طن (Inverter)",1300,"❄️",4,6,"","AC 1.5 ton (inverter)",""],
+   ["مكيّف عادي (ليس Inverter)",1800,"❄️",4,6,"تيار إقلاعه مرتفع، فانتبه للذروة","Non-inverter AC","High starting current, watch the peak"],
+   ["دفّاية كهربائية",2000,"🔥",2,4,"أثقل حمل في البيت عادةً","Electric heater","Usually the heaviest load in the home"]]},
+ { t:"الماء", e:"Water", items:[
+   ["سخّان ماء كهربائي",1500,"🚿",1.5,0.5,"الأفضل تشغيله في النهار على الشمس","Electric water heater","Best run in the daytime on solar"],
+   ["مضخّة ماء (خزّان)",750,"💧",0.7,0.3,"تيار إقلاع مرتفع","Water pump (tank)","High starting current"],
+   ["مضخّة ضغط",370,"💧",0.5,0.3,"","Pressure pump",""]]},
+ { t:"أجهزة إضافية", e:"Extra", items:[
+   ["كمبيوتر / لابتوب",150,"💻",4,3,"","Computer / laptop",""],
+   ["مصعد",3000,"🛗",1,0.5,"يحتاج غالباً إلى 3 Phase","Elevator","Usually needs 3-phase"],
+   ["كاميرات مراقبة",50,"📹",12,12,"","Security cameras",""],
+   ["جهاز طبي / أوكسجين",300,"🏥",8,8,"حمل حسّاس يحتاج إلى استمرارية","Medical / oxygen device","Sensitive load, must not stop"],
+   ["ورشة / معدّات",1500,"🔧",2,0,"","Workshop / tools",""]]}
 ];
 
 const $ = i => document.getElementById(i);
@@ -292,7 +295,7 @@ function go(k){
   $('prog').innerHTML = F.map((_,x) => '<i class="'+(x<=i?'on':'')+'"></i>').join('');
   $('back').style.visibility = i > 0 ? 'visible' : 'hidden';
   $('cntWrap').style.display = (k === 3) ? 'block' : 'none';
-  $('next').textContent = k === 4 ? '📲 ابعتلي النتيجة' : k === 1 ? 'اختار طريقة' : 'التالي';
+  $('next').textContent = k === 4 ? T('📲 أرسل النتيجة إلى أنور','📲 Send the result to Anwar') : k === 1 ? T('اختر طريقة','Pick a way') : T('التالي','Next');
   $('next').disabled = (k === 1 && !mode);
   if(k === 4) calc();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -304,17 +307,20 @@ $('next').onclick = () => {
   if(scr === 1 && !mode) return;
   go(F[i+1]);
 };
-document.querySelectorAll('.pick').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.pick').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); mode = b.dataset.m;
+function pick(m){
+  document.querySelectorAll('.pick').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+  mode = m;
   if(mode === 'list'){ drawTabs(); drawDevs(); }
+}
+document.querySelectorAll('.pick').forEach(b => b.onclick = () => {
+  pick(b.dataset.m);
   setTimeout(() => { const F = flow(); go(F[F.indexOf(1)+1]); }, 170);
 });
 
 /* ── الأجهزة ── */
 function drawTabs(){
   $('dtabs').innerHTML = DEVS.map((c,i) =>
-    '<button data-t="'+i+'" class="'+(i===dtab?'on':'')+'">'+c.t+'</button>').join('');
+    '<button type="button" data-t="'+i+'" class="'+(i===dtab?'on':'')+'">'+T(c.t,c.e)+'</button>').join('');
 }
 $('dtabs').onclick = e => { const b = e.target.closest('button[data-t]'); if(!b) return;
   dtab = +b.dataset.t; drawTabs(); drawDevs(); };
@@ -325,16 +331,17 @@ function drawDevs(){
     const k = key(dtab,ii), q = qty[k]||0;
     const hd = hrs[k+'_d'] !== undefined ? hrs[k+'_d'] : it[3];
     const hn = hrs[k+'_n'] !== undefined ? hrs[k+'_n'] : it[4];
+    const note = T(it[5], it[7]);
     return '<div class="dev'+(q?' has':'')+'" data-k="'+k+'">'
       + '<div class="dhead"><span class="dico">'+it[2]+'</span>'
-      + '<span class="dmid"><b>'+it[0]+'</b><small>'+it[1]+' واط'+(it[5]?' · '+it[5]:'')+'</small></span>'
-      + '<span class="pm"><button data-d="-1">−</button><b>'+q+'</b>'
-      + '<button class="plus" data-d="1">+</button></span></div>'
+      + '<span class="dmid"><b>'+T(it[0],it[6])+'</b><small>'+it[1]+T(' واط',' W')+(note?' · '+note:'')+'</small></span>'
+      + '<span class="pm"><button type="button" data-d="-1" aria-label="'+T('أنقص','Less')+'">−</button><b>'+q+'</b>'
+      + '<button type="button" class="plus" data-d="1" aria-label="'+T('زِد','More')+'">+</button></span></div>'
       + '<div class="hours">'
-      + '<span class="hbox"><label>☀️ ساعات النهار</label>'
-        + '<input type="number" step="0.5" min="0" max="24" data-h="d" value="'+hd+'"></span>'
-      + '<span class="hbox night"><label>🌙 ساعات الليل</label>'
-        + '<input type="number" step="0.5" min="0" max="24" data-h="n" value="'+hn+'"></span>'
+      + '<span class="hbox"><label>'+T('☀️ ساعات النهار','☀️ Day hours')+'</label>'
+        + '<input type="number" inputmode="decimal" step="0.5" min="0" max="24" data-h="d" value="'+hd+'"></span>'
+      + '<span class="hbox night"><label>'+T('🌙 ساعات الليل','🌙 Night hours')+'</label>'
+        + '<input type="number" inputmode="decimal" step="0.5" min="0" max="24" data-h="n" value="'+hn+'"></span>'
       + '</div></div>';
   }).join('');
   updTot();
@@ -348,7 +355,7 @@ $('devs').addEventListener('click', e => {
 });
 $('devs').addEventListener('input', e => {
   const inp = e.target.closest('input[data-h]'); if(!inp) return;
-  hrs[e.target.closest('.dev').dataset.k+'_'+inp.dataset.h] = parseFloat(inp.value)||0;
+  hrs[e.target.closest('.dev').dataset.k+'_'+inp.dataset.h] = Math.min(24, Math.max(0, parseFloat(inp.value)||0));
   updTot();
 });
 function loads(){
@@ -383,7 +390,12 @@ function calc(){
   }
 
   if(!peak && !dayKWh && !nightKWh){
-    $('result').innerHTML = '<div class="card"><p style="color:var(--muted)">ما دخّلت أي استهلاك — ارجع وعبّي المعطيات.</p></div>';
+    $('resSub').textContent = '';
+    $('result').innerHTML = '<div class="card"><p style="color:var(--muted)">'
+      + T(mode === 'list' ? 'لم تختر أي جهاز. ارجع واضغط + بجانب أجهزة بيتك.' : 'لم تُدخل أي استهلاك. ارجع واكتب الحمل في النهار أو في الليل.',
+          mode === 'list' ? 'You have not picked any device. Go back and tap + next to your home devices.' : 'You have not entered any consumption. Go back and type the day or night load.')
+      + '</p></div>';
+    window.RES = null;
     return;
   }
 
@@ -394,6 +406,7 @@ function calc(){
   const SIZES = VB >= 48 ? [6,8,10,12,16,20,25,30,40,50] : [3,3.6,5,6];
   const needKW = running*1.3/1000;
   const invKW = SIZES.find(s => s >= needKW) || SIZES[SIZES.length-1];
+  const tooBig = needKW > SIZES[SIZES.length-1];
 
   const totalKWh = dayKWh + nightKWh;
   const DoD = li ? 0.9 : 0.5, eff = li ? 0.95 : 0.85;
@@ -402,88 +415,99 @@ function calc(){
   if(battAh < 100) battAh = 100;
   battKWh = battAh*VB/1000;
 
-  /* الألواح: ضعف حمل البيت الطبيعي */
-  const kwp = Math.max(running*2/1000, totalKWh/4.5);
+  /* الألواح: ضعف حمل البيت الطبيعي، وبشرط إنتاجها (بعد خسائر 20%) يغطّي استهلاك اليوم كله */
+  const PSH = 4.5, LOSS = 0.8;
+  const kwp = Math.max(running*2/1000, totalKWh/(PSH*LOSS));
   const nPanel = Math.ceil(kwp*1000/550);
-  const pvKWh = kwp*4.5*0.8;
+  const pvKWh = kwp*PSH*LOSS;
 
-  $('resSub').textContent = (three?'3 فاز':'1 فاز') + ' · ' + (li?'ليثيوم':'أسيد') + ' · ' + VB + 'V';
+  const ph = three ? T('3 Phase','3-phase') : T('Phase واحد','Single phase');
+  const bname = li ? T('ليثيوم','Lithium') : T('أسيد','Acid');
+  $('resSub').textContent = ph + ' · ' + bname + ' · ' + VB + 'V';
   const box = (l,v,n,cls) => '<div class="res'+(cls?' '+cls:'')+'"><div class="rl">'+l+'</div>'
-    + '<div class="rv">'+v+'</div>'+(n?'<div class="rn">'+n+'</div>':'')+'</div>';
+    + '<div class="rv"><span dir="ltr">'+v+'</span></div>'+(n?'<div class="rn">'+n+'</div>':'')+'</div>';
   const row = (k,s,v) => '<div class="row"><span class="k">'+k+(s?'<small>'+s+'</small>':'')
     + '</span><span class="v">'+v+'</span></div>';
+  const lw = n => n === 1 ? ' لوح' : n === 2 ? ' لوحان' : n <= 10 ? ' ألواح' : ' لوحاً';
+  const pn = n => '~'+n+T(lw(n),' panels');
 
-  let h = '<div class="card"><h2>📊 استهلاكك</h2><div class="grid2">'
-    + box('استهلاك النهار', dayKWh.toFixed(1)+' kWh','بيتغطى من الشمس مباشرة')
-    + box('استهلاك الليل', nightKWh.toFixed(1)+' kWh','هيدا اللي بيحدد البطارية','night')
+  let h = '<div class="card"><h2>'+T('📊 استهلاكك','📊 Your consumption')+'</h2><div class="grid2">'
+    + box(T('استهلاك النهار','Day use'), dayKWh.toFixed(1)+' kWh', T('يُغطّى من الشمس مباشرة','Covered directly by the sun'))
+    + box(T('استهلاك الليل','Night use'), nightKWh.toFixed(1)+' kWh', T('هذا ما يحدّد حجم البطارية','This sets the battery size'),'night')
     + '</div>'
-    + box('مجموع اليوم', totalKWh.toFixed(1)+' kWh','')
-    + row('مجموع قدرة الأجهزة','لو اشتغلت كلها سوا', Math.round(peak)+' W')
-    + row('الحمل المتوقع','مع معامل تزامن 65%', Math.round(running)+' W')
+    + box(T('مجموع اليوم','Daily total'), totalKWh.toFixed(1)+' kWh','')
+    + row(T('مجموع قدرة الأجهزة','Total device power'), T('لو عملت كلها معاً','if all run together'), Math.round(peak)+' W')
+    + row(T('الحمل المتوقّع','Expected load'), T('مع معامل تزامن 65%','with a 65% diversity factor'), Math.round(running)+' W')
     + '</div>';
 
-  h += '<div class="card"><h2>⚡ الإنفرتر</h2>'
-    + box('القدرة المقترحة', invKW+' kW', (three?'موزّعة على تلات فازات — '+(invKW/3).toFixed(1)+' kW لكل فاز':'إنفرتر مونو'))
-    + row('الفاز','', three?'3 فاز':'1 فاز')
-    + row('هامش أمان','فوق الحمل المتوقع','30%')
-    + row('أقل قدرة على 48 فولت','تحتها الإنفرتر ما بيشتغل مرتاح', VB>=48?'6 kW':'—')
-    + (peak > invKW*1000*1.6 ? '<div class="warnbox"><b>انتبه:</b> عندك أحمال كبيرة (دفاية أو نشافة أو مكيّف عادي). إذا اشتغلوا سوا بيوقع الإنفرتر — إما تكبّر القدرة أو توزّع تشغيلهن.</div>' : '')
+  h += '<div class="card"><h2>'+T('⚡ الإنفرتر','⚡ Inverter')+'</h2>'
+    + box(T('القدرة المقترحة','Suggested power'), invKW+' kW', three ? T('موزّعة على 3 Phases: '+(invKW/3).toFixed(1)+' kW لكل Phase','Split over 3 phases: '+(invKW/3).toFixed(1)+' kW per phase') : T('إنفرتر Phase واحد (Mono)','Single-phase inverter'))
+    + row(T('نوع التغذية','Supply'),'', ph)
+    + row(T('هامش الأمان','Safety margin'), T('فوق الحمل المتوقّع','above the expected load'),'30%')
+    + row(T('أقل قدرة على 48 فولت','Minimum at 48 V'), T('تحتها لا يعمل الإنفرتر براحة','below it the inverter is strained'), VB>=48?'6 kW':'—')
+    + (tooBig ? '<div class="warnbox"><b>'+T('الحمل كبير:','Big load:')+'</b> '
+        + (VB < 48 ? T('حملك أكبر من منظومات 24 فولت. ارجع إلى الشاشة الأولى واختر 48 فولت.','Your load is too big for a 24 V system. Go back to the first screen and pick 48 V.')
+                   : T('حملك أكبر من 50 kW، ويحتاج إلى أكثر من إنفرتر على التوازي. راجع أنور قبل الشراء.','Your load is above 50 kW and needs several inverters in parallel. Check with Anwar before buying.'))
+        + '</div>' : '')
+    + (peak > invKW*1000*1.6 ? '<div class="warnbox"><b>'+T('انتبه:','Watch out:')+'</b> '
+        + T('لديك أحمال كبيرة (دفّاية أو نشّافة أو مكيّف عادي). إذا عملت معاً يفصل الإنفرتر، فإمّا أن تكبّر القدرة أو توزّع تشغيلها.','You have big loads (heater, dryer or a non-inverter AC). If they run together the inverter trips, so either size up or spread their use.')+'</div>' : '')
     + '</div>';
 
-  h += '<div class="card"><h2>🔋 البطاريات</h2>'
-    + box('السعة المطلوبة', battAh+' Ah', 'على '+VB+' فولت ≈ '+Math.round(battKWh)+' kWh')
-    + row('نوع البطارية','', li?'ليثيوم LiFePO4':'أسيد / تيوبيلار')
-    + row('عمق التفريغ المسموح', li?'الليثيوم بيتحمّل تفريغ أعمق':'الأسيد ما بينزل تحت النص', (DoD*100)+'%')
-    + row('كفاءة الشحن والتفريغ','', (eff*100)+'%')
-    + row('احتياطي','فوق استهلاك الليل','20%')
-    + '<div class="warnbox"><b>ملاحظة:</b> '
-    + (li ? 'الليثيوم أغلى بالشراء بس بيعطيك ضعف الاستفادة من نفس الأمبير وعمر أطول بكتير.'
-          : 'الأسيد أرخص، بس لازم سعة أكبر لنفس الاستهلاك، وعمرها أقصر — احسب الكلفة على 5 سنين مش على السعر اليوم.')
+  h += '<div class="card"><h2>'+T('🔋 البطاريات','🔋 Batteries')+'</h2>'
+    + box(T('السعة المطلوبة','Required capacity'), battAh+' Ah', T('على '+VB+' فولت ≈ '+Math.round(battKWh)+' kWh','at '+VB+' V ≈ '+Math.round(battKWh)+' kWh'))
+    + row(T('نوع البطارية','Battery type'),'', li?T('ليثيوم LiFePO4','Lithium LiFePO4'):T('أسيد / Tubular','Acid / tubular'))
+    + row(T('عمق التفريغ المسموح','Allowed depth of discharge'), li?T('الليثيوم يتحمّل تفريغاً أعمق','Lithium handles deeper discharge'):T('الأسيد لا ينزل تحت النصف','Acid should not go below half'), (DoD*100)+'%')
+    + row(T('كفاءة الشحن والتفريغ','Charge/discharge efficiency'),'', (eff*100)+'%')
+    + row(T('الاحتياطي','Reserve'), T('فوق استهلاك الليل','on top of night use'),'20%')
+    + '<div class="warnbox"><b>'+T('ملاحظة:','Note:')+'</b> '
+    + (li ? T('الليثيوم أغلى عند الشراء، لكنّه يعطيك ضعف الاستفادة من الأمبير نفسه وعمراً أطول بكثير.','Lithium costs more up front, but you get twice the use from the same amp-hours and a much longer life.')
+          : T('الأسيد أرخص، لكنّه يحتاج إلى سعة أكبر للاستهلاك نفسه وعمره أقصر. احسب الكلفة على 5 سنوات لا على سعر اليوم.','Acid is cheaper, but it needs more capacity for the same use and lasts less. Compare the cost over 5 years, not today’s price.'))
     + '</div></div>';
 
-  h += '<div class="card"><h2>☀️ الألواح</h2>'
-    + box('القدرة المطلوبة', '≈ '+(Math.round(kwp*10)/10)+' kWp',
-        'تقريباً '+(nPanel-1)+' لـ '+(nPanel+1)+' لوح — العدد بيتغيّر حسب قيمة اللوح المتوفرة بالسوق')
-    + row('إنتاج متوقع باليوم','مع خسائر النظام', Math.round(pvKWh)+' kWh')
-    + row('قاعدة الحساب','ليضل في فائض للشحن والغيم','ضعف حمل البيت')
-    + row('ساعات الشمس الفعّالة','متوسط لبنان', '4.5 ساعة')
-    + row('لو اللوح 450 واط','عدد تقريبي', '~'+Math.ceil(kwp*1000/450)+' لوح')
-    + row('لو اللوح 550 واط','عدد تقريبي', '~'+Math.ceil(kwp*1000/550)+' لوح')
-    + row('لو اللوح 700 واط','عدد تقريبي', '~'+Math.ceil(kwp*1000/700)+' لوح')
-    + '<div class="warnbox"><b>مهم:</b> عدد الألواح تقريبي — بيتحدد نهائياً حسب قيمة اللوح المتوفرة عند المحل ومساحة سطحك وتوزيع السلاسل. المهم توصل للقدرة الإجمالية، مش لعدد محدد.</div>'
-    + (nPanel > 9 ? '<div class="warnbox"><b>مهم:</b> '+nPanel+' لوح ما بتنزلن سلسلة وحدة — لازم توزيع على سلاسل وMPPT حسب فولت الدارة المفتوحة بأبرد يوم، وإلا بينحرق مدخل الإنفرتر.</div>' : '')
+  h += '<div class="card"><h2>'+T('☀️ الألواح','☀️ Solar panels')+'</h2>'
+    + box(T('القدرة المطلوبة','Required power'), '≈ '+(Math.round(kwp*10)/10)+' kWp',
+        T('تقريباً من '+Math.max(1,nPanel-1)+' إلى '+(nPanel+1)+lw(nPanel+1)+'، ويتغيّر العدد حسب قدرة اللوح المتوفّر في السوق','About '+Math.max(1,nPanel-1)+' to '+(nPanel+1)+' panels; the count depends on the panel size you can find'))
+    + row(T('الإنتاج المتوقّع في اليوم','Expected daily production'), T('بعد خسائر النظام','after system losses'), Math.round(pvKWh)+' kWh')
+    + row(T('قاعدة الحساب','Sizing rule'), T('ولا يقلّ الإنتاج عن استهلاك اليوم','and production never below daily use'), T('ضعف حمل البيت','Twice the home load'))
+    + row(T('ساعات الشمس الفعّالة','Peak sun hours'), T('متوسط لبنان','Lebanon average'), T('4.5 ساعة','4.5 h'))
+    + row(T('إذا كان اللوح 450 واط','With 450 W panels'), T('عدد تقريبي','approx. count'), pn(Math.ceil(kwp*1000/450)))
+    + row(T('إذا كان اللوح 550 واط','With 550 W panels'), T('عدد تقريبي','approx. count'), pn(Math.ceil(kwp*1000/550)))
+    + row(T('إذا كان اللوح 700 واط','With 700 W panels'), T('عدد تقريبي','approx. count'), pn(Math.ceil(kwp*1000/700)))
+    + '<div class="warnbox"><b>'+T('مهم:','Important:')+'</b> '+T('عدد الألواح تقريبي، ويتحدّد نهائياً حسب قدرة اللوح المتوفّر عند المحل ومساحة سطحك وتوزيع السلاسل. المهم أن تصل إلى القدرة الإجمالية، لا إلى عدد محدّد.','The panel count is approximate; it is settled by the panel size in the shop, your roof area and how the strings are split. What matters is reaching the total power, not a set number.')+'</div>'
+    + (nPanel > 9 ? '<div class="warnbox"><b>'+T('مهم:','Important:')+'</b> '+T(nPanel+lw(nPanel)+' لا توضع في سلسلة واحدة، بل تُوزّع على سلاسل وMPPT حسب جهد الدارة المفتوحة (Voc) في أبرد يوم، وإلا احترق مدخل الإنفرتر.',nPanel+' panels can’t go in one string: split them over strings and MPPTs based on the open-circuit voltage (Voc) on the coldest day, or the inverter input burns.')+'</div>' : '')
     + '</div>';
 
-  h += '<div class="card"><h2>⚠️ هالأرقام تقديرية</h2>'
+  h += '<div class="card"><h2>'+T('⚠️ هذه الأرقام تقديرية','⚠️ These numbers are estimates')+'</h2>'
     + '<p style="font-size:13px;color:var(--muted);line-height:1.9">'
-    + 'الحساب مبني على متوسطات: 4.5 ساعة شمس، معامل تزامن 65%، و230 فولت. '
-    + 'الواقع بيتغيّر حسب زاوية الألواح، الظل، حرارة الجو، وعادات الاستهلاك عندك. '
-    + '<b style="color:var(--warn)">لا تشتري بضاعة على أساس هالأرقام لحالها</b> — خليها فكرة أولية ومنراجعها سوا.'
+    + T('الحساب مبني على متوسطات: 4.5 ساعة شمس، ومعامل تزامن 65%، و230 فولت. ويتغيّر الواقع حسب زاوية الألواح والظل وحرارة الجو وعادات الاستهلاك عندك. ',
+        'The math uses averages: 4.5 sun hours, a 65% diversity factor and 230 V. Real life changes with panel angle, shade, heat and your habits. ')
+    + '<b style="color:var(--warn)">'+T('لا تشترِ البضاعة على أساس هذه الأرقام وحدها','Don’t buy equipment on these numbers alone')+'</b>'
+    + T('، بل اعتبرها فكرة أولية نراجعها معاً.','; treat them as a first idea we review together.')
     + '</p>'
     + '<a class="tease" id="teaseBtn" target="_blank" rel="noopener">'
-    + '<span class="tt">بمراجعلك الأرقام على واقع بيتك، وبقلّك وين فيك توفّر قبل ما تشتري.'
-    + '<em>استشارة بسعر رمزي</em></span><span class="tb">راسلني 💬</span></a>'
+    + '<span class="tt">'+T('أراجع لك الأرقام على واقع بيتك، وأخبرك أين يمكنك التوفير قبل أن تشتري.','I’ll check the numbers against your real home and tell you where you can save before you buy.')
+    + '<em>'+T('راسل أنور على واتساب','Message Anwar on WhatsApp')+'</em></span><span class="tb">'+T('راسلني 💬','Message me 💬')+'</span></a>'
     + '</div>';
 
   const area = $('area').value;
-  h += '<div class="card inst"><h2>🏗️ بدك تركيب؟</h2>'
-    + '<p class="pintro">شركة <b>AZEEC</b> بتركّب منظومات الطاقة بكل لبنان. '
-    + 'بس تراسلهن، الرسالة بتوصلهن ومكتوب فيها إنك جاي من عند <b>'+BRAND.person+'</b> — '
-    + 'ومعها مواصفات منظومتك كاملة.</p>'
+  const P = EN ? 'Anwar Al-Hasan Al-Jasem' : BRAND.person;
+  h += '<div class="card inst"><h2>'+T('🏗️ هل تريد التركيب؟','🏗️ Need installation?')+'</h2>'
+    + '<p class="pintro">'+T('شركة <b>AZEEC</b> تركّب منظومات الطاقة في كل لبنان. عندما تراسلها تصلها رسالة مكتوب فيها أنك قادم من طرف <b>'+P+'</b>، ومعها مواصفات منظومتك كاملة.',
+        '<b>AZEEC</b> installs solar systems all over Lebanon. When you message them, the message says you come from <b>'+P+'</b> and includes your full system specs.')+'</p>'
     + '<div class="perks">'
-    + '<div class="perk"><b>💸 حسم خاص</b><span>لأنك جاي من عند '+BRAND.person+'، بيكون إلك حسم على التركيب.</span></div>'
-    + '<div class="perk"><b>👷 إشراف شخصي</b><span>'+BRAND.person+' بيشرف بنفسو على التركيب والتشغيل والإعدادات — مش بس بيحوّلك ويخلص.</span></div>'
-    + '<div class="perk"><b>✅ مراجعة قبل التشغيل</b><span>فحص للحماية والكابلات وإعدادات الإنفرتر قبل ما تشتغل المنظومة.</span></div>'
+    + '<div class="perk"><b>'+T('💸 حسم خاص','💸 Special discount')+'</b><span>'+T('لأنك قادم من طرف '+P+'، يكون لك حسم على التركيب.','Because you come from '+P+', you get a discount on installation.')+'</span></div>'
+    + '<div class="perk"><b>'+T('👷 إشراف شخصي','👷 Personal supervision')+'</b><span>'+T('يشرف '+P+' بنفسه على التركيب والتشغيل والإعدادات، ولا يكتفي بتحويلك.',P+' personally supervises the installation, start-up and settings, not just a referral.')+'</span></div>'
+    + '<div class="perk"><b>'+T('✅ مراجعة قبل التشغيل','✅ Check before start-up')+'</b><span>'+T('فحص للحماية والكابلات وإعدادات الإنفرتر قبل أن تعمل المنظومة.','Protection, cables and inverter settings are checked before the system runs.')+'</span></div>'
     + '</div>'
-    + '<div class="instrow"><span class="k"><b>AZEEC</b><small>تركيب منظومات طاقة — كل لبنان</small></span>'
-    + '<span class="v" dir="ltr">+961 71 941 921</span></div>'
-    + (area ? '' : '<div class="warnbox"><b>ناقص:</b> ارجع لأول واجهة وحدّد منطقتك — الشركة بتحتاجها لتسعّرلك التركيب والنقل.</div>')
-    + '<a class="btn main" id="instBtn" target="_blank" rel="noopener">📲 ابعت الطلب لـ AZEEC</a>'
-    + '<p class="hint" style="text-align:center">الرسالة بتفتح جاهزة — بس اضغط إرسال.</p></div>';
+    + '<div class="instrow"><span class="k"><b>AZEEC</b><small>'+T('تركيب منظومات الطاقة في كل لبنان','Solar installation all over Lebanon')+'</small></span>'
+    + '<span class="v" dir="ltr">'+INSTALLER.phone+'</span></div>'
+    + (area ? '' : '<div class="warnbox"><b>'+T('ناقص:','Missing:')+'</b> '+T('ارجع إلى الشاشة الأولى وحدّد منطقتك، فالشركة تحتاجها لتحديد كلفة التركيب والنقل.','Go back to the first screen and pick your area; the company needs it for the installation and transport cost.')+'</div>')
+    + '<a class="btn main" id="instBtn" target="_blank" rel="noopener">'+T('📲 أرسل الطلب إلى AZEEC','📲 Send the request to AZEEC')+'</a>'
+    + '<p class="hint" style="text-align:center">'+T('تفتح الرسالة جاهزة، فقط اضغط إرسال.','The message opens ready, just tap send.')+'</p></div>';
 
   h += '<div class="social">' + [['TikTok',BRAND.tiktok],['Instagram',BRAND.instagram],['Facebook',BRAND.facebook]]
     .map(([n,u]) => '<a href="'+u+'" target="_blank" rel="noopener">'+n+'</a>').join('') + '</div>'
-    + '<footer><b>'+BRAND.name+'</b> — '+BRAND.person+'<br>'
+    + '<footer><b>'+BRAND.name+'</b> — '+P+'<br>'
     + '<span dir="ltr" style="font-family:\'JetBrains Mono\',monospace;color:var(--volt)">'+BRAND.phone+'</span> · '+BRAND.email+'</footer>';
 
   $('result').innerHTML = h;
@@ -493,46 +517,63 @@ function calc(){
 }
 
 function msg(){
-  const R = window.RES; if(!R) return 'مرحبا، بدي أحسب منظومتي.';
+  const R = window.RES; if(!R) return 'مرحباً، أريد أن أحسب منظومتي.';
   let t = '⚡ حساب منظومة — أداة '+BRAND.name+'\n────────────────────\n';
-  t += 'المنطقة: '+($('area').value||'ما حدّدها')+'\n';
-  t += 'النظام: '+(R.three?'3 فاز':'1 فاز')+' · '+(R.li?'ليثيوم':'أسيد')+' · '+R.VB+'V\n';
+  t += 'المنطقة: '+($('area').value||'لم تُحدَّد')+'\n';
+  t += 'النظام: '+(R.three?'3 Phase':'Phase واحد')+' · '+(R.li?'ليثيوم':'أسيد')+' · '+R.VB+'V\n';
   t += 'استهلاك النهار: '+R.dayKWh.toFixed(1)+' kWh\n';
   t += 'استهلاك الليل: '+R.nightKWh.toFixed(1)+' kWh\n';
   t += 'مجموع اليوم: '+R.totalKWh.toFixed(1)+' kWh\n';
-  t += 'الحمل المتوقع: '+Math.round(R.running)+' W\n────────────────────\n';
+  t += 'الحمل المتوقّع: '+Math.round(R.running)+' W\n────────────────────\n';
   t += 'إنفرتر مقترح: '+R.invKW+' kW\n';
   t += 'بطاريات: '+R.battAh+' Ah ('+R.battKWh.toFixed(1)+' kWh)\n';
-  t += 'ألواح: ≈ '+R.kwp.toFixed(1)+' kWp (تقريباً '+R.nPanel+' لوح 550W — حسب المتوفر)\n';
+  t += 'ألواح: ≈ '+R.kwp.toFixed(1)+' kWp (تقريباً '+R.nPanel+' × 550W، حسب المتوفّر)\n';
   if(R.list.length){
     t += '────────────────────\nالأجهزة:\n';
     R.list.forEach(([n,q,w,hd,hn]) => t += '• '+n+' ×'+q+' ('+w+'W · نهار '+hd+'س · ليل '+hn+'س)\n');
   }
-  t += '────────────────────\nبدي مراجعة للأرقام قبل ما اشتري.';
+  t += '────────────────────\nأريد مراجعة الأرقام قبل أن أشتري.';
   return t;
 }
 function instMsg(){
-  const R = window.RES; const area = $('area').value || 'ما حدّدها';
-  let t = 'مرحبا '+INSTALLER.name+' 👋\n';
-  t += 'أنا جاي من عند *'+BRAND.person+' — '+BRAND.name+'*، وعملت حساب منظومتي عبر أداتو.\n';
+  const R = window.RES; const area = $('area').value || 'لم تُحدَّد';
+  let t = 'مرحباً '+INSTALLER.name+' 👋\n';
+  t += 'أنا قادم من طرف *'+BRAND.person+' — '+BRAND.name+'*، وحسبت منظومتي بأداته.\n';
   t += '────────────────────\n';
   t += '📍 المنطقة: '+area+'\n';
   if(R){
-    t += '⚙️ النظام: '+(R.three?'3 فاز':'1 فاز')+' · '+(R.li?'ليثيوم':'أسيد')+' · '+R.VB+'V\n';
+    t += '⚙️ النظام: '+(R.three?'3 Phase':'Phase واحد')+' · '+(R.li?'ليثيوم':'أسيد')+' · '+R.VB+'V\n';
     t += '🔌 إنفرتر مقترح: '+R.invKW+' kW\n';
     t += '🔋 بطاريات: '+R.battAh+' Ah\n';
-    t += '☀️ ألواح: ≈ '+(Math.round(R.kwp*10)/10)+' kWp — تقريباً '+R.nPanel+' لوح 550W، والعدد حسب القيمة المتوفرة عندكن\n';
+    t += '☀️ ألواح: ≈ '+(Math.round(R.kwp*10)/10)+' kWp — تقريباً '+R.nPanel+' × 550W، والعدد حسب قدرة اللوح المتوفّر لديكم\n';
     t += '📊 استهلاك يومي: '+R.totalKWh.toFixed(1)+' kWh (ليل '+R.nightKWh.toFixed(1)+' kWh)\n';
   }
   t += '────────────────────\n';
-  t += 'بدي تسعيرة للتركيب والمواد، والوقت المتوقع للتنفيذ.\n';
-  t += 'وحسب ما فهمت، بيكون في حسم للزباين الجايين من عند '+BRAND.person+'، وهو بيشرف على التركيب. شكراً 🙏';
+  t += 'أريد عرض سعر للتركيب والمواد، والوقت المتوقّع للتنفيذ.\n';
+  t += 'وحسب ما فهمت، هناك حسم للزبائن القادمين من طرف '+BRAND.person+'، وهو يشرف على التركيب. شكراً 🙏';
   return t;
 }
 function sendWA(){ window.open('https://wa.me/'+BRAND.wa+'?text='+encodeURIComponent(msg()),'_blank'); }
 
 go(0);
+window.HELP = { id:'load', at:'.scr[data-k="0"] .lede',
+  ar:{ t:'حساب المنظومة', s:[
+    ['⚙️','اختر نوع المنظومة','حدّد الـPhase ونوع البطارية ومنطقتك وجهد النظام (48 فولت هو الأكثر شيوعاً)، ثم اضغط «التالي».'],
+    ['🔢','أدخل استهلاكك','إذا كنت تعرفه فاكتب الحمل في النهار وفي الليل وعدد الساعات. وإذا لم تكن تعرفه فاختر أجهزة بيتك واضغط + بجانب كل جهاز.'],
+    ['📊','اقرأ النتيجة','يظهر لك حجم الإنفرتر والبطاريات والألواح، مع ملاحظات مهمّة قبل الشراء.'],
+    ['📲','أرسلها','أرسل النتيجة إلى أنور ليراجعها، أو اطلب التركيب من AZEEC برسالة جاهزة.']],
+    ex:'في النهار 1500 واط لمدة 8 ساعات، وفي الليل 500 واط لمدة 10 ساعات (ليثيوم، 48 فولت): إنفرتر 6 kW، وبطاريات 150Ah، وألواح بنحو 4.7 kWp (9 ألواح من 550 واط).' },
+  en:{ t:'System sizing', s:[
+    ['⚙️','Pick the system type','Choose the phase, battery type, your area and the system voltage (48 V is the most common), then tap “Next”.'],
+    ['🔢','Enter your use','If you know it, type the day and night load and the hours. If not, pick your home devices and tap + next to each one.'],
+    ['📊','Read the result','You get the inverter, battery and panel sizes, with key notes before you buy.'],
+    ['📲','Send it','Send the result to Anwar to review, or ask AZEEC for installation with a ready message.']],
+    ex:'Daytime 1500 W for 8 hours and night 500 W for 10 hours (lithium, 48 V): a 6 kW inverter, 150Ah of batteries and about 4.7 kWp of panels (9 × 550 W).' },
+  demo:()=>{ $('phase').value='mono'; $('bt').value='li'; $('sysv').value='48'; pick('know');
+    $('unit').value='w'; $('dW').value=1500; $('dH').value=8; $('nW').value=500; $('nH').value=10; $('pk').value=''; go(4); } };
 </script>
+<script>window.MEA_EN={"بيروت": "Beirut", "الضاحية": "Dahieh", "المتن": "Metn", "بعبدا": "Baabda", "عاليه": "Aley", "كسروان / جونية": "Keserwan / Jounieh", "جبيل": "Byblos (Jbeil)", "الشوف": "Chouf", "صيدا": "Sidon (Saida)", "صور": "Tyre (Sour)", "النبطية": "Nabatieh", "جزين": "Jezzine", "طرابلس": "Tripoli", "الكورة": "Koura", "زغرتا": "Zgharta", "البترون": "Batroun", "عكار": "Akkar", "المنية / الضنية": "Minieh / Dinnieh", "زحلة": "Zahle", "البقاع الغربي": "West Bekaa", "بعلبك / الهرمل": "Baalbek / Hermel", "تبديل المظهر": "Switch theme", "ما نوع منظومتك؟": "What kind of system?", "أربعة اختيارات سريعة ونبدأ.": "Four quick choices and we start.", "نوع التغذية (Phase)": "Supply type (phase)", "Phase واحد (Mono): الأكثر في البيوت": "Single phase (mono): most homes", "3 Phase: للبيوت الكبيرة أو مع مصعد ومضخّات": "3-phase: big homes, or with an elevator and pumps", "نوع البطارية": "Battery type", "ليثيوم LiFePO4: أغلى لكنّها تدوم أطول": "Lithium LiFePO4: costs more but lasts longer", "أسيد / Tubular: أرخص لكن عمرها أقصر": "Acid / tubular: cheaper but shorter life", "ما منطقتك؟": "Your area?", "— اختر منطقتك —": "— Pick your area —", "جهد النظام": "System voltage", "48 فولت: الأكثر شيوعاً": "48 V: most common", "24 فولت: للمنظومات الصغيرة": "24 V: for small systems", "هل تعرف استهلاكك؟": "Do you know your consumption?", "إذا لم تكن تعرفه فلا تقلق، نحسبه معاً من أجهزة بيتك.": "If not, don’t worry, we’ll work it out from your home devices.", "نعم، أعرفه بالواط أو الأمبير": "Yes, I know it in watts or amps", "تُدخل الرقم مباشرة ونكمل.": "Type the number and we carry on.", "لا أعرفه، خذني إلى أجهزة بيتي": "No, take me to my home devices", "قائمة كاملة: براد، غسّالة، تلفزيون، مكيّف، سخّان… تحدّد العدد وعدد الساعات.": "A full list: fridge, washer, TV, AC, heater… you set how many and for how long.", "استهلاكك": "Your consumption", "افصل بين النهار والليل، فهذا ما يحدّد حجم البطارية.": "Split day and night, since that sets the battery size.", "الوحدة": "Unit", "واط (W)": "Watt (W)", "أمبير (A)": "Amp (A)", "الحمل في النهار": "Day load", "عدد ساعات النهار": "Day hours", "الحمل في الليل": "Night load", "عدد ساعات الليل": "Night hours", "أكبر حمل يعمل في وقت واحد (الذروة)": "Biggest load running at once (peak)", "مثلاً 2000": "e.g. 2000", "مثلاً 800": "e.g. 800", "اتركه فارغاً لنحسبه لك": "Leave empty and we’ll work it out", "أجهزة بيتك": "Your home devices", "حدّد العدد، وعدّل ساعات النهار والليل إذا أردت.": "Set how many, and adjust the day and night hours if you like.", "حجم منظومتك": "Your system size", "العودة": "Back", "واط": "W"};</script>
+<script src="../help.js"></script>
   <script src="../lock.js" data-tool="load"></script>
 </body>
 </html>
