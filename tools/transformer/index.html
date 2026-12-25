@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F5F8F7; --paper:#FFFFFF; --soft:#EDF3F1; --line:#DCE6E3;
-  --ink:#0D1A17; --muted:#5E7370;
-  --teal:#0E8F6E; --teal-2:#0B7A5E; --teal-soft:#E4F4EF;
-  --warn:#9A6A12; --warn-soft:#FCF3E3; --danger:#B03A3A;
-  --shadow:0 2px 8px rgba(13,26,23,.05), 0 12px 28px rgba(13,26,23,.06);
+  --bg:#081311; --paper:#0F1D1A; --soft:#152724; --line:#223B36;
+  --ink:#E4F0EC; --muted:#8FA8A1;
+  --teal:#22C79B; --teal-2:#63E3C2; --teal-soft:rgba(34,199,155,.12);
+  --warn:#F0B85C; --warn-soft:rgba(232,163,61,.10); --danger:#FF8A8A;
+  --shadow:0 2px 10px rgba(0,0,0,.25);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif;
+body{background:var(--bg);background-image:linear-gradient(to bottom,rgba(34,199,155,.12),transparent 420px);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif;
   font-size:15px;line-height:1.65;min-height:100vh}
 :where(a,button,input,select):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
@@ -27,7 +27,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,sa
 .bar-in{max-width:660px;margin:0 auto;padding:11px 15px;display:flex;align-items:center;
   justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo span{width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;
+.logo span{width:34px;height:34px;border-radius:10px;background:var(--teal);color:#04140F;
   display:grid;place-items:center;font-size:17px;flex-shrink:0}
 .logo b{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;display:block;line-height:1.25}
 .logo small{font-size:10px;color:var(--muted);display:block}
@@ -59,13 +59,15 @@ select:focus,input:focus{border-color:var(--teal);background:var(--paper)}
 .modes{display:flex;gap:7px;margin-bottom:13px}
 .modes button{flex:1;font-family:inherit;font-size:13.5px;color:var(--muted);background:var(--soft);
   border:1px solid var(--line);border-radius:11px;padding:11px 6px;cursor:pointer;font-weight:500}
-.modes button.on{color:#fff;background:var(--teal);border-color:var(--teal);font-weight:700}
+.modes button.on{color:#04140F;background:var(--teal);border-color:var(--teal);font-weight:700}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .big{background:var(--teal-soft);border:2px solid var(--teal);border-radius:14px;
   padding:17px 13px;text-align:center;margin-bottom:10px}
 .big .l{font-size:12px;color:var(--teal-2);margin-bottom:2px;font-weight:600}
 .big .v{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;color:var(--teal-2);line-height:1.1}
+.big .v .u{font-family:'Readex Pro',sans-serif;font-size:20px;margin-inline-start:6px}
+.row .v{direction:ltr;unicode-bidi:isolate}
 .big .n{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
 
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
@@ -93,7 +95,7 @@ select:focus,input:focus{border-color:var(--teal);background:var(--paper)}
 .dim small{font-size:10.5px;color:var(--muted);display:block;margin-top:3px}
 .dim .tag{font-size:10px;color:var(--teal-2);font-weight:700;display:block;margin-top:5px}
 
-.alert{font-size:13px;color:#7A1F1F;background:#FCEAEA;border:1px solid #E9B7B7;
+.alert{font-size:13px;color:#F3D6D6;background:rgba(255,107,107,.10);border:1px solid rgba(255,138,138,.35);
   border-inline-start:4px solid var(--danger);border-radius:12px;padding:12px 14px;
   line-height:1.8;margin-top:10px}
 .alert b{color:var(--danger)}
@@ -104,24 +106,24 @@ select:focus,input:focus{border-color:var(--teal);background:var(--paper)}
 .dimbest b{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--teal-2)}
 .alts{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;
   font-family:'JetBrains Mono',monospace}
-.note{font-size:12.5px;color:var(--muted);background:var(--warn-soft);border:1px solid #EBD8AE;
+.note{font-size:12.5px;color:var(--muted);background:var(--warn-soft);border:1px solid rgba(232,163,61,.35);
   border-radius:12px;padding:12px 13px;line-height:1.8;margin-top:11px}
 .note b{color:var(--warn)}
 .note:first-child{margin-top:0}
 
 .cta{display:flex;align-items:center;gap:12px;justify-content:space-between;
-  background:var(--teal);color:#fff;border-radius:14px;padding:15px 16px;margin-top:13px;
+  background:var(--teal);color:#04140F;border-radius:14px;padding:15px 16px;margin-top:13px;
   text-decoration:none;box-shadow:var(--shadow)}
 .cta .t{font-size:13px;line-height:1.65}
 .cta .t em{display:block;font-style:normal;font-size:11.5px;opacity:.85;margin-top:4px}
-.cta .b{font-size:13px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.18);
+.cta .b{font-size:13px;font-weight:700;white-space:nowrap;background:rgba(4,20,15,.16);
   border-radius:999px;padding:7px 14px}
 
 footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);
   font-size:12.5px;color:var(--muted);text-align:center;line-height:1.9}
 footer b{color:var(--ink)}
 footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700}
-.visit{display:block;background:var(--teal);color:#fff!important;border-radius:12px;
+.visit{display:block;background:var(--teal);color:#04140F!important;border-radius:12px;
   padding:13px;margin-top:14px;font-size:14px;font-weight:700;text-decoration:none;
   font-family:'Readex Pro',sans-serif;box-shadow:var(--shadow)}
 .fsoc{display:flex;justify-content:center;gap:8px;margin-top:11px}
@@ -145,21 +147,21 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
   <div class="bar-in">
     <a class="logo" href="../../"><span>⚡</span>
       <b>MrElectroAI<small>أنور الحسن الجاسم</small></b></a>
-    <div class="social" id="social"></div>
+    <div style="display:flex;align-items:center;gap:6px"><span id="langSlot"></span><div class="social" id="social"></div></div>
   </div>
 </div>
 
 <div class="wrap">
   <div class="hero">
     <h1>حاسبة المحوّلات</h1>
-    <p class="lede">حطّ القدرة أو الأمبير — وبتطلعلك مساحة القالب، عدد اللفات، وسماكة سلك النحاس بالديزيم.</p>
+    <p class="lede">اكتب القدرة أو الأمبير، فتظهر لك مساحة القالب وعدد اللفات وسماكة سلك النحاس بالديزيم.</p>
   </div>
 
   <div class="card">
     <h2>📥 المعطيات</h2>
     <div class="modes" id="modes">
-      <button data-m="kva" class="on">⚡ بالقدرة</button>
-      <button data-m="amp">🔢 بالأمبير</button>
+      <button type="button" data-m="kva" class="on">⚡ بالقدرة</button>
+      <button type="button" data-m="amp">🔢 بالأمبير</button>
     </div>
     <div class="mb">
       <label class="lbl" id="valLbl">القدرة</label>
@@ -176,21 +178,21 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
       <input id="freq" type="number" inputmode="decimal" min="1" value="50">
     </div>
     <div class="two">
-      <div><label class="lbl">أقل فولت دخل بيرفع منّو</label>
+      <div><label class="lbl">أقل جهد دخل يرفع منه</label>
         <input id="vmin" type="number" inputmode="decimal" min="1" value="110"></div>
-      <div><label class="lbl">عدد المراحل</label>
+      <div><label class="lbl">عدد مراحل المنظّم</label>
         <input id="stages" type="number" inputmode="numeric" min="1" max="12" value="4"></div>
     </div>
   </div>
 
-  <div id="out"></div>
+  <div id="out" translate="no"></div>
 
   <footer>
     <b>MrElectroAI</b> — أنور الحسن الجاسم<br>
-    كهربائي ومطوّر أدوات فنية<br>
+    كهربائي ومطوّر أدوات فنّية<br>
     <a href="tel:+96179434479" dir="ltr">+961 79 434 479</a>
     <a class="visit" id="visit" target="_blank" rel="noopener">
-      🌐 اقرأ عنّا وزور موقعنا الرسمي</a>
+      🌐 اقرأ عنّا وزُر موقعنا الرسمي</a>
     <div class="fsoc" id="fsoc"></div>
   </footer>
 </div>
@@ -217,12 +219,15 @@ $('social').innerHTML =
 + '<a href="'+BRAND.tiktok+'" target="_blank" rel="noopener" title="تيك توك">'+ic('tt')+'</a>'
 + '<a href="'+BRAND.instagram+'" target="_blank" rel="noopener" title="إنستغرام">'+ic('ig')+'</a>';
 $('visit').href = BRAND.site;
+if (/MrElectroAIApp/.test(navigator.userAgent)) $('visit').remove();
 $('fsoc').innerHTML =
   '<a href="'+BRAND.tiktok+'" target="_blank" rel="noopener">TikTok</a>'
 + '<a href="'+BRAND.instagram+'" target="_blank" rel="noopener">Instagram</a>'
 + '<a href="'+BRAND.facebook+'" target="_blank" rel="noopener">Facebook</a>'
 + '<a href="'+BRAND.channel+'" target="_blank" rel="noopener">قناة واتساب</a>';
 
+let EN=false; try { EN = localStorage.getItem('siteLang') === 'en'; } catch(e) {}
+const T = (a, e) => EN ? e : a;
 $('modes').onclick = e => { const b = e.target.closest('button[data-m]'); if(!b) return;
   mode = b.dataset.m;
   [...$('modes').children].forEach(x => x.classList.toggle('on', x===b));
@@ -233,7 +238,6 @@ $('modes').onclick = e => { const b = e.target.closest('button[data-m]'); if(!b)
 };
 ['val','unit','volt','freq','vmin','stages'].forEach(i => {
   $(i).addEventListener('input', calc); $(i).addEventListener('change', calc); });
-
 const TONGUES = [4,5,6,7,8,9,10,11,12,14,16];
 const WIRES = [8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,45,50,55,60];
 
@@ -251,62 +255,59 @@ function dizimFromKW(kw){
 
 function calc(){
   const v = parseFloat($('val').value)||0;
-  const U = parseFloat($('volt').value)||220;
-  const f = parseFloat($('freq').value)||50;
-  if(!v || !U || !f){
+  const U = parseFloat($('volt').value)||0;
+  const f = parseFloat($('freq').value)||0;
+  if(!(v > 0) || !(U > 0) || !(f > 0)){
     $('out').innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13.5px;padding:26px 17px">'
-      + '👆 اكتب القدرة أو الأمبير فوق، والنتيجة بتطلع هون على طول.</div>';
+      + T('👆 اكتب القدرة أو الأمبير والجهد والتردد في الأعلى، فتظهر النتيجة هنا مباشرة.','👆 Type the power or current, the voltage and the frequency above, and the result shows here right away.') + '</div>';
     return;
   }
-
   let VA, amp;
   if(mode === 'kva'){ VA = $('unit').value === 'kva' ? v*1000 : v; amp = VA/U; }
   else { amp = v; VA = amp*U; }
   const kw = VA/1000;
-
   const area = 1.15 * Math.sqrt(VA);
   const step = area >= 50 ? 10 : 5;
   const areaP = Math.ceil(area/step)*step;
   const K = 50 * (50/f);
   const tpv = K / areaP;
   const turns = tpv * U;
-
   const dz = dizimFromKW(kw);
   let stdW = WIRES.find(w => w >= dz) || WIRES[WIRES.length-1];
   const below = [...WIRES].reverse().find(w => w <= dz);
   if(below && (dz - below)/below < 0.03) stdW = below;
-
   const dims = TONGUES.map(t => ({t, s: areaP/t}))
     .filter(d => d.s >= 3 && d.s <= 30)
     .map(d => ({...d, r: Math.abs(d.s/d.t - 1.4)}))
     .sort((a,b) => a.r - b.r);
   const best = dims[0];
-
-  const row = (k,s,val) => '<div class="row"><span class="k">'+k+(s?'<small>'+s+'</small>':'')
+  const cm2 = T(' سم²', ' cm²'), tr = T(' لفة', ' turns');
+  const row = (k,sm,val) => '<div class="row"><span class="k">'+k+(sm&&sm!==k?'<small>'+sm+'</small>':'')
     + '</span><span class="v">'+val+'</span></div>';
-
-  let h = '<div class="card"><h2>📊 النتيجة</h2>'
+  let h = '<div class="card"><h2>'+T('📊 النتيجة','📊 Result')+'</h2>'
     + '<div class="grid2">'
-    + '<div class="big"><div class="l">مقطع القالب</div><div class="v">'+areaP+'</div>'
-      + '<div class="n">سم² — الحساب '+area.toFixed(1)+' ومقرّب للمقاس العملي</div></div>'
-    + '<div class="big"><div class="l">لفات '+U+' فولت</div><div class="v">'+Math.round(turns)+'</div>'
-      + '<div class="n">لفة — '+tpv.toFixed(4)+' لفة لكل فولت</div></div>'
+    + '<div class="big"><div class="l">'+T('مقطع القالب','Core area')+'</div><div class="v">'+areaP+'</div>'
+      + '<div class="n">'+T('سم² · الحساب '+area.toFixed(1)+'، مقرّب إلى المقاس العملي','cm² · calculated '+area.toFixed(1)+', rounded to a practical size')+'</div></div>'
+    + '<div class="big"><div class="l">'+T('لفات '+U+' فولت','Turns for '+U+' V')+'</div><div class="v">'+Math.round(turns)+'</div>'
+      + '<div class="n">'+T('لفة · '+tpv.toFixed(4)+' لفة لكل فولت','turns · '+tpv.toFixed(4)+' turns per volt')+'</div></div>'
     + '</div>'
-    + '<div class="big"><div class="l">سلك النحاس</div><div class="v">'+stdW+' ديزيم</div>'
-      + '<div class="n">'+(stdW/10).toFixed(1)+' مم — الحساب '+dz.toFixed(1)+' ديزيم على منحنى الورشة</div></div>'
-    + row('القدرة','Power', kw.toFixed(2)+' kVA')
-    + row('التيار','I = VA ÷ V', amp.toFixed(1)+' A')
-    + row('مقطع القالب المحسوب','1.15 × √VA', area.toFixed(1)+' سم²')
-    + row('لفة لكل فولت', (f==50 ? '50 ÷ المساحة' : '50×(50÷'+f+') ÷ المساحة'), tpv.toFixed(4))
-    + row('التردد','Frequency', f+' Hz')
+    + '<div class="big"><div class="l">'+T('سلك النحاس','Copper wire')+'</div><div class="v">'+stdW+'<span class="u">'+T('ديزيم','dizim')+'</span></div>'
+      + '<div class="n">'+(stdW/10).toFixed(1)+T(' مم · الحساب '+dz.toFixed(1)+' ديزيم على منحنى الورشة',' mm · calculated '+dz.toFixed(1)+' dizim on the workshop curve')+'</div></div>'
+    + row(T('القدرة','Power'),'Power', kw.toFixed(2)+' kVA')
+    + row(T('التيار','Current'),'I = VA ÷ V', amp.toFixed(1)+' A')
+    + row(T('مقطع القالب المحسوب','Calculated core area'),'1.15 × √VA', area.toFixed(1)+cm2)
+    + row(T('لفة لكل فولت','Turns per volt'), (f==50 ? T('50 ÷ المساحة','50 ÷ area') : '50×(50÷'+f+') ÷ '+T('المساحة','area')), tpv.toFixed(4))
+    + row(T('التردد','Frequency'),'Frequency', f+' Hz')
     + '</div>';
 
-  const alts = dims.slice(1,3).map(d => d.t+'×'+d.s.toFixed(1)).join('  ·  ');
-  h += '<div class="card"><h2>📐 أبعاد القالب</h2>'
-    + '<div class="dimbest"><span class="dl">لسان الشريحة × رصّة الحديد</span>'
-    + '<b>'+best.t+' × '+best.s.toFixed(1)+' سم</b></div>'
-    + (alts ? '<p class="alts">بدائل بنفس المساحة: '+alts+'</p>' : '')
-    + '</div>';
+  if(best){
+    const alts = dims.slice(1,3).map(d => d.t+'×'+d.s.toFixed(1)).join('  ·  ');
+    h += '<div class="card"><h2>'+T('📐 أبعاد القالب','📐 Core dimensions')+'</h2>'
+      + '<div class="dimbest"><span class="dl">'+T('لسان الشريحة × رصّة الحديد','Lamination tongue × stack height')+'</span>'
+      + '<b>'+best.t+' × '+best.s.toFixed(1)+T(' سم',' cm')+'</b></div>'
+      + (alts ? '<p class="alts">'+T('بدائل بالمساحة نفسها: ','Alternatives with the same area: ')+alts+'</p>' : '')
+      + '</div>';
+  }
 
   /* ── نقاط التقاط للمنظّم ── */
   const vmin = parseFloat($('vmin').value)||0;
@@ -317,53 +318,70 @@ function calc(){
     const vGap = (U - vmin) / N;
     let rows = '';
     for(let i=0; i<=N; i++){
-      const T = tMin + gap*i, V = vmin + vGap*i;
+      const Tn = tMin + gap*i, V = vmin + vGap*i;
       const add = i===0 ? Math.round(tMin) : Math.round(gap);
       rows += '<div class="tap'+(i===0?' first':'')+(i===N?' last':'')+'">'
-        + '<span class="tn">'+(i===0?'البداية':'مرحلة '+i)+'</span>'
+        + '<span class="tn">'+(i===0?T('البداية','Start'):T('مرحلة ','Stage ')+i)+'</span>'
         + '<span class="tv">'+V.toFixed(0)+' V</span>'
-        + '<span class="tt2">'+Math.round(T)+' لفة</span>'
-        + '<span class="ta">'+(i===0?'أول ملف':'+'+add+' لفة')+'</span></div>';
+        + '<span class="tt2">'+Math.round(Tn)+tr+'</span>'
+        + '<span class="ta">'+(i===0?T('أول ملف','First coil'):'+'+add+tr)+'</span></div>';
     }
-    h += '<div class="card"><h2>🔀 نقاط التقاط للمنظّم</h2>'
+    const b = x => '<b style="color:var(--teal-2)">'+x+'</b>';
+    h += '<div class="card"><h2>'+T('🔀 نقاط التقاط للمنظّم','🔀 Regulator taps')+'</h2>'
       + '<p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">'
-      + 'بيرفع من <b style="color:var(--teal-2)">'+vmin+' فولت</b> لـ<b style="color:var(--teal-2)">'+U+' فولت</b> '
-      + 'على <b style="color:var(--teal-2)">'+N+' مراحل</b>. '
-      + 'أول ملف <b style="color:var(--teal-2)">'+Math.round(tMin)+' لفة</b>، '
-      + 'والباقي ('+Math.round(turns-tMin)+' لفة) بينقسم بالتساوي.</p>'
-      + '<div class="taphead"><span>النقطة</span><span>فولت الدخل</span><span>اللفات</span><span>الزيادة</span></div>'
+      + T('يرفع الجهد من '+b(vmin+' فولت')+' إلى '+b(U+' فولت')+' على '+b(N+' مراحل')+'. أول ملف '+b(Math.round(tMin)+' لفة')+'، والباقي ('+Math.round(turns-tMin)+' لفة) يُقسم بالتساوي.',
+          'It raises the voltage from '+b(vmin+' V')+' to '+b(U+' V')+' in '+b(N+' stages')+'. The first coil is '+b(Math.round(tMin)+' turns')+', and the rest ('+Math.round(turns-tMin)+' turns) is split equally.')
+      + '</p>'
+      + '<div class="taphead"><span>'+T('النقطة','Tap')+'</span><span>'+T('جهد الدخل','Input voltage')+'</span><span>'+T('اللفات','Turns')+'</span><span>'+T('الزيادة','Added')+'</span></div>'
       + rows
-      + '<div class="note"><b>كيف تلفّها:</b> لفّ '+Math.round(tMin)+' لفة وطلّع تقاطة، '
-      + 'وبعدها كل '+Math.round(gap)+' لفة طلّع تقاطة جديدة لحد ما توصل '+Math.round(turns)+' لفة. '
-      + 'الريليهات بتبدّل بين التقاطات حسب فولت الدخل.</div>'
-      + '<div class="alert"><b>مهم:</b> خلّي هامش تداخل بين المراحل (2–3 فولت) لتتفادى اهتزاز الريليه '
-      + 'لما يكون الجهد على حدّ التبديل بالضبط — الاهتزاز بيحرق التلامسات.</div>'
+      + '<div class="note"><b>'+T('كيف تلفّها:','How to wind it:')+'</b> '
+      + T('لُفّ '+Math.round(tMin)+' لفة وأخرج تقاطة، ثم أخرج تقاطة جديدة كل '+Math.round(gap)+' لفة حتى تصل إلى '+Math.round(turns)+' لفة. تبدّل الريليهات بين التقاطات حسب جهد الدخل.',
+          'Wind '+Math.round(tMin)+' turns and bring out a tap, then bring out a new tap every '+Math.round(gap)+' turns until you reach '+Math.round(turns)+' turns. The relays switch between taps according to the input voltage.')+'</div>'
+      + '<div class="alert"><b>'+T('مهم:','Important:')+'</b> '
+      + T('اترك هامش تداخل بين المراحل (2–3 فولت) لتتجنّب اهتزاز الريليه عندما يكون الجهد على حدّ التبديل تماماً، فالاهتزاز يحرق التلامسات.',
+          'Leave an overlap of 2–3 V between stages so the relay doesn’t chatter when the voltage sits right on the switching point; chattering burns the contacts.')+'</div>'
       + '</div>';
   }
 
-  h += '<div class="card"><h2>⚠️ انتبه</h2>'
-    + '<div class="alert"><b>السلامة:</b> اشتغل والمحوّل مفصول، وتأكد من عزل الملفات عن بعضها وعن القالب قبل التشغيل.</div>';
-  if(amp > 60) h += '<div class="alert"><b>تيار عالي — '+amp.toFixed(0)+' أمبير:</b> '
-    + 'سلك واحد بهالمقطع صعب اللف وبيسخّن. لفّ أكتر من سلك متوازي بمقطع أصغر.</div>';
-  if(areaP > 200) h += '<div class="alert"><b>قالب كبير — '+areaP+' سم²:</b> الوزن والحرارة بيصيروا مشكلة، لازم تهوية.</div>';
-  if(f < 45 || f > 65) h += '<div class="alert"><b>تردد غير شائع — '+f+' هرتز:</b> تأكد من الرقم، بيغيّر عدد اللفات مباشرة.</div>';
-  h += '<div class="note"><b>قواعد ورشة:</b> الأرقام نقطة انطلاق صحيحة، بس النتيجة بتتأثر '
-    + 'بنوعية شرائح الحديد وطريقة الرصّ. جرّب على عيّنة قبل ما تلفّ الكمية كلها.</div>'
+  h += '<div class="card"><h2>'+T('⚠️ انتبه','⚠️ Watch out')+'</h2>'
+    + '<div class="alert"><b>'+T('السلامة:','Safety:')+'</b> '+T('اعمل والمحوّل مفصول، وتأكّد من عزل الملفات عن بعضها وعن القالب قبل التشغيل.','Work with the transformer disconnected, and check the coils are insulated from each other and from the core before switching on.')+'</div>';
+  if(amp > 60) h += '<div class="alert"><b>'+T('تيار مرتفع: '+amp.toFixed(0)+' أمبير.','High current: '+amp.toFixed(0)+' A.')+'</b> '
+    + T('السلك الواحد بهذا المقطع صعب اللفّ ويسخن. لُفّ أكثر من سلك على التوازي بمقطع أصغر.','A single wire this thick is hard to wind and heats up. Wind several thinner wires in parallel.')+'</div>';
+  if(areaP > 200) h += '<div class="alert"><b>'+T('قالب كبير: '+areaP+' سم².','Large core: '+areaP+' cm².')+'</b> '+T('يصبح الوزن والحرارة مشكلة، فيجب أن تكون التهوية جيدة.','Weight and heat become a problem, so it needs good ventilation.')+'</div>';
+  if(f < 45 || f > 65) h += '<div class="alert"><b>'+T('تردد غير شائع: '+f+' هرتز.','Unusual frequency: '+f+' Hz.')+'</b> '+T('تأكّد من الرقم، فهو يغيّر عدد اللفات مباشرة.','Check the number, it changes the turn count directly.')+'</div>';
+  if(!best) h += '<div class="alert"><b>'+T('لا توجد أبعاد مناسبة.','No suitable dimensions.')+'</b> '+T('القدرة صغيرة جداً أو كبيرة جداً على شرائح الورشة المعتادة. راجع الرقم.','The power is too small or too large for the usual workshop laminations. Check the number.')+'</div>';
+  h += '<div class="note"><b>'+T('قواعد الورشة:','Workshop rules:')+'</b> '+T('هذه الأرقام نقطة انطلاق صحيحة، لكن النتيجة تتأثّر بنوعية شرائح الحديد وطريقة الرصّ. جرّب على عيّنة قبل أن تلفّ الكمية كلها.','These numbers are a sound starting point, but the result depends on the lamination quality and how they are stacked. Try a sample before winding the whole batch.')+'</div>'
     + '</div>';
 
-  const msg = 'مرحبا، عملت حساب محوّل بأداة MrElectroAI:\n'
+  const msg = 'مرحباً، حسبت محوّلاً بأداة MrElectroAI:\n'
     + '• القدرة: '+kw.toFixed(2)+' kVA · '+amp.toFixed(1)+' A على '+U+'V · '+f+'Hz\n'
     + '• القالب: '+areaP+' سم²'+(best?' ('+best.t+' × '+best.s.toFixed(1)+' سم)':'')+'\n'
     + '• اللفات: '+Math.round(turns)+' لفة · '+tpv.toFixed(4)+' لفة/فولت\n'
-    + '• السلك: '+stdW+' ديزيم\n\nبدي أتأكد قبل ما ألفّ.';
+    + '• السلك: '+stdW+' ديزيم\n\nأريد أن أتأكّد قبل أن ألفّ.';
   h += '<a class="cta" href="https://wa.me/'+BRAND.wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'
-    + '<span class="t">بتراجعلك الأرقام على القالب اللي بإيدك قبل ما تلفّ — لفّة غلط بتضيّع نحاس ووقت.'
-    + '<em>استشارة بسعر رمزي</em></span><span class="b">راسلني 💬</span></a>';
+    + '<span class="t">'+T('راجع الأرقام مع أنور على القالب الذي بين يديك قبل أن تلفّ، فاللفّة الخاطئة تضيّع النحاس والوقت.','Check the numbers with Anwar for the core you have before winding; a wrong winding wastes copper and time.')
+    + '</span><span class="b">'+T('راسلني 💬','Message me 💬')+'</span></a>';
 
   $('out').innerHTML = h;
 }
 calc();
+window.HELP = { id:'transformer', at:'.lede',
+  ar:{ t:'حاسبة المحوّلات', s:[
+    ['⚡','اختر طريقة الإدخال','اضغط «بالقدرة» إذا كنت تعرف القدرة (kVA أو واط)، أو «بالأمبير» إذا كنت تعرف التيار.'],
+    ['🔢','اكتب الأرقام','اكتب القيمة، ثم جهد الملف (مثلاً 220) والتردد (50 في لبنان).'],
+    ['📊','اقرأ النتيجة','تظهر مساحة القالب وعدد اللفات وسماكة السلك بالديزيم، وأبعاد القالب المناسبة.'],
+    ['🔀','للمنظّم (اختياري)','اكتب أقل جهد دخل وعدد المراحل، فتظهر لك نقاط التقاط وعدد اللفات بين كل نقطة وأخرى.']],
+    ex:'محوّل 10 kVA على 220V و50Hz: القالب 120 سم²، و92 لفة، والسلك 32 ديزيم (3.2 مم).' },
+  en:{ t:'Transformer calculator', s:[
+    ['⚡','Pick the input type','Tap “By power” if you know the power (kVA or W), or “By current” if you know the amps.'],
+    ['🔢','Type the numbers','Type the value, then the coil voltage (e.g. 220) and the frequency (50 in Lebanon).'],
+    ['📊','Read the result','You get the core area, the number of turns, the wire size in dizim, and suitable core dimensions.'],
+    ['🔀','For a regulator (optional)','Type the lowest input voltage and the number of stages to get the tap points and the turns between them.']],
+    ex:'A 10 kVA transformer at 220V and 50Hz: core 120 cm², 92 turns, and 32 dizim wire (3.2 mm).' },
+  demo:()=>{ $('modes').querySelector('[data-m="kva"]').click(); $('val').value=10; $('unit').value='kva'; $('volt').value=220; $('freq').value=50; $('vmin').value=110; $('stages').value=4; calc(); $('out').scrollIntoView({block:'start',behavior:'smooth'}); } };
 </script>
+<script>window.MEA_EN={"حاسبة المحوّلات": "Transformer calculator", "أنور الحسن الجاسم": "Anwar Al-Hasan Al-Jasem", "— أنور الحسن الجاسم": "— Anwar Al-Hasan Al-Jasem", "اكتب القدرة أو الأمبير، فتظهر لك مساحة القالب وعدد اللفات وسماكة سلك النحاس بالديزيم.": "Type the power or the current to get the core area, the number of turns and the copper wire size in dizim.", "📥 المعطيات": "📥 Inputs", "⚡ بالقدرة": "⚡ By power", "🔢 بالأمبير": "🔢 By current", "القدرة": "Power", "التيار (أمبير)": "Current (A)", "الوحدة": "Unit", "كيلو واط / kVA": "Kilowatt / kVA", "واط / VA": "Watt / VA", "الجهد (فولت)": "Voltage (V)", "التردد (هرتز)": "Frequency (Hz)", "أقل جهد دخل يرفع منه": "Lowest input voltage to boost from", "عدد مراحل المنظّم": "Regulator stages", "كهربائي ومطوّر أدوات فنّية": "Electrician and developer of technical tools", "🌐 اقرأ عنّا وزُر موقعنا الرسمي": "🌐 About us and our official website", "قناة واتساب": "WhatsApp channel", "واتساب": "WhatsApp", "تيك توك": "TikTok", "إنستغرام": "Instagram"};</script>
+<script src="../help.js"></script>
   <script src="../lock.js" data-tool="transformer"></script>
 </body>
 </html>
