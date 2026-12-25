@@ -19,7 +19,7 @@ jobs:
         with: { distribution: 'temurin', java-version: '21' }
       - name: Build test APK (same code and key, local server)
         run: |
-          pip install --break-system-packages -q pyyaml playwright
+          pip install --break-system-packages -q pyyaml websocket-client
           python3 tests/emu/mkbuild.py
           bash -e /tmp/s4.sh; bash -e /tmp/s5.sh
           cd cap/android
@@ -59,7 +59,7 @@ jobs:
         if: always()
         timeout-minutes: 1
         run: |
-          tail -n 20 /tmp/emu.log tests/emu/srv.log || true
+          for f in /tmp/emu.log tests/emu/srv.log; do tail -n 15 $f; done || true
           timeout 20 $ANDROID_HOME/platform-tools/adb logcat -d 2>/dev/null | grep -iE "AndroidRuntime|Capacitor|blockstore" | tail -n 40 || true
       - uses: actions/upload-artifact@v4
         if: always()

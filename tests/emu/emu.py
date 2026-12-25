@@ -1,5 +1,5 @@
 import subprocess,time,json,sys,db
-from playwright.sync_api import sync_playwright
+from cdp import Page
 import os; ADB=os.environ['ANDROID_HOME']+'/platform-tools/adb'; os.makedirs('shots',exist_ok=True); PK='com.mrelectroai.app'; APK=sys.argv[1]; n=0; bad=[]
 def sh(*a,t=240): return subprocess.run([ADB,*a],capture_output=True,text=True,timeout=t).stdout.strip()
 def ok(c,m):
@@ -16,16 +16,14 @@ def opn(p):
         if s: break
         time.sleep(2)
     sh('forward','tcp:9333','localabstract:'+s)
-    for i in range(60):
-        try: b=p.chromium.connect_over_cdp('http://127.0.0.1:9333',timeout=60000); g=b.contexts[0].pages[0]; break
-        except Exception as e: err=e; time.sleep(2)
-    g.set_default_timeout(120000); g.wait_for_function("!!window.MEAACC&&!!window.Capacitor&&document.readyState==='complete'"); return b,g
-def go(g,u,sel): g.goto('http://localhost:8099/mrelectroai'+u,wait_until='commit',timeout=120000); g.wait_for_selector(sel,state='attached')
+    g=Page(9333); g.wait_for_function("window.MEAACC&&window.Capacitor&&document.readyState==='complete'"); return g,g
+def go(g,u,sel): g.goto('http://localhost:8099/mrelectroai'+u); g.wait_for_selector(sel,state='attached')
 def fill(g,**k):
     for a,v in k.items(): g.fill(f'[data-a={a}]',v)
     g.click('[data-a=g]')
 PID="Capacitor.nativePromise('AppPrefs','phoneId',{}).then(r=>r.id)"
-with sync_playwright() as p:
+p=None
+def main():
     sh('uninstall',PK); install(); b,g=opn(p)
     id1=g.evaluate(PID); ok(len(id1)==64,'كود التلفون بيطلع من أندرويد '+id1[:8]+'…')
     g.wait_for_selector('#onb [data-a=n]'); shot('1_first'); fill(g,n='أحمد خليل',p='03 111 222',k='4826')
@@ -43,13 +41,15 @@ with sync_playwright() as p:
         g.click('#onb [data-m=new]'); ok(not g.is_visible('[data-a=g]'),'اسم جديد ممنوع عهالتلفون'); shot('5_blocked')
         g.click('#onb [data-m=in]'); fill(g,p='03111222',k='4826'); g.wait_for_function("!!localStorage.meaTok")
     ok('أحمد خليل' in g.evaluate("localStorage.mea_lead"),'رجع على نفس الاسم القديم')
-    go(g,'/train/sumry/','#gt'); g.wait_for_selector('[data-l]',state='attached'); ok(db.sql('select count(*) from sim_trials')=='1','نفس التجربة كمّلت، ما انعملت وحدة جديدة'); shot('6_resume'); b.close()
+    go(g,'/train/sumry/','[data-l]'); g.wait_for_selector('[data-l]',state='attached'); ok(db.sql('select count(*) from sim_trials')=='1','نفس التجربة كمّلت، ما انعملت وحدة جديدة'); shot('6_resume'); b.close()
     db.sql("update sim_trials set ends_at=now()-interval '1 minute'"); db.rpc('acc_signup',p_name='اسم جديد',p_cc='961',p_num='70555666',p_pin='5820',p_vid='')
     remove(); install(); b,g=opn(p); g.wait_for_selector('#onb'); time.sleep(8)
     if g.evaluate("localStorage.meaTok||''"): g.evaluate("MEAACC.logout()"); time.sleep(3); g.evaluate("onb('acc')")
     if g.query_selector('#onb [data-m=in]'): g.click('#onb [data-m=in]')
     fill(g,p='70555666',k='5820'); g.wait_for_function("!!localStorage.meaTok")
-    go(g,'/train/growatt/','[data-g=t]'); g.click('[data-g=t]'); g.wait_for_function("document.querySelector('[data-g=te]').innerText.includes('هذا الهاتف')"); ok(db.sql('select count(*) from sim_trials')=='1','حساب تاني على نفس التلفون: التجربة مرفوضة'); shot('7_refused'); b.close()
+    go(g,'/train/growatt/','[data-g=t]'); g.click('[data-g=t]'); g.wait_for_function("document.querySelector('[data-g=te]').innerText.match(/هذا الهاتف|on this phone/)"); ok(db.sql('select count(*) from sim_trials')=='1','حساب تاني على نفس التلفون: التجربة مرفوضة'); shot('7_refused'); b.close()
     R=[json.loads(x) for x in open('emu_rpc.jsonl')]; ph=[x for x in R if 'p_h' in x[1]]; ok(ph and all(set(x[1])<={'p_h','p_tk'} for x in ph),'كود التلفون ما راح مع اسم أو رقم أو حساب')
+try: main()
+except Exception as e: bad.append('توقف: '+str(e)[:700]); shot('0_stop')
 print('---',n,'فحص · أخطاء:',bad)
 sys.exit(1 if bad else 0)

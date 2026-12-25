@@ -1,0 +1,4 @@
+emu_rpc.jsonl
+shots/
+__pycache__/
+srv.log
