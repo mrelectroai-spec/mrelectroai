@@ -13,7 +13,8 @@ jobs:
       matrix:
         include:
           - { api: 35, img: google_apis, gpu: swangle_indirect, v: new, hw: "on" }
-          - { api: 35, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
+          - { api: 34, img: google_apis, gpu: swangle_indirect, v: new, hw: "on" }
+          - { api: 36, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
           - { api: 36, img: google_apis, gpu: swangle_indirect, v: new, hw: "on" }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app

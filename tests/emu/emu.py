@@ -12,12 +12,12 @@ def remove(): print('   uninstall:',sh('uninstall',PK),flush=True); ok(PK not in
 def opn(p):
     sh('shell','am','start','-n',PK+'/.MainActivity')
     for i in range(90):
-        s=sh('shell','cat /proc/net/unix | grep -o webview_devtools_remote_[0-9]* | head -1')
+        s=sh('shell','cat /proc/net/unix | grep -o webview_devtools_remote_$(pidof '+PK+') | head -1')
         if s: break
         time.sleep(2)
     sh('forward','tcp:9333','localabstract:'+s)
     def again():
-        n=sh('shell','cat /proc/net/unix | grep -o webview_devtools_remote_[0-9]* | tail -1'); sh('forward','--remove','tcp:9333')
+        n=sh('shell','cat /proc/net/unix | grep -o webview_devtools_remote_$(pidof '+PK+') | head -1'); sh('forward','--remove','tcp:9333')
         if n: sh('forward','tcp:9333','localabstract:'+n)
     g=Page(9333,again=again); g.wait_for_function("window.MEAACC&&window.Capacitor&&document.readyState==='complete'"); return g,g
 def go(g,u,sel): g.goto('http://localhost:8099/mrelectroai'+u); g.wait_for_selector(sel,state='attached')
@@ -31,7 +31,10 @@ def main():
     id1=g.evaluate(PID); ok(len(id1)==64,'كود التلفون بيطلع من أندرويد '+id1[:8]+'…')
     g.wait_for_selector('#onb [data-a=n]'); shot('1_first'); fill(g,n='أحمد خليل',p='03 111 222',k='4826')
     g.wait_for_function("document.querySelector('#onbBox').innerText.includes('خبرتك')"); ok(True,'سجّل وفات دغري'); shot('2_in')
-    time.sleep(3); ok(db.sql("select reg||'' from app_phones")=='true','التلفون انحفظ بلائحة لحالو')
+    t0=time.time()
+    while db.sql("select reg||'' from app_phones")!='true' and time.time()-t0<40: time.sleep(1)
+    print('   وصل التسجيل بعد',round(time.time()-t0),'ثانية')
+    ok(db.sql("select reg||'' from app_phones")=='true','التلفون انحفظ بلائحة لحالو')
     k=g.evaluate("Promise.race([Capacitor.nativePromise('AppPrefs','kept',{}).then(r=>'len='+r.v.length),new Promise(o=>setTimeout(()=>o('timeout'),9000))])"); print('   Block Store:',k)
     go(g,'/train/sumry/','[data-g=t]'); g.click('[data-g=t]'); g.wait_for_selector('[data-l]',state='attached')
     L=g.evaluate("[document.querySelectorAll('[data-l]').length,document.querySelectorAll('[data-pay]').length]"); ok(L[0]>0,f'التجربة فتحت (محتوى بديل للفحص) {L}'); shot('3_trial')
