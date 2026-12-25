@@ -16,7 +16,7 @@ const PRE = [
   'train/gate.js', ...['deye','deye5','deye110','felicity','growatt','voltronic','must','parallel','battery','agri'].flatMap(d => ['train/'+d+'/', 'train/'+d+'/icon.webp']), 'train/agri/d-ve.webp', 'train/agri/d-vk.webp', 'train/agri/d-us.webp',
   'app/img/sims.webp',
   'offer/', 'offer/sample.html', 'offer/switch.jpg', 'offer/gateway.jpg', 'knx/cover.jpg',
-  'app/img/cover-course.webp', 'app/img/lab-panel.webp', 'app/img/lab-solar.webp', 'app/img/lab-knx.webp', 'app/img/lab-parts.webp', 'app/img/tl-jobs.webp', 'app/img/cover-classic.webp', 'app/img/cover-solar.webp', 'app/img/cover-knx.webp'
+  'app/img/cover-course.webp', 'app/img/lab-panel.webp', 'app/img/lab-solar.webp', 'app/img/lab-knx.webp', 'app/img/lab-parts.webp', 'app/img/tl-jobs-w.webp', 'app/img/cover-classic.webp', 'app/img/cover-solar.webp', 'app/img/cover-knx.webp'
 ].map(p => BASE + p);
 const SKIP = /\.(apk|aab|mp4|webm|zip)(\?|$)/i;
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
