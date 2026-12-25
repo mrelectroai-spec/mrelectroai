@@ -1,13 +1,15 @@
 # وصلة مباشرة بـ WebView (CDP)، بنفس أسماء دوال Playwright يلّي منستعملها
 import json,time,urllib.request,websocket
 class Page:
-    def __init__(s,port,timeout=120):
+    def __init__(s,port,timeout=150,again=None):
         end=time.time()+timeout; err=None
         while time.time()<end:
             try:
-                L=json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json',timeout=5)); t=[x for x in L if x.get('type')=='page'][0]
+                L=json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json',timeout=15)); t=[x for x in L if x.get('type')=='page'][0]
                 s.ws=websocket.create_connection(t['webSocketDebuggerUrl'],timeout=60,suppress_origin=True); s.i=0; return
-            except Exception as e: err=e; time.sleep(1)
+            except Exception as e:
+                err=e; time.sleep(1)
+                if again: again()
         raise Exception(f'CDP: {err!r}')
     def cmd(s,m,**p):
         s.i+=1; s.ws.send(json.dumps({'id':s.i,'method':m,'params':p}))

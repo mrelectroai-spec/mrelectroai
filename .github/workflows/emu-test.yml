@@ -12,9 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, img: google_atd, gpu: swiftshader_indirect, v: new, hw: "on" }
-          - { api: 34, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
           - { api: 35, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
+          - { api: 35, img: google_atd, gpu: swiftshader_indirect, v: new, hw: "off" }
+          - { api: 34, img: google_atd, gpu: swangle_indirect, v: new, hw: "on" }
+          - { api: 36, img: google_atd, gpu: swiftshader_indirect, v: new, hw: "off" }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app
       KS_PASS: 'c85a50b4e8a4f17ab2d47b6c'

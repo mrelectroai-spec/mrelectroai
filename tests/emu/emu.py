@@ -16,7 +16,10 @@ def opn(p):
         if s: break
         time.sleep(2)
     sh('forward','tcp:9333','localabstract:'+s)
-    g=Page(9333); g.wait_for_function("window.MEAACC&&window.Capacitor&&document.readyState==='complete'"); return g,g
+    def again():
+        n=sh('shell','cat /proc/net/unix | grep -o webview_devtools_remote_[0-9]* | tail -1'); sh('forward','--remove','tcp:9333')
+        if n: sh('forward','tcp:9333','localabstract:'+n)
+    g=Page(9333,again=again); g.wait_for_function("window.MEAACC&&window.Capacitor&&document.readyState==='complete'"); return g,g
 def go(g,u,sel): g.goto('http://localhost:8099/mrelectroai'+u); g.wait_for_selector(sel,state='attached')
 def fill(g,**k):
     for a,v in k.items(): g.fill(f'[data-a={a}]',v)
