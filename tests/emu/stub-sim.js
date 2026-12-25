@@ -1,0 +1,1 @@
+(function(){var a=document.getElementById('app');a.innerHTML='<p>محتوى بديل للفحص</p>'+Array(7).join('<button type="button" data-l>واجهة</button>')+'<button type="button" data-pay>مقفول</button>';})();
