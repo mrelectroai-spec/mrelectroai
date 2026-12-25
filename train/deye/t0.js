@@ -1,4 +1,11 @@
-window.DEMO={"total":41,"pr":["برمجة بطارية جديدة","تخفيف السحب عن الزبون","نظام Backup","مولّد مع بطارية","الجهاز المضطرب"],"more":{"basic":"Basic Setup","time":"الساعة والتاريخ","lang":"اللغة","display":"الشاشة والصافرة","reset":"Reset والقفل","gridsetup":"Grid Setup","gtype":"Grid Type","connect":"Connect","reconnect":"Reconnect After Trip","ip":"حدود الفولت (IP)","ipf":"حدود التردد (IP)","fw":"F(W) تردد مرتفع","fwu":"F(W) تردد منخفض","vw":"V(W) حسب الفولت","vq":"V(Q)","pq":"P(Q)","ppf":"P(PF)","lvrt":"LVRT / HVRT","battery":"Battery Setup","battype":"Battery Type","batparam":"حدود أمبير البطارية","charge":"Battery Charge","chparam":"وقت المولّد","shutdown":"Shut Down","system":"System Mode","limited":"System Limited","tou":"جدول الأوقات TOU","sysmode":"الأيام وحدّ التصدير","gen":"مدخل الـ GEN","quick":"Quick Control","fault":"الأعطال","net":"Network","advance":"Advance","multi":"Multi-Inverter","pshave":"P-Shave","wind":"Wind Turbine","ct":"CT Check"},"pitch":"","get":[]};window.NOSAVE=1;
+var LG=0;(()=>{const T=['ar','en','fr'],m=/[?#&]lang=(ar|en|fr)/.exec(location.href);let v=m&&m[1];if(!v)try{v=localStorage.getItem('simLang')||localStorage.getItem('siteLang')}catch{}
+if(!T.includes(v)){v=String((navigator.languages&&navigator.languages[0])||navigator.language||'ar').slice(0,2).toLowerCase();if(!T.includes(v))v='en'}
+LG=T.indexOf(v);const H=document.documentElement;H.lang=v;H.dir=LG?'ltr':'rtl';document.title=["محاكي Deye 125 kW","Deye 125 kW simulator","Simulateur Deye 125 kW"][LG]})();
+const _L=[["الدليل لا يشرح هذه الأيقونة","يُغيَّر الوقت من Basic Setup","هذه قراءة فقط","ON يعني أنه يعمل جيداً","الدليل لا يشرح هذه الصفحة","ناقصة: دليل الجهاز لا يشرحها","فلا نخمّن وظيفتها","السحب فوق حدّ {0} kW، لأن الشمس والبطارية لم تكفيا","السحب محدود عند {0} kW","يبيع {0} kW لكهرباء الدولة","هناك شمس فائضة، والجهاز يخفّضها لأن التصدير ممنوع","البطارية تشحن {0} kW من كهرباء الدولة","الشمس تذهب إلى البطارية أولاً، وكهرباء الدولة تغذّي البيت","المولّد يعمل لكنه غير متّصل، لأن كهرباء الدولة موجودة","المولّد يعمل، لكن مدخل الـ GEN غير مضبوط لمولّد","فرغت البطارية تماماً وانطفأ البيت. لا توجد حماية Shut Down","وصلت البطارية إلى Shut Down ({0}%). البيت مطفأ حتى تعود إلى {1}%","البيت يطلب {0} kW، وأقصى ما يعطيه النظام {1}. انقطعت الكهرباء، خفّف السحب","لا بطارية ولا كهرباء دولة، والشمس وحدها لم تكفِ","المولّد يعمل بلا حمل، لأن الشمس كافية","المولّد يغذّي البيت ويشحن {0} kW","المولّد يغذّي البيت","المولّد يغذّي البيت فقط، والشحن منه غير مسموح","البطارية منخفضة، والصافرة تُطلق إنذاراً","الشمس والبطارية تغذّيان البيت","البطارية وحدها تغذّي البيت","الشمس تغذّي البيت وتشحن البطارية","كهرباء الدولة تغذّي البيت","الشمس تغذّي البيت","الشاشة الرئيسية","التاريخ والساعة","وقت الجهاز. جدول TOU كلّه يعمل وفقه، فإذا أخطأ الوقت أخطأ الجدول.","زر الإعدادات","يُدخلك إلى Setting، ومنها إلى كل الصفحات.","قدرة الألواح الآن، وهي موجبة دائماً. الدائرة من 0 إلى 125 kW، وتتلوّن بقدر القدرة.","الشبكة. الموجب يعني أنك تسحب منها، والسالب يعني أنك تصدّر. تظهر X حمراء على الخط حين تكون الشبكة غير موصولة. الضغط يفتح التفاصيل.","ON يعني أنه يعمل جيداً. إذا وُجد عطل، يظهر مكانها كود العطل.","قدرة البطارية. الموجب يعني أنها تفرّغ، والسالب يعني أنها تشحن. والنقطة على الخط تتحرّك في الاتجاه نفسه.","القدرة الداخلة من المولّد.","سحب الزبون الآن.","أيقونة i","موجودة على الشاشة، لكن الدليل لا يشرحها، فلا نخمّن.","النسبتان","نسبة شحن البطارية. الأرجح أن إحداهما لـ BAT1 والأخرى لـ BAT2. الدليل لا يشرحهما.","انطفأ النظام عند الزبون. أين يظهر كود العطل على الواجهة؟","أين ترى كم يسحب الزبون من كهرباء الدولة؟","أين تعرف إن كانت البطارية تشحن أم تفرّغ؟","أين ترى كم يستهلك البيت الآن؟","الشمس قويّة. أين ترى كم تعطي الألواح؟","شغّلت المولّد. أين تتأكّد أنه يعطي؟","أين تعرف كم بقي في البطارية؟","تريد تغيير إعداد. من أين تدخل؟","أين تتأكّد أن وقت الجهاز صحيح؟","قراءة البطارية","الحالة","Charging شحن، وDischarging تفريغ، وStand by متوقّفة.","نسبة الشحن.","فولت البطارية. هذا الجهاز High Voltage، من 160 إلى 1000 فولت.","الأمبير. السالب شحن.","القدرة: الفولت مضروباً في الأمبير.","حرارة البطارية.","يفتح قراءات البطارية نفسها. إذا كانت كلها أصفاراً، فلا يوجد تواصل مع الـ BMS.","أين تُكتب نسبة الشحن؟","تريد مقارنة فولت البطارية بقراءة الأفوميتر. أين؟","أين ترى كم أمبير يمرّ في كابل البطارية؟","تخشى أن تكون البطارية ساخنة. أين ترى ذلك؟","أين تتأكّد من وجود تواصل مع الـ BMS؟","أين يُكتب إن كانت تشحن أم متوقّفة؟","أين القدرة بالواط؟","قراءة الشبكة","تردد الشبكة. الصفر يعني أن الشبكة مقطوعة أو غير موصولة.","القدرة الكاملة من الشبكة أو إليها.","قراءة الـ CT أو الـ Meter الموجود خارج الجهاز.","قراءة الحسّاسات الموجودة داخل الجهاز.","ما اشتراه الزبون من الشبكة: اليوم والمجموع.","ما صُدِّر إلى الشبكة.","فولت وأمبير كل فاز.","الرسم البياني","يفتح رسم اليوم والشهر والسنة.","أين ترى كم اشترى من كهرباء الدولة اليوم؟","قالت شركة الكهرباء إنه يصدّر. أين تتأكّد؟","تشكّ في أن فازاً مقطوع. أين ترى ذلك؟","المولّد على مدخل الشبكة وسرعته غير ثابتة. أيّ رقم تراقب؟","ركّبت CT خارج الجهاز. أين ترى قراءته؟","أين قراءة الحسّاس الموجود داخل الجهاز؟","تريد رسم السحب خلال الشهر. أين تضغط؟","أين مجموع السحب من كهرباء الدولة الآن بالواط؟","قائمة Setting","الساعة واللغة والشاشة والـ Reset.","معيار الشبكة وحدود الفولت والتردد.","نوع البطارية وشحنها وحماية التفريغ.","3 أزرار سريعة.","الأعطال وتواريخها.","ما الموصول على مدخل الـ GEN.","البيع والأولوية وجدول الأوقات.","دليل الجهاز لا يشرحها، فلا نخمّن.","عنوان الشبكة (IP).","ربط أكثر من جهاز، والـ CT، وإعدادات خاصة.","انطفأ النظام أمس ليلاً. أين ترى السبب؟","البطارية تفرغ تماماً. أين تدخل؟","يريد الزبون إيقاف التصدير إلى الشبكة. أين تدخل؟","ركّبت مولّداً على مدخل الـ GEN. أين تعرّفه؟","ساعة الجهاز خاطئة. أين تدخل؟","الجهاز يفصل كلما انخفض الفولت. أين الحدود؟","تريد ربط جهازين معاً. أين تدخل؟","تريد تغيير عنوان الـ IP. أين تدخل؟","تريد تجربة المولّد بسرعة، بأقل عدد من الضغطات. أين؟","","","","","","","","","الساعة والتاريخ","","","","","","","","اللغة","","","","","","","الشاشة والصافرة","","","","","","","Reset والقفل","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","حدود الفولت (IP)","","","","","","","","","","حدود التردد (IP)","","","","","F(W) تردد مرتفع","","","","","","","","","","","","","","","","F(W) تردد منخفض","","","","","","V(W) حسب الفولت","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","حدود أمبير البطارية","","","","","","","","","","","","","","","","","","","","","","","","","","","وقت المولّد","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","جدول الأوقات TOU","","","","","","","","","","","","","","","","","الأيام وحدّ التصدير","","","","","","","","","مدخل الـ GEN","","","","","","","","","","","","","","","","","","","","","","","الأعطال","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","برمجة بطارية جديدة","","","","","","","","","","","","","","","","","","","","تخفيف السحب عن الزبون","","","","","","","","","","","","","","","","","","","","","","نظام Backup","","","","","","","","","","","","","","","","","","مولّد مع بطارية","","","المولّد","","","","","","","","","","","","","","","","","","","","","","","","الجهاز المضطرب","","","","","","","","","","","","","","","","","التعديل مقفل. تفتحه من صفحة Reset","محفوظ","كلمة سر Factory Reset","كلمة السر خاطئة","عاد إلى إعدادات المصنع","كلمة سر القفل","قُفل التعديل","فُتح القفل","التاريخ مضبوط","الوقت: 4 أرقام، ساعة ودقيقة","اكتب 4 أرقام، مثل 1420","العنوان غير مضبوط","من {0} إلى {1}{2}","يجب أن يكون بين {0} و {1}","لوحة الأرقام","إغلاق","الشمس","سحب البيت","لوحة التحكّم","الشبكة","موجودة","مقطوعة","يعمل","متوقّف","انتبه: السحب {0} kW، والاشتراك يحمل {1}. سيفصل القاطع.","شغّل الجهاز المولّد تلقائياً عند {0}%.","رجوع","لم يُحفظ","لم يُحفظ التعديل","يمكنك مشاهدة كل شيء في الجهاز. الحفظ يحتاج إلى مفتاح.","يمكنك مشاهدة كل شيء في الجهاز. لتحفظ وتبرمج، يجب أن تكون مشتركاً في النسخة الكاملة.","لديّ مفتاح","أريد النسخة الكاملة","تابع المشاهدة","","انتهيت","","","","","","","افتح النسخة الكاملة","","","","","","","","","الواجهة","المولّد والأعطال والشبكة","› التطبيق","محاكي Deye 125 kW","","اسمك","رقم الواتساب (اختياري)","ابدأ التعلّم","تابع:","تابع المشاريع","اعرض نتيجتك","نتيجتي","الصفحات","المشاريع","تُفتح عندما تُنهي كل الصفحات.","عن المحاكي","محاكٍ للتدريب من MrElectroAI، وليس من شركة Deye. أرقام المشاريع للتمرين. عند الزبون، خذ الأرقام من دليل الجهاز ودليل البطارية. وهناك 8 صفحات شكلها تقريبي من دليل الجهاز.","وضع المدرّب مفعّل","اكتب اسمك أولاً","المدرّب","وضع المدرّب: كل الصفحات مفتوحة","أغلق وضع المدرّب","السابق","التالي","اعرض الأسئلة","جرّبها بنفسك","{0} من {1}","أعِد الأرقام","سؤال {0} / {1}","مراجعة: ادخل من الواجهة وابحث عن الخانة","ادخل إلى الصفحة الصحيحة أولاً","اضغط على خانة من الشاشة","هذه ليست الصفحة. ابحث في مكان آخر","صحيح","خطأ","في صفحة","ضغطت على {0}{1}. هذه: {2}","كلها صحيحة. هذه الصفحة التالية","أنهيت كل الصفحات. ابدأ المشاريع","الأخطاء: {0}","يجب أن تكون كلها صحيحة لتنتقل. راجع الشرح لهذه الأسئلة:","ارجع إلى الشرح","أعِد الأسئلة","مشروع {0} / 5","المطلوب ومواصفات الجهاز","افحص عملي","من الأول","عاد الجهاز كما استلمته","الجهاز مبرمج بشكل صحيح","المشروع التالي","اعرض نتيجتك وأرسلها","صحيح {0} من {1}","غيّرت حماية يُمنع لمسها.","زرّ «من الأول» يعيدها.","راجع صفحة: {0}","ما زالت هناك أخطاء، وسيعاود الزبون الاتصال. ابحث أكثر. بعد 3 محاولات يظهر لك مكانها.","نتيجة محاكي Deye 125 kW","الاسم:","الرقم:","الصفحات: {0} من {1}","المشاريع: {0} من 5","أغلاط الأسئلة: {0}","ملاحظة: فُعّل وضع المدرّب","أكثر الصفحات التي أخطأ فيها:","المشاريع:","منجز","ليس بعد","- {0}: {1} بعد {2} محاولة","أخطأ في:","،","لمس حماية ممنوعة","أنهيت المشاريع الـ5","ما زلت في الطريق","أرسل النتيجة إلى أنور ليرى أين كنت تخطئ.","يمكنك أن ترسل إلى أنور ما وصلت إليه.","اعرض التفاصيل","أرسلها عبر واتساب","انسخها","ابدأ من جديد","نُسخت","تعذّر النسخ. حدّد النص وانسخه","متأكّد؟ سيُمحى كل شيء","","","","","","","قصر: سلكان متلامسان","","","","","","","","","","","Frequency منخفضة","","","Frequency مرتفعة","","","فرغت البطارية","","","فولت البطارية مرتفع","","","","","","انقطع كابل BMS","","","","","","","","","","","","","","","الألواح مقلوبة + و−","","","عزل الألواح ضعيف","","","تسريب إلى الأرض","","","قفزة مفاجئة في التسريب","","","شرارة على الألواح","","","توقّفت المروحة","","","الجهاز ساخن","","","بورد الـ DC: فولت مرتفع","","","بورد الـ DC: فولت منخفض","","","بورد الـ DC لم يقلع","","","بورد الـ DC غير متوازن","","","بورد الـ DC: أمبير مرتفع","","","","","","","","","","","","","","","","","","","","","","","","","","انفلت كابل الـ Parallel","","","انطفأ جهاز Parallel","","","زرّ الطوارئ","","","غيّر الجهاز وضعه","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["The manual does not explain this icon","The time is changed from Basic Setup","This is read-only","ON means it is running fine","The manual does not explain this page","Missing: the device manual does not explain it","so we do not guess what it does","The draw is above the {0} kW limit, because solar and battery were not enough","The draw is limited to {0} kW","Selling {0} kW to the grid","There is extra solar, and the device limits it because export is not allowed","The battery is charging {0} kW from the grid","Solar goes to the battery first, and the grid fills in for the house","The generator is running but not connected, because the grid is present","The generator is running, but the GEN input is not set for a generator","The battery emptied completely and the house went off. There is no Shut Down protection","The battery reached Shut Down ({0}%). The house is off until it returns to {1}%","The house needs {0} kW and the system gives {1} at most. Power went off, lower the load","No battery and no grid, and solar alone was not enough","The generator is idling, because solar is enough","The generator feeds the house and charges {0} kW","The generator feeds the house","The generator feeds the house only, and charging from it is not allowed","The battery is low and the buzzer is beeping","Solar and battery feed the house","The battery alone feeds the house","Solar feeds the house and charges the battery","The grid feeds the house","Solar feeds the house","Main screen","Date and time","The device clock. The whole TOU table follows it, so a wrong time means a wrong table.","Settings button","Opens Setting, and from there every page.","Panel power now, always positive. The dial goes from 0 to 125 kW and fills with the power.","The grid. Positive means you draw from it, negative means you export. A red X on the line appears when the grid is not connected. Tap for details.","ON means it is running fine. If there is a fault, its code appears here.","Battery power. Positive means discharging, negative means charging. The dot on the line moves the same way.","Power coming in from the generator.","What the customer draws now.","The i icon","It is on the screen, but the manual does not explain it, so we do not guess.","The two percentages","Battery state of charge. Probably one for BAT1 and one for BAT2. The manual does not explain them.","The customer's system is off. Where does the fault code appear on the main screen?","Where do you see how much the customer draws from the grid?","Where do you see if the battery is charging or discharging?","Where do you see what the house uses now?","The sun is strong. Where do you see how much the panels give?","You started the generator. Where do you check that it gives power?","Where do you see what is left in the battery?","You want to change a setting. Where do you enter?","Where do you check that the device time is right?","Battery readings","Status","Charging: it charges. Discharging: it discharges. Stand by: idle.","State of charge.","Battery voltage. This device is High Voltage, from 160 to 1000 volts.","Current. Negative is charging.","Power: volts times amps.","Battery temperature.","Opens the battery's own readings. If they are all zero, there is no communication with the BMS.","Where is the state of charge written?","You want to compare the battery voltage with your multimeter. Where?","Where do you see how many amps flow in the battery cable?","You worry that the battery is hot. Where do you look?","Where do you check that the BMS communicates?","Where does it say if it is charging or idle?","Where is the power in watts?","Grid readings","Grid frequency. Zero means the grid is off or not connected.","Total power from or to the grid.","Reading of the CT or Meter outside the device.","Reading of the sensors inside the device.","What the customer bought from the grid: today and total.","What was exported to the grid.","Voltage and current of each phase.","Graph","Opens the day, month and year graph.","Where do you see how much was bought from the grid today?","The utility says he exports. Where do you check?","You suspect a cut phase. Where do you look?","The generator is on the grid input and its speed is unstable. Which number do you watch?","You installed an external CT. Where do you see its reading?","Where is the reading of the sensor inside the device?","You want the graph of the month's draw. Where do you tap?","Where is the total grid draw now in watts?","Setting menu","Clock, language, screen and Reset.","Grid standard and the voltage and frequency limits.","Battery type, charging and discharge protection.","3 quick buttons.","Faults and their dates.","What is connected to the GEN input.","Selling, priority and the time table.","The device manual does not explain it, so we do not guess.","Network address (IP).","Linking several devices, the CT and special settings.","The system went off last night. Where do you see why?","The battery empties completely. Where do you enter?","The customer wants to stop exporting to the grid. Where do you enter?","You connected a generator to the GEN input. Where do you set it?","The device clock is wrong. Where do you enter?","The device disconnects each time the voltage drops. Where are the limits?","You want to link two devices. Where do you enter?","You want to change the IP address. Where do you enter?","You want to test the generator fast, with the fewest taps. Where?","","","","","","","","","Time and date","","","","","","","","Language","","","","","","","Screen and buzzer","","","","","","","Reset and lock","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Voltage limits (IP)","","","","","","","","","","Frequency limits (IP)","","","","","F(W) high frequency","","","","","","","","","","","","","","","","F(W) low frequency","","","","","","V(W) according to voltage","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Battery current limits","","","","","","","","","","","","","","","","","","","","","","","","","","","Generator time","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","The TOU time table","","","","","","","","","","","","","","","","","Days and export limit","","","","","","","","","The GEN input","","","","","","","","","","","","","","","","","","","","","","","Faults","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Programming a new battery","","","","","","","","","","","","","","","","","","","","Reducing the customer's draw","","","","","","","","","","","","","","","","","","","","","","Backup system","","","","","","","","","","","","","","","","","","Generator with battery","","","The generator","","","","","","","","","","","","","","","","","","","","","","","","The messed-up device","","","","","","","","","","","","","","","","","Changes are locked. Unlock them from the Reset page","Saved","Factory Reset password","Wrong password","Back to factory settings","Lock password","Changes are now locked","Unlocked","The date is correct","Time: 4 digits, hour and minute","Type 4 digits, for example 1420","The address is not valid","From {0} to {1}{2}","Must be between {0} and {1}","Keypad","Close","Solar","House load","Control panel","The grid","present","off","running","stopped","Careful: the draw is {0} kW and the subscription holds {1}. The breaker will trip.","The device started the generator by itself at {0}%.","Back","Not saved","The change was not saved","You can look at everything on the device. Saving needs a key.","You can look at everything on the device. To save and program, you need the full version.","I have a key","I want the full version","Keep looking","","Finish","","","","","","","Open the full version","","","","","","","","","Main screen","Generator, faults and network","‹ App","Deye 125 kW simulator","","Your name","WhatsApp number (optional)","Start learning","Continue:","Continue the projects","See your results","My results","Pages","Projects","They open when you finish all the pages.","About the simulator","A training simulator by MrElectroAI, not by Deye. The numbers in the projects are for practice. At the customer's site, take the numbers from the device and battery manuals. On 8 pages the look is approximate, based on the device manual.","Coach mode is on","Type your name first","Coach","Coach mode: all pages are open","Coach mode is off","Previous","Next","Go to the questions","Try it yourself","{0} of {1}","Reset the numbers","Question {0} / {1}","Review: enter from the main screen and find the field","Open the right page first","Tap a field on the screen","This is not the page. Look somewhere else","Correct","Wrong","on page","You tapped {0}{1}. This is: {2}","All correct. Here is the next page","You finished all the pages. Start the projects","{0} wrong","All must be correct to move on. Review the explanation for these questions:","Back to the explanation","Repeat the questions","Project {0} / 5","The task and the device sheet","Check my work","Start over","The device is back to how you received it","The device is programmed correctly","Next project","See your results and send them","{0} of {1} correct","You changed a protection that must not be touched.","The \"Start over\" button restores it.","Review page: {0}","There are still mistakes, and the customer will call again. Look harder. After 3 tries it shows you where.","Deye 125 kW simulator results","Name:","Number:","Pages: {0} of {1}","Projects: {0} of 5","Wrong answers: {0}","Note: coach mode was opened","Pages with the most mistakes:","Projects:","done","not yet","- {0}: {1} after {2} tries","Mistakes in:",",","Touched a forbidden protection","You finished all 5 projects","You are on your way","Send the results to Anwar so he can see where you went wrong.","You can send Anwar how far you got.","See the details","Send on WhatsApp","Copy","Start again","Copied","Copying did not work. Select the text and copy it","Sure? It erases everything","","","","","","","Short circuit","","","","","","","","","","","Low Frequency","","","High Frequency","","","The battery is empty","","","Battery voltage is high","","","","","","BMS cable cut","","","","","","","","","","","","","","","Panels reversed + and −","","","Weak panel insulation","","","Leakage to earth","","","Leakage jumped suddenly","","","Arc on the panels","","","The fan stopped","","","The device is hot","","","DC board: high voltage","","","DC board: low voltage","","","DC board did not start","","","DC board not balanced","","","DC board: high current","","","","","","","","","","","","","","","","","","","","","","","","","","The Parallel cable came off","","","A Parallel device went off","","","Emergency button","","","The device changed its mode","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["Le manuel n'explique pas cette icône","L'heure se change dans Basic Setup","Lecture seule","ON : tout fonctionne bien","Le manuel n'explique pas cette page","Manquant : le manuel de l'appareil ne l'explique pas","donc on ne devine pas son rôle","Le soutirage dépasse la limite de {0} kW, car le solaire et la batterie n'ont pas suffi","Le soutirage est limité à {0} kW","Il vend {0} kW au réseau","Il y a trop de solaire, l'appareil le limite car l'injection est interdite","La batterie charge {0} kW depuis le réseau","Le solaire va d'abord à la batterie, et le réseau complète pour la maison","Le groupe tourne mais n'est pas connecté, car le réseau est présent","Le groupe tourne, mais l'entrée GEN n'est pas réglée pour un groupe","La batterie s'est vidée et la maison est coupée. Il n'y a pas de protection Shut Down","La batterie a atteint Shut Down ({0}%). La maison est coupée jusqu'au retour à {1}%","La maison demande {0} kW et le système donne {1} au maximum. Coupure, réduis la charge","Ni batterie ni réseau, et le solaire seul n'a pas suffi","Le groupe tourne à vide, car le solaire suffit","Le groupe alimente la maison et charge {0} kW","Le groupe alimente la maison","Le groupe alimente la maison seulement, la charge n'est pas autorisée","La batterie est basse et le buzzer sonne","Le solaire et la batterie alimentent la maison","La batterie seule alimente la maison","Le solaire alimente la maison et charge la batterie","Le réseau alimente la maison","Le solaire alimente la maison","Écran principal","Date et heure","L'horloge de l'appareil. Tout le tableau TOU la suit : si l'heure est fausse, le tableau l'est aussi.","Bouton des réglages","Ouvre Setting, et de là toutes les pages.","Puissance des panneaux, toujours positive. Le cadran va de 0 à 125 kW et se colore selon la puissance.","Le réseau. Positif : tu soutires. Négatif : tu injectes. Un X rouge apparaît sur la ligne si le réseau n'est pas là. Un appui ouvre les détails.","ON : tout va bien. En cas de défaut, son code s'affiche ici.","Puissance de la batterie. Positif : décharge. Négatif : charge. Le point sur la ligne va dans le même sens.","Puissance qui arrive du groupe.","Ce que le client consomme maintenant.","L'icône i","Elle est à l'écran, mais le manuel ne l'explique pas, donc on ne devine pas.","Les deux pourcentages","Niveau de charge de la batterie. Sans doute un pour BAT1 et un pour BAT2. Le manuel ne les explique pas.","Le système du client est éteint. Où s'affiche le code du défaut sur l'écran principal ?","Où vois-tu combien le client soutire du réseau ?","Où vois-tu si la batterie charge ou se décharge ?","Où vois-tu ce que la maison consomme maintenant ?","Le soleil est fort. Où vois-tu combien donnent les panneaux ?","Tu as démarré le groupe. Où vérifies-tu qu'il donne ?","Où vois-tu ce qu'il reste dans la batterie ?","Tu veux changer un réglage. Par où entres-tu ?","Où vérifies-tu l'heure de l'appareil ?","Mesures de la batterie","État","Charging : elle charge. Discharging : elle se décharge. Stand by : au repos.","Niveau de charge.","Tension de la batterie. Cet appareil est High Voltage, de 160 à 1000 volts.","Courant. Négatif : charge.","Puissance : volts fois ampères.","Température de la batterie.","Ouvre les mesures de la batterie elle-même. Si tout est à zéro, pas de communication avec le BMS.","Où est écrit le niveau de charge ?","Tu veux comparer la tension de la batterie avec ton multimètre. Où ?","Où vois-tu le courant qui passe dans le câble de la batterie ?","Tu crains que la batterie soit chaude. Où regardes-tu ?","Où vérifies-tu la communication avec le BMS ?","Où est-il écrit si elle charge ou si elle est au repos ?","Où est la puissance en watts ?","Lecture du réseau","Fréquence du réseau. Zéro : réseau coupé ou non branché.","Puissance totale du réseau ou vers le réseau.","Mesure du CT ou du Meter extérieur.","Mesure des capteurs internes.","Ce que le client a acheté au réseau : jour et total.","Ce qui a été injecté dans le réseau.","Tension et courant de chaque phase.","Graphique","Ouvre le graphique du jour, du mois et de l'année.","Où vois-tu combien a été acheté au réseau aujourd'hui ?","Le fournisseur dit qu'il injecte. Où vérifies-tu ?","Tu soupçonnes une phase coupée. Où regardes-tu ?","Le groupe est sur l'entrée réseau et sa vitesse n'est pas stable. Quelle valeur surveilles-tu ?","Tu as posé un CT extérieur. Où vois-tu sa mesure ?","Où est la mesure du capteur interne de l'appareil ?","Tu veux le graphique du mois. Où appuies-tu ?","Où est le soutirage total en watts ?","Menu Setting","Heure, langue, écran et Reset.","Norme du réseau, limites de tension et de fréquence.","Type de batterie, charge et protection de décharge.","3 boutons rapides.","Défauts et leurs dates.","Ce qui est branché sur l'entrée GEN.","Vente, priorité et tableau horaire.","Le manuel de l'appareil ne l'explique pas, donc on ne devine pas.","Adresse réseau (IP).","Liaison de plusieurs appareils, CT et réglages spéciaux.","Le système s'est coupé hier soir. Où vois-tu pourquoi ?","La batterie se vide complètement. Où entres-tu ?","Le client ne veut plus injecter. Où entres-tu ?","Tu as branché un groupe sur l'entrée GEN. Où le règles-tu ?","L'heure de l'appareil est fausse. Où entres-tu ?","L'appareil se déconnecte dès que la tension baisse. Où sont les limites ?","Tu veux relier deux appareils. Où entres-tu ?","Tu veux changer l'adresse IP. Où entres-tu ?","Tu veux tester le groupe vite, en peu d'appuis. Où ?","","","","","","","","","Heure et date","","","","","","","","Langue","","","","","","","Écran et buzzer","","","","","","","Reset et verrouillage","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Limites de tension (IP)","","","","","","","","","","Limites de fréquence (IP)","","","","","F(W) fréquence haute","","","","","","","","","","","","","","","","F(W) fréquence basse","","","","","","V(W) selon la tension","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Limites de courant de la batterie","","","","","","","","","","","","","","","","","","","","","","","","","","","Temps du groupe","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Le tableau horaire TOU","","","","","","","","","","","","","","","","","Jours et limite d'injection","","","","","","","","","L'entrée GEN","","","","","","","","","","","","","","","","","","","","","","","Défauts","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","Programmer une nouvelle batterie","","","","","","","","","","","","","","","","","","","","Réduire le soutirage du client","","","","","","","","","","","","","","","","","","","","","","Système Backup","","","","","","","","","","","","","","","","","","Groupe avec batterie","","","Le groupe","","","","","","","","","","","","","","","","","","","","","","","","L'appareil déréglé","","","","","","","","","","","","","","","","","Modifications verrouillées. Déverrouille depuis la page Reset","Enregistré","Mot de passe Factory Reset","Mot de passe incorrect","Retour aux réglages d'usine","Mot de passe de verrouillage","Modifications verrouillées","Déverrouillé","La date est correcte","Heure : 4 chiffres, heure et minute","Tape 4 chiffres, par exemple 1420","L'adresse n'est pas valide","De {0} à {1}{2}","Doit être entre {0} et {1}","Clavier","Fermer","Solaire","Charge de la maison","Panneau de commande","Le réseau","présent","coupé","en marche","arrêté","Attention : soutirage de {0} kW, et l'abonnement supporte {1}. Le disjoncteur va sauter.","L'appareil a démarré le groupe tout seul à {0}%.","Retour","Non enregistré","La modification n'est pas enregistrée","Tu peux tout regarder sur l'appareil. Pour enregistrer, il faut une clé.","Tu peux tout regarder sur l'appareil. Pour enregistrer et programmer, il faut la version complète.","J'ai une clé","Je veux la version complète","Continuer à regarder","","Terminer","","","","","","","Ouvrir la version complète","","","","","","","","","Écran d'accueil","Groupe, défauts et réseau","‹ Application","Simulateur Deye 125 kW","","Ton nom","Numéro WhatsApp (facultatif)","Commencer","Continuer :","Continuer les projets","Voir tes résultats","Mes résultats","Pages","Projets","Ils s'ouvrent quand toutes les pages sont finies.","À propos du simulateur","Simulateur de formation de MrElectroAI, pas de Deye. Les valeurs des projets sont pour l'exercice. Chez le client, prends celles des manuels de l'appareil et de la batterie. Sur 8 pages, l'aspect est approximatif, d'après le manuel.","Mode formateur activé","Écris d'abord ton nom","Formateur","Mode formateur : toutes les pages sont ouvertes","Mode formateur désactivé","Précédent","Suivant","Passer aux questions","Essaie toi-même","{0} sur {1}","Remettre les valeurs","Question {0} / {1}","Révision : pars de l'écran principal et trouve le champ","Ouvre d'abord la bonne page","Appuie sur un champ de l'écran","Ce n'est pas la bonne page. Cherche ailleurs","Correct","Faux","à la page","Tu as appuyé sur {0}{1}. C'est : {2}","Tout est juste. Voici la page suivante","Tu as fini toutes les pages. Commence les projets","{0} erreurs","Tout doit être juste pour avancer. Revois l'explication de ces questions :","Revenir à l'explication","Refaire les questions","Projet {0} / 5","La demande et la fiche de l'appareil","Vérifier mon travail","Recommencer","L'appareil est revenu à l'état de départ","L'appareil est bien programmé","Projet suivant","Voir tes résultats et les envoyer","{0} sur {1} corrects","Tu as changé une protection interdite.","Le bouton « Recommencer » la remet.","Revois la page : {0}","Il reste des erreurs, et le client va rappeler. Cherche encore. Après 3 essais, il te montre où.","Résultats du simulateur Deye 125 kW","Nom :","Numéro :","Pages : {0} sur {1}","Projets : {0} sur 5","Erreurs aux questions : {0}","Remarque : le mode formateur a été ouvert","Pages avec le plus d'erreurs :","Projets :","terminé","pas encore","- {0} : {1} après {2} essais","Erreurs dans :",",","A touché une protection interdite","Tu as fini les 5 projets","Tu es en chemin","Envoie les résultats à Anwar pour qu'il voie tes erreurs.","Tu peux envoyer à Anwar où tu en es.","Voir les détails","Envoyer sur WhatsApp","Copier","Recommencer à zéro","Copié","La copie n'a pas marché. Sélectionne le texte et copie-le","Sûr ? Cela efface tout","","","","","","","Court-circuit","","","","","","","","","","","Frequency basse","","","Frequency haute","","","La batterie est vide","","","Tension de batterie haute","","","","","","Câble BMS coupé","","","","","","","","","","","","","","","Panneaux inversés + et −","","","Isolation des panneaux faible","","","Fuite à la terre","","","Fuite montée d'un coup","","","Arc sur les panneaux","","","Le ventilateur s'est arrêté","","","L'appareil est chaud","","","Carte DC : tension haute","","","Carte DC : tension basse","","","La carte DC n'a pas démarré","","","Carte DC déséquilibrée","","","Carte DC : courant élevé","","","","","","","","","","","","","","","","","","","","","","","","","","Le câble Parallel s'est débranché","","","Un appareil Parallel s'est éteint","","","Bouton d'urgence","","","L'appareil a changé de mode","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]];
+const _t=i=>_L[LG][i],_f=(i,...a)=>_L[LG][i].replace(/\{(\d+)\}/g,(m,n,o)=>LG&&o>0&&typeof a[n]=='string'&&/^(The|Le|La|Les|L') ?[a-zé]/.test(a[n])?a[n][0].toLowerCase()+a[n].slice(1):a[n]);
+const _AR=f=>{const g=LG;if(!g)return f();LG=0;let t;try{t=f()}finally{LG=g}const R=_L[g].map((s,i)=>[s,_L[0][i]]).filter(p=>p[0].length>5&&!/\{\d/.test(p[0])).flatMap(p=>p[0].length>70?[p,[p[0].slice(0,70)+'…',p[1].slice(0,70)+(p[1].length>70?'…':'')]]:[p]).sort((a,b)=>b[0].length-a[0].length);for(const[a,b]of R)t=t.split(a).join(b);return t};;window.DEMO={"total":41,"pr":[_t(483),_t(503),_t(525),_t(543),_t(570)],"more":{"basic":"Basic Setup","time":_t(115),"lang":_t(123),"display":_t(130),"reset":_t(137),"gridsetup":"Grid Setup","gtype":"Grid Type","connect":"Connect","reconnect":"Reconnect After Trip","ip":_t(176),"ipf":_t(186),"fw":_t(191),"fwu":_t(207),"vw":_t(213),"vq":"V(Q)","pq":"P(Q)","ppf":"P(PF)","lvrt":"LVRT / HVRT","battery":"Battery Setup","battype":"Battery Type","batparam":_t(285),"charge":"Battery Charge","chparam":_t(312),"shutdown":"Shut Down","system":"System Mode","limited":"System Limited","tou":_t(356),"sysmode":_t(373),"gen":_t(382),"quick":"Quick Control","fault":_t(405),"net":"Network","advance":"Advance","multi":"Multi-Inverter","pshave":"P-Shave","wind":"Wind Turbine","ct":"CT Check"},"pitch":"","get":[]};window.NOSAVE=1;
+
+;
 // شاشات الجهاز على لوحة 560×340، بنفس أماكن الخانات عالجهاز
 const FACTORY = {
   clock:'09:37', date:'2026-12-23', h24:true, sync:true, lang:'English', bright:100, sleep:true, beeper:true, beepOver:true, lock:false,
@@ -63,10 +70,10 @@ const TABS={
 };
 const SCREENS = {
   main:{ title:'', el:()=>[{k:'home'},
-    {k:'h',x:18,y:6,w:40,h:34,msg:'الدليل لا يشرح هذه الأيقونة',s:'Info',n:9,b:[60,14]},{k:'h',x:74,y:6,w:232,h:34,msg:'يُغيَّر الوقت من Basic Setup',s:'Time',n:1,b:[192,22]},{k:'h',x:500,y:2,w:46,h:42,go:'setting',s:'Setting',n:2,b:[496,34]},
-    {k:'h',x:22,y:48,w:200,h:128,msg:'هذه قراءة فقط',s:'PV',n:3,b:[34,62]},{k:'h',x:338,y:48,w:202,h:112,go:'grid',s:'Grid',n:4,b:[528,62]},
-    {k:'h',x:238,y:156,w:88,h:58,msg:'ON يعني أنه يعمل جيداً',s:'Inverter',n:5,b:[240,160]},{k:'h',x:22,y:200,w:200,h:120,go:'batread',s:'Battery',n:6,b:[34,214]},
-    {k:'h',x:340,y:164,w:86,h:72,msg:'هذه قراءة فقط',s:'Generator',n:7,b:[366,196]},{k:'h',x:340,y:240,w:200,h:90,msg:'هذه قراءة فقط',s:'Load',n:8,b:[528,214]},
+    {k:'h',x:18,y:6,w:40,h:34,msg:_t(0),s:'Info',n:9,b:[60,14]},{k:'h',x:74,y:6,w:232,h:34,msg:_t(1),s:'Time',n:1,b:[192,22]},{k:'h',x:500,y:2,w:46,h:42,go:'setting',s:'Setting',n:2,b:[496,34]},
+    {k:'h',x:22,y:48,w:200,h:128,msg:_t(2),s:'PV',n:3,b:[34,62]},{k:'h',x:338,y:48,w:202,h:112,go:'grid',s:'Grid',n:4,b:[528,62]},
+    {k:'h',x:238,y:156,w:88,h:58,msg:_t(3),s:'Inverter',n:5,b:[240,160]},{k:'h',x:22,y:200,w:200,h:120,go:'batread',s:'Battery',n:6,b:[34,214]},
+    {k:'h',x:340,y:164,w:86,h:72,msg:_t(2),s:'Generator',n:7,b:[366,196]},{k:'h',x:340,y:240,w:200,h:90,msg:_t(2),s:'Load',n:8,b:[528,214]},
     {k:'h',x:12,y:322,w:166,h:18,go:'batread',s:'SOC',n:10,b:[94,324]}]},
   batread:{ title:'Battery', back:'main', approx:1, el:S=>[
     T(40,84,'Battery 1',{w:700,z:20}), T(40,122,S.flow.bat<0?'Charging':S.flow.bat>0?'Discharging':'Stand by',{n:1,c:1}), T(40,160,'SOC:  '+Math.round(S.flow.soc)+' %',{n:2,c:1}),
@@ -102,7 +109,7 @@ const SCREENS = {
   ginv:{ title:'Grid', sub:'INV Output Voltage', back:'gridsetup', approx:1, tabs:TABS.type, el:()=>[R(120,130,'invV','LN:220VAC LL:380VAC',1,{bar:330}),R(120,190,'invV','LN:230VAC LL:400VAC',2,{bar:330})]},
   connect:{ title:'Grid', sub:'Connect', back:'gridsetup', tabs:TABS.con, tn:[2,3,4], el:()=>[G(20,176,510,'Normal Ramp rate','ramp',1)]},
   reconnect:{ title:'Grid', sub:'Connect', back:'gridsetup', approx:1, tabs:TABS.con, el:()=>[G(20,120,510,'Reconnect Ramp rate','reramp',1),G(20,190,510,'Reconnection Time','retime',2)]},
-  conother:{ title:'Grid', sub:'Connect', back:'gridsetup', approx:1, tabs:TABS.con, el:()=>[T(280,170,'الدليل لا يشرح هذه الصفحة',{m:1,z:20})]},
+  conother:{ title:'Grid', sub:'Connect', back:'gridsetup', approx:1, tabs:TABS.con, el:()=>[T(280,170,_t(4),{m:1,z:20})]},
   ip:{ title:'Grid', sub:'IP', back:'gridsetup', tabs:TABS.ip, tn:[0,5], el:()=>[
     F(36,96,482,'Over Voltage U (10min, running mean)','ov10',1),
     ...[1,2].flatMap((i,j)=>[F(36,146+j*52,232,'HV'+i,'hv'+i,j?-2:2,{k2:`hv${i}t`}),F(286,146+j*52,232,'LV'+i,'lv'+i,j?-3:3,{k2:`lv${i}t`})]),F(36,250,232,'HV3','hv3',4),F(286,250,232,'LV3','lv3',-4)]},
@@ -153,7 +160,7 @@ const SCREENS = {
     {k:'bar',x:6,y:168,w:546,h:32},T(78,168,'Fault Code',{z:19,cl:'wh',n:4}),T(386,168,'Occurred',{z:19,cl:'wh',n:5}),
     ...S.faults.slice(0,6).flatMap((f,i)=>[T(8,198+i*25,f[0],{n:-4,z:16}),T(78,198+i*25,f[1],{n:-4,z:16}),T(386,198+i*25,'2026-'+f[2],{n:-5,z:16})])]},
   net:{ title:'Network', back:'setting', el:()=>[F(60,112,436,'','dhcp',1,{h:46,sel:1}),F(60,180,436,'IP Address','ip',2,{h:42}),F(60,228,436,'Subnet Mask','mask',3,{h:42}),F(60,274,436,'Gateway','gw',4,{h:42})]},
-  smart:{ title:'Smart Link', back:'setting', approx:1, el:()=>[T(280,160,'ناقصة: دليل الجهاز لا يشرحها',{m:1,z:20}),T(280,196,'فلا نخمّن وظيفتها',{m:1,z:18})]},
+  smart:{ title:'Smart Link', back:'setting', approx:1, el:()=>[T(280,160,_t(5),{m:1,z:20}),T(280,196,_t(6),{m:1,z:18})]},
   advance:{ title:'Advance', back:'setting', el:()=>[I(106,164,'inv','Multi-\nInverter','multi',1),I(216,164,'peak','P-Shave','pshave',2),I(334,164,'fan','Wind\nTurbine','wind',3),I(448,164,'ctc','CT\nCheck','ct',4)]},
   multi:{ title:'Advance', sub:'Multi-Inverter', back:'advance', el:S=>[C(62,92,'parallel','Parallel',1),F(292,88,222,'Baud Rate','baud',2,{h:46}),
     {k:'slave',x:38,y:148,w:478,n:3},{k:'hr',x:10,y:188},C(62,216,'exmeter','Ex_Meter for CT',4),{k:'meter',x:52,y:272,w:236,n:5},C(304,254,'meter2','Grid Tie Meter2',6),C(304,298,'mppt','MPPT_Scan',7)]},
@@ -189,17 +196,17 @@ function energy(S,c,f){
     if(S.gridCharge&&(!row||row.grid)&&f.soc<(row?row.b:100)&&d<.01)x=Math.max(0,Math.min(kw(S.gridA),ch)-b);
     let g=need-d+x;const lim=S.shaveW/1000;
     if(S.shave&&g>lim){let v=Math.min(g-lim,x);x-=v;g-=v;v=Math.min(g-lim,b);b-=v;pvL+=v;g-=v;if(above&&b<.01){v=Math.min(g-lim,dm-d);d+=v;g-=v}
-      note.push(g>lim+.1?`السحب فوق حدّ ${lim} kW، لأن الشمس والبطارية لم تكفيا`:`السحب محدود عند ${lim} kW`)}
+      note.push(g>lim+.1?`${_f(7,lim)}`:`${_f(8,lim)}`)}
     const extra=pvA-pvL-b, may=S.mode=='Selling First'||S.solarSell||(row&&row.sell), sell=may?Math.min(extra,S.maxSell/1000):0;
     if(!may&&g<S.zeroW/1000){const z=Math.min(S.zeroW/1000-g,pvL);pvL-=z;g+=z}
     o.pv=pvL+b+sell;o.grid=sell>.01?-sell:g;
-    if(sell>.01)note.push(`يبيع ${sell.toFixed(1)} kW لكهرباء الدولة`);else if(extra>.5)note.push('هناك شمس فائضة، والجهاز يخفّضها لأن التصدير ممنوع');
-    if(x>.01)note.push(`البطارية تشحن ${x.toFixed(1)} kW من كهرباء الدولة`);
-    if(b>.01&&g>1&&S.prio=='Batt First')note.push('الشمس تذهب إلى البطارية أولاً، وكهرباء الدولة تغذّي البيت');
-    if(c.gen)note.push('المولّد يعمل لكنه غير متّصل، لأن كهرباء الدولة موجودة');
+    if(sell>.01)note.push(`${_f(9,sell.toFixed(1))}`);else if(extra>.5)note.push(_t(10));
+    if(x>.01)note.push(`${_f(11,x.toFixed(1))}`);
+    if(b>.01&&g>1&&S.prio=='Batt First')note.push(_t(12));
+    if(c.gen)note.push(_t(13));
   }else{
     const wired=S.genPort=='Generator Input'&&!S.genOnGrid, run=c.gen&&wired;
-    if(c.gen&&!wired)note.push('المولّد يعمل، لكن مدخل الـ GEN غير مضبوط لمولّد');
+    if(c.gen&&!wired)note.push(_t(14));
     if(has&&!f.out&&f.soc<=S.shut+.01){f.out=S.shut<1?'F56':'shut'}
     if(f.out&&f.soc>=(f.out=='F56'?Math.max(5,S.restart):Math.max(S.restart,S.shut+1)))f.out='';
     const cap=run?(S.genShave?Math.min(MOTOR,S.genW/1000):MOTOR):0;
@@ -208,92 +215,92 @@ function energy(S,c,f){
     b=Math.min(pvA-pvL,ch);
     if(run&&S.genCharge&&(!row||row.gen)&&f.soc<S.genStop&&d<.01)x=Math.max(0,Math.min(kw(S.genA),ch-b,cap-g));
     const short=need-g-d, max=Math.min(pvA,L)+cap+(f.out?0:dm);
-    if(f.out&&!run){o.load=0;o.alarm=true;if(f.out=='F56'){o.code='F56';note.push('فرغت البطارية تماماً وانطفأ البيت. لا توجد حماية Shut Down')}else note.push(`وصلت البطارية إلى Shut Down (${S.shut}%). البيت مطفأ حتى تعود إلى ${S.restart}%`)}
-    else if(short>.05){o.load=0;o.alarm=true;pvL=0;d=0;g=0;b=Math.min(pvA,ch);note.push(has?`البيت يطلب ${c.load.toFixed(0)} kW، وأقصى ما يعطيه النظام ${(max-LOSS).toFixed(0)}. انقطعت الكهرباء، خفّف السحب`:'لا بطارية ولا كهرباء دولة، والشمس وحدها لم تكفِ')}
+    if(f.out&&!run){o.load=0;o.alarm=true;if(f.out=='F56'){o.code='F56';note.push(_t(15))}else note.push(`${_f(16,S.shut,S.restart)}`)}
+    else if(short>.05){o.load=0;o.alarm=true;pvL=0;d=0;g=0;b=Math.min(pvA,ch);note.push(has?`${_f(17,c.load.toFixed(0),(max-LOSS).toFixed(0))}`:_t(18))}
     o.pv=pvL+b;o.gen=run?g+x:0;
-    if(run&&!note.length)note.push(g+x<.01?'المولّد يعمل بلا حمل، لأن الشمس كافية':x>.01?`المولّد يغذّي البيت ويشحن ${x.toFixed(1)} kW`:S.genCharge&&(!row||row.gen)?'المولّد يغذّي البيت':'المولّد يغذّي البيت فقط، والشحن منه غير مسموح');
-    if(!o.alarm&&has&&d>.01&&f.soc<=S.low)note.push('البطارية منخفضة، والصافرة تُطلق إنذاراً');
+    if(run&&!note.length)note.push(g+x<.01?_t(19):x>.01?`${_f(20,x.toFixed(1))}`:S.genCharge&&(!row||row.gen)?_t(21):_t(22));
+    if(!o.alarm&&has&&d>.01&&f.soc<=S.low)note.push(_t(23));
   }
   o.bat=d-b-x;f.dis=d>.01;
-  if(!note.length)note.push(d>1?(pvL>1?'الشمس والبطارية تغذّيان البيت':'البطارية وحدها تغذّي البيت'):b>.5?'الشمس تغذّي البيت وتشحن البطارية':c.grid&&o.grid>1?'كهرباء الدولة تغذّي البيت':'الشمس تغذّي البيت');
+  if(!note.length)note.push(d>1?(pvL>1?_t(24):_t(25)):b>.5?_t(26):c.grid&&o.grid>1?_t(27):_t(28));
   o.note=note.join('. ');
   return o;
 }
 
 ;
 // كل درس: n = شرح الأرقام، tap = [رقم الخانة، السؤال، 0 إذا ما بينفع للمراجعة]
-const LESSONS = [{id:"main",name:"الشاشة الرئيسية",
- n:[["التاريخ والساعة","وقت الجهاز. جدول TOU كلّه يعمل وفقه، فإذا أخطأ الوقت أخطأ الجدول."],
-  ["زر الإعدادات","يُدخلك إلى Setting، ومنها إلى كل الصفحات."],
-  ["PV","قدرة الألواح الآن، وهي موجبة دائماً. الدائرة من 0 إلى 125 kW، وتتلوّن بقدر القدرة."],
-  ["Grid","الشبكة. الموجب يعني أنك تسحب منها، والسالب يعني أنك تصدّر. تظهر X حمراء على الخط حين تكون الشبكة غير موصولة. الضغط يفتح التفاصيل."],
-  ["Inverter","ON يعني أنه يعمل جيداً. إذا وُجد عطل، يظهر مكانها كود العطل."],
-  ["Battery","قدرة البطارية. الموجب يعني أنها تفرّغ، والسالب يعني أنها تشحن. والنقطة على الخط تتحرّك في الاتجاه نفسه."],
-  ["Generator","القدرة الداخلة من المولّد."],
-  ["Load","سحب الزبون الآن."],
-  ["أيقونة i","موجودة على الشاشة، لكن الدليل لا يشرحها، فلا نخمّن."],
-  ["النسبتان","نسبة شحن البطارية. الأرجح أن إحداهما لـ BAT1 والأخرى لـ BAT2. الدليل لا يشرحهما."]],
- tap:[[5,"انطفأ النظام عند الزبون. أين يظهر كود العطل على الواجهة؟"],
-  [4,"أين ترى كم يسحب الزبون من كهرباء الدولة؟"],
-  [6,"أين تعرف إن كانت البطارية تشحن أم تفرّغ؟"],
-  [8,"أين ترى كم يستهلك البيت الآن؟"],
-  [3,"الشمس قويّة. أين ترى كم تعطي الألواح؟"],
-  [7,"شغّلت المولّد. أين تتأكّد أنه يعطي؟"],
-  [10,"أين تعرف كم بقي في البطارية؟"],
-  [2,"تريد تغيير إعداد. من أين تدخل؟"],
-  [1,"أين تتأكّد أن وقت الجهاز صحيح؟"]]},
-{id:"batread",name:"قراءة البطارية",
- n:[["الحالة","Charging شحن، وDischarging تفريغ، وStand by متوقّفة."],
-  ["SOC","نسبة الشحن."],
-  ["U","فولت البطارية. هذا الجهاز High Voltage، من 160 إلى 1000 فولت."],
-  ["I","الأمبير. السالب شحن."],
-  ["Power","القدرة: الفولت مضروباً في الأمبير."],
-  ["Temp","حرارة البطارية."],
-  ["Li-BMS","يفتح قراءات البطارية نفسها. إذا كانت كلها أصفاراً، فلا يوجد تواصل مع الـ BMS."]],
- tap:[[2,"أين تُكتب نسبة الشحن؟"],
-  [3,"تريد مقارنة فولت البطارية بقراءة الأفوميتر. أين؟"],
-  [4,"أين ترى كم أمبير يمرّ في كابل البطارية؟"],
-  [6,"تخشى أن تكون البطارية ساخنة. أين ترى ذلك؟"],
-  [7,"أين تتأكّد من وجود تواصل مع الـ BMS؟"],
-  [1,"أين يُكتب إن كانت تشحن أم متوقّفة؟"],
-  [5,"أين القدرة بالواط؟"]]},
-{id:"grid",name:"قراءة الشبكة",
- n:[["Fre","تردد الشبكة. الصفر يعني أن الشبكة مقطوعة أو غير موصولة."],
-  ["Power","القدرة الكاملة من الشبكة أو إليها."],
-  ["CT","قراءة الـ CT أو الـ Meter الموجود خارج الجهاز."],
-  ["LD","قراءة الحسّاسات الموجودة داخل الجهاز."],
-  ["BUY","ما اشتراه الزبون من الشبكة: اليوم والمجموع."],
-  ["SELL","ما صُدِّر إلى الشبكة."],
-  ["L1 / L2 / L3","فولت وأمبير كل فاز."],
-  ["الرسم البياني","يفتح رسم اليوم والشهر والسنة."]],
- tap:[[5,"أين ترى كم اشترى من كهرباء الدولة اليوم؟"],
-  [6,"قالت شركة الكهرباء إنه يصدّر. أين تتأكّد؟"],
-  [7,"تشكّ في أن فازاً مقطوع. أين ترى ذلك؟"],
-  [1,"المولّد على مدخل الشبكة وسرعته غير ثابتة. أيّ رقم تراقب؟"],
-  [3,"ركّبت CT خارج الجهاز. أين ترى قراءته؟"],
-  [4,"أين قراءة الحسّاس الموجود داخل الجهاز؟"],
-  [8,"تريد رسم السحب خلال الشهر. أين تضغط؟"],
-  [2,"أين مجموع السحب من كهرباء الدولة الآن بالواط؟"]]},
-{id:"setting",name:"قائمة Setting",
- n:[["Basic Setup","الساعة واللغة والشاشة والـ Reset."],
-  ["Grid Setup","معيار الشبكة وحدود الفولت والتردد."],
-  ["Battery Setup","نوع البطارية وشحنها وحماية التفريغ."],
-  ["Quick Control","3 أزرار سريعة."],
-  ["Fault Code","الأعطال وتواريخها."],
-  ["Aux Load","ما الموصول على مدخل الـ GEN."],
-  ["System Mode","البيع والأولوية وجدول الأوقات."],
-  ["Smart Link","دليل الجهاز لا يشرحها، فلا نخمّن."],
-  ["Net","عنوان الشبكة (IP)."],
-  ["Advance","ربط أكثر من جهاز، والـ CT، وإعدادات خاصة."]],
- tap:[[5,"انطفأ النظام أمس ليلاً. أين ترى السبب؟"],
-  [3,"البطارية تفرغ تماماً. أين تدخل؟"],
-  [7,"يريد الزبون إيقاف التصدير إلى الشبكة. أين تدخل؟"],
-  [6,"ركّبت مولّداً على مدخل الـ GEN. أين تعرّفه؟"],
-  [1,"ساعة الجهاز خاطئة. أين تدخل؟"],
-  [2,"الجهاز يفصل كلما انخفض الفولت. أين الحدود؟"],
-  [10,"تريد ربط جهازين معاً. أين تدخل؟"],
-  [9,"تريد تغيير عنوان الـ IP. أين تدخل؟"],
-  [4,"تريد تجربة المولّد بسرعة، بأقل عدد من الضغطات. أين؟"]]}];
+const LESSONS = [{id:"main",name:_t(29),
+ n:[[_t(30),_t(31)],
+  [_t(32),_t(33)],
+  ["PV",_t(34)],
+  ["Grid",_t(35)],
+  ["Inverter",_t(36)],
+  ["Battery",_t(37)],
+  ["Generator",_t(38)],
+  ["Load",_t(39)],
+  [_t(40),_t(41)],
+  [_t(42),_t(43)]],
+ tap:[[5,_t(44)],
+  [4,_t(45)],
+  [6,_t(46)],
+  [8,_t(47)],
+  [3,_t(48)],
+  [7,_t(49)],
+  [10,_t(50)],
+  [2,_t(51)],
+  [1,_t(52)]]},
+{id:"batread",name:_t(53),
+ n:[[_t(54),_t(55)],
+  ["SOC",_t(56)],
+  ["U",_t(57)],
+  ["I",_t(58)],
+  ["Power",_t(59)],
+  ["Temp",_t(60)],
+  ["Li-BMS",_t(61)]],
+ tap:[[2,_t(62)],
+  [3,_t(63)],
+  [4,_t(64)],
+  [6,_t(65)],
+  [7,_t(66)],
+  [1,_t(67)],
+  [5,_t(68)]]},
+{id:"grid",name:_t(69),
+ n:[["Fre",_t(70)],
+  ["Power",_t(71)],
+  ["CT",_t(72)],
+  ["LD",_t(73)],
+  ["BUY",_t(74)],
+  ["SELL",_t(75)],
+  ["L1 / L2 / L3",_t(76)],
+  [_t(77),_t(78)]],
+ tap:[[5,_t(79)],
+  [6,_t(80)],
+  [7,_t(81)],
+  [1,_t(82)],
+  [3,_t(83)],
+  [4,_t(84)],
+  [8,_t(85)],
+  [2,_t(86)]]},
+{id:"setting",name:_t(87),
+ n:[["Basic Setup",_t(88)],
+  ["Grid Setup",_t(89)],
+  ["Battery Setup",_t(90)],
+  ["Quick Control",_t(91)],
+  ["Fault Code",_t(92)],
+  ["Aux Load",_t(93)],
+  ["System Mode",_t(94)],
+  ["Smart Link",_t(95)],
+  ["Net",_t(96)],
+  ["Advance",_t(97)]],
+ tap:[[5,_t(98)],
+  [3,_t(99)],
+  [7,_t(100)],
+  [6,_t(101)],
+  [1,_t(102)],
+  [2,_t(103)],
+  [10,_t(104)],
+  [9,_t(105)],
+  [4,_t(106)]]}];
 
 ;
 // المشاريع: init = شو متغيّر عن وضع المصنع، ck = الفحوصات [الشرط، شو بيصير هيك، الصفحة]
@@ -310,7 +317,7 @@ const get=(o,k)=>k.split('.').reduce((a,b)=>a[b],o);
 const put=(o,k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((a,b)=>a[b],o)[l]=v};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // الكلمات الإنجليزية والأرقام بتنقرا من الشمال لليمين جوّا النص العربي
-const ar=s=>esc(s).replace(/(?:‎?-)?[A-Za-z0-9](?:(?:&amp;|[A-Za-z0-9.,:%()\/_+×=@ −-])*[A-Za-z0-9%)])?/g,m=>{const x=m.endsWith(')')&&!m.includes('(')?')':'';return `<bdi dir="ltr">${x?m.slice(0,-1):m}</bdi>${x}`});
+const ar=s=>LG?esc(s):esc(s).replace(/(?:‎?-)?[A-Za-z0-9](?:(?:&amp;|[A-Za-z0-9.,:%()\/_+×=@ −-])*[A-Za-z0-9%)])?/g,m=>{const x=m.endsWith(')')&&!m.includes('(')?')':'';return `<bdi dir="ltr">${x?m.slice(0,-1):m}</bdi>${x}`});
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let D={name:'',phone:'',done:{},err:{},pr:{},coach:false,t0:0,t1:0};
 try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
@@ -393,12 +400,12 @@ const device=()=>`<div class="dev"><div class="leds">${['DC','AC','Normal','Alar
 const fitRO=new ResizeObserver(es=>{for(const e of es){const w=e.contentRect.width,l=e.target.firstElementChild;l.style.transform=`scale(${w/560})`}draw()});
 function mount(){fitRO.disconnect();const f=$('.fit');if(!f)return;f.style.aspectRatio='560/340';const w=f.clientWidth;f.firstElementChild.style.transform=`scale(${w/560})`;fitRO.observe(f)}
 const nav=id=>{V.scr=id;draw();V.onNav&&V.onNav(id)};
-const setv=(k,v)=>{if(window.NOSAVE)return noSave();if(V.S.lock&&k!='lock')return toast('التعديل مقفل. تفتحه من صفحة Reset');put(V.S,k,v);V.live&&V.flow();draw();V.changed&&V.changed()};
+const setv=(k,v)=>{if(window.NOSAVE)return noSave();if(V.S.lock&&k!='lock')return toast(_t(587));put(V.S,k,v);V.live&&V.flow();draw();V.changed&&V.changed()};
 // ربط الأزرار
 app.addEventListener('click',ev=>{
   const t=ev.target,box=t.closest('.lcd'),key=t.closest('[data-key]');
   if(key){if(V.nums||(V.tap&&!V.find))return;const s=SCREENS[V.scr],k=key.dataset.key;
-    if(k=='Esc')s.back&&nav(s.back);else if(k=='Enter')toast('محفوظ');
+    if(k=='Esc')s.back&&nav(s.back);else if(k=='Enter')toast(_t(588));
     else if(V.scr=='gtype'){const d=k=='Up'?1:-1;setv('gstd',(V.S.gstd+d+38)%38)}
     else if(s.tabs){const i=s.tabs.findIndex(x=>x[1]==V.scr)+(k=='Up'?-1:1);s.tabs[i]&&nav(s.tabs[i][1])}return}
   if(!box)return;
@@ -408,20 +415,20 @@ app.addEventListener('click',ev=>{
   if(t.closest('[data-back]'))return nav(SCREENS[V.scr].back);
   const g=t.closest('[data-go]');if(g)return nav(g.dataset.go);
   const ms=t.closest('[data-msg]');if(ms)return toast(ms.dataset.msg);
-  if(t.closest('[data-ro]'))return toast('هذه قراءة فقط');
+  if(t.closest('[data-ro]'))return toast(_t(2));
   if(t.closest('[data-act]')){V.S.ctdone=true;V.S.ctcheck=true;return draw()}
   const f=t.closest('[data-k]');if(!f)return;const k=f.dataset.k,ty=f.dataset.t;
-  if(k=='_reset')return keypad('كلمة سر Factory Reset','',v=>{if(v!='9999')return'كلمة السر خاطئة';if(window.NOSAVE)return void noSave();const fl=V.S.flow,fa=V.S.faults;V.S=clone(FACTORY);V.S.flow=fl;V.S.faults=fa;V.live&&V.flow();draw();V.changed&&V.changed();toast('عاد إلى إعدادات المصنع')});
-  if(k=='_lock')return keypad('كلمة سر القفل','',v=>{if(v!='7777')return'كلمة السر خاطئة';if(window.NOSAVE)return void noSave();V.S.lock=!V.S.lock;draw();V.changed&&V.changed();toast(V.S.lock?'قُفل التعديل':'فُتح القفل')});
+  if(k=='_reset')return keypad(_t(589),'',v=>{if(v!='9999')return _t(590);if(window.NOSAVE)return void noSave();const fl=V.S.flow,fa=V.S.faults;V.S=clone(FACTORY);V.S.flow=fl;V.S.faults=fa;V.live&&V.flow();draw();V.changed&&V.changed();toast(_t(591))});
+  if(k=='_lock')return keypad(_t(592),'',v=>{if(v!='7777')return _t(590);if(window.NOSAVE)return void noSave();V.S.lock=!V.S.lock;draw();V.changed&&V.changed();toast(V.S.lock?_t(593):_t(594))});
   if(ty=='c')return setv(k,!get(V.S,k));if(ty=='r')return setv(k,f.dataset.v);
   if(ty=='cyc'){const c=f.dataset.c.split(',');return setv(k,c[(c.indexOf(get(V.S,k))+1)%c.length])}
   if(CYCLE[k]){const c=CYCLE[k];return setv(k,c[(c.indexOf(get(V.S,k))+1)%c.length])}
-  if(V.S.lock)return toast('التعديل مقفل. تفتحه من صفحة Reset');
-  if(k=='date')return toast('التاريخ مضبوط');
-  if(k=='clock'||/\.t$/.test(k))return keypad('الوقت: 4 أرقام، ساعة ودقيقة',get(V.S,k).replace(':',''),v=>{if(!/^([01]\d|2[0-3])[0-5]\d$/.test(v))return'اكتب 4 أرقام، مثل 1420';setv(k,v.slice(0,2)+':'+v.slice(2))});
-  if(['ip','mask','gw'].includes(k))return keypad(k=='ip'?'IP Address':k=='mask'?'Subnet Mask':'Gateway',get(V.S,k),v=>{if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(v)||v.split('.').some(x=>x>255))return'العنوان غير مضبوط';setv(k,v)},1);
+  if(V.S.lock)return toast(_t(587));
+  if(k=='date')return toast(_t(595));
+  if(k=='clock'||/\.t$/.test(k))return keypad(_t(596),get(V.S,k).replace(':',''),v=>{if(!/^([01]\d|2[0-3])[0-5]\d$/.test(v))return _t(597);setv(k,v.slice(0,2)+':'+v.slice(2))});
+  if(['ip','mask','gw'].includes(k))return keypad(k=='ip'?'IP Address':k=='mask'?'Subnet Mask':'Gateway',get(V.S,k),v=>{if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(v)||v.split('.').some(x=>x>255))return _t(598);setv(k,v)},1);
   const l=/^tou\..\.p$/.test(k)?[0,137500,'W']:/^tou/.test(k)?[0,100,'%']:LIM[k];if(!l)return;
-  keypad(`من ${l[0]} إلى ${l[1]}${l[2]}`,String(get(V.S,k)),v=>{const x=+v;if(v===''||isNaN(x)||x<l[0]||x>l[1])return`يجب أن يكون بين ${l[0]} و ${l[1]}`;setv(k,+x.toFixed(l[3]||0))},1);
+  keypad(`${_f(599,l[0],l[1],l[2])}`,String(get(V.S,k)),v=>{const x=+v;if(v===''||isNaN(x)||x<l[0]||x>l[1])return`${_f(600,l[0],l[1])}`;setv(k,+x.toFixed(l[3]||0))},1);
 });
 function nearest(x,y,t){const s=SCREENS[V.scr];if(s.tn&&y>284&&s.tabs){const b=$('.lcd').getBoundingClientRect(),i=[...document.querySelectorAll('.lcd .tabs button')].findIndex(q=>{const r=q.getBoundingClientRect(),X=b.left+x*b.width/560;return X>=r.left&&X<=r.right});if(y>297)return s.tn[i]||0}
   let best=0,bd=1e9;for(const e of hits(s))if(x>=e.x0&&x<=e.x1&&y>=e.y0&&y<=e.y1){const d=Math.hypot(x-(e.x0+e.x1)/2,y-(e.y0+e.y1)/2);if(d<bd){bd=d;best=e.n}}
@@ -433,19 +440,19 @@ function hits(s){const box=$('.lcd'),r=box.getBoundingClientRect(),k=r.width/560
   return out}
 function keypad(title,val,ok,dot){
   let v='',first=val;const p=$('#pop');const show=()=>{p.querySelector('.disp').textContent=v||first||' '};
-  p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="لوحة الأرقام"><div class="top"><h2>${ar(title)}</h2><button class="x" data-c="x" aria-label="إغلاق">×</button></div><div class="disp"></div><p class="why" id="kerr" hidden></p><div class="pad">${[1,2,3,4,5,6,7,8,9,dot?'.':'',0,'⌫'].map(x=>x===''?'<span></span>':`<button data-c="${x}">${x}</button>`).join('')}</div><div class="row"><button class="btn go" data-c="ok">OK</button></div></div></div>`;
+  p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="${_t(601)}"><div class="top"><h2>${ar(title)}</h2><button class="x" data-c="x" aria-label="${_t(602)}">×</button></div><div class="disp"></div><p class="why" id="kerr" hidden></p><div class="pad">${[1,2,3,4,5,6,7,8,9,dot?'.':'',0,'⌫'].map(x=>x===''?'<span></span>':`<button data-c="${x}">${x}</button>`).join('')}</div><div class="row"><button class="btn go" data-c="ok">OK</button></div></div></div>`;
   show();p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(e.target.classList.contains('sheet')||c=='x'){p.innerHTML='';return}if(!c)return;
     if(c=='ok'){const r=ok(v||first);if(r){const k=$('#kerr');k.hidden=false;k.innerHTML=ar(r);v='';first='';show()}else p.innerHTML='';return}
     if(c=='⌫'){v=v?v.slice(0,-1):String(first).slice(0,-1);first=''}else if(v.length<15)v+=c;show()}}
 
 /* ---------- لوحة التحكّم: شمس، بيت، دولة، موتور ---------- */
-const KN={pv:['الشمس',137],load:['سحب البيت',125]};
-const panel=()=>`<section class="pan" aria-label="لوحة التحكّم">${Object.entries(KN).map(([k,[t,m]])=>`<div class="kb"><div class="knob" data-kn="${k}" role="slider" tabindex="0" aria-label="${t}" aria-valuemin="0" aria-valuemax="${m}"><svg viewBox="0 0 100 100"><path class="tr" d="M21.700 78.300A40 40 0 1 1 78.300 78.300"/><path class="fl" d="M21.700 78.300A40 40 0 1 1 78.300 78.300" pathLength="100"/><g class="hd"><circle cx="50" cy="50" r="30"/><path d="M50 24v11"/></g></svg><b></b></div><span>${t}</span></div>`).join('')}
-  <div class="kb"><button class="tg" data-sw="grid"><i></i><b></b></button><span>الشبكة</span></div><div class="kb"><button class="tg" data-sw="gen"><i></i><b></b></button><span>المولّد</span></div><p id="nt_"></p></section>`;
+const KN={pv:[_t(603),137],load:[_t(604),125]};
+const panel=()=>`<section class="pan" aria-label="${_t(605)}">${Object.entries(KN).map(([k,[t,m]])=>`<div class="kb"><div class="knob" data-kn="${k}" role="slider" tabindex="0" aria-label="${t}" aria-valuemin="0" aria-valuemax="${m}"><svg viewBox="0 0 100 100"><path class="tr" d="M21.700 78.300A40 40 0 1 1 78.300 78.300"/><path class="fl" d="M21.700 78.300A40 40 0 1 1 78.300 78.300" pathLength="100"/><g class="hd"><circle cx="50" cy="50" r="30"/><path d="M50 24v11"/></g></svg><b></b></div><span>${t}</span></div>`).join('')}
+  <div class="kb"><button class="tg" data-sw="grid"><i></i><b></b></button><span>${_t(606)}</span></div><div class="kb"><button class="tg" data-sw="gen"><i></i><b></b></button><span>${_t(546)}</span></div><p id="nt_"></p></section>`;
 function power(){
   const S=V.S,f=S.flow;f.ctl??={pv:f.pv,load:f.load,grid:f.gridOn,gen:f.gen>0};const c=f.ctl;V.live=true;V.force=S.force;
   const ui=()=>{for(const k in KN){const e=$(`[data-kn=${k}]`);if(!e)return;const q=c[k]/KN[k][1];e.querySelector('.hd').setAttribute('transform',`rotate(${-135+270*q} 50 50)`);e.querySelector('.fl').style.strokeDasharray=`${q*100} 200`;e.querySelector('b').textContent=Math.round(c[k])+' kW';e.setAttribute('aria-valuenow',Math.round(c[k]))}
-    for(const k of['grid','gen']){const e=$(`[data-sw=${k}]`);e.classList.toggle('on',c[k]);e.setAttribute('aria-pressed',c[k]);e.querySelector('b').textContent=k=='grid'?(c[k]?'موجودة':'مقطوعة'):(c[k]?'يعمل':'متوقّف')}};
+    for(const k of['grid','gen']){const e=$(`[data-sw=${k}]`);e.classList.toggle('on',c[k]);e.setAttribute('aria-pressed',c[k]);e.querySelector('b').textContent=k=='grid'?(c[k]?_t(607):_t(608)):(c[k]?_t(609):_t(610))}};
   const sig=o=>[o.pv,o.load,o.bat,o.grid,o.gen].map(v=>v.toFixed(2)).join()+Math.round(f.soc)+o.gridOn+o.code+o.alarm;
   V.flow=(dt=0)=>{const S=V.S;
     if(S.force!==V.force){c.gen=S.force;V.auto=false;V.force=S.force}
@@ -454,8 +461,8 @@ function power(){
     const o=energy(S,c,f);
     if(o.code&&f.code!=o.code)S.faults.unshift([o.code,'BAT1_VoltLow_Fault',S.date.slice(5)+' '+S.clock]);
     if(dt&&S.batt!='No Battery')f.soc=Math.max(0,Math.min(100,f.soc-o.bat*dt/BAT_KWH*100));
-    Object.assign(f,o);const lim=V.lim&&f.grid>V.lim?`انتبه: السحب ${f.grid.toFixed(1)} kW، والاشتراك يحمل ${V.lim}. سيفصل القاطع. `:'';
-    const n=$('#nt_');if(n){const h=ar(lim+(V.auto&&c.gen?`شغّل الجهاز المولّد تلقائياً عند ${S.genStart}%. `:'')+o.note);if(n._h!==h){n._h=h;n.innerHTML=h}n.classList.toggle('bad',!!(lim||o.alarm))}
+    Object.assign(f,o);const lim=V.lim&&f.grid>V.lim?`${_f(611,f.grid.toFixed(1),V.lim)} `:'';
+    const n=$('#nt_');if(n){const h=ar(lim+(V.auto&&c.gen?`${_f(612,S.genStart)} `:'')+o.note);if(n._h!==h){n._h=h;n.innerHTML=h}n.classList.toggle('bad',!!(lim||o.alarm))}
     ui();const s=sig(o);if(s!==V.sig){V.sig=s;if(['main','batread','grid','fault'].includes(V.scr)&&!V.down)draw();else leds()}};
   app.querySelectorAll('.knob').forEach(e=>{const k=e.dataset.kn,m=KN[k][1];let la=0;const an=ev=>{const r=e.getBoundingClientRect();return Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2)*180/Math.PI};
     const set=v=>{c[k]=Math.max(0,Math.min(m,v));V.flow()};
@@ -473,7 +480,7 @@ setInterval(()=>{if(V.live&&!document.hidden)V.flow(.05)},1000);
 
 /* ---------- الصفحات ---------- */
 const go=(f,...a)=>{V.live=false;V.lim=0;V.auto=V.noAuto=false;V.tap=null;V.find=false;V.nums=false;V.sel=0;V.pick=null;V.changed=null;V.onNav=null;$('#pop').innerHTML='';f(...a);scrollTo(0,0)};
-const top_=(t,sub)=>`<div class="top"><button class="x" data-h="home" aria-label="رجوع">›</button><h2>${ar(t)}</h2>${sub?`<small>${ar(sub)}</small>`:''}</div>`;
+const top_=(t,sub)=>`<div class="top"><button class="x" data-h="home" aria-label="${_t(613)}">›</button><h2>${ar(t)}</h2>${sub?`<small>${ar(sub)}</small>`:''}</div>`;
 const isOpen=i=>(D.coach&&!window.DEMO)||i==0||D.done[LESSONS[i-1].id];
 const nDone=()=>LESSONS.filter(l=>D.done[l.id]).length, pDone=()=>PROJECTS.filter(p=>D.pr[p.id]?.ok).length;
 const pOpen=i=>D.coach||(nDone()==LESSONS.length&&(i==0||D.pr[PROJECTS[i-1].id]?.ok));
@@ -484,32 +491,32 @@ function back(){on('[data-h=home]',()=>go(home))}
 const DM=window.DEMO, LOCK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const lockLi=n=>`<button class="li pay" data-pay="1"><i>${LOCK}</i><b>${ar(n)}</b></button>`;
 // العينة: بيتفرّج وبيغيّر، بس الحفظ بالنسخة الكاملة
-const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="لم يُحفظ"><h2>لم يُحفظ التعديل</h2><p>${ar(k?'يمكنك مشاهدة كل شيء في الجهاز. الحفظ يحتاج إلى مفتاح.':'يمكنك مشاهدة كل شيء في الجهاز. لتحفظ وتبرمج، يجب أن تكون مشتركاً في النسخة الكاملة.')}</p><div class="row"><button class="btn go" data-c="buy">${k?'لديّ مفتاح':'أريد النسخة الكاملة'}</button><button class="btn" data-c="x">تابع المشاهدة</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
+const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="${_t(614)}"><h2>${_t(615)}</h2><p>${ar(k?_t(616):_t(617))}</p><div class="row"><button class="btn go" data-c="buy">${k?_t(618):_t(619)}</button><button class="btn" data-c="x">${_t(620)}</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
 function pay(why){home();GATE.lock(why||(nDone()==LESSONS.length?'end':'lesson'))}
-const GROUPS=[['الواجهة',['main','batread','grid','setting']],['Basic Setup',['basic','time','lang','display','reset']],['Grid Setup',['gridsetup','gtype','connect','reconnect','ip','ipf','fw','fwu','vw','vq','pq','ppf','lvrt']],['Battery Setup',['battery','battype','batparam','charge','chparam','shutdown']],['System Mode',['system','limited','tou','sysmode']],['المولّد والأعطال والشبكة',['gen','quick','fault','net']],['Advance',['advance','multi','pshave','wind','ct']]];
+const GROUPS=[[_t(638),['main','batread','grid','setting']],['Basic Setup',['basic','time','lang','display','reset']],['Grid Setup',['gridsetup','gtype','connect','reconnect','ip','ipf','fw','fwu','vw','vq','pq','ppf','lvrt']],['Battery Setup',['battery','battype','batparam','charge','chparam','shutdown']],['System Mode',['system','limited','tou','sysmode']],[_t(639),['gen','quick','fault','net']],['Advance',['advance','multi','pshave','wind','ct']]];
 function home(){
   const d=nDone(),p=pDone(),nx=LESSONS.findIndex(l=>!D.done[l.id]);V.S=clone(FACTORY);V.scr='main';
-  app.innerHTML=`${window.GATE?'<a class="bk2" href="../../app/#tools">› التطبيق</a>':''}<h1 id="ttl" style="margin:8px 0 10px">${ar('محاكي Deye 125 kW')}</h1>${DM?'<p class="tag" style="margin:0 0 4px">'+GATE.tag+'</p>':''}${panel()}${device()}
-  ${!D.name?`<div id="who" hidden><label>اسمك<input class="tx" id="nm" autocomplete="name"></label><label>رقم الواتساب (اختياري)<input class="tx" id="ph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div><div class="row"><button class="btn go" id="start">ابدأ التعلّم</button></div>`:
-  `<div class="row"><button class="btn go" id="cont">${nx>=0?'تابع: '+ar(LESSONS[nx].name):DM?'افتح النسخة الكاملة':p<5?'تابع المشاريع':'اعرض نتيجتك'}</button></div><div class="row"><button class="btn" id="rep">نتيجتي</button></div>`}
+  app.innerHTML=`${window.GATE?`<a class="bk2" href="../../app/#tools">${_t(640)}</a>`:''}<h1 id="ttl" style="margin:8px 0 10px">${ar(_t(641))}</h1>${DM?`<p class="tag" style="margin:0 0 4px">${GATE.tag}</p>`:''}${panel()}${device()}
+  ${!D.name?`<div id="who" hidden><label>${_t(643)}<input class="tx" id="nm" autocomplete="name"></label><label>${_t(644)}<input class="tx" id="ph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div><div class="row"><button class="btn go" id="start">${_t(645)}</button></div>`:
+  `<div class="row"><button class="btn go" id="cont">${nx>=0?(""+_t(646)+" ")+ar(LESSONS[nx].name):DM?_t(629):p<5?_t(647):_t(648)}</button></div><div class="row"><button class="btn" id="rep">${_t(649)}</button></div>`}
   <div class="bar" style="margin-top:20px"><i style="width:${(d+p)/((DM?DM.total:LESSONS.length)+5)*100}%"></i></div>
-  <details class="grp" id="pgs"><summary><b>الصفحات</b><span>${d} / ${DM?DM.total:LESSONS.length}</span></summary><div class="in">${GROUPS.map(([t,ids])=>{const n=ids.filter(x=>D.done[x]).length;return `<details class="grp" name="g"><summary><b>${ar(t)}</b><span>${n} / ${ids.length}</span></summary>${ids.map(id=>{const i=LESSONS.findIndex(l=>l.id==id),l=LESSONS[i];return i<0?lockLi(DM.more[id]):`<button class="li ${D.done[id]?'ok':i==nx?'now':''}" data-l="${i}" ${D.name&&isOpen(i)?'':'disabled'}><i>${D.done[id]?'✓':i+1}</i><b>${ar(l.name)}</b></button>`}).join('')}</details>`}).join('')}</div></details>
-  <details class="grp" id="prs"><summary><b>المشاريع</b><span>${p} / 5</span></summary>${PROJECTS.map((q,i)=>`<button class="li ${D.pr[q.id]?.ok?'ok':''}" data-p="${i}" ${D.name&&pOpen(i)?'':'disabled'}><i>${D.pr[q.id]?.ok?'✓':i+1}</i><b>${ar(q.name)}</b></button>`).join('')}${DM?DM.pr.map(lockLi).join(''):'<p class="dim">تُفتح عندما تُنهي كل الصفحات.</p>'}</details>
-  <details class="grp"><summary><b>عن المحاكي</b><span></span></summary><p class="dim">${ar('محاكٍ للتدريب من MrElectroAI، وليس من شركة Deye. أرقام المشاريع للتمرين. عند الزبون، خذ الأرقام من دليل الجهاز ودليل البطارية. وهناك 8 صفحات شكلها تقريبي من دليل الجهاز.')}</p></details>${D.coach?'<p class="tag">وضع المدرّب مفعّل</p>':''}`;
+  <details class="grp" id="pgs"><summary><b>${_t(650)}</b><span>${d} / ${DM?DM.total:LESSONS.length}</span></summary><div class="in">${GROUPS.map(([t,ids])=>{const n=ids.filter(x=>D.done[x]).length;return `<details class="grp" name="g"><summary><b>${ar(t)}</b><span>${n} / ${ids.length}</span></summary>${ids.map(id=>{const i=LESSONS.findIndex(l=>l.id==id),l=LESSONS[i];return i<0?lockLi(DM.more[id]):`<button class="li ${D.done[id]?'ok':i==nx?'now':''}" data-l="${i}" ${D.name&&isOpen(i)?'':'disabled'}><i>${D.done[id]?'✓':i+1}</i><b>${ar(l.name)}</b></button>`}).join('')}</details>`}).join('')}</div></details>
+  <details class="grp" id="prs"><summary><b>${_t(651)}</b><span>${p} / 5</span></summary>${PROJECTS.map((q,i)=>`<button class="li ${D.pr[q.id]?.ok?'ok':''}" data-p="${i}" ${D.name&&pOpen(i)?'':'disabled'}><i>${D.pr[q.id]?.ok?'✓':i+1}</i><b>${ar(q.name)}</b></button>`).join('')}${DM?DM.pr.map(lockLi).join(''):`<p class="dim">${_t(652)}</p>`}</details>
+  <details class="grp"><summary><b>${_t(653)}</b><span></span></summary><p class="dim">${ar(_t(654))}</p></details>${D.coach?`<p class="tag">${_t(655)}</p>`:''}`;
   mount();power();
-  const st=()=>{if($('#who').hidden){$('#who').hidden=false;return $('#nm').focus()}const n=$('#nm').value.trim();if(n.length<2){$('#nm').focus();return toast('اكتب اسمك أولاً')}D.name=n.slice(0,40);D.phone=$('#ph').value.trim().slice(0,20);D.t0=Date.now();save();go(learn,0)};
+  const st=()=>{if($('#who').hidden){$('#who').hidden=false;return $('#nm').focus()}const n=$('#nm').value.trim();if(n.length<2){$('#nm').focus();return toast(_t(656))}D.name=n.slice(0,40);D.phone=$('#ph').value.trim().slice(0,20);D.t0=Date.now();save();go(learn,0)};
   $('#start')?.addEventListener('click',st);
   $('#cont')?.addEventListener('click',()=>nx>=0?go(learn,nx):DM?go(pay):p<5?go(project,PROJECTS.findIndex(q=>!D.pr[q.id]?.ok)):go(report));$('#rep')?.addEventListener('click',()=>go(report));
   on('[data-l]',b=>go(learn,+b.dataset.l));on('[data-p]',b=>go(project,+b.dataset.p));
-  on('[data-pay]',()=>go(pay));let c=0;$('#ttl').addEventListener('click',()=>{if(++c>=5&&!DM){c=0;D.coach=!D.coach;if(D.coach)D.coachUsed=true;if(!D.name)D.name='المدرّب';save();go(home);toast(D.coach?'وضع المدرّب: كل الصفحات مفتوحة':'أغلق وضع المدرّب')}});
+  on('[data-pay]',()=>go(pay));let c=0;$('#ttl').addEventListener('click',()=>{if(++c>=5&&!DM){c=0;D.coach=!D.coach;if(D.coach)D.coachUsed=true;if(!D.name)D.name=_t(657);save();go(home);toast(D.coach?_t(658):_t(659))}});
 }
 function learn(i){
   const l=LESSONS[i],N=l.n.length;V.S=clone(FACTORY);V.scr=l.id;V.nums=true;
-  app.innerHTML=top_(l.name,`${i+1} / ${LESSONS.length}`)+device()+`<div class="card" id="exp" aria-live="polite"></div><div class="row"><button class="btn" id="pv">السابق</button><button class="btn" id="nt">التالي</button></div><div class="row"><button class="btn go" id="quiz">اعرض الأسئلة</button><button class="btn" id="tryit">جرّبها بنفسك</button></div>`;
+  app.innerHTML=top_(l.name,`${i+1} / ${LESSONS.length}`)+device()+`<div class="card" id="exp" aria-live="polite"></div><div class="row"><button class="btn" id="pv">${_t(660)}</button><button class="btn" id="nt">${_t(661)}</button></div><div class="row"><button class="btn go" id="quiz">${_t(662)}</button><button class="btn" id="tryit">${_t(663)}</button></div>`;
   mount();back();
-  V.pick=n=>{V.sel=n;draw();const x=l.n[n-1];$('#exp').innerHTML=`<i>${n}</i><div><b>${ar(x[0])}</b><small>${n} من ${N}</small><p>${ar(x[1])}</p></div>`;$('#pv').disabled=n==1;$('#nt').disabled=n==N};
+  V.pick=n=>{V.sel=n;draw();const x=l.n[n-1];$('#exp').innerHTML=`<i>${n}</i><div><b>${ar(x[0])}</b><small>${_f(664,n,N)}</small><p>${ar(x[1])}</p></div>`;$('#pv').disabled=n==1;$('#nt').disabled=n==N};
   V.pick(1);$('#pv').onclick=()=>V.pick(V.sel-1);$('#nt').onclick=()=>V.pick(V.sel+1);
-  $('#tryit').onclick=e=>{V.nums=!V.nums;V.scr=l.id;e.target.textContent=V.nums?'جرّبها بنفسك':'أعِد الأرقام';$('#pv').disabled=$('#nt').disabled=!V.nums;if(V.nums)V.pick(V.sel);else draw()};
+  $('#tryit').onclick=e=>{V.nums=!V.nums;V.scr=l.id;e.target.textContent=V.nums?_t(663):_t(665);$('#pv').disabled=$('#nt').disabled=!V.nums;if(V.nums)V.pick(V.sel);else draw()};
   $('#quiz').onclick=()=>go(quiz,i);
 }
 // أسئلة الصفحة + مراجعة: بيبلّش من الواجهة وبيفتّش عن خانة من صفحة قديمة
@@ -518,48 +525,48 @@ function quiz(i){
   const l=LESSONS[i],old=LESSONS.slice(0,i).flatMap((o,j)=>REVIEW[j].map(t=>({t,l:o,find:true})));
   const qs=[...shuffle(l.tap.map(t=>({t,l}))),...shuffle(old).slice(0,i<6?1:2)];let k=0,bad=[];
   const next=()=>{V.tap=null;V.find=false;if(k>=qs.length)return end();const it=qs[k],[want,label]=it.t;
-    app.innerHTML=top_(l.name,`سؤال ${k+1} / ${qs.length}`)+`<div class="bar"><i style="width:${k/qs.length*100}%"></i></div>${it.find?'<span class="tag">مراجعة: ادخل من الواجهة وابحث عن الخانة</span>':''}<p class="q">${ar(label)}</p>`+device()+'<div id="fb"></div>';
+    app.innerHTML=top_(l.name,`${_f(666,k+1,qs.length)}`)+`<div class="bar"><i style="width:${k/qs.length*100}%"></i></div>${it.find?`<span class="tag">${_t(667)}</span>`:''}<p class="q">${ar(label)}</p>`+device()+'<div id="fb"></div>';
     back();scrollTo(0,0);V.S=clone(FACTORY);V.scr=it.find?'main':l.id;V.nums=false;V.find=!!it.find;mount();
-    V.tap=(x,y,t)=>{if(it.find&&V.scr=='main')return toast('ادخل إلى الصفحة الصحيحة أولاً');const n=nearest(x,y,t);if(!n)return toast('اضغط على خانة من الشاشة');
-      const cur=LESSONS.find(o=>o.id==V.scr);if(!cur)return toast('هذه ليست الصفحة. ابحث في مكان آخر');
+    V.tap=(x,y,t)=>{if(it.find&&V.scr=='main')return toast(_t(668));const n=nearest(x,y,t);if(!n)return toast(_t(669));
+      const cur=LESSONS.find(o=>o.id==V.scr);if(!cur)return toast(_t(670));
       const ok=V.scr==it.l.id&&n===want,x_=cur.n[n-1];V.tap=()=>{};V.find=false;V.sel=n;$('.lcd').insertAdjacentHTML('beforeend',badge(x,y,ok?'✓':'✗'));
       if(!ok){bad.push(label);const E=D.err[it.l.id]??={};E[label]=(E[label]||0)+1;save()}
-      $('#fb').innerHTML=`<div class="why"><b style="color:${ok?'var(--g)':'var(--bad)'}">${ok?'صحيح':'خطأ'}</b><br>${ar(ok?`${x_[0]}: ${x_[1]}`:`ضغطت على ${x_[0]}${it.find?' في صفحة '+cur.name:''}. هذه: ${x_[1]}`)}</div><div class="row"><button class="btn go" id="nx">${k+1<qs.length?'التالي':'انتهيت'}</button></div>`;$('#nx').onclick=()=>{k++;next()};$('#nx').scrollIntoView({block:'nearest'})}};
+      $('#fb').innerHTML=`<div class="why"><b style="color:${ok?'var(--g)':'var(--bad)'}">${ok?_t(671):_t(672)}</b><br>${ar(ok?`${x_[0]}: ${x_[1]}`:`${_f(674,x_[0],it.find?(" "+_t(673)+" ")+cur.name:'',x_[1])}`)}</div><div class="row"><button class="btn go" id="nx">${k+1<qs.length?_t(661):_t(622)}</button></div>`;$('#nx').onclick=()=>{k++;next()};$('#nx').scrollIntoView({block:'nearest'})}};
   const end=()=>{const ok=!bad.length;D.tries??={};D.tries[l.id]=(D.tries[l.id]||0)+(D.done[l.id]?0:1);if(ok)D.done[l.id]=true;save();
-    if(ok){const m=i+1<LESSONS.length;if(!m&&DM)return go(pay);m?go(learn,i+1):go(project,Math.max(0,PROJECTS.findIndex(q=>!D.pr[q.id]?.ok)));return toast(m?'كلها صحيحة. هذه الصفحة التالية':'أنهيت كل الصفحات. ابدأ المشاريع')}
-    app.innerHTML=top_(l.name)+`<h1 style="margin:24px 0 8px">الأخطاء: ${bad.length}</h1><p>يجب أن تكون كلها صحيحة لتنتقل. راجع الشرح لهذه الأسئلة:</p>${bad.map(b=>`<div class="miss">${ar(b)}</div>`).join('')}<div class="row"><button class="btn go" id="r">ارجع إلى الشرح</button><button class="btn" id="g">أعِد الأسئلة</button></div>`;
+    if(ok){const m=i+1<LESSONS.length;if(!m&&DM)return go(pay);m?go(learn,i+1):go(project,Math.max(0,PROJECTS.findIndex(q=>!D.pr[q.id]?.ok)));return toast(m?_t(675):_t(676))}
+    app.innerHTML=top_(l.name)+`<h1 style="margin:24px 0 8px">${_f(677,bad.length)}</h1><p>${_t(678)}</p>${bad.map(b=>`<div class="miss">${ar(b)}</div>`).join('')}<div class="row"><button class="btn go" id="r">${_t(679)}</button><button class="btn" id="g">${_t(680)}</button></div>`;
     back();$('#r')?.addEventListener('click',()=>go(learn,i));$('#g')?.addEventListener('click',()=>go(quiz,i));scrollTo(0,0)};
   next();
 }
 const initP=q=>({...clone(FACTORY),...clone(q.init)});
 function project(i){
   const q=PROJECTS[i],P=D.pr[q.id]??={tries:0,miss:{},ok:false};V.S=P.S&&!P.ok?clone(P.S):initP(q);V.scr='main';
-  app.innerHTML=top_(q.name,`مشروع ${i+1} / 5`)+`<p>${ar(q.story)}</p><details class="grp" id="need"><summary><b>المطلوب ومواصفات الجهاز</b><span></span></summary><table>${q.data.map(r=>`<tr><td>${ar(r[0])}</td><td>${ar(r[1])}</td></tr>`).join('')}</table></details>`+panel()+device()+`<div class="row"><button class="btn go" id="chk">افحص عملي</button><button class="btn" id="re">من الأول</button></div><div id="res" aria-live="polite"></div>`;
+  app.innerHTML=top_(q.name,`${_f(681,i+1)}`)+`<p>${ar(q.story)}</p><details class="grp" id="need"><summary><b>${_t(682)}</b><span></span></summary><table>${q.data.map(r=>`<tr><td>${ar(r[0])}</td><td>${ar(r[1])}</td></tr>`).join('')}</table></details>`+panel()+device()+`<div class="row"><button class="btn go" id="chk">${_t(683)}</button><button class="btn" id="re">${_t(684)}</button></div><div id="res" aria-live="polite"></div>`;
   mount();back();V.changed=()=>{P.S=clone(V.S);save()};V.lim=q.lim||0;power();
-  $('#re').onclick=()=>{V.S=initP(q);V.scr='main';P.S=null;save();V.auto=false;power();draw();$('#res').innerHTML='';toast('عاد الجهاز كما استلمته')};
+  $('#re').onclick=()=>{V.S=initP(q);V.scr='main';P.S=null;save();V.auto=false;power();draw();$('#res').innerHTML='';toast(_t(685))};
   $('#chk').onclick=()=>{const S=V.S,fail=q.ck.map((c,j)=>[c,j]).filter(([c])=>!c[0](S)),I=initP(q),g=GUARD.filter(k=>S[k]!==I[k]);if(!P.ok)P.tries++;
     if(!P.ok){for(const[,j]of fail)P.miss[j]=(P.miss[j]||0)+1;if(g.length)P.guard=(P.guard||0)+1}
     const tot=q.ck.length+1,bad=fail.length+(g.length?1:0);
-    if(!bad){P.ok=true;P.S=null;if(pDone()==5&&!D.t1)D.t1=Date.now();save();$('#res').innerHTML=`<h2 style="margin-top:20px;color:var(--g)">الجهاز مبرمج بشكل صحيح</h2><p>${ar(q.goal)}</p><div class="row"><button class="btn go" id="n2">${i<4?'المشروع التالي':'اعرض نتيجتك وأرسلها'}</button></div>`;$('#n2').onclick=()=>i<4?go(project,i+1):go(report)}
-    else{save();const names=!q.blind||P.tries>2;$('#res').innerHTML=`<h2 style="margin-top:20px">صحيح ${tot-bad} من ${tot}</h2>${g.length?`<div class="miss"><b>غيّرت حماية يُمنع لمسها.</b> ${ar('زرّ «من الأول» يعيدها.')}</div>`:''}${names?fail.map(([c])=>`<details class="grp"><summary><b>${ar(c[1])}</b><span></span></summary><p class="dim">راجع صفحة: ${ar(LESSONS.find(l=>l.id==c[2]).name)}</p></details>`).join(''):`<p>${ar('ما زالت هناك أخطاء، وسيعاود الزبون الاتصال. ابحث أكثر. بعد 3 محاولات يظهر لك مكانها.')}</p>`}`}
+    if(!bad){P.ok=true;P.S=null;if(pDone()==5&&!D.t1)D.t1=Date.now();save();$('#res').innerHTML=`<h2 style="margin-top:20px;color:var(--g)">${_t(686)}</h2><p>${ar(q.goal)}</p><div class="row"><button class="btn go" id="n2">${i<4?_t(687):_t(688)}</button></div>`;$('#n2').onclick=()=>i<4?go(project,i+1):go(report)}
+    else{save();const names=!q.blind||P.tries>2;$('#res').innerHTML=`<h2 style="margin-top:20px">${_f(689,tot-bad,tot)}</h2>${g.length?`<div class="miss"><b>${_t(690)}</b> ${ar(_t(691))}</div>`:''}${names?fail.map(([c])=>`<details class="grp"><summary><b>${ar(c[1])}</b><span></span></summary><p class="dim">${_f(692,ar(LESSONS.find(l=>l.id==c[2]).name))}</p></details>`).join(''):`<p>${ar(_t(693))}</p>`}`}
     $('#res').scrollIntoView({block:'start'})};
 }
 function reportText(){
   const name=id=>(LESSONS.find(l=>l.id==id)||{name:id}).name,E=Object.entries(D.err).map(([id,o])=>[id,Object.values(o).reduce((a,b)=>a+b,0),o]).sort((a,b)=>b[1]-a[1]),tot=E.reduce((a,b)=>a+b[1],0);
-  const L=['نتيجة محاكي Deye 125 kW','الاسم: '+D.name];if(D.phone)L.push('الرقم: '+D.phone);
-  L.push(`الصفحات: ${nDone()} من ${LESSONS.length}`,`المشاريع: ${pDone()} من 5`,`أغلاط الأسئلة: ${tot}`);if(D.coachUsed)L.push('ملاحظة: فُعّل وضع المدرّب');
-  if(E.length){L.push('','أكثر الصفحات التي أخطأ فيها:');for(const[id,n,o]of E.slice(0,6)){L.push(`- ${name(id)}: ${n}`);const w=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];L.push('  '+(w[0].length>70?w[0].slice(0,70)+'…':w[0]))}}
-  const pr=PROJECTS.filter(p=>D.pr[p.id]?.tries);if(pr.length){L.push('','المشاريع:');for(const p of pr){const x=D.pr[p.id];L.push(`- ${p.name}: ${x.ok?'منجز':'ليس بعد'} بعد ${x.tries} محاولة`);const m=Object.entries(x.miss).sort((a,b)=>b[1]-a[1]);if(m.length)L.push('  أخطأ في: '+[...new Set(m.map(([j])=>name(p.ck[j][2])))].join('، '));if(x.guard)L.push('  لمس حماية ممنوعة')}}
+  const L=[_t(694),(""+_t(695)+" ")+D.name];if(D.phone)L.push((""+_t(696)+" ")+D.phone);
+  L.push(`${_f(697,nDone(),LESSONS.length)}`,`${_f(698,pDone())}`,`${_f(699,tot)}`);if(D.coachUsed)L.push(_t(700));
+  if(E.length){L.push('',_t(701));for(const[id,n,o]of E.slice(0,6)){L.push(`- ${name(id)}: ${n}`);const w=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];L.push('  '+(w[0].length>70?w[0].slice(0,70)+'…':w[0]))}}
+  const pr=PROJECTS.filter(p=>D.pr[p.id]?.tries);if(pr.length){L.push('',_t(702));for(const p of pr){const x=D.pr[p.id];L.push(`${_f(705,p.name,x.ok?_t(703):_t(704),x.tries)}`);const m=Object.entries(x.miss).sort((a,b)=>b[1]-a[1]);if(m.length)L.push(("  "+_t(706)+" ")+[...new Set(m.map(([j])=>name(p.ck[j][2])))].join((""+_t(707)+" ")));if(x.guard)L.push(("  "+_t(708)+""))}}
   return L.join('\n')}
 function report(){
-  const t=reportText(),all=pDone()==5;
-  app.innerHTML=top_('نتيجتي')+`<h1>${all?'أنهيت المشاريع الـ5':'ما زلت في الطريق'}</h1><p>${all?'أرسل النتيجة إلى أنور ليرى أين كنت تخطئ.':'يمكنك أن ترسل إلى أنور ما وصلت إليه.'}</p><details class="grp"><summary><b>اعرض التفاصيل</b><span></span></summary><pre id="rt"></pre></details><div class="row"></div><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}">أرسلها عبر واتساب</a><div class="row"><button class="btn" id="cp">انسخها</button><button class="btn" id="rs">ابدأ من جديد</button></div>`;
+  const t=reportText(),_ta=_AR(()=>reportText()),all=pDone()==5;
+  app.innerHTML=top_(_t(649))+`<h1>${all?_t(709):_t(710)}</h1><p>${all?_t(711):_t(712)}</p><details class="grp"><summary><b>${_t(713)}</b><span></span></summary><pre id="rt"></pre></details><div class="row"></div><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(_ta)}">${_t(714)}</a><div class="row"><button class="btn" id="cp">${_t(715)}</button><button class="btn" id="rs">${_t(716)}</button></div>`;
   $('#rt').innerHTML=ar(t);back();
-  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);toast('نُسخت')}catch{toast('تعذّر النسخ. حدّد النص وانسخه')}};
-  let c=0;$('#rs').onclick=e=>{if(!c++){e.target.textContent='متأكّد؟ سيُمحى كل شيء';return}D={name:'',phone:'',done:{},err:{},pr:{},coach:false,t0:0,t1:0};save();go(home)};
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);toast(_t(717))}catch{toast(_t(718))}};
+  let c=0;$('#rs').onclick=e=>{if(!c++){e.target.textContent=_t(719);return}D={name:'',phone:'',done:{},err:{},pr:{},coach:false,t0:0,t1:0};save();go(home)};
 }
 if(window.GATE?.name&&!D.name){D.name=GATE.name.slice(0,40);save()}
-window.SIMSTAT=()=>({lessons:nDone(),total:LESSONS.length,projects:pDone(),mistakes:Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0),data:{text:reportText()}});
+window.SIMSTAT=()=>({lessons:nDone(),total:LESSONS.length,projects:pDone(),mistakes:Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0),data:{text:_AR(reportText)}});
 document.fonts?.ready.then(draw);
 const FXD={};
 // [الاسم، الرسمة، الاسم بالإنجليزي، شو صار، شو بتعمل، صيانة؟]
@@ -586,7 +593,7 @@ relay:s('i-re','<rect x="8" y="6" width="48" height="32" rx="3"/><path d="M8 28h
 comm:s('i-co','<rect x="2" y="12" width="16" height="20" rx="3"/><rect x="46" y="12" width="16" height="20" rx="3"/><path class="g c1" d="M18 22h9"/><path class="g c2" d="M46 22h-9"/><path class="x" d="M27 15l10 14M37 15 27 29"/>'),
 stop:s('i-st','<circle cx="32" cy="22" r="17"/><circle class="rf" cx="32" cy="22" r="10"/>')}})();
 /* ---------- قسم الأعطال: كل كبسة بتعمل عطل، وكبسة تانية بتصلّح السبب ---------- */
-const FX=(()=>{const L=[["short","قصر: سلكان متلامسان","short"],["over","Overload","over"],["surge","Over current","surge"],["of","Frequency مرتفعة","freq"],["uf","Frequency منخفضة","freq"],["fan","توقّفت المروحة","fan"],["heat","الجهاز ساخن","heat"],["bus","بورد الـ DC: فولت مرتفع","bus"],["buslo","بورد الـ DC: فولت منخفض","bus"],["busst","بورد الـ DC لم يقلع","bus"],["busun","بورد الـ DC غير متوازن","bus"],["dcoc","بورد الـ DC: أمبير مرتفع","bus"],["blow","فرغت البطارية","blow"],["bhigh","فولت البطارية مرتفع","bhigh"],["bms","انقطع كابل BMS","comm"],["pvpol","الألواح مقلوبة + و−","pv"],["iso","عزل الألواح ضعيف","iso"],["leak","تسريب إلى الأرض","iso"],["leak2","قفزة مفاجئة في التسريب","iso"],["arc","شرارة على الألواح","arc"],["can","انفلت كابل الـ Parallel","comm"],["par","انطفأ جهاز Parallel","stop"],["estop","زرّ الطوارئ","stop"],["mode","غيّر الجهاز وضعه","stop"]],h0=home;home=(...a)=>{h0(...a);$('.pan').insertAdjacentHTML('afterend','<section class="flt" aria-label="الأعطال"><div class="flh"><h2>الأعطال <small>في النسخة الكاملة</small></h2></div><div class="fls">'+L.map(x=>'<button class="fch" data-fx="'+x[0]+'" style="opacity:.6">'+FXI[x[2]]+'<span>'+ar(x[1])+'</span></button>').join('')+'</div></section>');app.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>GATE.lock('fault')));$('.fls').scrollLeft=0};return{}})();
+const FX=(()=>{const L=[["short",_t(726),"short"],["over","Overload","over"],["surge","Over current","surge"],["of",_t(740),"freq"],["uf",_t(737),"freq"],["fan",_t(782),"fan"],["heat",_t(785),"heat"],["bus",_t(788),"bus"],["buslo",_t(791),"bus"],["busst",_t(794),"bus"],["busun",_t(797),"bus"],["dcoc",_t(800),"bus"],["blow",_t(743),"blow"],["bhigh",_t(746),"bhigh"],["bms",_t(752),"comm"],["pvpol",_t(767),"pv"],["iso",_t(770),"iso"],["leak",_t(773),"iso"],["leak2",_t(776),"iso"],["arc",_t(779),"arc"],["can",_t(826),"comm"],["par",_t(829),"stop"],["estop",_t(832),"stop"],["mode",_t(835),"stop"]],h0=home;home=(...a)=>{h0(...a);$('.pan').insertAdjacentHTML('afterend','<section class="flt" aria-label="'+['الأعطال','Faults','Défauts'][LG]+'"><div class="flh"><h2>'+['الأعطال <small>في النسخة الكاملة</small>','Faults <small>in the full version</small>','Défauts <small>dans la version complète</small>'][LG]+'</h2></div><div class="fls">'+L.map(x=>'<button class="fch" data-fx="'+x[0]+'" style="opacity:.6">'+FXI[x[2]]+'<span>'+ar(x[1])+'</span></button>').join('')+'</div></section>');app.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>GATE.lock('fault')));$('.fls').scrollLeft=0};return{}})();
 const SHD={};
 /* ---------- ورقة البطارية وورقة الزبون ---------- */
 const SHT={};
