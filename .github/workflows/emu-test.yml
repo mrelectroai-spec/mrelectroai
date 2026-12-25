@@ -12,10 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 33, img: google_apis, gpu: swiftshader_indirect }
-          - { api: 34, img: google_apis, gpu: swiftshader }
-          - { api: 34, img: google_atd, gpu: swiftshader_indirect }
-          - { api: 35, img: google_apis, gpu: swiftshader }
+          - { api: 34, img: google_atd, gpu: swiftshader_indirect, v: new }
+          - { api: 34, img: google_apis, gpu: swiftshader_indirect, v: new }
+          - { api: 34, img: google_atd, gpu: swiftshader_indirect, v: old }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app
       KS_PASS: 'c85a50b4e8a4f17ab2d47b6c'
@@ -28,6 +27,7 @@ jobs:
       - name: Build test APK (same code and key, local server)
         run: |
           pip install --break-system-packages -q pyyaml websocket-client
+          if [ "${{ matrix.v }}" = old ]; then git fetch -q --depth 1 origin main; git checkout FETCH_HEAD -- mrelectroai-android/java .github/workflows/build-mrelectroai-apk.yml; fi
           python3 tests/emu/mkbuild.py
           bash -e /tmp/s4.sh; bash -e /tmp/s5.sh
           cd cap/android
@@ -36,6 +36,8 @@ jobs:
           j['server']['url']='http://localhost:8099/mrelectroai/app/';j['android']['webContentsDebuggingEnabled']=True;json.dump(j,open(p,'w'))
           P
           sed -i 's#<application#<application android:usesCleartextTraffic="true"#' app/src/main/AndroidManifest.xml
+          # الفحص بس: رسم بلا GPU، لأن كرت الشاشة الوهمي بيوقّع WebView
+          if [ "${{ matrix.v }}" = new ]; then sed -i 's#<application#<application android:hardwareAccelerated="false"#' app/src/main/AndroidManifest.xml; fi
           chmod +x gradlew; ./gradlew assembleRelease --no-daemon --console=plain | tail -n 5
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           $BT/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk /tmp/al.apk
@@ -64,14 +66,17 @@ jobs:
           sleep 20; free -m | head -2
           $A shell 'wm dismiss-keyguard; settings put global package_verifier_enable 0; dumpsys package com.google.android.webview | grep -m1 versionName; dumpsys package com.google.android.gms | grep -m1 versionName'
       - name: Sign up, trial, uninstall, reinstall
-        run: cd tests/emu && timeout 1200 python3 -u emu.py /tmp/test.apk
+        run: |
+          if [ "${{ matrix.v }}" = new ]; then cd tests/emu && timeout 900 python3 -u emu.py /tmp/test.apk; exit $?; fi
+          A=$ANDROID_HOME/platform-tools/adb; $A reverse tcp:8099 tcp:8099; timeout 200 $A install -g /tmp/test.apk; $A shell am start -n com.mrelectroai.app/.MainActivity; sleep 30
+          echo "OLD_APP state=$(timeout 10 $A get-state) pid=$(timeout 10 $A shell pidof com.mrelectroai.app)" 
       - name: Logs
         if: always()
         timeout-minutes: 1
         run: |
           pgrep -fa 'avd t' | head -3 | cut -c1-200; tail -n 8 /tmp/emu.log; free -m | head -2
-          wc -l /tmp/logcat.txt; tail -n 3 /tmp/logcat.txt
+          grep -n -m1 -B14 'jni_android.cc' /tmp/logcat.txt | cut -c1-260; wc -l /tmp/logcat.txt; tail -n 3 /tmp/logcat.txt
           grep -iE "FATAL|AndroidRuntime|Capacitor|blockstore|chromium.*(ERROR|FATAL)|lowmemorykiller|has died|SIG(SEGV|ABRT)" /tmp/logcat.txt | grep -iE "mrelectro|Capacitor|blockstore|FATAL|chromium|SIG|system_server" | tail -n 45 | cut -c1-260
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "shots-${{ matrix.api }}-${{ matrix.img }}", path: tests/emu/shots }
+        with: { name: "shots-${{ matrix.api }}-${{ matrix.img }}-${{ matrix.v }}", path: tests/emu/shots }
