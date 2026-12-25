@@ -41,22 +41,26 @@ jobs:
           cd tests/emu; nohup python3 emusrv.py > srv.log 2>&1 &
           sleep 4; curl -sf localhost:8099/mrelectroai/app/acc.js | grep -c localhost:8099
       - name: Emulator
+        timeout-minutes: 7
         run: |
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; ls -l /dev/kvm
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 1
           SM=$ANDROID_HOME/cmdline-tools/latest/bin
           yes | $SM/sdkmanager --install emulator platform-tools "system-images;android-34;google_apis;x86_64" > /dev/null
           echo no | $SM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_5
           nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emu.log 2>&1 &
-          A=$ANDROID_HOME/platform-tools/adb; timeout 400 $A wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 15; tail -n 30 /tmp/emu.log; pgrep -f 'avd t' > /dev/null || { echo EMULATOR_DIED; exit 1; }
+          A=$ANDROID_HOME/platform-tools/adb; timeout 300 $A wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           $A shell 'wm dismiss-keyguard; settings put global package_verifier_enable 0; dumpsys package com.google.android.webview | grep -m1 versionName; dumpsys package com.google.android.gms | grep -m1 versionName'
       - name: Sign up, trial, uninstall, reinstall
         run: cd tests/emu && timeout 1200 python3 -u emu.py /tmp/test.apk
       - name: Logs
         if: always()
+        timeout-minutes: 1
         run: |
           tail -n 20 /tmp/emu.log tests/emu/srv.log || true
-          $ANDROID_HOME/platform-tools/adb logcat -d 2>/dev/null | grep -iE "AndroidRuntime|Capacitor|blockstore" | tail -n 40 || true
+          timeout 20 $ANDROID_HOME/platform-tools/adb logcat -d 2>/dev/null | grep -iE "AndroidRuntime|Capacitor|blockstore" | tail -n 40 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: shots, path: tests/emu/shots }
