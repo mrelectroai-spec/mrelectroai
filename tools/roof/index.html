@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قياس السطح | MrElectroAI</title>
 <meta name="description" content="قِس سطح أي بناية من صور القمر الصناعي واحسب توزيع الألواح الشمسية.">
-<meta name="theme-color" content="#F5F8F7">
+<meta name="theme-color" content="#081311">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -104,6 +104,8 @@ select:focus,input:focus{border-color:var(--teal);background:var(--paper)}
   border-radius:12px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;
   font-weight:700;z-index:800;display:none}
 .livearea.on{display:block}
+html[dir="ltr"] #back{transform:scaleX(-1)}
+.mapwrap .livearea{position:absolute;top:calc(max(330px,58vh) - 52px);inset-inline-start:auto;inset-inline-end:12px;z-index:650;pointer-events:none}
 .loading{position:fixed;inset:0;background:rgba(245,248,247,.94);display:grid;place-items:center;z-index:1000}
 .loading.off{display:none}
 .lbox{text-align:center}
@@ -188,6 +190,24 @@ footer b{color:var(--ink)}
 footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:700}
 .leaflet-container{font-family:'Readex Pro',sans-serif}
 
+/* ─── المظهر الغامق متل التطبيق ─── */
+:root{--bg:#081311;--paper:#0F1D1A;--soft:#152724;--line:#223B36;--ink:#E4F0EC;--muted:#8FA8A1;
+  --teal:#22C79B;--teal-2:#63E3C2;--teal-soft:rgba(34,199,155,.12);--blue:#7DB3F5;--blue-soft:rgba(125,179,245,.12);
+  --amber:#F0B85C;--amber-soft:rgba(232,163,61,.10);--danger:#FF8A8A;--danger-soft:rgba(255,107,107,.10);--shadow:0 2px 10px rgba(0,0,0,.25)}
+body{background-image:linear-gradient(to bottom,rgba(34,199,155,.10),transparent 380px);background-repeat:no-repeat}
+.logo span,.btn.main,.msearch button,.t2.on{color:#04140F}
+.msearch input,.mres{background:var(--paper);color:var(--ink)}
+.toggle.off{border-color:rgba(232,163,61,.4);background:var(--amber-soft)}
+.sl{background:#2A423D}
+.loading{background:rgba(8,19,17,.94)}
+.alert{color:#F3D6D6;border-color:rgba(255,138,138,.35)}
+.note{border-color:rgba(232,163,61,.35)}
+.pt{color:var(--muted)}
+.toast{color:#081311;opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s}
+.toast.on{opacity:1;visibility:visible}
+#out svg{background:#fff;border-radius:12px}
+#out .ring svg{background:none;border-radius:0}
+.bar-r{display:flex;align-items:center;gap:10px}
 #sheet{display:none}
 @media print{
   body>*:not(#sheet){display:none!important}
@@ -229,10 +249,9 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
 
 <div class="bar"><div class="bar-in">
   <a class="logo" href="../../"><span>⚡</span><b>MrElectroAI<small>أنور الحسن الجاسم</small></b></a>
-  <span class="step" id="stepTxt"></span>
+  <span class="bar-r"><span class="step" id="stepTxt"></span><span id="langSlot"></span></span>
 </div></div>
 
-<div class="livearea" id="live"></div>
 <div class="loading" id="loading"><div class="lbox">
   <div class="spin"></div><div class="ltxt" id="ltxt">جارٍ تحميل الخريطة...</div></div></div>
 
@@ -293,6 +312,7 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
       </div>
       <div class="mres" id="mres"></div>
       <div id="map"></div>
+      <div class="livearea" id="live"></div>
       <div class="ptlist" id="ptlist"></div>
       <div class="toggle">
         <label class="sw"><input type="checkbox" id="addOn" checked><span class="sl"></span></label>
@@ -390,7 +410,7 @@ footer a{color:var(--teal-2);text-decoration:none;font-family:'JetBrains Mono',m
   </div>
 </div>
 
-<div id="sheet">
+<div id="sheet" translate="no">
   <div class="hd"><h2>MrElectroAI</h2>
     <div class="ar">أنور الحسن الجاسم — كهرباء وطاقة شمسية</div>
     <div class="ph" dir="ltr">+961 79 434 479</div></div>
@@ -415,10 +435,15 @@ function load(){ try{ return JSON.parse(localStorage.getItem('roof_jobs')||'[]')
 function save(){ try{ localStorage.setItem('roof_jobs', JSON.stringify(db)); }catch(e){} }
 function say(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2400); }
 
+let EN_ = false; try { EN_ = localStorage.getItem('siteLang') === 'en'; } catch(e) {}
+/* بالإنجليزي: المخطط بيترجم فوراً من قاموس الصفحة قبل الطباعة (lang.js بيترجم بعد شوي، والطباعة ما بتستنّى) */
+function enSync(root){ const X = window.MEA_EN || {}, XP = window.MEA_ENP || [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while((n = w.nextNode())){ const raw = n.nodeValue.trim(), t = raw.replace(/\s+/g,' '); if(!t || !/[\u0600-\u06ff]/.test(t)) continue;
+    let e = X[t]; if(e == null) for(const [re,rep] of XP){ if(re.test(t)){ e = t.replace(re, rep); break; } }
+    if(e != null) n.nodeValue = n.nodeValue.replace(raw, e); } }
 /* ─── الخريطة ─── */
 if(typeof L === 'undefined'){
-  $('map').outerHTML = '<div class="alert"><b>لم تُحمَّل الخريطة:</b> افتح الأداة من رابط الموقع '
-    + 'في المتصفح مباشرة — المعاينة داخل التطبيقات تحجب مكتبة الخرائط.</div>';
+  $('map').outerHTML = '<div class="alert"><b>لم تُحمَّل الخريطة:</b> تحقّق من اتصالك بالإنترنت، ثم أعد فتح الأداة.</div>';
 } else {
   map = L.map('map',{center:[33.8938,35.5018],zoom:18,zoomSnap:.5,wheelPxPerZoomLevel:80});
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -646,7 +671,7 @@ $('jobs').onclick = e => {
 function saveJob(){
   const A = area(pts);
   const rec = { id: job || 'r'+Date.now().toString(36), name:$('jName').value.trim(),
-    date:new Date().toLocaleDateString('ar-LB'), pts:pts.slice(), area:A, floors:$('floors').value };
+    date:new Date().toLocaleDateString(EN_ ? 'en-GB' : 'ar-LB'), pts:pts.slice(), area:A, floors:$('floors').value };
   const i = db.findIndex(x=>x.id===rec.id);
   if(i>=0) db[i]=rec; else db.push(rec);
   job = rec.id; save(); drawJobs();
@@ -688,20 +713,42 @@ $('floors').onchange = () => {
 $('goBtn').onclick = async () => {
   let t = $('loc').value.trim().replace(/،/g,',');
   const dec = t.replace(/(\d),(\d)/g,'$1.$2');
-  let m = dec.match(/(-?\d{1,3}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/);
+  /* أولاً الصيغة العادية (33.8956,35.5025 أو 33.8956, 35.5025)، وبعدها الفاصلة العشرية (33,8956 35,5025) */
+  const RX = /(-?\d{1,3}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/;
+  let m = t.match(RX) || dec.match(RX);
   if(m && map){ map.setView([+m[1],+m[2]],20); $('results').innerHTML='';
-    fetchElev(+m[1],+m[2]); return say('وصلنا'); }
+    fetchElev(+m[1],+m[2]); return say('تمّ الانتقال إلى الموقع'); }
   if(!t) return say('اكتب اسم المنطقة');
   $('results').innerHTML = '<div class="note">جارٍ البحث...</div>';
   try{
     const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(t));
     const d = await r.json();
     $('results').innerHTML = d.length ? d.map(x =>
-      '<button class="btn" data-la="'+x.lat+'" data-lo="'+x.lon+'" style="text-align:right;justify-content:flex-start">'
-      + '📍 '+x.display_name.split(',').slice(0,3).join('،')+'</button>').join('')
+      '<button class="btn" translate="no" data-la="'+(+x.lat)+'" data-lo="'+(+x.lon)+'" style="text-align:start;justify-content:flex-start">'
+      + '📍 '+escH(x.display_name.split(',').slice(0,3).join('،'))+'</button>').join('')
       : '<div class="note">لم نجد المكان — جرّب اسماً أوضح أو الصق الإحداثيات.</div>';
   }catch(e){ $('results').innerHTML = '<div class="note">تعذّر البحث — الصق الإحداثيات بدلاً من الاسم.</div>'; }
 };
+/* بحث من فوق الخريطة (شاشة الرسم) — نفس منطق شاشة الموقع */
+function parseLL(t){ t = t.trim().replace(/،/g,','); const RX = /(-?\d{1,3}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/;
+  return t.match(RX) || t.replace(/(\d),(\d)/g,'$1.$2').match(RX); }
+function escH(x){ return String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+$('mqBtn').onclick = async () => {
+  const t = $('mq').value.trim(), box = $('mres'), m = parseLL(t);
+  if(m && map){ map.setView([+m[1],+m[2]],20); box.classList.remove('on'); fetchElev(+m[1],+m[2]); return say('تمّ الانتقال إلى الموقع'); }
+  if(!t) return say('اكتب اسم المنطقة');
+  box.innerHTML = '<div>جارٍ البحث...</div>'; box.classList.add('on');
+  try{
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(t));
+    const d = await r.json();
+    box.innerHTML = d.length ? d.map(x => '<div translate="no" data-la="'+(+x.lat)+'" data-lo="'+(+x.lon)+'">📍 '
+      + escH(x.display_name.split(',').slice(0,3).join('،')) + '</div>').join('')
+      : '<div>لم نجد المكان — جرّب اسماً أوضح أو الصق الإحداثيات.</div>';
+  }catch(e){ box.innerHTML = '<div>تعذّر البحث — الصق الإحداثيات بدلاً من الاسم.</div>'; }
+};
+$('mq').onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); $('mqBtn').click(); } };
+$('mres').onclick = e => { const b = e.target.closest('[data-la]'); $('mres').classList.remove('on'); if(!b || !map) return;
+  map.setView([+b.dataset.la,+b.dataset.lo],20); fetchElev(+b.dataset.la,+b.dataset.lo); };
 $('results').onclick = e => { const b = e.target.closest('[data-la]'); if(!b||!map) return;
   map.setView([+b.dataset.la,+b.dataset.lo],20); $('results').innerHTML='';
   fetchElev(+b.dataset.la,+b.dataset.lo); go(2); };
@@ -717,7 +764,7 @@ $('meBtn').onclick = () => {
     /* وبعدها قراءة دقيقة بتزبّط المكان */
     navigator.geolocation.getCurrentPosition(q=>{
       map.setView([q.coords.latitude,q.coords.longitude],20);
-      say('ضبطنا الموقع بدقة '+Math.round(q.coords.accuracy)+' م');
+      say('حُدِّد موقعك بدقة '+Math.round(q.coords.accuracy)+' م');
     }, ()=>{}, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
   }, ()=>say('تعذّر تحديد موقعك — اكتب المنطقة أو الصق الإحداثيات'),
      {enableHighAccuracy:false, timeout:5000, maximumAge:60000});
@@ -740,13 +787,14 @@ function sunHours(lat, tilt){
 
 /* ─── دائرة ─── */
 function ring(val, sub, color, pct){
+  color = ({'#0E8F6E':'#22C79B','#B7791F':'#F0B85C','#2B6CB0':'#7DB3F5','#E2622C':'#F2884F'})[color] || color;  /* ألوان أوضح على الخلفية الغامقة */
   const r=52, c=2*Math.PI*r, off=c*(1-Math.min(1,pct));
   return '<svg viewBox="0 0 140 140">'
-    + '<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#EDF3F1" stroke-width="13"/>'
+    + '<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#223B36" stroke-width="13"/>'
     + '<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="13" stroke-linecap="round"'
     + ' stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 70 70)"/>'
     + '<text x="70" y="68" text-anchor="middle" font-family="monospace" font-size="27" font-weight="700" fill="'+color+'">'+val+'</text>'
-    + '<text x="70" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5E7370">'+sub+'</text>'
+    + '<text x="70" y="88" text-anchor="middle" font-family="sans-serif" font-size="'+(sub.length>12?10.5:12)+'" fill="#8FA8A1">'+sub+'</text>'
     + '</svg>';
 }
 
@@ -798,9 +846,10 @@ function calc(){
 
   /* ساعات الشمس الفعّالة حسب خط العرض والميل */
   const sun = sunHours(lat0, tilt);
+  const PR = 0.8;                                   /* خسائر النظام ~20% (حرارة، كابلات، إنفرتر) — متل رقم الإنتاج اليومي */
   let h2 = '<div class="rings">'
     + '<div class="ring">'+ring(A.toFixed(0),'م² مساحة','#0E8F6E',Math.min(1,A/500))
-      + '<div class="cap">من ' + (A*(1-err/100)).toFixed(0) + ' لـ ' + (A*(1+err/100)).toFixed(0) + ' م²</div></div>'
+      + '<div class="cap">من ' + (A*(1-err/100)).toFixed(0) + ' إلى ' + (A*(1+err/100)).toFixed(0) + ' م²</div></div>'
     + '<div class="ring">'+ring(kwp.toFixed(1),'kWp قدرة','#B7791F',Math.min(1,kwp/40))
       + '<div class="cap">إنتاج ~' + (kwp*4.5*(tilt?1.12:1)).toFixed(0) + ' kWh في اليوم</div></div>'
     + '<div class="ring wide">'+ring(n,'لوح '+w+'W','#2B6CB0',Math.min(1,n/80))
@@ -810,15 +859,15 @@ function calc(){
   /* دوائر ساعات الشمس */
   h2 += '<div class="card"><h2>☀️ ساعات الشمس الفعّالة</h2><div class="rings" style="margin:0">'
     + '<div class="ring">'+ring(sun.summer.toFixed(1),'ساعة صيفاً','#E2622C',sun.summer/8)
-      + '<div class="cap">إنتاج ~'+(kwp*sun.summer).toFixed(0)+' kWh في اليوم</div></div>'
+      + '<div class="cap">إنتاج ~'+(kwp*sun.summer*PR).toFixed(0)+' kWh في اليوم</div></div>'
     + '<div class="ring">'+ring(sun.winter.toFixed(1),'ساعة شتاءً','#2B6CB0',sun.winter/8)
-      + '<div class="cap">إنتاج ~'+(kwp*sun.winter).toFixed(0)+' kWh في اليوم</div></div>'
+      + '<div class="cap">إنتاج ~'+(kwp*sun.winter*PR).toFixed(0)+' kWh في اليوم</div></div>'
     + '<div class="ring wide">'+ring(sun.year.toFixed(1),'ساعة معدّل السنة','#B7791F',sun.year/8)
-      + '<div class="cap">إنتاج سنوي ~'+Math.round(kwp*sun.year*365).toLocaleString('en-US')+' kWh</div></div>'
+      + '<div class="cap">إنتاج سنوي ~'+Math.round(kwp*sun.year*PR*365).toLocaleString('en-US')+' kWh</div></div>'
     + '</div>'
     + '<div class="note" style="margin-top:11px"><b>ملاحظة:</b> هذه الأرقام متوسطات لخط عرض '
     + lat0.toFixed(1) + '° ' + (tilt?('وميل '+tilt+'°'):'وألواح أفقية')
-    + '. الغيوم والغبار والظل تقلّلها فعلياً بنسبة 5–15%.</div></div>';
+    + '. والإنتاج محسوب بعد خسائر النظام (نحو 20%)، وقد تقلّله الغيوم والغبار والظل 5–15% إضافية.</div></div>';
 
   /* مقارنة */
   if(tilt) h2 += '<div class="card"><h2>⚖️ أفقية أم مائلة؟</h2>'
@@ -847,7 +896,7 @@ function calc(){
     + (tilt ? '<div class="row"><span class="k">بين صف وصف<small>لتفادي ظل الشتاء</small></span><span class="v">'
         + shadowGap(pl,tilt).toFixed(2)+' م</span></div>'
       : '')
-    + (rowGroup>0 ? '<div class="row"><span class="k">ممر التنظيف<small>كل '+rowGroup+' صف'+(rowGroup>1?'وف':'')+'</small></span><span class="v">'+Math.round(PATH*100)+' سم</span></div>'
+    + (rowGroup>0 ? '<div class="row"><span class="k">ممر التنظيف<small>كل '+(rowGroup===1?'صف':rowGroup===2?'صفّين':rowGroup+' صفوف')+'</small></span><span class="v">'+Math.round(PATH*100)+' سم</span></div>'
       : '<div class="row"><span class="k">ممر التنظيف</span><span class="v">بلا ممرات</span></div>')
     + '</div>';
 
@@ -1075,7 +1124,7 @@ function printPlan(withPanels){
   $('shMeta').innerHTML = '<table class="mt"><tbody>'
     + '<tr><td>الورشة / الزبون</td><td><b>'+($('jName').value.trim()||'—')+'</b></td></tr>'
     + '<tr><td>الإحداثيات</td><td><span dir="ltr">'+lat0.toFixed(6)+', '+lng0.toFixed(6)+'</span></td></tr>'
-    + '<tr><td>التاريخ</td><td>'+new Date().toLocaleDateString('ar-LB')+'</td></tr>'
+    + '<tr><td>التاريخ</td><td>'+new Date().toLocaleDateString(EN_ ? 'en-GB' : 'ar-LB')+'</td></tr>'
     + '<tr><td>نسبة الخطأ المتوقعة</td><td>±'+err+'%</td></tr>'
     + (withPanels && tilt ? '<tr><td>اتجاه ميل الألواح</td><td>'+(orientDeg==null?'تلقائي (أكبر عدد)':ORIENT_NAMES[orientDeg])+'</td></tr>' : '')
     + '</tbody></table>';
@@ -1110,7 +1159,7 @@ function printPlan(withPanels){
     + '<tr class="hi"><td>القدرة الإجمالية</td><td>'+kwp.toFixed(1)+' kWp</td></tr>'
     + '<tr><td>طريقة التركيب</td><td>'+(tilt?('مائلة '+tilt+'° · بين الصفوف '+shadowGap(pl,tilt).toFixed(2)+' م')
         :'أفقية · 2 سم بين لوح ولوح')+'</td></tr>'
-    + '<tr><td>نمط الممرات</td><td>'+(rowGroup>0 ? ('كل '+rowGroup+' صف'+(rowGroup>1?'وف':'')+' · عرض الممر '+Math.round(pathW*100)+' سم') : 'بلا ممرات — الألواح متلاصقة')+'</td></tr>'
+    + '<tr><td>نمط الممرات</td><td>'+(rowGroup>0 ? ('كل '+(rowGroup===1?'صف':rowGroup===2?'صفّين':rowGroup+' صفوف')+' · عرض الممر '+Math.round(pathW*100)+' سم') : 'بلا ممرات — الألواح متلاصقة')+'</td></tr>'
     + (tilt ? '<tr><td>اتجاه الميل</td><td>'+(orientDeg==null?'تلقائي (أكبر عدد)':ORIENT_NAMES[orientDeg])+'</td></tr>' : '')
     + '</tbody></table>';
 
@@ -1126,11 +1175,55 @@ function printPlan(withPanels){
     + '<div class="sr">كهرباء · طاقة شمسية · أنظمة تحكم</div>'
     + '<div class="sc"><span dir="ltr">+961 79 434 479</span> · mrelectroai@gmail.com</div>'
     + '<div class="sw2">MrElectroAI · ' + SITE.replace('https://','') + '</div></div>';
+  if(EN_) enSync($('sheet'));
   window.print();
 }
 
 drawJobs(); go(0);
 </script>
+<script>window.MEA_EN={"أنور الحسن الجاسم": "Anwar Al-Hasan Al-Jasem", "جارٍ تحميل الخريطة...": "Loading the map...", "ورشة جديدة": "New job", "اسم الورشة فقط — والباقي يأتي خطوة بخطوة.": "Just the job name; the rest comes step by step.", "اسم الورشة أو الزبون": "Job or customer name", "بناية أبو خالد — صيدا": "Abu Khaled building, Sidon", "📁 ورش محفوظة": "📁 Saved jobs", "لا توجد ورش محفوظة بعد.": "No saved jobs yet.", "أين تقع البناية؟": "Where is the building?", "اكتب اسم المنطقة، أو الصق الإحداثيات من الخرائط.": "Type the area name, or paste coordinates from the maps.", "المنطقة أو الإحداثيات": "Area or coordinates", "الحمرا بيروت — أو 33.8956, 35.5025": "Hamra Beirut, or 33.8956, 35.5025", "🔍 انتقل إلى الموقع": "🔍 Go to the location", "📍 موقعي": "📍 My location", "عدد الطوابق": "Number of floors", "(اختياري — يحدّد دقة القياس)": "(optional, sets the measuring accuracy)", "— لا أعرف —": "— I don’t know —", "أرضي أو طابق": "Ground or one floor", "2 – 3 طوابق": "2 – 3 floors", "4 – 6 طوابق": "4 – 6 floors", "7 طوابق أو أكثر": "7 floors or more", "ارسم السطح": "Draw the roof", "الرسم سهل:": "Drawing is easy:", "اضغط على زوايا السطح واحدة تلو الأخرى.": "Tap the roof corners one after another.", "سحب النقطة": "Dragging a point", "يضبط مكانها •": "adjusts it •", "النقطة الصغيرة في منتصف الضلع": "the small dot in the middle of a side", "تضيف زاوية جديدة": "adds a new corner", "• من القائمة في الأسفل تحذف أي نقطة أو تنتقل إليها": "• From the list below you can delete any point or jump to it", "🔍 ابحث عن منطقة أو الصق إحداثيات...": "🔍 Search an area or paste coordinates...", "بحث": "Search", "وضع التحديد مفتوح": "Marking mode on", "وضع التحديد مغلق": "Marking mode off", "اضغط على زوايا السطح لتضيف نقاط": "Tap the roof corners to add points", "يمكنك تحريك الخريطة وتكبيرها بأمان": "You can move and zoom the map safely", "↩️ تراجع": "↩️ Undo", "🗑️ مسح": "🗑️ Clear", "النتيجة": "Result", "قياس اللوح": "Panel size", "450 واط — 1.90 × 1.13 م": "450 W — 1.90 × 1.13 m", "550 واط — 2.27 × 1.13 م": "550 W — 2.27 × 1.13 m", "600 واط — 2.38 × 1.13 م": "600 W — 2.38 × 1.13 m", "700 واط — 2.38 × 1.30 م": "700 W — 2.38 × 1.30 m", "قياس مخصّص": "Custom size", "طول اللوح (م)": "Panel length (m)", "عرض اللوح (م)": "Panel width (m)", "قدرة اللوح (واط)": "Panel power (W)", "طريقة التركيب": "Mounting", "أفقية على المنصّة (بلا ميل)": "Flat on the platform (no tilt)", "اتجاه ميل الألواح": "Panel tilt direction", "(البوصلة)": "(compass)", "تلقائي — أكبر عدد ألواح": "Automatic: most panels", "جنوب ↓": "South ↓", "شمال ↑": "North ↑", "شرق →": "East →", "غرب ←": "West ←", "جنوب-شرقي ↘": "South-east ↘", "جنوب-غربي ↙": "South-west ↙", "شمال-شرقي ↗": "North-east ↗", "شمال-غربي ↖": "North-west ↖", "نمط الممرات بين الألواح": "Walkways between panels", "(للتنظيف والصيانة)": "(for cleaning and maintenance)", "بلا ممرات — الألواح متلاصقة تماماً (أكبر عدد)": "No walkways: panels packed tight (most panels)", "ممر بعد كل صف — تنظيف أسهل، وعدد أقل": "A walkway after every row: easier cleaning, fewer panels", "ممر كل صفّين — توازن جيد (موصى به)": "A walkway every 2 rows: good balance (recommended)", "ممر كل 3 صفوف": "A walkway every 3 rows", "ممر كل 4 صفوف — أكبر عدد مع ممرات": "A walkway every 4 rows: most panels with walkways", "عرض الممر (سم)": "Walkway width (cm)", "التالي ←": "Next →", "ارسم السطح ←": "Draw the roof →", "اعرض النتيجة ←": "Show the result →", "🖨️ مخطط PDF": "🖨️ PDF plan", "هل تريد تركيب ألواح على هذا السطح؟": "Do you want panels on this roof?", "إذا نعم، أدخل قياس اللوح وسنضيف حساب الألواح إلى المخطط.": "If yes, enter the panel size and we’ll add the panel count to the plan.", "الطول (م)": "Length (m)", "العرض (م)": "Width (m)", "القدرة (واط)": "Power (W)", "القياس القياسي:": "Standard size:", "2.27 × 1.13 م": "2.27 × 1.13 m", "— غيّره إذا كان لوحك مختلفاً.": "— change it if your panel is different.", "نعم — احسب الألواح": "Yes, count the panels", "لا — قياسات السطح فقط": "No, roof measurements only", "أنور الحسن الجاسم — كهرباء وطاقة شمسية": "Anwar Al-Hasan Al-Jasem — electrical and solar", "احذف النقطة": "Delete the point", "اسحب أي نقطة على الخريطة لضبطها": "Drag any point on the map to adjust it", "أضف زاوية هنا": "Add a corner here", "أفقية:": "Flat:", "أكبر عدد ألواح في المساحة نفسها، بلا ظل بين الصفوف. في المقابل، إنتاج اللوح أقل بنحو 10–15%، والتنظيف يحتاج إلى عناية أكبر.": "The most panels in the same area, with no shade between rows. On the other hand, each panel makes about 10–15% less, and cleaning needs more care.", "م² مساحة": "m² area", "kWp قدرة": "kWp power", "☀️ ساعات الشمس الفعّالة": "☀️ Peak sun hours", "ساعة صيفاً": "h summer", "ساعة شتاءً": "h winter", "ساعة معدّل السنة": "h yearly average", "ملاحظة:": "Note:", "الأرقام بالمتر · الرقم الصغير = رقم الضلع": "Numbers in metres · small number = side number", "📐 التفاصيل": "📐 Details", "المساحة": "Area", "المحيط": "Perimeter", "أفقية": "Flat", "بين لوح ولوح": "Between panels", "2 سم": "2 cm", "ممر التنظيف": "Cleaning walkway", "📏 أطوال الأضلاع": "📏 Side lengths", "⚠️ انتبه": "⚠️ Watch out", "تقدير أوّلي:": "First estimate:", "لا ترى الأداة ارتفاع الجدران ولا الظل من بناية مجاورة ولا حالة السطح. الزيارة ضرورية قبل التنفيذ.": "The tool can’t see wall heights, shade from a nearby building or the roof condition. A site visit is needed before the work.", "📲 أرسل القياس": "📲 Send the measurement", "مخطط قياس سطح وحساب ألواح —": "Roof measurement and panel plan —", "مخطط قياس سطح —": "Roof measurement plan —", "تقدير أوّلي": "first estimate", "الورشة / الزبون": "Job / customer", "الإحداثيات": "Coordinates", "التاريخ": "Date", "نسبة الخطأ المتوقعة": "Expected error", "قياسات السطح": "Roof measurements", "المساحة الإجمالية": "Total area", "المدى المتوقع": "Expected range", "عدد الأضلاع": "Number of sides", "حساب الألواح": "Panel count", "عدد الألواح": "Number of panels", "قدرة اللوح": "Panel power", "القدرة الإجمالية": "Total power", "أفقية · 2 سم بين لوح ولوح": "Flat · 2 cm between panels", "نمط الممرات": "Walkways", "أطوال الأضلاع": "Side lengths", "الضلع": "Side", "الطول": "Length", "تنبيه:": "Warning:", "هذا المخطط تقدير أوّلي من صور الأقمار الصناعية. الأبعاد قد تختلف بنسبة ±10%، ولا يشمل ارتفاع الجدران أو الظل أو وضع السطح. القياس النهائي يتطلب زيارة ميدانية.": "This plan is a first estimate from satellite images. Dimensions may differ by ±10%, and it doesn’t include wall heights, shade or the roof condition. The final measurement needs a site visit.", "كهرباء · طاقة شمسية · أنظمة تحكم": "Electrical · solar · control systems", "تخسر عدداً من الألواح مقابل إنتاج أعلى للوح الواحد.": "You lose some panels in exchange for more output per panel.", "في المناطق الجبلية في لبنان 45° أفضل": "In Lebanon’s mountain areas 45° is better", "— الشمس أخفض في الشتاء، والثلج ينزلق عن اللوح بدلاً من أن يتراكم.": "— the sun is lower in winter, and snow slides off instead of piling up.", "⚖️ أفقية أم مائلة؟": "⚖️ Flat or tilted?", "الخلاصة:": "Bottom line:", "على هذا السطح،": "On this roof,", "الأفقية تعطي إنتاجاً أكبر": "flat gives more output", "لأن الألواح الإضافية تعوّض فرق الكفاءة.": "because the extra panels make up for the efficiency gap.", "المائلة تعطي إنتاجاً أكبر": "tilted gives more output", "رغم قلة العدد.": "despite fewer panels.", "بين صف وصف": "Between rows", "لتفادي ظل الشتاء": "to avoid winter shade", "بلا ممرات": "No walkways", "شمال": "North", "شمال-شرقي": "North-east", "شرق": "East", "جنوب-شرقي": "South-east", "جنوب": "South", "جنوب-غربي": "South-west", "غرب": "West", "شمال-غربي": "North-west", "تلقائي (أكبر عدد)": "Automatic (most panels)", "مقاطع الألواح": "Panel sections", "منظر من اليمين (شرق ⟶ غرب)": "View from the right (east ⟶ west)", "منظر من الشمال (شمال ⟶ جنوب)": "View from the north (north ⟶ south)", "مسقط تقريبي حسب الميل والاتجاه — ليس بديلاً عن الزيارة الميدانية": "Approximate view by tilt and direction — not a substitute for a site visit", "من اليمين": "From the right", "من الشمال": "From the north", "بلا ممرات — الألواح متلاصقة": "No walkways — panels packed tight", "اتجاه الميل": "Tilt direction", "المنصّة": "Platform", "سطح البناية": "Building roof", "اكتب اسم الورشة": "Type the job name", "بناية عالية:": "Tall building:", "نسبة الخطأ المتوقعة:": "Expected error:", "تعذّر البحث — الصق الإحداثيات بدلاً من الاسم.": "Search failed: paste coordinates instead of the name.", "تعذّر تحديد موقعك — اكتب المنطقة أو الصق الإحداثيات": "Couldn’t find your location: type the area or paste coordinates", "ارسم 3 نقاط على الأقل": "Draw at least 3 points", "جارٍ البحث...": "Searching...", "لم نجد المكان — جرّب اسماً أوضح أو الصق الإحداثيات.": "Place not found: try a clearer name or paste coordinates.", "لا يدعم تحديد الموقع": "Location is not supported", "جارٍ تحديد موقعك...": "Finding your location...", "تمّ الانتقال إلى الموقع": "Moved to the location", "اكتب اسم المنطقة": "Type the area name", "ارسم السطح أولاً.": "Draw the roof first.", "لا توجد نتيجة بعد": "No result yet", "الزاوية المقترحة:": "Suggested angle:", "لم تُحمَّل الخريطة:": "The map didn’t load:", "تحقّق من اتصالك بالإنترنت، ثم أعد فتح الأداة.": "Check your internet connection, then reopen the tool."};
+(function(){ const E = x => window.MEA_EN[x] || x;
+ const ROW = r => r === 'صف' ? 'every row' : r === 'صفّين' ? 'every 2 rows' : 'every ' + r.replace(' صفوف','') + ' rows';
+ const ZONE = { 'منطقة جبلية':'mountain area', 'منطقة متوسطة الارتفاع':'mid-altitude area', 'منطقة ساحلية':'coastal area' };
+ window.MEA_ENP = [
+  [/^([\d.,]+) م²$/, '$1 m²'], [/^([\d.,]+) م$/, '$1 m'], [/^([\d.,]+) – ([\d.,]+) م²$/, '$1 – $2 m²'], [/^(\d+) سم$/, '$1 cm'], [/^([\d.,]+) واط$/, '$1 W'],
+  [/^(.+) · (\d+) نقاط$/, '$1 · $2 points'],
+  [/^المساحة ([\d.]+) م² · نسبة الخطأ ±(\d+)%$/, 'Area $1 m² · error ±$2%'],
+  [/^من ([\d.]+) إلى ([\d.]+) م²$/, 'From $1 to $2 m²'],
+  [/^إنتاج ~([\d,]+) kWh في اليوم$/, 'Output ~$1 kWh per day'], [/^إنتاج سنوي ~([\d,]+) kWh$/, 'Yearly output ~$1 kWh'],
+  [/^لوح (\d+)W$/, '$1W panels'], [/^المدى المتوقع: (\d+) – (\d+) لوح$/, 'Expected range: $1 – $2 panels'],
+  [/^(\d+) لوح$/, '$1 panels'], [/^(\d+) – (\d+) لوح$/, '$1 – $2 panels'],
+  [/^هذه الأرقام متوسطات لخط عرض ([\d.]+)° (?:وميل (\d+)°|وألواح أفقية)\. والإنتاج محسوب بعد خسائر النظام \(نحو 20%\)، وقد تقلّله الغيوم والغبار والظل 5–15% إضافية\.$/,
+    (m,lat,t) => 'These are averages for latitude '+lat+'° and '+(t ? 'a '+t+'° tilt' : 'flat panels')+'. Output already counts system losses (about 20%); clouds, dust and shade can cut another 5–15%.'],
+  [/^مخطط القياسات — ([\d.]+) م² · محيط ([\d.]+) م$/, 'Measurement plan — $1 m² · perimeter $2 m'],
+  [/^ضلع (\d+)$/, 'Side $1'],
+  [/^([\d.]+) م² · (\d+) لوح · ([\d.]+) kWp$/, '$1 m² · $2 panels · $3 kWp'],
+  [/^كل (صف|صفّين|\d+ صفوف) · عرض الممر (\d+) سم$/, (m,r,w) => ROW(r).replace(/^e/,'E')+' · walkway '+w+' cm'],
+  [/^كل (صف|صفّين|\d+ صفوف)$/, (m,r) => ROW(r).replace(/^e/,'E')],
+  [/^ميل (\d+)°:$/, 'Tilt $1°:'], [/^مائلة (\d+)°$/, 'Tilted $1°'], [/^مائلة (\d+)° · بين الصفوف ([\d.]+) م$/, 'Tilted $1° · $2 m between rows'],
+  [/^([\d.]+) kWp · إنتاج ~(\d+) kWh\/يوم$/, '$1 kWp · ~$2 kWh/day'],
+  [/^قد تصل نسبة الخطأ إلى ±(\d+)% لأن البناية تظهر مائلة في صورة القمر الصناعي\. الزيارة ضرورية قبل أي التزام بسعر\.$/, 'The error can reach ±$1% because the building looks slanted in the satellite image. Visit before committing to any price.'],
+  [/^بناية عالية — الخطأ ±(\d+)%:$/, 'Tall building — error ±$1%:'],
+  [/^تُظهر صورة القمر الصناعي البناية مائلة، فتكون حواف السطح منزاحة عن مكانها الحقيقي\.$/, 'The satellite image shows the building slanted, so the roof edges are shifted from where they really are.'],
+  [/^الارتفاع عن سطح البحر: (\d+) متر$/, 'Height above sea level: $1 m'],
+  [/^— (منطقة جبلية|منطقة متوسطة الارتفاع|منطقة ساحلية)\.$/, (m,z) => '— '+ZONE[z]+'.'],
+  [/^حُدِّد موقعك بدقة (\d+) م$/, 'Location found to within $1 m']
+ ]; })();
+window.HELP = { id:'roof', at:'.scr[data-k="0"] .lede',
+  ar:{ t:'قياس السطح', s:[
+    ['📝','سمِّ الورشة','اكتب اسم الورشة أو الزبون، فتُحفظ القياسات باسمه.'],
+    ['📍','حدّد البناية','اكتب اسم المنطقة أو الصق الإحداثيات من الخرائط، ثم اضغط «انتقل إلى الموقع». واختر عدد الطوابق لتعرف دقّة القياس.'],
+    ['✏️','ارسم السطح','قرّب الخريطة واضغط على زوايا السطح واحدة تلو الأخرى. اسحب أي نقطة لضبطها، وتظهر المساحة مباشرة.'],
+    ['☀️','اقرأ النتيجة','اختر قياس اللوح وطريقة التركيب والممرات، فيظهر عدد الألواح والقدرة والإنتاج، ثم أرسل القياس أو اطبع مخطط PDF.']],
+    ex:'سطح 10 × 8.5 م تقريباً (85 م²) بألواح 550 واط أفقية مع ممر كل صفّين: نحو 24 لوحاً، أي 13.2 kWp.' },
+  en:{ t:'Roof measurement', s:[
+    ['📝','Name the job','Type the job or customer name; the measurements are saved under it.'],
+    ['📍','Find the building','Type the area or paste coordinates from the maps, then tap “Go to the location”. Pick the number of floors to see the accuracy.'],
+    ['✏️','Draw the roof','Zoom in and tap the roof corners one after another. Drag any point to adjust it; the area shows right away.'],
+    ['☀️','Read the result','Pick the panel size, mounting and walkways to get the panel count, power and output, then send the measurement or print a PDF plan.']],
+    ex:'A roof of about 10 × 8.5 m (85 m²) with flat 550 W panels and a walkway every 2 rows: about 24 panels, or 13.2 kWp.' } };
+</script>
+<script src="../help.js"></script>
   <script src="../lock.js" data-tool="roof"></script>
 </body>
 </html>
