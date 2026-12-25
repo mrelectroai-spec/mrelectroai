@@ -146,8 +146,9 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
 
 .toast{position:fixed;bottom:92px;left:50%;transform:translate(-50%,90px);background:var(--volt);
   color:var(--volt-ink);font-size:13.5px;font-weight:600;padding:10px 19px;border-radius:999px;
-  transition:transform .3s;z-index:40;max-width:88%;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+  transition:transform .3s,opacity .3s,visibility .3s;z-index:40;max-width:88%;text-align:center}
+.toast{opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 
 #sheet{display:none}
 @media print{
@@ -163,6 +164,7 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
   #sheet .ft{margin-top:15px;padding-top:9px;border-top:1px solid #999;font-size:11.5px;line-height:1.8}
   @page{margin:14mm}
 }
+html[dir="ltr"] #back{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="../../lang.js" defer></script>
@@ -206,7 +208,7 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
 <div class="wrap">
   <div class="top">
     <a class="brand" href="../../"><span>⚡</span><b>MrElectroAI</b></a>
-    <button class="tbtn" id="theme" aria-label="تبديل الثيم">☀</button>
+    <span style="display:flex;align-items:center;gap:8px"><span id="langSlot"></span><button type="button" class="tbtn" id="theme" aria-label="تبديل المظهر">☀</button></span>
   </div>
   <div class="prog" id="prog"></div>
 
@@ -283,7 +285,7 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
         <input id="extra" placeholder="مادة غير موجودة؟">
         <button class="btn" style="margin:0" id="addx">إضافة</button>
       </div>
-      <div id="xbox" class="grid" style="margin-top:9px"></div>
+      <div id="xbox" class="grid" style="margin-top:9px" translate="no"></div>
     </div>
   </section>
 
@@ -293,7 +295,7 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
     <p class="lede">أدخل سعر الوحدة لكل نوع اخترته، وسنحسب لك المجموع.</p>
     <div class="card">
       <label class="lbl">العملة</label>
-      <select id="cur" class="mb"><option>$</option><option>ألف ل.ل.</option><option>ل.ل.</option></select>
+      <select id="cur" class="mb"><option value="$">$</option><option value="ألف ل.ل.">ألف ل.ل.</option><option value="ل.ل.">ل.ل.</option></select>
       <div id="prices"></div>
     </div>
   </section>
@@ -305,18 +307,18 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
     <div class="card">
       <div class="mb" id="bSwWrap"><label class="lbl">ماركة المفاتيح والبرايز</label>
         <select id="bSw"><option value="">— اختر —</option>
-          <option>Legrand — ليجراند</option><option>Vimar — فيمار</option><option>Meta — ميتا</option>
-          <option>Bticino — بيتيتشينو</option><option>Gewiss — غيويس</option><option>Schneider — شنايدر</option>
-          <option>Sancy — سانشي</option><option>صيني / اقتصادي</option><option>حسب المتوفّر في المحل</option></select></div>
+          <option value="Legrand — ليجراند">Legrand — ليجراند</option><option value="Vimar — فيمار">Vimar — فيمار</option><option value="Meta — ميتا">Meta — ميتا</option>
+          <option value="Bticino — بيتيتشينو">Bticino — بيتيتشينو</option><option value="Gewiss — غيويس">Gewiss — غيويس</option><option value="Schneider — شنايدر">Schneider — شنايدر</option>
+          <option value="Sancy — سانشي">Sancy — سانشي</option><option value="صيني / اقتصادي">صيني / اقتصادي</option><option value="حسب المتوفّر في المحل">حسب المتوفّر في المحل</option></select></div>
       <div class="mb"><label class="lbl">ماركة القواطع واللوحات</label>
         <select id="bBr"><option value="">— اختر —</option>
-          <option>ABB</option><option>Schneider</option><option>Siemens</option><option>Eaton</option>
-          <option>Legrand</option><option>Hager</option><option>Chint</option><option>صيني / اقتصادي</option>
-          <option>حسب المتوفّر في المحل</option></select></div>
+          <option value="ABB">ABB</option><option value="Schneider">Schneider</option><option value="Siemens">Siemens</option><option value="Eaton">Eaton</option>
+          <option value="Legrand">Legrand</option><option value="Hager">Hager</option><option value="Chint">Chint</option><option value="صيني / اقتصادي">صيني / اقتصادي</option>
+          <option value="حسب المتوفّر في المحل">حسب المتوفّر في المحل</option></select></div>
       <div id="bCaWrap"><label class="lbl">ماركة الكابلات</label>
         <select id="bCa"><option value="">— اختر —</option>
-          <option>Liban Cables — ليبان كابل</option><option>Nexans</option><option>Prysmian</option>
-          <option>Elsewedy — السويدي</option><option>مستورد / حسب المتوفر</option></select></div>
+          <option value="Liban Cables — ليبان كابل">Liban Cables — ليبان كابل</option><option value="Nexans">Nexans</option><option value="Prysmian">Prysmian</option>
+          <option value="Elsewedy — السويدي">Elsewedy — السويدي</option><option value="مستورد / حسب المتوفر">مستورد / حسب المتوفر</option></select></div>
     </div>
   </section>
 
@@ -335,7 +337,8 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
     <h1>الكشف النهائي</h1>
     <p class="lede">راجعه، وصدّره PDF، وأرسله إلى المحل.</p>
     <div class="card">
-      <pre class="sum" id="sum">لم تختر شيئاً بعد.</pre>
+      <p class="hint" id="arNote" style="display:none;margin:0 0 8px">The order is sent to the shop in Arabic, as shown below.</p>
+      <pre class="sum" id="sum" translate="no">لم تختر شيئاً بعد.</pre>
       <button class="btn" id="print">🖨️ تصدير PDF</button>
       <button class="btn" id="reset" style="color:#E06B6B">🔄 تصفير وبدء جرد جديد</button>
     </div>
@@ -343,9 +346,9 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
 </div>
 
 <div class="nav">
-  <button class="btn back" id="back" aria-label="رجوع">→</button>
+  <button type="button" class="btn back" id="back" aria-label="العودة">→</button>
   <div class="cnt" id="cntWrap"><b id="tot">0</b>قطعة</div>
-  <button class="btn main" id="next">التالي</button>
+  <button type="button" class="btn main" id="next">التالي</button>
 </div>
 
 <div class="sheetbg" id="bg"></div>
@@ -356,7 +359,7 @@ pre.sum{background:var(--panel-2);border:1px solid var(--line);border-radius:10p
 </div>
 <div class="toast" id="toast"></div>
 
-<div id="sheet">
+<div id="sheet" translate="no">
   <div class="hd"><h2>كشف جرد مواد كهربائية</h2>
     <div>صادر عن تطبيق الجرد — MrElectroAI · أنور الحسن الجاسم · +961 79 434 479</div></div>
   <div class="meta" id="sheetMeta"></div>
@@ -582,6 +585,10 @@ function drawTabs(){
 }
 $('tabs').onclick = e => { const b = e.target.closest('button[data-t]'); if(!b) return;
   tab = +b.dataset.t; drawTabs(); draw(); };
+/* بالإنجليزي: التسمية الصغيرة بتنخفى إذا الاسم المترجم فيه نفس الكلمات (LED strip · LED strip) */
+let ENG = false; try { ENG = localStorage.getItem('siteLang') === 'en'; } catch(e) {}
+function sub(it){ if(!ENG) return it[1]; const nm = ((window.MEA_EN||{})[it[0]]||'').toLowerCase();
+  return nm && it[1].toLowerCase().split(/\s+/).every(w => nm.includes(w)) ? '' : it[1]; }
 function draw(){
   if(!mode || mode === 'est') return;
   const c = ST().cats[tab];
@@ -589,7 +596,7 @@ function draw(){
     const id = key(tab,ii), v = counts[id]||0;
     return '<div class="tile'+(v?' has':'')+'" data-id="'+id+'" data-c="'+tab+'" data-i="'+ii+'">'
       + '<span class="pic">'+ICON(it[2])+'</span>'
-      + '<span class="tname">'+it[0]+'<small>'+it[1]+'</small></span>'
+      + '<span class="tname">'+it[0]+(sub(it)?'<small>'+sub(it)+'</small>':'')+'</span>'
       + '<span class="pm"><button data-d="-1">−</button><b>'+v+'</b>'
       + '<button class="plus" data-d="1">+</button></span></div>';
   }).join('') + '</div>';
@@ -615,7 +622,7 @@ $('cats').addEventListener('contextmenu', e => e.preventDefault());
 $('tabs').addEventListener('click', drawRoof);
 function showInfo(ci,ii){ const it = ST().cats[ci].items[ii];
   $('iPic').innerHTML = ICON(it[2]); $('iName').textContent = it[0];
-  $('iEn').textContent = it[1]; $('iUse').textContent = it[3];
+  $('iEn').textContent = sub(it); $('iUse').textContent = it[3];
   $('info').classList.add('on'); $('bg').classList.add('on');
   if(navigator.vibrate) navigator.vibrate(12); }
 $('bg').onclick = () => { $('info').classList.remove('on'); $('bg').classList.remove('on'); };
@@ -759,7 +766,7 @@ function km(a,b,c,d){ const R=6371,p=Math.PI/180,dA=(c-a)*p,dB=(d-b)*p;
   const x=Math.sin(dA/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(dB/2)**2;
   return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
 function shopHtml(s){ return '<button class="shop'+(picked===s.i?' sel':'')+'" data-i="'+s.i+'">'
-  + '<span class="si"><b>'+s.name+'</b><small>'+s.area+'</small></span>'
+  + '<span class="si"><b translate="no">'+s.name+'</b><small>'+s.area+'</small></span>'
   + (s.d!=null?'<span class="dist">'+s.d.toFixed(1)+' كم</span>':'')+'</button>'; }
 function drawShops(){
   const L = SHOPS.map((s,i)=>({...s,i,d:coords?km(coords.lat,coords.lng,s.lat,s.lng):null}));
@@ -849,8 +856,42 @@ function say(m){ const t=$('toast'); t.textContent=m; t.classList.add('on');
   setTimeout(()=>t.classList.remove('on'),2400); }
 
 ['cname','cphone','csite','bSw','bBr','bCa'].forEach(i => $(i).addEventListener('input',update));
+try { if(localStorage.getItem('siteLang') === 'en') $('arNote').style.display = 'block'; } catch(e) {}
 go(0);
 </script>
+<script>window.MEA_EN={"تبديل المظهر": "Switch theme", "أهلاً بك": "Welcome", "عرّفنا بنفسك، ثم نبدأ الجرد.": "Tell us who you are, then we start the inventory.", "بياناتك": "Your details", "اسمك": "Your name", "الاسم الكامل": "Full name", "رقم هاتفك": "Your phone number", "مثلاً 70123456": "e.g. 70123456", "اسم الشقة أو المشروع": "Apartment or project name", "مثلاً شقة أبو خالد — الطابق 3": "e.g. Abu Khaled’s apartment, 3rd floor", "ماذا تريد أن تفعل؟": "What do you want to do?", "اختر نوع العمل، وسنجهّز لك ما يلزمه فقط.": "Pick the job type and we’ll prepare only what it needs.", "جرد سواد": "Rough-in inventory (first fix)", "خراطيم · علب دفن · تابلوهات — تمديدات ما قبل البياض.": "Conduits · back boxes · boards: the work before plastering.", "جرد بياض وتسحيب": "Finishing inventory (second fix)", "شرايط وكابلات · مفاتيح وبرايز · شاسيهات وكفرات · إنارة.": "Wires and cables · switches and sockets · frames and covers · lighting.", "تقدير سريع من الخريطة": "Quick estimate from the plan", "صوّر الخريطة وأدخل المساحة — لتعرف عدد النقاط تقريباً للتسعير. من دون طلب بضاعة.": "Snap the plan and enter the area to get a rough point count for pricing. No order is placed.", "تقدير سريع": "Quick estimate", "لمحة عن حجم العمل قبل أن تسعّر.": "A look at the size of the job before you quote.", "انتبه:": "Watch out:", "هذا تقدير أوّلي فقط —": "This is only a first estimate —", "لا تُطلب البضاعة على أساسه": "don’t order materials based on it", "ولا يصدر عنه كشف رسمي. للتسعير وأخذ فكرة فقط.": "and no official list comes out of it. For pricing and a rough idea only.", "صوّر الخريطة مع مفتاح الرموز (Legend) الخاص بها": "Snap the plan with its legend", "مساحة الشقة (م²)": "Apartment area (m²)", "عدد الغرف": "Number of rooms", "مستوى التجهيز": "Fit-out level", "اقتصادي — نقاط أساسية": "Budget: basic points", "عادي — تجهيز متوازن": "Standard: balanced fit-out", "فاخر — نقاط كثيرة وتيار خفيف": "Luxury: many points and low-current", "نظام العلب": "Box layout", "نظام العلب في الشقة": "Box layout in the apartment", "كل البيت 2 موديل": "Whole home 2-module", "علب مشكّلة (2 · 3 · 4 · 6)": "Mixed boxes (2 · 3 · 4 · 6)", "تجاوز — سأعدّ يدوياً": "Skip: I’ll count by hand", "المواد": "Materials", "اضغط مطوّلاً على أي قطعة لتعرف استخدامها.": "Long-press any item to see what it’s for.", "مادة غير موجودة؟": "Item not listed?", "إضافة": "Add", "تسعير الإنارة": "Lighting pricing", "أدخل سعر الوحدة لكل نوع اخترته، وسنحسب لك المجموع.": "Enter the unit price for each type you picked and we’ll add up the total.", "العملة": "Currency", "ألف ل.ل.": "thousand LBP", "ل.ل.": "LBP", "الماركات": "Brands", "ليعرف المحل ما تريده بالضبط.": "So the shop knows exactly what you want.", "ماركة المفاتيح والبرايز": "Switch and socket brand", "— اختر —": "— Choose —", "Legrand — ليجراند": "Legrand", "Vimar — فيمار": "Vimar", "Meta — ميتا": "Meta", "Bticino — بيتيتشينو": "Bticino", "Gewiss — غيويس": "Gewiss", "Schneider — شنايدر": "Schneider", "Sancy — سانشي": "Sancy", "صيني / اقتصادي": "Chinese / budget", "حسب المتوفّر في المحل": "Whatever the shop has", "ماركة القواطع واللوحات": "Breaker and board brand", "ماركة الكابلات": "Cable brand", "Liban Cables — ليبان كابل": "Liban Cables", "Elsewedy — السويدي": "Elsewedy", "مستورد / حسب المتوفر": "Imported / whatever is available", "من أين تريد أن تطلب؟": "Where do you want to order from?", "اختر المحل، ويصله الطلب جاهزاً عبر واتساب.": "Pick the shop and the order reaches it ready on WhatsApp.", "📍 حدّد موقعي ورتّب حسب الأقرب": "📍 Find my location and sort by nearest", "⏳ جارٍ تحديد موقعك...": "⏳ Finding your location...", "✅ مرتّبة حسب الأقرب": "✅ Sorted by nearest", "الأقرب إليك": "Nearest to you", "تعذّر تحديد موقعك": "Couldn’t find your location", "المتصفح لا يدعم تحديد الموقع": "This browser can’t find your location", "الكشف النهائي": "Final list", "راجعه، وصدّره PDF، وأرسله إلى المحل.": "Review it, export a PDF and send it to the shop.", "🖨️ تصدير PDF": "🖨️ Export PDF", "🔄 تصفير وبدء جرد جديد": "🔄 Clear and start a new inventory", "⚠️ اضغط مرة أخرى للتأكيد": "⚠️ Tap again to confirm", "العودة": "Back", "قطعة": "items", "التالي": "Next", "جرد جديد": "New inventory", "📲 إرسال الطلب للمحل": "📲 Send the order to the shop", "📲 اختر المحل أولاً": "📲 Pick the shop first", "اكتب اسمك أولاً": "Type your name first", "اكتب رقم هاتفك": "Type your phone number", "اختر ما تريد أن تفعله": "Choose what you want to do", "اختر المحل أولاً": "Pick the shop first", "لم تختر شيئاً بعد": "You haven’t picked anything yet", "📎 الصورة للمراجعة عندك فقط.": "📎 The photo is only for your own review.", "حدّد نقاط الشقة وسنحسب لك": "Set the apartment points and we’ll work out the", "علب الدفن": "back boxes", "— لا علاقة للشاسيهات والكفرات بمرحلة السواد.": "— frames and covers are not part of rough-in.", "نظام الشاسيهات والكفرات": "Frame and cover layout", "الشاسيهات والكفرات": "frames and covers", "— العلب مرحلة السواد.": "— boxes belong to rough-in.", "نقطة مفردة": "Single point", "نقطة مزدوجة": "Double point", "نقطة ثلاثية": "Triple point", "نقطة رباعية": "Quad point", "2 موديل": "2M", "علبة 2 موديل": "2M box", "علبة 3 موديل": "3M box", "علبة 4 موديل": "4M box", "علبة 6 موديل": "6M box", "الإجمالي:": "Total:", "الكفرات:": "Covers:", "ملاحظات كابلات السطح": "Roof cable notes", "لم تختر إنارة. ارجع إلى قسم الإنارة إذا أردت الإضافة.": "You haven’t picked any lighting. Go back to the lighting section to add some.", "سعر الوحدة": "Unit price", "مجموع الإنارة": "Lighting total", "تقدير أوّلي لشقة": "First estimate for an apartment of", "و": "and", "• نقاط إنارة:": "• Light points:", "• نقاط برايز:": "• Socket points:", "• نقاط تيار خفيف:": "• Low-current points:", "— للتسعير": "— for pricing", "• علب دفن ≈": "• Back boxes ≈", "• شريط 1.5 مم ≈": "• 1.5 mm wire ≈", "• شريط 2.5 مم ≈": "• 2.5 mm wire ≈", "لكل لون": "per colour", "• خرطوم ≈": "• Conduit ≈", "⚠️ أرقام تقريبية تتغيّر حسب الخريطة وارتفاع السقف وطول الخطوط.": "⚠️ Rough numbers that change with the plan, ceiling height and run lengths.", "بيروت وجبل لبنان": "Beirut and Mount Lebanon", "الشمال وعكار": "North and Akkar", "الجنوب": "South", "حليم": "Halim", "برج المر / الحمرا": "Burj al-Murr / Hamra", "بيروت": "Beirut", "جونية / كسروان": "Jounieh / Keserwan", "جونية": "Jounieh", "جبيل": "Byblos", "نهر إبراهيم / جبيل": "Nahr Ibrahim / Byblos", "طرابلس": "Tripoli", "حلبا / عكار": "Halba / Akkar", "العبدة / عكار": "Abdeh / Akkar", "صيدا": "Sidon", "سواد": "Rough-in", "بياض وتسحيب": "Finishing", "مواد سواد": "Rough-in materials", "مواد بياض وتسحيب": "Finishing materials", "الخراطيم": "Conduits", "العلب": "Boxes", "التابلوهات": "Boards", "تثبيت ومتفرقات": "Fixings and sundries", "خرطوم 13": "Conduit 13", "خرطوم 16": "Conduit 16", "خرطوم 20": "Conduit 20", "خرطوم 23": "Conduit 23", "خرطوم 29": "Conduit 29", "خرطوم 32": "Conduit 32", "يمرّ فيه سلك أو اثنان — للإنارة والتيار الخفيف.": "Takes one or two wires: for lighting and low-current.", "الأكثر استعمالاً في دارات الإنارة الداخلية.": "The most used size for indoor lighting circuits.", "لدارات البرايز وعدد أسلاك أكبر.": "For socket circuits and more wires.", "لخطوط أسمك أو لعدد كبير من الأسلاك في المجرى نفسه.": "For thicker lines or many wires in the same run.", "للخطوط الرئيسية وتغذية اللوحات.": "For main lines and board feeds.", "الأكبر — لكابلات التغذية الرئيسية.": "The biggest: for main feeder cables.", "علبة دفن 2 موديل": "Back box 2M", "تُدفن في الحائط وتحمل نقطة 2 موديل.": "Set into the wall, holds a 2-module point.", "علبة دفن 3 موديل": "Back box 3M", "لنقطة 3 موديل، مثل مفتاح مع بريز معاً.": "For a 3-module point, like a switch and a socket together.", "علبة دفن 4 موديل": "Back box 4M", "لنقطة 4 موديل.": "For a 4-module point.", "علبة دفن 6 موديل": "Back box 6M", "للنقاط الكبيرة — الصالون وبجانب التلفاز.": "For big points: the living room and next to the TV.", "علبة توصيل": "Junction box", "تجمع الوصلات وتحميها، ويجب أن تبقى قابلة للفتح.": "Gathers and protects the joints, and must stay accessible.", "علبة سقف": "Ceiling box", "نقطة تعليق الإنارة في السقف.": "The ceiling point that holds a light fitting.", "تابلو 8 خانات": "Board, 8 modules", "للوحات الصغيرة أو لوحة فرعية.": "For small boards or a sub-board.", "تابلو 12 خانة": "Board, 12 modules", "المقاس الشائع لشقة صغيرة/متوسطة.": "The common size for a small or medium apartment.", "تابلو 18 خانة": "Board, 18 modules", "لشقة متوسطة مع دارات منفصلة.": "For a medium apartment with separate circuits.", "تابلو 24 خانة": "Board, 24 modules", "لشقة كبيرة أو دارات كثيرة.": "For a big apartment or many circuits.", "تابلو 36 خانة": "Board, 36 modules", "لفيلا أو مبنى.": "For a villa or a building.", "علبة تابلو دفن": "Flush board enclosure", "الصندوق الذي يُدفن في الحائط للتابلو.": "The box set into the wall to hold the board.", "باربوس": "Busbar", "قضيب نحاسي يوزّع الفاز على القواطع.": "A copper bar that feeds the phase to the breakers.", "قضيب تأريض": "Earth bar", "نقطة تجميع أسلاك التأريض داخل اللوحة.": "Where the earth wires meet inside the board.", "شريط سحب": "Fish tape", "يُمرَّر في الخرطوم لسحب الأسلاك.": "Pushed through the conduit to pull the wires.", "ربطات بلاستيك": "Cable ties", "لتثبيت وتنظيم الخراطيم قبل الصبّ.": "To fix and tidy the conduits before the concrete pour.", "مسامير وبراغي": "Nails and screws", "لتثبيت العلب والتابلوهات.": "To fix the boxes and boards.", "شريط لاصق": "Insulating tape", "لتثبيت الوصلات وسدّ فتحات الخرطوم.": "To secure joints and seal conduit ends.", "مجرى 20×10": "Trunking 20×10", "مجرى ظاهر على الحائط للتمديدات المكشوفة.": "Surface trunking on the wall for exposed runs.", "مجرى 40×25": "Trunking 40×25", "مجرى أعرض لعدد كابلات أكبر.": "Wider trunking for more cables.", "كابلات السطح معرّضة للشمس — استعمل نوع UV": "Roof cables face the sun: use a UV-rated type", "يجب أن يكون خط الدش معزولاً عن كابلات القوة": "Keep the satellite line away from power cables", "كابل مضخة الخزان يحتاج إلى مقطع حسب المسافة + أرضي": "The tank pump cable needs a size based on distance, plus earth", "كابل الداتا للسطح يجب أن يكون Outdoor لا عادياً": "Roof data cable must be outdoor-rated, not standard", "شرايط مفردة": "Single-core wires", "شريط 1 مم": "Wire 1 mm²", "شريط 1.5 مم": "Wire 1.5 mm²", "شريط 2.5 مم": "Wire 2.5 mm²", "شريط 4 مم": "Wire 4 mm²", "شريط 6 مم": "Wire 6 mm²", "شريط 10 مم": "Wire 10 mm²", "شريط 16 مم": "Wire 16 mm²", "شريط 25 مم": "Wire 25 mm²", "شريط 35 مم": "Wire 35 mm²", "يتحمّل ~11–13 أمبير · القاطع 6–10A. للتيار الخفيف والإشارات.": "Carries ~11–13 A · breaker 6–10A. For low-current and signals.", "يتحمّل ~14–16 أمبير · القاطع 10A. دارات الإنارة.": "Carries ~14–16 A · breaker 10A. Lighting circuits.", "يتحمّل ~19–21 أمبير · القاطع 16A. دارات البرايز.": "Carries ~19–21 A · breaker 16A. Socket circuits.", "يتحمّل ~26–28 أمبير · القاطع 20–25A. للسخّان وخط المطبخ.": "Carries ~26–28 A · breaker 20–25A. For the water heater and kitchen line.", "يتحمّل ~34–36 أمبير · القاطع 32A. للأحمال الكبيرة.": "Carries ~34–36 A · breaker 32A. For big loads.", "يتحمّل ~46–50 أمبير · القاطع 40A. خطوط رئيسية.": "Carries ~46–50 A · breaker 40A. Main lines.", "يتحمّل ~61–68 أمبير · القاطع 50–63A. تغذية رئيسية لشقة.": "Carries ~61–68 A · breaker 50–63A. Main feed for an apartment.", "يتحمّل ~80–89 أمبير · القاطع 63–80A. تغذية رئيسية أو مولّد.": "Carries ~80–89 A · breaker 63–80A. Main feed or generator.", "يتحمّل ~100–110 أمبير · القاطع 80–100A. تغذية مبنى.": "Carries ~100–110 A · breaker 80–100A. Building feed.", "سلك تأريض": "Earth wire", "الأخضر/الأصفر — لا يوضع غيره مكانه أبداً.": "Green/yellow: never use any other colour in its place.", "كابلات": "Cables", "كابل 2×1.5": "Cable 2×1.5", "كابل 3×1.5": "Cable 3×1.5", "كابل 3×2.5": "Cable 3×2.5", "كابل 3×4": "Cable 3×4", "كابل 3×6": "Cable 3×6", "كابل 4×6": "Cable 4×6", "كابل 4×10": "Cable 4×10", "كابل 4×16": "Cable 4×16", "كل عرق ~14–16 أمبير · القاطع 10A. خط إنارة بدون أرضي.": "Each core ~14–16 A · breaker 10A. Lighting line without earth.", "كل عرق ~14–16 أمبير · القاطع 10A. إنارة مع أرضي.": "Each core ~14–16 A · breaker 10A. Lighting with earth.", "كل عرق ~19–21 أمبير · القاطع 16A. خط برايز مع أرضي.": "Each core ~19–21 A · breaker 16A. Socket line with earth.", "كل عرق ~26–28 أمبير · القاطع 20–25A. للسخّان أو المكيّف.": "Each core ~26–28 A · breaker 20–25A. For the water heater or AC.", "كل عرق ~34–36 أمبير · القاطع 32A. خط فرعي.": "Each core ~34–36 A · breaker 32A. Sub-line.", "ثلاث فازات مع نوتر · القاطع 32A.": "Three phases with neutral · breaker 32A.", "كل عرق ~46–50 أمبير · القاطع 40A. تغذية رئيسية.": "Each core ~46–50 A · breaker 40A. Main feed.", "كل عرق ~61–68 أمبير · القاطع 50–63A.": "Each core ~61–68 A · breaker 50–63A.", "كابل مدرّع": "Armoured cable", "يتحمّل الدفن والضغط — للخطوط الخارجية.": "Handles burial and pressure: for outdoor lines.", "كابل مرن": "Flexible cable", "للتوصيلات المتحركة والأجهزة.": "For moving connections and appliances.", "كابلات السطح": "Roof cables", "كابل دش": "Satellite cable", "من الطبق للريسيفر — انتبه للعزل من الشمس.": "From the dish to the receiver: mind the sun on the insulation.", "كابل داتا Cat6": "Data cable Cat6", "لنقاط الإنترنت — للسطح استعمل نوع Outdoor.": "For internet points: on the roof use an outdoor type.", "كابل خزان الماء": "Water tank cable", "لمضخة الخزان — مقطع حسب المسافة وأرضي إجباري.": "For the tank pump: size by distance, earth is a must.", "كابل إنارة السطح": "Roof lighting cable", "يتعرّض للشمس والمطر — يجب أن يكون مقاوماً للـUV.": "Exposed to sun and rain: it must be UV-resistant.", "كابل تلفون": "Phone cable", "خط أرضي أو DSL.": "Landline or DSL.", "كابل سماعات": "Speaker cable", "لتوزيع الصوت داخل الشقة.": "To spread audio around the apartment.", "شاسيهات وكفرات": "Frames and covers", "شاسيه 2 موديل": "Frame 2M", "الهيكل الذي يُثبّت في العلبة وتُركّب عليه المفاتيح.": "The support fixed to the box that the switches clip onto.", "شاسيه 3 موديل": "Frame 3M", "شاسيه بـ3 خانات.": "A 3-module frame.", "شاسيه 4 موديل": "Frame 4M", "شاسيه بـ4 خانات.": "A 4-module frame.", "شاسيه 6 موديل": "Frame 6M", "شاسيه بـ6 خانات.": "A 6-module frame.", "كفر 2": "Cover 2", "إطار لنقطة مفردة بشاسيه 2 موديل.": "Cover plate for a single point on a 2M frame.", "كفر 2+2": "Cover 2+2", "إطار يغطي شاسيهين 2 موديل — وليس كفر 4 موديل.": "Covers two 2M frames: not a 4M cover.", "كفر 2+2+2": "Cover 2+2+2", "إطار يغطي ثلاثة شاسيهات 2 موديل.": "Covers three 2M frames.", "كفر 2+2+2+2": "Cover 2+2+2+2", "إطار يغطي أربعة شاسيهات 2 موديل.": "Covers four 2M frames.", "كفر 3 موديل": "Cover 3M", "إطار لشاسيه 3 موديل.": "Cover plate for a 3M frame.", "كفر 4 موديل": "Cover 4M", "إطار لشاسيه 4 موديل.": "Cover plate for a 4M frame.", "كفر 6 موديل": "Cover 6M", "إطار لشاسيه 6 موديل.": "Cover plate for a 6M frame.", "المفاتيح": "Switches", "مفتاح مفرد": "Single switch", "يشغّل ويطفئ نقطة إنارة من مكان واحد.": "Turns one light on and off from one place.", "مفتاح دوبل": "Double switch", "مفتاحان في الخانة نفسها لنقطتَي إنارة.": "Two switches in one module for two lights.", "مفتاح تربل": "Triple switch", "ثلاثة مفاتيح في الخانة نفسها.": "Three switches in one module.", "مفتاح درج (تبادل)": "Two-way switch", "تطفئ وتشغّل اللمبة نفسها من مكانين.": "Turns the same light on and off from two places.", "مفتاح وسطي": "Intermediate switch", "للتحكم من 3 أماكن أو أكثر.": "For control from 3 places or more.", "دفّاش جرس": "Bell push", "يوصل التيار أثناء الضغط فقط.": "Conducts only while pressed.", "ديمر": "Dimmer", "يتحكم بشدة الإضاءة — يجب أن يكون متوافقاً مع اللمبات.": "Controls brightness: it must match the bulbs.", "البرايز": "Sockets", "بريز عادي": "Standard socket", "مأخذ تيار للأجهزة الخفيفة.": "An outlet for light appliances.", "بريز شوكو": "Schuko socket", "مؤرّض — للبراد والغسالة.": "Earthed: for the fridge and washer.", "بريز مؤرّض": "Earthed socket", "أساسي في المطبخ والحمام.": "A must in the kitchen and bathroom.", "بريز صناعي": "Industrial socket", "للأحمال العالية والمعدات.": "For high loads and equipment.", "مأخذ USB": "USB outlet", "يشحن مباشرة من دون محوّل.": "Charges directly without an adapter.", "التيار الخفيف": "Low-current", "مأخذ TV": "TV outlet", "نقطة الأنتين أو الستالايت.": "Antenna or satellite point.", "مأخذ RJ45": "RJ45 outlet", "نقطة إنترنت سلكية.": "Wired internet point.", "مأخذ تلفون": "Phone outlet", "خط تلفون أرضي أو DSL.": "Landline phone or DSL.", "مأخذ سماعات": "Speaker outlet", "نقطة سماعات مدمجة في الحائط.": "In-wall speaker point.", "القواطع": "Breakers", "قاطع أحادي": "1-pole breaker", "يحمي دارة واحدة من زيادة التيار والقصر.": "Protects one circuit from overload and short circuit.", "قاطع ثنائي": "2-pole breaker", "يفصل الفاز والنوتر معاً.": "Cuts the phase and neutral together.", "قاطع ثلاثي": "3-pole breaker", "لدارات الثلاث فازات.": "For three-phase circuits.", "قاطع تفاضلي": "RCD", "يفصل عند تسرّب التيار — يحمي الإنسان.": "Trips on current leakage: it protects people.", "قاطع رئيسي": "Main breaker", "يقطع الشقة كلها، في بداية اللوحة.": "Cuts the whole apartment, at the start of the board.", "كونتاكتور": "Contactor", "يتحكم بأحمال كبيرة عبر إشارة صغيرة.": "Switches big loads from a small signal.", "الإنارة": "Lighting", "سبوت سقف مخفي": "Recessed ceiling spot", "يُركّب داخل الجبس ومستوٍ معه — الأنعم شكلاً.": "Fits inside the gypsum, flush with it: the neatest look.", "سبوت سقف ظاهر": "Surface ceiling spot", "يُركّب على السقف عندما لا يوجد جبس.": "Mounted on the ceiling when there is no gypsum.", "سبوت متحرك": "Adjustable spot", "يدور ليوجّه الضوء نحو لوحة أو خزانة.": "Turns to aim the light at a painting or a cabinet.", "سبوت حمام": "Bathroom spot", "يجب أن يكون مقاوماً للرطوبة (IP44 فما فوق).": "Must be moisture-proof (IP44 or higher).", "سبوت خارجي": "Outdoor spot", "للشرفة والمدخل — مقاوم للمطر والشمس.": "For the balcony and entrance: rain and sun proof.", "أبليك حائط": "Wall light", "إنارة حائط تزيينية أو مساعدة.": "Decorative or extra wall lighting.", "إنارة زريعة": "Garden light", "إنارة أرضية للمزروعات والمداخل — يجب أن تكون IP65.": "Ground lighting for plants and entrances: must be IP65.", "شريط LED": "LED strip", "إنارة مخفية في الجبس أو تحت الخزائن.": "Hidden lighting in the gypsum or under cabinets.", "محوّل LED": "LED driver", "يغذّي الشريط أو السبوتات بالجهد الصحيح.": "Feeds the strip or spots at the right voltage.", "بانل LED": "LED panel", "إنارة سطحية تضيء مساحة أوسع بنعومة.": "Flat lighting that softly lights a wider area.", "ثريا / تعليقة": "Chandelier / pendant", "إنارة معلّقة فوق الطاولة أو الدرج.": "Hanging light over the table or stairs."};
+(function(){ const E = x => window.MEA_EN[x] || x, M = x => x.replace(/ موديل/g,'M').replace(/كفر /g,'cover ').replace(/، /g,', ');
+window.MEA_ENP = [
+ [/^• (\d+)× (.+?) → (\d+) علبة 2 موديل$/, (m,a,l,c) => '• '+a+'× '+E(l)+' → '+c+' × 2M box'],
+ [/^• (\d+)× (.+?) → (\d+) شاسيه 2 موديل \+ (\d+) كفر (.+)$/, (m,a,l,c,d,f) => '• '+a+'× '+E(l)+' → '+c+' × 2M frame + '+d+' × cover '+M(f)],
+ [/^• (\d+)× علبة (\d) موديل → شاسيه \+ كفر (\d) موديل$/, '• $1× $2M box → frame + $3M cover'],
+ [/^• (\d+)× علبة (\d) موديل$/, '• $1× $2M box'],
+ [/^(\d+) علبة دفن 2 موديل$/, '$1 × 2M back box'],
+ [/^(\d+) شاسيه 2 موديل$/, '$1 × 2M frame'],
+ [/^\d+× (كفر|\d موديل).*$/, M],
+ [/^(\d+|—) م²$/, '$1 m²'], [/^(\d+|—) غرف$/, '$1 rooms'], [/^مجموع النقاط ≈ (\d+)$/, 'Total points ≈ $1'],
+ [/^(\d+) م$/, '$1 m'], [/^(\d+) وحدة$/, '$1 units'], [/^([\d.]+) كم$/, '$1 km'],
+ [/^([\d,.]+) ألف ل\.ل\.$/, '$1 thousand LBP'], [/^([\d,.]+) ل\.ل\.$/, '$1 LBP'],
+ [/^• (.+)$/, (m,x) => '• '+E(x)]
+]; })();
+window.HELP = { id:'jarde', at:'.scr[data-k="0"] .lede',
+  ar:{ t:'الجرد', s:[
+    ['👤','اكتب بياناتك','اسمك ورقم هاتفك واسم المشروع، ثم اضغط «التالي».'],
+    ['🧰','اختر نوع الجرد','سواد (خراطيم وعلب وتابلوهات)، أو بياض وتسحيب (شرايط ومفاتيح وإنارة)، أو تقدير سريع من الخريطة.'],
+    ['🔢','عُدّ النقاط والمواد','حدّد نقاط الشقة فتُحسب العلب أو الشاسيهات والكفرات وحدها، ثم اضغط + على كل مادة. واضغط مطوّلاً على أي قطعة لتعرف استخدامها.'],
+    ['📲','أرسل الطلب','اختر الماركات والمحل، وراجع الكشف، ثم أرسله عبر واتساب أو صدّره PDF.']],
+    ex:'جرد بياض: 3 نقاط مفردة ونقطتان مزدوجتان = 7 شاسيهات 2 موديل، و3 كفرات 2، وكفران 2+2.' },
+  en:{ t:'Inventory', s:[
+    ['👤','Enter your details','Your name, phone number and project name, then tap “Next”.'],
+    ['🧰','Pick the inventory type','Rough-in (conduits, boxes, boards), finishing (wires, switches, lighting), or a quick estimate from the plan.'],
+    ['🔢','Count points and materials','Set the apartment points and the boxes, or frames and covers, are worked out for you. Then tap + on each item. Long-press any item to see what it’s for.'],
+    ['📲','Send the order','Pick the brands and the shop, review the list, then send it on WhatsApp or export a PDF.']],
+    ex:'Finishing: 3 single points and 2 double points = 7 × 2M frames, 3 × cover 2 and 2 × cover 2+2.' },
+  demo:()=>{ if(!$('cname').value.trim()) $('cname').value = 'مثال'; if(!$('cphone').value.trim()) $('cphone').value = '70123456';
+    document.querySelector('.pick[data-m="bayad"]').click();
+    setTimeout(() => { $('apMode').value = 'two'; pv = { p1:3, p2:2 }; drawAp(); }, 300); } };
+</script>
+<script src="../help.js"></script>
 <script src="../lock.js" data-tool="jarde"></script>
 </body>
 </html>
