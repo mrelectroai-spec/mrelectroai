@@ -1642,7 +1642,7 @@ function onb(only){if(typeof only!=='string')only='';var P={},step=0,lead=null,A
   box.innerHTML=h;
   var sk=$('oSkip');if(sk)sk.onclick=function(){if(only==='pin')ls('meaPinLater',String(Date.now()));else if(!only)ls('meaOnb','skip');close();};
   var tb=box.querySelector('.tabs');if(tb)tb.onclick=function(e){var b=e.target.closest('[data-m]');if(!b||b.dataset.m===P.mode)return;var was=P.mode;P.mode=b.dataset.m;if(F&&was!=='key'&&P.mode!=='key'){tab();F.set(P.mode);}else render();};
-  if($('oF')){F=A.form($('oF'),{lg:EN?1:0,mode:P.mode,reg:RG,lead:lead,go:'ابدأ',tab:function(m){P.mode=m;tab();},done:entered});}
+  if($('oF')){F=A.form($('oF'),{any:only==='pin',lg:EN?1:0,mode:P.mode,reg:RG,lead:lead,go:'ابدأ',tab:function(m){P.mode=m;tab();},done:entered});}
   var ac=$('oAct');if(ac){var ki=$('oK');ki.onkeydown=function(e){if(e.key==='Enter')ac.click();};
    ac.onclick=function(){var c=ki.value.trim();if(c.replace(/[^A-Za-z0-9]/g,'').length<8){$('oE').textContent='اكتب المفتاح كاملاً.';return;}if(!window.MEAPATH){$('oE').textContent='حاول بعد قليل.';return;}
     ac.disabled=true;ac.textContent='⏳ جارٍ التفعيل…';$('oE').textContent='';

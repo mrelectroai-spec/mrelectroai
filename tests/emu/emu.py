@@ -40,7 +40,9 @@ def main():
     L=g.evaluate("[document.querySelectorAll('[data-l]').length,document.querySelectorAll('[data-pay]').length]"); ok(L[0]>0,f'التجربة فتحت (محتوى بديل للفحص) {L}'); shot('3_trial')
     go(g,'/train/growatt/','#gt'); time.sleep(3); ok(g.query_selector('[data-g=t]') is None or not g.is_visible('[data-g=t]'),'محاكي تاني مقفول'); b.close()
     remove(); install(); b,g=opn(p)
-    id2=g.evaluate(PID); ok(id2==id1,'بعد الحذف والتنزيل: نفس كود التلفون'); g.wait_for_selector('#onb'); time.sleep(8); shot('4_back')
+    id2=g.evaluate(PID); ok(id2==id1,'بعد الحذف والتنزيل: نفس كود التلفون'); g.wait_for_selector('#onb'); t0=time.time()
+    while time.time()-t0<40 and not g.evaluate("localStorage.meaTok||''") and 'مسجّل من قبل' not in g.inner_text('#onb'): time.sleep(.5)
+    print('   وصل الجواب بعد',round(time.time()-t0),'ثانية'); shot('4_back')
     auto=bool(g.evaluate("localStorage.meaTok||''")); print('   رجع لحالو من Block Store:',auto)
     if not auto:
         ok('مسجّل من قبل' in g.inner_text('#onb'),'التطبيق عرف التلفون وطلب دخول')
