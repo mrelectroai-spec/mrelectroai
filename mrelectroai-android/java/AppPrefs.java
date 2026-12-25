@@ -14,6 +14,16 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.google.android.gms.auth.blockstore.Blockstore;
+import com.google.android.gms.auth.blockstore.BlockstoreClient;
+import com.google.android.gms.auth.blockstore.DeleteBytesRequest;
+import com.google.android.gms.auth.blockstore.RetrieveBytesRequest;
+import com.google.android.gms.auth.blockstore.RetrieveBytesResponse;
+import com.google.android.gms.auth.blockstore.StoreBytesData;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.Collections;
 
 /** إعدادات التطبيق من صفحة الإعدادات: تشغيل/تسكير الإشعارات، رقم النسخة، إعدادات التلفون. */
 @CapacitorPlugin(name = "AppPrefs")
@@ -76,5 +86,64 @@ public class AppPrefs extends Plugin {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try { c.startActivity(i); } catch (Exception ignored) { }
         call.resolve();
+    }
+
+    /**
+     * كود التلفون: ما بيتغيّر إذا انحذف التطبيق ورجع نزل (بيتغيّر بس بالفورمات). بيطلع مشفّر (SHA-256)، ورقم الجهاز نفسو ما بيترك التلفون.
+     * لشي واحد بس: ما تنعاد تجربة المحاكيات. الموقع بيبعتو لحالو، بلا اسم ولا رقم ولا حساب (سياسة Google Play).
+     */
+    @PluginMethod
+    public void phoneId(PluginCall call) {
+        JSObject r = new JSObject();
+        String id = "";
+        try {
+            String a = Settings.Secure.getString(getContext().getContentResolver(), Settings.Secure.ANDROID_ID);
+            if (a != null && a.length() >= 8) {
+                StringBuilder b = new StringBuilder();
+                for (byte x : MessageDigest.getInstance("SHA-256").digest(("mrelectroai:" + a).getBytes(StandardCharsets.UTF_8))) b.append(String.format("%02x", x & 0xff));
+                id = b.toString();
+            }
+        } catch (Exception ignored) { }
+        r.put("id", id);
+        call.resolve(r);
+    }
+
+    private static final String KEPT = "mea_session";
+
+    /** كود الدخول بـ Google Block Store: إذا الـ Backup شغّال بيرجع بعد حذف التطبيق، فبيفوت لحالو على حسابو. فاضي = منمحيه. */
+    @PluginMethod
+    public void keep(PluginCall call) {
+        String v = call.getString("v", "");
+        try {
+            BlockstoreClient c = Blockstore.getClient(getContext());
+            if (v == null || !v.matches("[0-9a-f]{64}")) {
+                c.deleteBytes(new DeleteBytesRequest.Builder().setKeys(Collections.singletonList(KEPT)).build());
+            } else {
+                byte[] b = v.getBytes(StandardCharsets.UTF_8);
+                c.isEndToEndEncryptionAvailable()
+                    .addOnSuccessListener(e2e -> c.storeBytes(new StoreBytesData.Builder().setKey(KEPT).setBytes(b).setShouldBackupToCloud(Boolean.TRUE.equals(e2e)).build()))
+                    .addOnFailureListener(e -> c.storeBytes(new StoreBytesData.Builder().setKey(KEPT).setBytes(b).build()));
+            }
+        } catch (Exception ignored) { }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void kept(PluginCall call) {
+        try {
+            Blockstore.getClient(getContext())
+                .retrieveBytes(new RetrieveBytesRequest.Builder().setKeys(Collections.singletonList(KEPT)).build())
+                .addOnSuccessListener(res -> {
+                    RetrieveBytesResponse.BlockstoreData d = res.getBlockstoreDataMap().get(KEPT);
+                    sayKept(call, d == null ? "" : new String(d.getBytes(), StandardCharsets.UTF_8));
+                })
+                .addOnFailureListener(e -> sayKept(call, ""));
+        } catch (Exception e) { sayKept(call, ""); }
+    }
+
+    private static void sayKept(PluginCall call, String v) {
+        JSObject r = new JSObject();
+        r.put("v", v);
+        call.resolve(r);
     }
 }
