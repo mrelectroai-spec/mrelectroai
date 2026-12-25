@@ -7,7 +7,15 @@ permissions:
 jobs:
   emu:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 33, img: google_apis, gpu: swiftshader_indirect }
+          - { api: 34, img: google_apis, gpu: swiftshader }
+          - { api: 34, img: google_atd, gpu: swiftshader_indirect }
+          - { api: 35, img: google_apis, gpu: swiftshader }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app
       KS_PASS: 'c85a50b4e8a4f17ab2d47b6c'
@@ -47,11 +55,13 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 1
           SM=$ANDROID_HOME/cmdline-tools/latest/bin
-          yes | $SM/sdkmanager --install emulator platform-tools "system-images;android-34;google_apis;x86_64" > /dev/null
-          echo no | $SM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_5
-          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emu.log 2>&1 &
+          yes | $SM/sdkmanager --install emulator platform-tools "system-images;android-${{ matrix.api }};${{ matrix.img }};x86_64" > /dev/null
+          echo no | $SM/avdmanager create avd -n t -k "system-images;android-${{ matrix.api }};${{ matrix.img }};x86_64" -d pixel_5
+          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} -memory 4096 -cores 4 > /tmp/emu.log 2>&1 &
           sleep 15; tail -n 30 /tmp/emu.log; pgrep -f 'avd t' > /dev/null || { echo EMULATOR_DIED; exit 1; }
           A=$ANDROID_HOME/platform-tools/adb; timeout 300 $A wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          nohup $A logcat -b all > /tmp/logcat.txt 2>/dev/null &
+          sleep 20; free -m | head -2
           $A shell 'wm dismiss-keyguard; settings put global package_verifier_enable 0; dumpsys package com.google.android.webview | grep -m1 versionName; dumpsys package com.google.android.gms | grep -m1 versionName'
       - name: Sign up, trial, uninstall, reinstall
         run: cd tests/emu && timeout 1200 python3 -u emu.py /tmp/test.apk
@@ -59,8 +69,9 @@ jobs:
         if: always()
         timeout-minutes: 1
         run: |
-          for f in /tmp/emu.log tests/emu/srv.log; do tail -n 15 $f; done || true
-          timeout 20 $ANDROID_HOME/platform-tools/adb logcat -d 2>/dev/null | grep -iE "AndroidRuntime|Capacitor|blockstore" | tail -n 40 || true
+          pgrep -fa 'avd t' | head -3 | cut -c1-200; tail -n 8 /tmp/emu.log; free -m | head -2
+          wc -l /tmp/logcat.txt; tail -n 3 /tmp/logcat.txt
+          grep -iE "FATAL|AndroidRuntime|Capacitor|blockstore|chromium.*(ERROR|FATAL)|lowmemorykiller|has died|SIG(SEGV|ABRT)" /tmp/logcat.txt | grep -iE "mrelectro|Capacitor|blockstore|FATAL|chromium|SIG|system_server" | tail -n 45 | cut -c1-260
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: shots, path: tests/emu/shots }
+        with: { name: "shots-${{ matrix.api }}-${{ matrix.img }}", path: tests/emu/shots }

@@ -50,6 +50,7 @@ def main():
     go(g,'/train/growatt/','[data-g=t]'); g.click('[data-g=t]'); g.wait_for_function("document.querySelector('[data-g=te]').innerText.match(/هذا الهاتف|on this phone/)"); ok(db.sql('select count(*) from sim_trials')=='1','حساب تاني على نفس التلفون: التجربة مرفوضة'); shot('7_refused'); b.close()
     R=[json.loads(x) for x in open('emu_rpc.jsonl')]; ph=[x for x in R if 'p_h' in x[1]]; ok(ph and all(set(x[1])<={'p_h','p_tk'} for x in ph),'كود التلفون ما راح مع اسم أو رقم أو حساب')
 try: main()
-except Exception as e: bad.append('توقف: '+str(e)[:700]); shot('0_stop')
+except Exception as e: bad.append('توقف: '+str(e)[:700]); print('stop')
+print('   حالة الجهاز:',sh('get-state',t=20) or 'ما عم يردّ')
 print('---',n,'فحص · أخطاء:',bad)
 sys.exit(1 if bad else 0)
