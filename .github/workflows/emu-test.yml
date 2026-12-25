@@ -12,10 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { api: 35, img: google_apis, gpu: swangle_indirect, v: new, hw: "on" }
           - { api: 35, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
-          - { api: 35, img: google_atd, gpu: swiftshader_indirect, v: new, hw: "off" }
-          - { api: 34, img: google_atd, gpu: swangle_indirect, v: new, hw: "on" }
-          - { api: 36, img: google_atd, gpu: swiftshader_indirect, v: new, hw: "off" }
+          - { api: 36, img: google_apis, gpu: swangle_indirect, v: new, hw: "on" }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app
       KS_PASS: 'c85a50b4e8a4f17ab2d47b6c'
@@ -77,6 +76,9 @@ jobs:
         run: |
           pgrep -fa 'avd t' | head -3 | cut -c1-200; tail -n 8 /tmp/emu.log; free -m | head -2
           grep -n -m1 -B14 'jni_android.cc' /tmp/logcat.txt | cut -c1-260; wc -l /tmp/logcat.txt; tail -n 3 /tmp/logcat.txt
+          A=$ANDROID_HOME/platform-tools/adb; echo '--- DIAG'; timeout 15 $A shell 'dumpsys window | grep -m2 mCurrentFocus; top -b -n1 -m 6 | tail -6; grep -a webview_dev /proc/net/unix'
+          timeout 40 $A shell 'uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml' | grep -o 'text="[^"]\+"' | head -12
+          grep -E "ANR in|not responding|Input dispatching timed|chromium.*(FATAL|ERROR|CONSOLE)|cr_.*(Dev|ERR)" /tmp/logcat.txt | grep -v tile | tail -n 12 | cut -c1-260; echo '--- /DIAG'
           echo '--- LIFE'; grep -E "mrelectroai" /tmp/logcat.txt | grep -E "wm_|am_|ActivityManager|ActivityTaskManager|Force stopping|destroyed WebView" | tail -n 40 | cut -c1-300; grep -E "configuration_changed|Config changes|destroyed WebView" /tmp/logcat.txt | tail -n 12 | cut -c1-300; echo '--- /LIFE'
           grep -iE "FATAL|AndroidRuntime|Capacitor|blockstore|chromium.*(ERROR|FATAL)|lowmemorykiller|has died|SIG(SEGV|ABRT)" /tmp/logcat.txt | grep -iE "mrelectro|Capacitor|blockstore|FATAL|chromium|SIG|system_server" | tail -n 45 | cut -c1-260
       - uses: actions/upload-artifact@v4
