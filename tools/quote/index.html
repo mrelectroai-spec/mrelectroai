@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070F0D">
 <title>عرض سعر احترافي · MrElectroAI</title>
-<meta name="description" content="اعمل عرض سعر احترافي للزبون: طاقة شمسية أو أعمال كهربا، مع لوغو شركتك، وابعتو PDF.">
+<meta name="description" content="أنشئ عرض سعر احترافياً للزبون: طاقة شمسية أو أعمال كهرباء، مع شعار شركتك، وأرسله PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -107,50 +107,52 @@ textarea{min-height:70px}
 .pg .tot .g b{font-weight:700}
 .pg .ft{position:absolute;bottom:0;left:0;right:0;background:#070F0D;color:#9fb3aa;font-size:11.5px;padding:11px 46px;display:flex;justify-content:space-between;gap:10px}
 .pg .ft b{color:#22C79B;font-weight:600}
+.item input[dir=auto]:placeholder-shown{unicode-bidi:isolate;direction:rtl}html[dir="ltr"] .item input[dir=auto]:placeholder-shown{direction:ltr}
+html[dir="ltr"] .pg{direction:ltr}html[dir="ltr"] .pg .qt{text-align:right}html[dir="ltr"] .pg td:first-child{border-radius:8px 0 0 8px;border-right:0;border-left:3px solid #22C79B}html[dir="ltr"] .pg td:last-child{border-radius:0 8px 8px 0}
 </style>
 <script src="../../lang.js" defer></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="../">← الأدوات</a><button class="ib" id="th">ليلي/نهاري</button></div>
+  <div class="top"><a href="../">← الأدوات</a><span style="display:flex;align-items:center;gap:8px"><span id="langSlot"></span><button type="button" class="ib" id="th">ليلي/نهاري</button></span></div>
   <h1>عرض سعر <b>احترافي</b></h1>
-  <p class="lede">اختار نوع الشغل، عبّي المرسل والمستلم، زيد الأصناف بكبسة +، وابعت العرض PDF للزبون.</p>
-  <div class="chips" id="kind" style="margin:0 0 12px"><button type="button" class="chip" data-v="solar">☀️ طاقة شمسية</button><button type="button" class="chip" data-v="elec">⚡ أعمال كهربا وتحكم</button></div>
+  <p class="lede">اختر نوع العمل، واملأ بيانات المرسل والمستلم، وأضف الأصناف بزرّ +، ثم أرسل العرض PDF إلى الزبون.</p>
+  <div class="chips" id="kind" style="margin:0 0 12px"><button type="button" class="chip" data-v="solar">☀️ طاقة شمسية</button><button type="button" class="chip" data-v="elec">⚡ أعمال كهرباء وتحكم</button></div>
 
   <div class="card">
-    <h2><span class="n">1</span>المرسل (إنت)</h2>
+    <h2><span class="n">1</span>المرسل (أنت)</h2>
     <div class="g2">
       <div><label for="fn">الاسم</label><input id="fn" maxlength="60" placeholder="اسمك"></div>
       <div><label for="fc">الشركة (اختياري)</label><input id="fc" maxlength="60" placeholder="اسم شركتك"></div>
     </div>
-    <label for="fp">رقمك</label><input id="fp" type="tel" dir="ltr" maxlength="25" placeholder="+961 …">
-    <label>لوغو شركتك (اختياري)</label>
+    <label for="fp">رقم هاتفك</label><input id="fp" type="tel" dir="ltr" maxlength="25" placeholder="+961 …">
+    <label>شعار شركتك (اختياري)</label>
     <div style="display:flex;gap:10px;align-items:center"><div id="lgp" style="width:56px;height:56px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px">لوغو</div>
-      <label class="btn ghost" style="margin:0;color:var(--text);font-size:14px;padding:9px 14px">اختار صورة<input id="lg" type="file" accept="image/*" hidden></label>
-      <button type="button" class="ib" id="lgx" hidden>امحي</button></div>
+      <label class="btn ghost" style="margin:0;color:var(--text);font-size:14px;padding:9px 14px">اختر صورة<input id="lg" type="file" accept="image/*" hidden></label>
+      <button type="button" class="ib" id="lgx" hidden>احذف</button></div>
   </div>
 
   <div class="card">
     <h2><span class="n">2</span>المستلم (الزبون)</h2>
     <div class="g2">
       <div><label for="tn">الاسم</label><input id="tn" maxlength="60" placeholder="اسم الزبون"></div>
-      <div><label for="tc">الشركة (اختياري)</label><input id="tc" maxlength="60" placeholder="اسم شركتو"></div>
+      <div><label for="tc">الشركة (اختياري)</label><input id="tc" maxlength="60" placeholder="اسم شركته"></div>
     </div>
-    <label for="tp">رقمو (لتبعتلو عالواتساب)</label><input id="tp" type="tel" dir="ltr" maxlength="25" placeholder="+961 …">
+    <label for="tp">رقم هاتفه (لترسل له على واتساب)</label><input id="tp" type="tel" dir="ltr" maxlength="25" placeholder="+961 …">
   </div>
 
   <div class="card">
     <h2><span class="n">3</span>التاريخ والصلاحية</h2>
     <div class="meta">
-      <div class="d"><span>تاريخ العرض</span><b id="today"></b><span style="margin-top:8px">صالح لغاية</span><b id="until"></b></div>
+      <div class="d" translate="no"><span id="dT">تاريخ العرض</span><b id="today"></b><span style="margin-top:8px" id="dU">صالح حتى</span><b id="until"></b></div>
       <div class="wheelbox"><span>صالح لمدة (أيام)</span><div class="wsel"><div class="wheel" id="wheel" aria-label="عدد الأيام"></div></div></div>
     </div>
   </div>
 
   <h2 style="font-size:16px;margin:18px 2px 8px">الأصناف</h2>
-  <div id="items"></div>
-  <button class="add" id="add"><i>+</i> زيد صنف</button>
-  <p class="hint">كل صنف بينختار مرة وحدة بالعرض، و«صنف تاني» فيك تزيدو قدّ ما بدّك. والأسعار إنت بتحطّها.</p>
+  <div id="items" translate="no"></div>
+  <button type="button" class="add" id="add"><i>+</i> أضف صنفاً</button>
+  <p class="hint">يُختار كل صنف مرة واحدة في العرض، أمّا «صنف آخر» فتضيفه كما تشاء. والأسعار تضعها أنت.</p>
 
   <div class="card">
     <h2>حسم (اختياري)</h2>
@@ -158,51 +160,54 @@ textarea{min-height:70px}
   </div>
   <div class="card">
     <h2>ملاحظات وشروط (اختياري)</h2>
-    <textarea id="notes" maxlength="600" placeholder="مثلاً: 50% دفعة أولى والباقي بعد التسليم&#10;كفالة سنة عالتركيب"></textarea>
+    <textarea id="notes" maxlength="600" placeholder="مثلاً: 50% دفعة أولى والباقي بعد التسليم&#10;كفالة سنة على التركيب"></textarea>
   </div>
-  <button class="btn ghost" id="clear" style="width:100%">بلّش عرض جديد</button>
+  <button type="button" class="btn ghost" id="clear" style="width:100%">ابدأ عرضاً جديداً</button>
 </div>
 
 <div class="bar"><div class="in">
-  <div class="tot"><span>المجموع</span><b id="total">0$</b></div>
-  <button class="btn ghost" id="dl">نزّل PDF</button>
-  <button class="btn" id="send">ابعت PDF</button>
-</div><div class="in"><div class="msg" id="msg"></div></div></div>
-<div id="stage" aria-hidden="true"></div>
+  <div class="tot"><span>المجموع</span><b id="total" translate="no">0$</b></div>
+  <button type="button" class="btn ghost" id="dl">نزّل PDF</button>
+  <button type="button" class="btn" id="send">أرسل PDF</button>
+</div><div class="in"><div class="msg" id="msg" translate="no"></div></div></div>
+<div id="stage" aria-hidden="true" translate="no"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (() => {
   const BRAND = { name: 'أنور الحسن الجاسم', phone: '+961 79 434 479', site: 'mrelectroai-spec.github.io/mrelectroai' };
+  let EN = false; try { EN = localStorage.getItem('siteLang') === 'en'; } catch (e) {}
+  const T = (a, e) => EN ? e : a;
   const CATS_S = [
-    { k: 'panels', n: 'ألواح شمسية', brands: ['Jinko', 'LONGi', 'JA Solar', 'Trina', 'Canadian Solar', 'Risen'], spec: 'قوّة اللوح، مثلاً 590W Mono' },
-    { k: 'inverter', n: 'انفرتر', brands: ['Growatt', 'Voltronic', 'Felicity', 'Deye', 'SRNE', 'Must', 'Huawei', 'Victron'], spec: 'القدرة والنوع، مثلاً 6kW هايبرد' },
-    { k: 'battery', n: 'بطاريات', types: { 'ليثيوم': ['Deye', 'Dyness', 'Felicity', 'Pylontech', 'Growatt', 'Huawei', 'BYD', 'Shoto'], 'جل': ['Felicity', 'Narada', 'Ritar', 'Vision', 'Leoch'], 'أسيد': [] }, spec: 'السعة، مثلاً 5 kWh 51.2V 100Ah' },
-    { k: 'structure', n: 'هيكل وتثبيت', spec: 'مثلاً حديد مغلفن، عدد الصفوف' },
-    { k: 'dc', n: 'كابلات DC و MC4', spec: 'مثلاً 6mm² PV، كم متر' },
-    { k: 'ac', n: 'كابلات AC', spec: 'المقطع والطول' },
-    { k: 'board', n: 'تابلو وحمايات', spec: 'مثلاً فيوز gPV، قاطع DC، SPD، قاطع AC' },
-    { k: 'earth', n: 'تأريض', spec: 'مثلاً سيخ نحاس وكابل' },
-    { k: 'install', n: 'تركيب ويد عاملة', spec: '' },
-    { k: 'transport', n: 'نقل', spec: '' },
-    { k: 'other', n: 'صنف تاني', spec: '', multi: true },
+    { k: 'panels', n: 'ألواح شمسية', e: 'Solar panels', brands: ['Jinko', 'LONGi', 'JA Solar', 'Trina', 'Canadian Solar', 'Risen'], spec: 'قدرة اللوح، مثلاً 590W Mono', se: 'Panel power, e.g. 590W mono' },
+    { k: 'inverter', n: 'إنفرتر', e: 'Inverter', brands: ['Growatt', 'Voltronic', 'Felicity', 'Deye', 'SRNE', 'Must', 'Huawei', 'Victron'], spec: 'القدرة والنوع، مثلاً 6kW Hybrid', se: 'Power and type, e.g. 6kW hybrid' },
+    { k: 'battery', n: 'بطاريات', e: 'Batteries', types: { 'ليثيوم': ['Deye', 'Dyness', 'Felicity', 'Pylontech', 'Growatt', 'Huawei', 'BYD', 'Shoto'], 'جل': ['Felicity', 'Narada', 'Ritar', 'Vision', 'Leoch'], 'أسيد': [] }, spec: 'السعة، مثلاً 5 kWh 51.2V 100Ah', se: 'Capacity, e.g. 5 kWh 51.2V 100Ah' },
+    { k: 'structure', n: 'هيكل وتثبيت', e: 'Mounting structure', spec: 'مثلاً حديد مغلفن، وعدد الصفوف', se: 'e.g. galvanised steel, number of rows' },
+    { k: 'dc', n: 'كابلات DC و MC4', e: 'DC cables and MC4', spec: 'مثلاً 6mm² PV، وعدد الأمتار', se: 'e.g. 6mm² PV, how many metres' },
+    { k: 'ac', n: 'كابلات AC', e: 'AC cables', spec: 'المقطع والطول', se: 'Size and length' },
+    { k: 'board', n: 'تابلو وحمايات', e: 'Board and protection', spec: 'مثلاً فيوز gPV، قاطع DC، SPD، قاطع AC', se: 'e.g. gPV fuse, DC breaker, SPD, AC breaker' },
+    { k: 'earth', n: 'تأريض', e: 'Earthing', spec: 'مثلاً سيخ نحاس وكابل', se: 'e.g. copper rod and cable' },
+    { k: 'install', n: 'تركيب ويد عاملة', e: 'Installation and labour', spec: '' },
+    { k: 'transport', n: 'نقل', e: 'Transport', spec: '' },
+    { k: 'other', n: 'صنف آخر', e: 'Other item', spec: '', multi: true },
   ];
   const BR = ['Schneider', 'ABB', 'Hager', 'Legrand', 'Siemens', 'Chint'];
   const CATS_E = [
-    { k: 'e_cable', n: 'كابلات وشرايط', brands: ['Liban Cables', 'Nexans', 'Prysmian'], spec: 'مثلاً 2.5mm² — كم متر' },
-    { k: 'e_mcb', n: 'قواطع وحمايات', brands: BR, spec: 'مثلاً MCB 16A · RCD 30mA' },
-    { k: 'e_board', n: 'تابلو', brands: ['Schneider', 'Hager', 'Legrand', 'ABB'], spec: 'مثلاً 24 مودول، داخلي/خارجي' },
-    { k: 'e_ctrl', n: 'كونتاكتور وريليه وتايمر', brands: ['Schneider', 'ABB', 'Siemens', 'Chint', 'LS'], spec: 'مثلاً كونتاكتور 25A 220V' },
-    { k: 'e_light', n: 'إنارة', spec: 'مثلاً سبوت 7W · ليد 24V' },
-    { k: 'e_wd', n: 'برايز وكبسات', brands: ['Legrand', 'Schneider', 'Hager', 'Bticino', 'ABB'], spec: 'مثلاً بريز Schuko · كبسة دركسيون' },
-    { k: 'e_sensor', n: 'حسّاسات وتحكم', spec: 'مثلاً طابة خزان · فوتوسيل · سنسر حركة' },
-    { k: 'e_pipe', n: 'مواسير وعلب', spec: 'مثلاً موسورة 20mm · علب' },
-    { k: 'install', n: 'تركيب ويد عاملة', spec: '' },
-    { k: 'transport', n: 'نقل', spec: '' },
-    { k: 'other', n: 'صنف تاني', spec: '', multi: true },
+    { k: 'e_cable', n: 'كابلات وشرايط', e: 'Cables and wires', brands: ['Liban Cables', 'Nexans', 'Prysmian'], spec: 'مثلاً 2.5mm²، وعدد الأمتار', se: 'e.g. 2.5mm², how many metres' },
+    { k: 'e_mcb', n: 'قواطع وحمايات', e: 'Breakers and protection', brands: BR, spec: 'مثلاً MCB 16A · RCD 30mA', se: 'e.g. MCB 16A · RCD 30mA' },
+    { k: 'e_board', n: 'تابلو', e: 'Distribution board', brands: ['Schneider', 'Hager', 'Legrand', 'ABB'], spec: 'مثلاً 24 Module، داخلي/خارجي', se: 'e.g. 24 modules, indoor/outdoor' },
+    { k: 'e_ctrl', n: 'كونتاكتور وريليه وتايمر', e: 'Contactors, relays and timers', brands: ['Schneider', 'ABB', 'Siemens', 'Chint', 'LS'], spec: 'مثلاً كونتاكتور 25A 220V', se: 'e.g. contactor 25A 220V' },
+    { k: 'e_light', n: 'إنارة', e: 'Lighting', spec: 'مثلاً سبوت 7W · LED 24V', se: 'e.g. 7W spot · 24V LED' },
+    { k: 'e_wd', n: 'برايز ومفاتيح', e: 'Sockets and switches', brands: ['Legrand', 'Schneider', 'Hager', 'Bticino', 'ABB'], spec: 'مثلاً بريز Schuko · مفتاح درج', se: 'e.g. Schuko socket · two-way switch' },
+    { k: 'e_sensor', n: 'حسّاسات وتحكم', e: 'Sensors and control', spec: 'مثلاً عوّامة خزان · Photocell · حسّاس حركة', se: 'e.g. tank float · photocell · motion sensor' },
+    { k: 'e_pipe', n: 'خراطيم وعلب', e: 'Conduits and boxes', spec: 'مثلاً خرطوم 20mm · علب', se: 'e.g. 20mm conduit · boxes' },
+    { k: 'install', n: 'تركيب ويد عاملة', e: 'Installation and labour', spec: '' },
+    { k: 'transport', n: 'نقل', e: 'Transport', spec: '' },
+    { k: 'other', n: 'صنف آخر', e: 'Other item', spec: '', multi: true },
   ];
-  const KIND = { solar: { set: CATS_S, sub: 'منظومة طاقة شمسية' }, elec: { set: CATS_E, sub: 'أعمال كهرباء وتحكم' } };
+  const KIND = { solar: { set: CATS_S, sub: 'منظومة طاقة شمسية', se: 'Solar power system' }, elec: { set: CATS_E, sub: 'أعمال كهرباء وتحكم', se: 'Electrical and control works' } };
+  const cn = (c) => T(c.n, c.e || c.n), ksub = () => T(KIND[D.kind].sub, KIND[D.kind].se);
   let CATS = CATS_S;
   const cat = (k) => CATS_S.find((c) => c.k === k) || CATS_E.find((c) => c.k === k) || CATS_S[CATS_S.length - 1];
   const $ = (i) => document.getElementById(i);
@@ -243,11 +248,11 @@ textarea{min-height:70px}
   // نوع العرض
   const kindUi = () => document.querySelectorAll('#kind .chip').forEach((b) => b.classList.toggle('on', b.dataset.v === D.kind));
   $('kind').onclick = (e) => { const b = e.target.closest('.chip'); if (!b || b.dataset.v === D.kind) return;
-    if (D.items.some((x) => x.k !== 'other' && x.k !== 'install' && x.k !== 'transport') && !confirm('تغيير النوع بيمحي الأصناف الخاصة بالنوع القديم. كمّل؟')) return;
+    if (D.items.some((x) => x.k !== 'other' && x.k !== 'install' && x.k !== 'transport') && !confirm(T('تغيير النوع يحذف الأصناف الخاصة بالنوع القديم. هل تريد المتابعة؟', 'Changing the type removes the items of the old type. Continue?'))) return;
     D.kind = b.dataset.v; CATS = KIND[D.kind].set; D.items = D.items.filter((x) => CATS.some((c) => c.k === x.k)); save(); kindUi(); renderItems(); total(); };
   kindUi();
   // اللوغو
-  const lgUi = () => { $('lgp').innerHTML = me.logo ? `<img src="${me.logo}" style="max-width:100%;max-height:100%">` : 'لوغو'; $('lgx').hidden = !me.logo; };
+  const lgUi = () => { $('lgp').innerHTML = me.logo ? `<img src="${me.logo}" style="max-width:100%;max-height:100%">` : T('شعار', 'Logo'); $('lgx').hidden = !me.logo; };
   $('lg').onchange = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader();
     r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 320 / Math.max(im.width, im.height)); const c = document.createElement('canvas');
       c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
@@ -257,10 +262,12 @@ textarea{min-height:70px}
   // الحسم
   $('disc').value = D.disc || ''; $('disc').oninput = () => { D.disc = $('disc').value; save(); total(); };
   $('notes').value = D.notes || ''; $('notes').oninput = () => { D.notes = $('notes').value; save(); };
-  const fmtD = (d) => d.toLocaleDateString('ar-LB-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
+  const fmtD = (d) => d.toLocaleDateString(EN ? 'en-GB' : 'ar-LB-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
+  const dWord = (n) => EN ? (n === 1 ? 'day' : 'days') : (n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? 'أيام' : 'يوماً');
+  if (EN) { $('dT').textContent = 'Quote date'; $('dU').textContent = 'Valid until'; }
   function dates() {
     const t = new Date(); $('today').textContent = fmtD(t);
-    const u = new Date(t); u.setDate(u.getDate() + D.days); $('until').textContent = fmtD(u) + ` (${D.days} ${D.days === 1 ? 'يوم' : D.days === 2 ? 'يومين' : D.days <= 10 ? 'أيام' : 'يوم'})`;
+    const u = new Date(t); u.setDate(u.getDate() + D.days); $('until').textContent = fmtD(u) + ` (${D.days} ${dWord(D.days)})`;
   }
   // الدولاب: 1 → 60 يوم
   const W = $('wheel'), MAXD = 60, H = 40;
@@ -276,27 +283,27 @@ textarea{min-height:70px}
   function addItem() {
     const taken = used(null);
     const firstFree = CATS.find((c) => !taken.has(c.k)) || cat('other');
-    D.items.push({ id: ++uid, k: firstFree.k, title: firstFree.n, type: '', brand: '', brandOther: '', spec: '', qty: 1, price: '' });
+    D.items.push({ id: ++uid, k: firstFree.k, title: cn(firstFree), type: '', brand: '', brandOther: '', spec: '', qty: 1, price: '' });
     save(); renderItems(); total();
     const els = document.querySelectorAll('.item'); const last = els[els.length - 1]; if (last) last.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function itemHtml(x, i) {
     const c = cat(x.k), taken = used(x.id);
     const brandList = c.k === 'battery' ? (c.types[x.type] || null) : (c.brands || null);
-    const brandChips = brandList ? `<label>الماركة</label><div class="chips" data-f="brand">${brandList.map((b) => `<button type="button" class="chip ${x.brand === b ? 'on' : ''}" data-v="${esc(b)}">${esc(b)}</button>`).join('')}<button type="button" class="chip ${x.brand === '*' ? 'on' : ''}" data-v="*">غير ماركة</button></div>
-        ${x.brand === '*' || (c.k === 'battery' && x.type === 'أسيد') ? `<input data-f="brandOther" placeholder="اكتب الماركة" maxlength="40" value="${esc(x.brandOther)}" style="margin-top:8px">` : ''}` : '';
+    const brandChips = brandList ? `<label>${T('الماركة', 'Brand')}</label><div class="chips" data-f="brand">${brandList.map((b) => `<button type="button" class="chip ${x.brand === b ? 'on' : ''}" data-v="${esc(b)}">${esc(b)}</button>`).join('')}<button type="button" class="chip ${x.brand === '*' ? 'on' : ''}" data-v="*">${T('ماركة أخرى', 'Other brand')}</button></div>
+        ${x.brand === '*' || (c.k === 'battery' && x.type === 'أسيد') ? `<input data-f="brandOther" placeholder="${T('اكتب الماركة', 'Type the brand')}" maxlength="40" value="${esc(x.brandOther)}" style="margin-top:8px">` : ''}` : '';
     return `<div class="item" data-id="${x.id}">
-      <div class="hd"><select data-f="k" aria-label="نوع الصنف">${CATS.map((cc) => `<option value="${cc.k}" ${cc.k === x.k ? 'selected' : ''} ${taken.has(cc.k) ? 'disabled' : ''}>${esc(cc.n)}${taken.has(cc.k) ? ' (مختار)' : ''}</option>`).join('')}</select>
-        <button type="button" class="x" data-del aria-label="امحي الصنف">×</button></div>
-      <label>اسم الصنف بالعرض</label><input data-f="title" maxlength="60" value="${esc(x.title)}">
-      ${c.k === 'battery' ? `<label>نوع البطارية</label><div class="chips" data-f="type">${Object.keys(c.types).map((t) => `<button type="button" class="chip ${x.type === t ? 'on' : ''}" data-v="${t}">${t}</button>`).join('')}</div>` : ''}
+      <div class="hd"><select data-f="k" aria-label="${T('نوع الصنف', 'Item type')}">${CATS.map((cc) => `<option value="${cc.k}" ${cc.k === x.k ? 'selected' : ''} ${taken.has(cc.k) ? 'disabled' : ''}>${esc(cn(cc))}${taken.has(cc.k) ? T(' (مختار)', ' (added)') : ''}</option>`).join('')}</select>
+        <button type="button" class="x" data-del aria-label="${T('احذف الصنف', 'Remove item')}">×</button></div>
+      <label>${T('اسم الصنف في العرض', 'Item name on the quote')}</label><input data-f="title" maxlength="60" value="${esc(x.title)}">
+      ${c.k === 'battery' ? `<label>${T('نوع البطارية', 'Battery type')}</label><div class="chips" data-f="type">${Object.keys(c.types).map((t) => `<button type="button" class="chip ${x.type === t ? 'on' : ''}" data-v="${t}">${T(t, BT[t] || t)}</button>`).join('')}</div>` : ''}
       ${c.k !== 'battery' || x.type ? brandChips : ''}
       <div class="g3">
-        <div class="full"><label>التفاصيل</label><input data-f="spec" dir="auto" maxlength="80" placeholder="${esc(c.spec || 'اختياري')}" value="${esc(x.spec)}"></div>
-        <div><label>العدد</label><input data-f="qty" inputmode="decimal" dir="ltr" value="${esc(x.qty)}"></div>
-        <div><label>سعر الوحدة ($)</label><input data-f="price" inputmode="decimal" dir="ltr" placeholder="0" value="${esc(x.price)}"></div>
+        <div class="full"><label>${T('التفاصيل', 'Details')}</label><input data-f="spec" dir="auto" maxlength="80" placeholder="${esc(T(c.spec, c.se) || T('اختياري', 'Optional'))}" value="${esc(x.spec)}"></div>
+        <div><label>${T('العدد', 'Qty')}</label><input data-f="qty" inputmode="decimal" dir="ltr" value="${esc(x.qty)}"></div>
+        <div><label>${T('سعر الوحدة ($)', 'Unit price ($)')}</label><input data-f="price" inputmode="decimal" dir="ltr" placeholder="0" value="${esc(x.price)}"></div>
       </div>
-      <div class="lt">المجموع: <b data-lt>${money(num(x.qty) * num(x.price))}</b></div>
+      <div class="lt">${T('المجموع', 'Total')}: <b data-lt>${money(num(x.qty) * num(x.price))}</b></div>
     </div>`;
   }
   function renderItems() {
@@ -312,7 +319,7 @@ textarea{min-height:70px}
   $('items').addEventListener('change', (e) => {
     const box = e.target.closest('.item'); if (!box || e.target.dataset.f !== 'k') return;
     const x = D.items.find((y) => y.id === +box.dataset.id), old = cat(x.k);
-    x.k = e.target.value; if (!x.title || x.title === old.n) x.title = cat(x.k).n;
+    x.k = e.target.value; if (!x.title || x.title === old.n || x.title === old.e) x.title = cn(cat(x.k));
     x.type = ''; x.brand = ''; x.brandOther = ''; save(); renderItems();
   });
   $('items').addEventListener('click', (e) => {
@@ -329,17 +336,18 @@ textarea{min-height:70px}
   const subT = () => D.items.reduce((a, x) => a + num(x.qty) * num(x.price), 0);
   function total() { const t = Math.max(0, subT() - num(D.disc)); $('total').textContent = money(t); return t; }
   renderItems(); total();
-  $('clear').onclick = () => { if (D.items.length && !confirm('بدّك تمحي هالعرض وتبلّش جديد؟ (معلوماتك إنت بتضلّ)')) return; D = fresh(); save(); location.reload(); };
+  $('clear').onclick = () => { if (D.items.length && !confirm(T('هل تريد حذف هذا العرض والبدء بعرض جديد؟ (تبقى بياناتك أنت محفوظة)', 'Delete this quote and start a new one? (Your own details stay saved)'))) return; D = fresh(); save(); location.reload(); };
 
   // ---------- PDF ----------
   const brandOf = (x) => x.brand === '*' || (x.k === 'battery' && x.type === 'أسيد') ? x.brandOther : x.brand;
-  function details(x) { return [x.k === 'battery' && x.type ? 'بطارية ' + x.type : '', brandOf(x), x.spec].filter(Boolean).join(' · '); }
+  const BT = { 'ليثيوم': 'Lithium', 'جل': 'Gel', 'أسيد': 'Acid' };
+  function details(x) { return [x.k === 'battery' && x.type ? T('بطارية ' + x.type, (BT[x.type] || x.type) + ' battery') : '', brandOf(x), x.spec].filter(Boolean).join(' · '); }
   function qno() { if (!D.no) { const d = new Date(); D.no = 'Q-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); save(); } return D.no; }
   function pagesHtml() {
     const rows = D.items.filter((x) => x.title || x.spec || num(x.price));
     const per = 10, pages = Math.max(1, Math.ceil(rows.length / per));
     const t = new Date(), u = new Date(t); u.setDate(u.getDate() + D.days);
-    const dd = D.days === 1 ? 'يوم' : D.days === 2 ? 'يومين' : D.days <= 10 ? 'أيام' : 'يوم';
+    const dd = dWord(D.days);
     const wm = '<div class="wm">' + Array.from({ length: 40 }, () => `<span>MrElectroAI</span>`).join('') + '</div>';
     const coName = me.c || me.n || '—';
     const coSub = [me.c ? me.n : '', me.p ? `<bdi dir="ltr">${esc(me.p)}</bdi>` : ''].filter(Boolean).map((v, i) => i === 0 && me.c ? esc(v) : v).join(' · ');
@@ -350,19 +358,19 @@ textarea{min-height:70px}
       const part = rows.slice(pi * per, pi * per + per), last = pi === pages - 1;
       html += `<div class="pg">${wm}
         <div class="hd"><div class="co">${logo}<div><div class="cn">${esc(coName)}</div><div class="cs">${coSub}</div></div></div>
-          <div class="qt"><div class="k">عرض سعر · QUOTATION</div><div class="no">${esc(qno())}</div></div></div>
-        ${pi === 0 ? `<div class="st"><div><span>إلى</span><b>${esc(D.to.n || '—')}</b>${D.to.c ? ' · ' + esc(D.to.c) : ''}${D.to.p ? `<br><bdi dir="ltr">${esc(D.to.p)}</bdi>` : ''}</div>
-          <div><span>الموضوع</span>${esc(KIND[D.kind].sub)}</div>
-          <div><span>التاريخ / صالح لغاية</span>${esc(fmtD(t))}<br>${esc(fmtD(u))}</div></div>` : ''}
-        <div class="bd"><table><thead><tr><th>#</th><th>البيان</th><th class="num">العدد</th><th class="num">سعر الوحدة</th><th class="num">المجموع</th></tr></thead><tbody>
-        ${part.map((x, i) => `<tr><td>${String(pi * per + i + 1).padStart(2, '0')}</td><td><b>${esc(x.title || cat(x.k).n)}</b>${details(x) ? `<span class="sp"><bdi>${esc(details(x))}</bdi></span>` : ''}</td>
+          <div class="qt"><div class="k">${T('عرض سعر · QUOTATION', 'QUOTATION')}</div><div class="no">${esc(qno())}</div></div></div>
+        ${pi === 0 ? `<div class="st"><div><span>${T('إلى', 'To')}</span><b>${esc(D.to.n || '—')}</b>${D.to.c ? ' · ' + esc(D.to.c) : ''}${D.to.p ? `<br><bdi dir="ltr">${esc(D.to.p)}</bdi>` : ''}</div>
+          <div><span>${T('الموضوع', 'Subject')}</span>${esc(ksub())}</div>
+          <div><span>${T('التاريخ / صالح حتى', 'Date / valid until')}</span>${esc(fmtD(t))}<br>${esc(fmtD(u))}</div></div>` : ''}
+        <div class="bd"><table><thead><tr><th>#</th><th>${T('البيان', 'Description')}</th><th class="num">${T('العدد', 'Qty')}</th><th class="num">${T('سعر الوحدة', 'Unit price')}</th><th class="num">${T('المجموع', 'Total')}</th></tr></thead><tbody>
+        ${part.map((x, i) => `<tr><td>${String(pi * per + i + 1).padStart(2, '0')}</td><td><b>${esc(x.title || cn(cat(x.k)))}</b>${details(x) ? `<span class="sp"><bdi>${esc(details(x))}</bdi></span>` : ''}</td>
           <td class="num">${esc(num(x.qty))}</td><td class="num">${num(x.price) ? money(num(x.price)) : '—'}</td><td class="num b">${num(x.price) ? money(num(x.qty) * num(x.price)) : '—'}</td></tr>`).join('')}
         </tbody></table>
-        ${last ? `<div class="lo"><div class="tm">${D.notes ? `<h4>ملاحظات وشروط</h4><div class="nt">${esc(D.notes)}</div>` : ''}
-            <div class="vl">هالعرض صالح لمدة ${D.days} ${dd}، لغاية ${esc(fmtD(u))}.</div>
-            <div class="sg">التوقيع</div></div>
-          <div class="tot"><div><span>المجموع</span><b>${money(sub)}</b></div>${disc ? `<div><span>الحسم</span><b>-${money(disc)}</b></div>` : ''}<div class="g"><span>الإجمالي</span><b>${money(sub - disc)}</b></div></div></div>` : ''}</div>
-        <div class="ft"><span>📞 <b><bdi dir="ltr">${esc(me.p || BRAND.phone)}</bdi></b></span><span>انعمل بأداة <b>MrElectroAI</b></span><span dir="ltr">${pages > 1 ? `${pi + 1}/${pages}` : ''}</span></div>
+        ${last ? `<div class="lo"><div class="tm">${D.notes ? `<h4>${T('ملاحظات وشروط', 'Notes and terms')}</h4><div class="nt">${esc(D.notes)}</div>` : ''}
+            <div class="vl">${T(`هذا العرض صالح لمدة ${D.days} ${dd}، حتى ${esc(fmtD(u))}.`, `This quote is valid for ${D.days} ${dd}, until ${esc(fmtD(u))}.`)}</div>
+            <div class="sg">${T('التوقيع', 'Signature')}</div></div>
+          <div class="tot"><div><span>${T('المجموع', 'Subtotal')}</span><b>${money(sub)}</b></div>${disc ? `<div><span>${T('الحسم', 'Discount')}</span><b>-${money(disc)}</b></div>` : ''}<div class="g"><span>${T('الإجمالي', 'Total')}</span><b>${money(sub - disc)}</b></div></div></div>` : ''}</div>
+        <div class="ft"><span>📞 <b><bdi dir="ltr">${esc(me.p || BRAND.phone)}</bdi></b></span><span>${T('أُعدّ بأداة', 'Made with')} <b>MrElectroAI</b></span><span dir="ltr">${pages > 1 ? `${pi + 1}/${pages}` : ''}</span></div>
       </div>`;
     }
     return html;
@@ -379,33 +387,33 @@ textarea{min-height:70px}
     }
     st.innerHTML = ''; return pdf.output('blob');
   }
-  const fname = () => `عرض سعر - ${(D.to.n || 'زبون').replace(/[\\/:*?"<>|]/g, '')} - ${qno()}.pdf`;
+  const fname = () => `${T('عرض سعر', 'Quotation')} - ${(D.to.n || T('زبون', 'customer')).replace(/[\\/:*?"<>|]/g, '')} - ${qno()}.pdf`;
   function check() {
-    if (!me.n.trim()) { $('fn').focus(); return 'اكتب اسمك (المرسل).'; }
-    if (!D.to.n.trim()) { $('tn').focus(); return 'اكتب اسم الزبون (المستلم).'; }
-    if (!D.items.length) return 'زيد صنف واحد عالأقل بكبسة +.';
+    if (!me.n.trim()) { $('fn').focus(); return T('اكتب اسمك (المرسل).', 'Type your name (sender).'); }
+    if (!D.to.n.trim()) { $('tn').focus(); return T('اكتب اسم الزبون (المستلم).', 'Type the customer’s name (recipient).'); }
+    if (!D.items.length) return T('أضف صنفاً واحداً على الأقل بزرّ +.', 'Add at least one item with the + button.');
     return '';
   }
   function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
   function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d && d.length <= 8) d = '961' + d.replace(/^0/, ''); return d; }
   async function run(share) {
     const m = $('msg'), e = check(); if (e) { m.textContent = e; return; }
-    const bs = [$('dl'), $('send')]; bs.forEach((b) => b.disabled = true); m.textContent = 'عم نجهّز الـPDF…';
+    const bs = [$('dl'), $('send')]; bs.forEach((b) => b.disabled = true); m.textContent = T('جارٍ تجهيز الـPDF…', 'Preparing the PDF…');
     try {
       const blob = await buildPdf(), name = fname();
       if (share) {
         const file = new File([blob], name, { type: 'application/pdf' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'عرض سعر', text: `عرض سعر ${KIND[D.kind].sub} — ${me.c || me.n}` });
-          m.textContent = '✔ انبعت.';
+          await navigator.share({ files: [file], title: T('عرض سعر', 'Quotation'), text: T(`عرض سعر ${ksub()} — ${me.c || me.n}`, `Quotation: ${ksub()} — ${me.c || me.n}`) });
+          m.textContent = T('✔ تم الإرسال.', '✔ Sent.');
         } else {
           download(blob, name);
           const n = waNum(D.to.p);
-          m.textContent = 'نزل الملف عندك. بالواتساب اكبس 📎 وارفقو.';
-          window.open('https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(`مرحبا ${D.to.n} 👋\nمرفق عرض السعر (${qno()}).`), '_blank');
+          m.textContent = T('تم تنزيل الملف. في واتساب اضغط 📎 وأرفقه.', 'The file is downloaded. In WhatsApp tap 📎 and attach it.');
+          window.open('https://api.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(T(`مرحباً ${D.to.n} 👋\nمرفق عرض السعر (${qno()}).`, `Hello ${D.to.n} 👋\nPlease find the quotation attached (${qno()}).`)), '_blank');
         }
-      } else { download(blob, name); m.textContent = `نزل الملف: ${name}`; }
-    } catch (x) { if (x && x.name === 'AbortError') m.textContent = ''; else m.textContent = 'ما زبط الـPDF. تأكّد إنك متصل بالإنترنت وجرّب مرة تانية.'; }
+      } else { download(blob, name); m.textContent = T(`تم تنزيل الملف: ${name}`, `File downloaded: ${name}`); }
+    } catch (x) { if (x && x.name === 'AbortError') m.textContent = ''; else m.textContent = T('تعذّر إنشاء الـPDF. تأكّد من اتصالك بالإنترنت وحاول مرة أخرى.', 'Couldn’t make the PDF. Check your internet connection and try again.'); }
     bs.forEach((b) => b.disabled = false);
   }
   // شريط التجربة تحت: منرفع شريط الأزرار فوقو
@@ -417,6 +425,22 @@ textarea{min-height:70px}
   $('send').onclick = () => run(true);
 })();
 </script>
+<script>window.MEA_EN={"← الأدوات": "← Tools", "ليلي/نهاري": "Dark/light", "عرض سعر": "Professional", "احترافي": "quote", "اختر نوع العمل، واملأ بيانات المرسل والمستلم، وأضف الأصناف بزرّ +، ثم أرسل العرض PDF إلى الزبون.": "Pick the job type, fill in the sender and recipient, add items with +, then send the quote as a PDF to the customer.", "☀️ طاقة شمسية": "☀️ Solar power", "⚡ أعمال كهرباء وتحكم": "⚡ Electrical and control works", "المرسل (أنت)": "Sender (you)", "الاسم": "Name", "الشركة (اختياري)": "Company (optional)", "اسمك": "Your name", "اسم شركتك": "Your company name", "رقم هاتفك": "Your phone number", "شعار شركتك (اختياري)": "Your company logo (optional)", "اختر صورة": "Choose image", "احذف": "Remove", "المستلم (الزبون)": "Recipient (customer)", "اسم الزبون": "Customer name", "اسم شركته": "Their company", "رقم هاتفه (لترسل له على واتساب)": "Their phone (to send on WhatsApp)", "التاريخ والصلاحية": "Date and validity", "صالح لمدة (أيام)": "Valid for (days)", "عدد الأيام": "Number of days", "الأصناف": "Items", "أضف صنفاً": "Add an item", "يُختار كل صنف مرة واحدة في العرض، أمّا «صنف آخر» فتضيفه كما تشاء. والأسعار تضعها أنت.": "Each item type is picked once per quote; “Other item” can be added as often as you like. You set the prices.", "حسم (اختياري)": "Discount (optional)", "قيمة الحسم ($)": "Discount amount ($)", "ملاحظات وشروط (اختياري)": "Notes and terms (optional)", "مثلاً: 50% دفعة أولى والباقي بعد التسليم كفالة سنة على التركيب": "e.g. 50% upfront, the rest on delivery. One-year warranty on installation", "ابدأ عرضاً جديداً": "Start a new quote", "المجموع": "Total", "نزّل PDF": "Download PDF", "أرسل PDF": "Send PDF", "شعار": "Logo"};
+window.HELP = { id:'quote', at:'.lede',
+  ar:{ t:'عرض السعر', s:[
+    ['🧭','اختر نوع العمل','طاقة شمسية أو أعمال كهرباء وتحكم، فتظهر الأصناف المناسبة له.'],
+    ['👤','املأ البيانات','اسمك ورقمك وشعار شركتك (تُحفظ لك)، ثم اسم الزبون ورقمه، ومدة صلاحية العرض بتحريك الدولاب.'],
+    ['➕','أضف الأصناف','اضغط «أضف صنفاً»، واختر الماركة، واكتب التفاصيل والعدد وسعر الوحدة. يُحسب المجموع وحده، ويمكنك إضافة حسم.'],
+    ['📄','أرسل العرض','اضغط «أرسل PDF» لمشاركته مع الزبون على واتساب، أو «نزّل PDF» لحفظه.']],
+    ex:'إنفرتر 1 × 900$ + بطاريات 2 × 650$ − حسم 100$ = الإجمالي 2,100$.' },
+  en:{ t:'Customer quote', s:[
+    ['🧭','Pick the job type','Solar power or electrical and control works; the matching item types appear.'],
+    ['👤','Fill in the details','Your name, phone and logo (saved for next time), then the customer’s name and phone, and how long the quote is valid using the wheel.'],
+    ['➕','Add items','Tap “Add an item”, pick the brand, and type the details, quantity and unit price. The total adds up by itself, and you can add a discount.'],
+    ['📄','Send the quote','Tap “Send PDF” to share it with the customer on WhatsApp, or “Download PDF” to save it.']],
+    ex:'Inverter 1 × $900 + batteries 2 × $650 − $100 discount = total $2,100.' } };
+</script>
+<script src="../help.js"></script>
 <script src="../lock.js" data-tool="quote"></script>
 <script src="../../t.js" data-page="tools" defer></script>
 </body>
