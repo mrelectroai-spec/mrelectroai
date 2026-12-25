@@ -12,9 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, img: google_atd, gpu: swiftshader_indirect, v: new }
-          - { api: 34, img: google_apis, gpu: swiftshader_indirect, v: new }
-          - { api: 34, img: google_atd, gpu: swiftshader_indirect, v: old }
+          - { api: 34, img: google_atd, gpu: swiftshader_indirect, v: new, hw: "on" }
+          - { api: 34, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
+          - { api: 35, img: google_apis, gpu: swiftshader_indirect, v: new, hw: "off" }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app
       KS_PASS: 'c85a50b4e8a4f17ab2d47b6c'
@@ -37,7 +37,7 @@ jobs:
           P
           sed -i 's#<application#<application android:usesCleartextTraffic="true"#' app/src/main/AndroidManifest.xml
           # الفحص بس: رسم بلا GPU، لأن كرت الشاشة الوهمي بيوقّع WebView
-          if [ "${{ matrix.v }}" = new ]; then sed -i 's#<application#<application android:hardwareAccelerated="false"#' app/src/main/AndroidManifest.xml; fi
+          if [ "${{ matrix.hw }}" = off ]; then sed -i 's#<application#<application android:hardwareAccelerated="false"#' app/src/main/AndroidManifest.xml; fi
           chmod +x gradlew; ./gradlew assembleRelease --no-daemon --console=plain | tail -n 5
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           $BT/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk /tmp/al.apk
@@ -63,7 +63,7 @@ jobs:
           sleep 15; tail -n 30 /tmp/emu.log; pgrep -f 'avd t' > /dev/null || { echo EMULATOR_DIED; exit 1; }
           A=$ANDROID_HOME/platform-tools/adb; timeout 300 $A wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           nohup $A logcat -b all > /tmp/logcat.txt 2>/dev/null &
-          sleep 20; free -m | head -2
+          sleep 75; free -m | head -2
           $A shell 'wm dismiss-keyguard; settings put global package_verifier_enable 0; dumpsys package com.google.android.webview | grep -m1 versionName; dumpsys package com.google.android.gms | grep -m1 versionName'
       - name: Sign up, trial, uninstall, reinstall
         run: |
@@ -80,4 +80,4 @@ jobs:
           grep -iE "FATAL|AndroidRuntime|Capacitor|blockstore|chromium.*(ERROR|FATAL)|lowmemorykiller|has died|SIG(SEGV|ABRT)" /tmp/logcat.txt | grep -iE "mrelectro|Capacitor|blockstore|FATAL|chromium|SIG|system_server" | tail -n 45 | cut -c1-260
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "shots-${{ matrix.api }}-${{ matrix.img }}-${{ matrix.v }}", path: tests/emu/shots }
+        with: { name: "shots-${{ matrix.api }}-${{ matrix.img }}-${{ matrix.hw }}", path: tests/emu/shots }
