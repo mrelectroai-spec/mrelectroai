@@ -1141,7 +1141,7 @@ function labHTML(LB,name,wp){if(!LB||!LB.length)return '<div class="pli" style="
 function qrLib(){return new Promise(function(ok,no){if(window.jsQR)return ok();var sc=document.createElement('script');sc.src='jsQR.js';sc.onload=ok;sc.onerror=function(){var s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';s2.onload=ok;s2.onerror=no;document.head.appendChild(s2);};document.head.appendChild(sc);});}
 function qrCanvas(src,sw,sh,crop,max){var cw=sw*crop,ch=sh*crop,sc=Math.min(1,max/Math.max(cw,ch)),w=Math.max(1,Math.round(cw*sc)),h=Math.max(1,Math.round(ch*sc)),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,w,h);return x.getImageData(0,0,w,h);}
 function qrJs(src,sw,sh,tries){for(var k=0;k<tries.length;k++){var d=qrCanvas(src,sw,sh,tries[k][0],tries[k][1]),r=window.jsQR&&jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)return r.data;}return null;}
-var QBD=null;try{if('BarcodeDetector' in window)QBD=new BarcodeDetector({formats:['qr_code']});}catch(e){QBD=null;}
+var QBD=null;try{if(!window.Capacitor&&'BarcodeDetector' in window)QBD=new BarcodeDetector({formats:['qr_code']});}catch(e){QBD=null;}
 function qrRead(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){
   var js=function(){qrLib().then(function(){var t=qrJs(im,im.width,im.height,[[1,1600],[0.6,1200],[1,1000],[0.4,900],[1,700]]);URL.revokeObjectURL(u);ok(t);},function(){URL.revokeObjectURL(u);ok(null);});};
   if(QBD){QBD.detect(im).then(function(L){if(L&&L[0]){URL.revokeObjectURL(u);ok(L[0].rawValue);}else js();}).catch(js);}else js();};im.onerror=function(){URL.revokeObjectURL(u);no();};im.src=u;});}
@@ -1642,7 +1642,7 @@ function onb(only){if(typeof only!=='string')only='';var P={},step=0,lead=null,A
   box.innerHTML=h;
   var sk=$('oSkip');if(sk)sk.onclick=function(){if(only==='pin')ls('meaPinLater',String(Date.now()));else if(!only)ls('meaOnb','skip');close();};
   var tb=box.querySelector('.tabs');if(tb)tb.onclick=function(e){var b=e.target.closest('[data-m]');if(!b||b.dataset.m===P.mode)return;var was=P.mode;P.mode=b.dataset.m;if(F&&was!=='key'&&P.mode!=='key'){tab();F.set(P.mode);}else render();};
-  if($('oF')){F=A.form($('oF'),{lg:EN?1:0,mode:P.mode,reg:RG,lead:lead,go:'ابدأ',tab:function(m){P.mode=m;tab();},done:entered});}
+  if($('oF')){F=A.form($('oF'),{any:only==='pin',lg:EN?1:0,mode:P.mode,reg:RG,lead:lead,go:'ابدأ',tab:function(m){P.mode=m;tab();},done:entered});}
   var ac=$('oAct');if(ac){var ki=$('oK');ki.onkeydown=function(e){if(e.key==='Enter')ac.click();};
    ac.onclick=function(){var c=ki.value.trim();if(c.replace(/[^A-Za-z0-9]/g,'').length<8){$('oE').textContent='اكتب المفتاح كاملاً.';return;}if(!window.MEAPATH){$('oE').textContent='حاول بعد قليل.';return;}
     ac.disabled=true;ac.textContent='⏳ جارٍ التفعيل…';$('oE').textContent='';

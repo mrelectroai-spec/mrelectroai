@@ -13,9 +13,11 @@ function wait(p,ms){return Promise.race([p,new Promise(function(o){setTimeout(fu
 var tok=function(){return ls('meaTok')||'';},me=function(){var l=J('mea_lead');return tok()&&l?l:null;};
 
 /* ---------- كود التلفون ---------- */
-var PH;function phoneId(){if(PH===undefined)PH=wait(nat('phoneId'),4000).then(function(r){return r&&/^[0-9a-f]{64}$/.test(r.id||'')?r.id:'';}).catch(function(){return '';});return PH;}
-function phone(){return phoneId().then(function(h){return h?rpc('acc_phone',{p_h:h}).catch(function(){return null;}):null;});}
-function mark(){var m=ls('meaMk');if(!m)return;phoneId().then(function(h){if(!h)return;rpc('acc_mark',{p_h:h,p_tk:m}).then(function(){ls('meaMk',null);}).catch(function(){});});}
+// PH بيضلّ ناطر لحتى يردّ أندرويد. الشاشة بتنطر 8 ثواني بالكتير، بس mark بينطر للآخر: تلفون بطيء ما لازم يضيع تسجيلو
+var PH;function pid(){if(!PH)PH=nat('phoneId').then(function(r){return r&&/^[0-9a-f]{64}$/.test(r.id||'')?r.id:'';}).catch(function(){return '';});return PH;}
+function phoneId(){return wait(pid(),8000).then(function(h){return h||'';});}
+function phone(){return pid().then(function(h){return h?rpc('acc_phone',{p_h:h}).catch(function(){return null;}):null;});}
+var mkT=0;function mark(n){var m=ls('meaMk');if(!m)return;n=n||0;pid().then(function(h){if(!h||ls('meaMk')!==m)return;rpc('acc_mark',{p_h:h,p_tk:m}).then(function(){if(ls('meaMk')===m)ls('meaMk',null);}).catch(function(){if(n<5){clearTimeout(mkT);mkT=setTimeout(function(){mark(n+1);},3000*(n+1));}});});}
 
 /* ---------- يلّي بيرجع مع الحساب ---------- */
 var KEEP=/^((electro|classic|solar|knx)-course-v1|deye125-v1|deye5lp-v1|deye110og-v1|ivem5048-v1|spf5000es-v1|axvm3-v1|ph18-5248-v1|sum3k-v1|par-v1|bat-v1|agri-v1|meaFirst|meaProfile|meaOnb|meaAppr|simLang|solarCur|mea(Read|Unl)_.+|knxDone_.+|knxLab_.+|solarDone_.+|panelDone_.+|pjUnl_.+)$/;
@@ -78,10 +80,11 @@ function form(el,o){css();o=o||{};var FI=o.fc||'fi',L=o.lg||0,t=function(){retur
   if(q('n'))q('n').onkeydown=function(e){if(e.key==='Enter')q('p').focus();};q('p').onkeydown=function(e){if(e.key==='Enter')q('k').focus();};q('k').onkeydown=function(e){if(e.key==='Enter')q('g').click();};
   q('g').onclick=function(){keep();var d={name:V.name.trim(),cc:V.cc,num:V.num.trim(),pin:q('k').value},g=q('g'),tx=g.textContent;
    if(mode==='new'&&d.name.length<2)return er(t('اكتب اسمك.','Enter your name.','Écris ton nom.'));if(d.num.replace(/\D/g,'').length<6)return er(t('اكتب رقمك كاملاً.','Enter your full number.','Écris ton numéro complet.'));if(d.pin.length!==4)return er(t('الرقم السرّي 4 أرقام.','The PIN is 4 digits.','Le code fait 4 chiffres.'));
-   g.disabled=true;g.textContent='⏳';er('');(mode==='new'?signup:login)(d).then(function(r){if(r&&r.ok){o.done&&o.done(r,mode==='in');return;}
+   g.disabled=true;g.textContent='⏳';er('');(mode==='new'?(CAP&&!o.any?wait(phone(),8000):Promise.resolve(null)).then(function(p){return p&&p.reg?{reg:1}:signup(d);}):login(d)).then(function(r){if(r&&r.reg)return regd();if(r&&r.ok){o.done&&o.done(r,mode==='in');return;}
     g.disabled=false;g.textContent=tx;var M={exists:t('هذا الرقم مسجّل من قبل. اكتب رقمك السرّي لتدخل.','This number is already registered. Enter your PIN to log in.','Ce numéro est déjà enregistré. Entre ton code pour te connecter.'),none:t('هذا الرقم غير مسجّل. تأكّد من البلد والرقم.','This number is not registered. Check the country and number.','Ce numéro n’est pas enregistré. Vérifie le pays et le numéro.'),pin:t('الرقم السرّي غير صحيح.','Wrong PIN.','Code incorrect.'),locked:t('محاولات كثيرة. حاول لاحقاً، أو تواصل مع أنور.','Too many tries. Try later, or contact Anwar.','Trop d’essais. Réessaie plus tard ou contacte Anwar.'),weak:t('هذا الرقم سهل التخمين. اختر غيره.','That PIN is easy to guess. Choose another.','Ce code est trop facile. Choisis-en un autre.'),phone:t('الرقم غير صحيح. تأكّد من البلد والرقم.','That number is not valid. Check the country and number.','Numéro invalide. Vérifie le pays et le numéro.'),name:t('اكتب اسمك.','Enter your name.','Écris ton nom.')},m=M[r&&r.code]||t('حاول بعد قليل.','Try again shortly.','Réessaie dans un instant.');
     if(r&&r.code==='exists'){mode='in';note=m;o.tab&&o.tab('in');return draw();}er(m);}).catch(function(){g.disabled=false;g.textContent=tx;er(t('لا يوجد اتصال بالإنترنت.','No internet connection.','Pas de connexion Internet.'));});};}
- draw();return{set:function(m){keep();mode=m;note='';draw();},say:function(m){note=m;draw();},reg:function(){o.reg=true;if(mode==='new'){mode='in';note=t('هذا الهاتف مسجّل من قبل. سجّل دخولك.','This phone is already registered. Log in.','Ce téléphone est déjà enregistré. Connecte-toi.');o.tab&&o.tab('in');}draw();}};}
+ function regd(){o.reg=true;if(mode==='new'){mode='in';note=t('هذا الهاتف مسجّل من قبل. سجّل دخولك.','This phone is already registered. Log in.','Ce téléphone est déjà enregistré. Connecte-toi.');o.tab&&o.tab('in');}draw();}
+ draw();return{set:function(m){keep();mode=m;note='';draw();},say:function(m){note=m;draw();},reg:regd};}
 
 document.addEventListener('visibilitychange',function(){if(document.hidden)sync();});setInterval(sync,60000);
 window.MEAACC={me:me,app:CAP,signup:signup,login:login,restore:restore,refresh:refresh,logout:logout,del:del,setPin:setPin,setName:setName,addKey:addKey,phone:phone,phoneId:phoneId,trial:trial,sync:sync,form:form,CC:CC,rpc:rpc};
