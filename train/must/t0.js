@@ -1,4 +1,4 @@
-window.DEMO={"total":28,"pr":["بطارية ليثيوم جديدة","تخفيف فاتورة الدولة","عيادة Backup","موتور الحي","فنّي قبلك خربط كل شي"],"more":[[0,"باقي الشاشة"],[0,"صفحات القراءة الـ 7"],[2,"02 AC input range"],[2,"03 Output voltage"],[2,"04 Output frequency"],[2,"05 Solar priority"],[5,"06 Overload bypass"],[5,"07 Overload restart"],[5,"08 Temperature restart"],[7,"09 الضخّ عالشبكة"],[2,"10 Charger priority"],[3,"11 Max charging current"],[3,"13 Utility charging current"],[3,"14 Battery type"],[3,"17 و18 فولت الشحن"],[3,"19 Low DC cut-off"],[4,"20 Stop discharging"],[4,"21 Back to battery"],[6,"22 و23 الشاشة"],[6,"24 و25 و27 الصوت والسجلّ"],[1,"Reset لبرمجة المعمل"],[8,"التنبيهات (فوق 60)"],[8,"أعطال بتحلّها بإيدك"],[8,"أعطال الصيانة"]],"pitch":"","get":[]};window.NOSAVE=1;
+window.DEMO={"total":28,"pr":["بطارية ليثيوم جديدة","تخفيف فاتورة كهرباء الدولة","عيادة Backup","مولّد الحيّ","أفسد فنيّ قبلك كل شيء"],"more":[[0,"بقية الشاشة"],[0,"صفحات القراءة الـ 7"],[2,"02 AC input range"],[2,"03 Output voltage"],[2,"04 Output frequency"],[2,"05 Solar priority"],[5,"06 Overload bypass"],[5,"07 Overload restart"],[5,"08 Temperature restart"],[7,"09 الضخّ إلى الشبكة"],[2,"10 Charger priority"],[3,"11 Max charging current"],[3,"13 Utility charging current"],[3,"14 Battery type"],[3,"17 و18 فولت الشحن"],[3,"19 Low DC cut-off"],[4,"20 Stop discharging"],[4,"21 Back to battery"],[6,"22 و23 الشاشة"],[6,"24 و25 و27 الصوت والسجلّ"],[1,"Reset إلى برمجة المصنع"],[8,"التنبيهات (فوق 60)"],[8,"أعطال تحلّها بيدك"],[8,"أعطال الصيانة"]],"pitch":"","get":[]};window.NOSAVE=1;
 // MUST PH18-5248 PRO: البرامج، الشاشة، والطاقة. الأرقام والرموز من كتاب الجهاز
 const FACT={1:'SUb',2:'APL',3:230,4:50,5:'bLU',6:'bYE',7:'Lrd',8:'trd',9:'Grd',10:'SNU',11:80,13:30,14:'AGn',17:56.4,18:54,19:40.8,20:46,21:54,22:'PtE',23:'LOF',24:'bON',25:'AOF',27:'FON'};
 const PROG=[0,1,2,3,4,5,6,7,8,9,10,11,13,14,17,18,19,20,21,22,23,24,25,27];
@@ -7,7 +7,7 @@ const OPT={1:['SUb','SbU','SOL','UtI'],2:['APL','UPS','vdE','GEN'],3:[220,230,24
 const RNG={11:[1,140,1],13:[1,60,1],17:[48,58.4,.1],18:[48,58.4,.1],19:[40,48,.1],20:[44,58,.1],21:[44,58,.1]};
 const UNIT={3:'V',11:'A',13:'A',17:'V',18:'V',19:'V',20:'V',21:'V'};
 const TW=()=>false,K=(P,n)=>n,PN=n=>+n,usr=P=>P[14]=='USE'||P[14]=='LI';
-const locked=(P,n)=>(n==17||n==18||n==19)&&!usr(P)?'هالبرنامج بينفتح لمّا 14 يكون LI أو USE':'';
+const locked=(P,n)=>(n==17||n==18||n==19)&&!usr(P)?'هذا البرنامج يُفتح عندما يكون 14 على LI أو USE':'';
 const shift=(n,v,d)=>{if(OPT[n]){const o=OPT[n],i=o.indexOf(v);return typeof v=='number'?o[Math.max(0,Math.min(o.length-1,i+d))]:o[(i-d+o.length)%o.length]}
   const[a,b,s]=RNG[n];return Math.min(b,Math.max(a,+(v+d*s).toFixed(1)))};
 const p2=n=>String(n).padStart(2,'0');
@@ -31,13 +31,13 @@ function step(P,f,dt=0,rt=0){
   const fin=(pc,uc)=>{f.pc=pc>.01;f.uc=uc>.01;f.pa=amp(pc);if(f.bat<-.005){f.a=amp(-f.bat);f.U=Math.min(cv,o+f.a*RC)}else if(f.bat>.005){f.a=f.bat*1000/(o-f.bat*1000/o*RD);f.U=o-f.a*RD}else f.U=f.full&&(pv||f.ac)?Math.min(fl,cv):o;
     if(dt)f.soc=Math.max(0,Math.min(100,f.soc-f.bat*dt/KWH*100))};
   if(!f.on){Object.assign(f,{fault:0,ov:0,rs:0,down:false,sbu:false,sun:undefined,Ul:o});const pc=Math.min(pv,mP),uc=chg(pc);f.pv=pc;f.grid=uc/EFF;f.bat=-pc-uc;fin(pc,uc);
-    f.note=f.live?`الجهاز مطفي من ON / OFF، والبيت بلا كهربا.${f.bat<-.01?' بس بعدو عم يشحن البطارية':''}`:'الجهاز مطفي، وما في دولة ولا شمس، فالشاشة طافية';return f}
+    f.note=f.live?`الجهاز مطفأ من ON / OFF، والبيت بلا كهرباء.${f.bat<-.01?' لكنه ما زال يشحن البطارية':''}`:'الجهاز مطفأ، ولا توجد كهرباء دولة ولا شمس، فالشاشة مطفأة';return f}
   if(f.fault){if(f.fault==7&&P[7]=='LrE'){f.rs+=rt;if(f.rs>=6){f.fault=0;f.rs=0;f.ov=0}}
-    if(f.fault){f.note=f.fault==7?(P[7]=='LrE'?'عطل 07: الحمل زاد وطوّل. رح يرجع يجرّب لحالو':'عطل 07: الحمل زاد وطوّل، والبيت انقطع. خفّف الحمل، وطفّي الجهاز وشغّلو'):'الجهاز واقف على عطل';return f}}
+    if(f.fault){f.note=f.fault==7?(P[7]=='LrE'?'عطل 07: زاد الحمل واستمر. سيعيد المحاولة تلقائياً':'عطل 07: زاد الحمل واستمر، وانقطعت الكهرباء عن البيت. خفّف الحمل، وأطفئ الجهاز وشغّله'):'الجهاز متوقّف على عطل';return f}}
   const by=P[1]=='SbU'||P[1]=='SOL';let line=false;
-  if(f.ac){if(!by)line=true;else{if(f.sbu){if(wasU>=P[21]||f.full)f.sbu=false}else if(wasU<=P[20])f.sbu=true;line=f.sbu||(P[1]=='SOL'&&!pv);if(P[20]>=P[21])N.push('برنامج 20 مش أقل من 21، فالجهاز عم ينطّ بين الدولة والبطارية')}
+  if(f.ac){if(!by)line=true;else{if(f.sbu){if(wasU>=P[21]||f.full)f.sbu=false}else if(wasU<=P[20])f.sbu=true;line=f.sbu||(P[1]=='SOL'&&!pv);if(P[20]>=P[21])N.push('برنامج 20 ليس أقل من 21، فالجهاز يتنقّل باستمرار بين كهرباء الدولة والبطارية')}
     if(f.down)line=true;
-    if(!line&&ld>=RATE*1.1&&P[6]=='bYE')f.obp=true;if(ld<=RATE)f.obp=false;if(f.obp){line=true;N.push('الحمل زاد، فنقل البيت عالدولة (برنامج 06)')}}else f.obp=false;
+    if(!line&&ld>=RATE*1.1&&P[6]=='bYE')f.obp=true;if(ld<=RATE)f.obp=false;if(f.obp){line=true;N.push('زاد الحمل، فنقل البيت إلى كهرباء الدولة (برنامج 06)')}}else f.obp=false;
   // عتبة برنامج 05: تحتها الشمس بس تشحن
   const lim=P[5]=='bLU'?P[21]:P[20];if(f.sun){if(wasU<lim-1.5&&!f.full)f.sun=false}else if(wasU>=lim||f.full)f.sun=true;
   let pl=0,pc=0,uc=0,d=0,ex=0;const tie=P[9]=='GrE'&&f.ac&&c.grid;
@@ -46,22 +46,22 @@ function step(P,f,dt=0,rt=0){
     uc=ex>.01?0:chg(pc);f.grid=ld-pl+uc/EFF;f.out=v;f.ov=0;f.pv=pl/EFF+pc+ex/EFF;
   }else{
     const L=ld/EFF+.04;let p0=Math.min(pv,L);d=L-p0;pc=Math.min(pv-p0,mP);f.out=P[3];pl=p0;
-    if(f.down){const u=o+amp(Math.min(pv,mP))*RC;if(u>=Math.max(46,cut+2))f.down=false;else{pc=Math.min(pv,mP);pl=0;d=0;f.out=0;N.push('البطارية فضيت والجهاز وقّف. بدها شمس أو دولة أو موتور لترجع')}}
-    if(f.out&&ld>=RATE*1.1){f.ov+=rt;if(f.ov>=(q>=1.5?5:10)){f.fault=7;f.rs=0;f.out=0;f.note='عطل 07: الحمل زاد وطوّل، والبيت انقطع';f.Ul=o;return f}}else f.ov=0;
+    if(f.down){const u=o+amp(Math.min(pv,mP))*RC;if(u>=Math.max(46,cut+2))f.down=false;else{pc=Math.min(pv,mP);pl=0;d=0;f.out=0;N.push('فرغت البطارية وتوقّف الجهاز. تحتاج إلى شمس أو كهرباء دولة أو مولّد لتعود')}}
+    if(f.out&&ld>=RATE*1.1){f.ov+=rt;if(f.ov>=(q>=1.5?5:10)){f.fault=7;f.rs=0;f.out=0;f.note='عطل 07: زاد الحمل واستمر، وانقطعت الكهرباء عن البيت';f.Ul=o;return f}}else f.ov=0;
     if(tie&&f.out&&f.sun&&P[1]=='SbU'){const sp=pv-pl-pc,room=Math.max(0,RATE-ld),b=Math.min(1,Math.max(0,room-sp*EFF));ex=Math.min(room,sp*EFF+b*EFF);const fromB=Math.max(0,ex/EFF-sp);if(fromB>.01){d+=fromB+pc;ex+=0;pc=0;d=Math.max(0,L+ex/EFF-pv);}f.pv=Math.min(pv,L+ex/EFF)}else f.pv=pl+pc;
   }
   f.exp=ex;f.line=line;f.bat=d-pc-uc;f.pl=f.out?pl:0;fin(pc,uc);
-  if(!line&&f.out&&d>.01&&(f.soc<=0||f.U<=cut)){f.down=true;Object.assign(f,{out:0,bat:0,pv:0,pl:0,a:0,exp:0});N.push('البطارية وصلت لحد القطع، والجهاز وقّف')}
+  if(!line&&f.out&&d>.01&&(f.soc<=0||f.U<=cut)){f.down=true;Object.assign(f,{out:0,bat:0,pv:0,pl:0,a:0,exp:0});N.push('وصلت البطارية إلى حدّ القطع، وتوقّف الجهاز')}
   if(line&&f.down&&f.U>=Math.max(46,cut+2))f.down=false;
   f.warn=!line&&f.out&&ld>=RATE*1.1?67:!line&&(f.down||(f.bat>.01&&f.U<=wl))?64:0;f.Ul=f.U;
-  if((c.grid||c.gen)&&!f.ac)N.push(`${c.grid?'الدولة':'الموتور'} ${v}V، والجهاز رافضها ${v>=R[3]||v>R[2]?'لأنها عالية':P[2]=='UPS'||P[2]=='vdE'?'لأن برنامج 02 على '+P[2]:'لأنها واطية كتير'}`);
-  if(c.gen&&c.grid)N.push('الموتور داير عالفاضي، لأن الـ ATS عالدولة');
-  if(f.warn==67)N.push('تنبيه 67: الحمل زايد. بعد ثواني بيقطع');if(f.warn==64&&!f.down)N.push('تنبيه 64: البطارية واطية');
-  if(!N.length){const src=c.grid?'الدولة':'الموتور',g=c.grid?'ت':'ي';
-    N.push(line?(pl>.05?(f.grid-uc/EFF>.05?`الشمس و${src} عم يغذّوا البيت`:'الشمس لحالها عم تغذّي البيت'):`${src} عم ${g}غذّي البيت`):d>.03?(pl>.05?'الشمس والبطارية عم يغذّوا البيت':'البطارية لحالها عم تغذّي البيت'):'الشمس عم تغذّي البيت');
-    if(f.exp>.05)N.push(`و${f.exp.toFixed(1)} kW عم تنضخّ عالشبكة${f.bat>.05?'، حتى من البطارية':''}`);
-    if(f.pc&&f.uc)N.push(`الشمس و${src} عم يشحنوا`);else if(f.pc)N.push('والشمس عم تشحن البطارية');else if(f.uc)N.push(`و${src} عم ${g}شحن البطارية`);else if(f.full&&line)N.push('البطارية مليانة');
-    if(line&&P[1]=='SUb'&&pv&&!f.sun)N.push(`الشمس بس عم تشحن، لحد ما البطارية توصل لبرنامج ${P[5]=='bLU'?21:20}`)}
+  if((c.grid||c.gen)&&!f.ac)N.push(`${c.grid?'كهرباء الدولة':'المولّد'} ${v}V، والجهاز يرفضها ${v>=R[3]||v>R[2]?'لأنها مرتفعة':P[2]=='UPS'||P[2]=='vdE'?'لأن برنامج 02 على '+P[2]:'لأنها منخفضة جداً'}`);
+  if(c.gen&&c.grid)N.push('المولّد يعمل بلا حمل، لأن الـ ATS على كهرباء الدولة');
+  if(f.warn==67)N.push('تنبيه 67: الحمل زائد. بعد ثوانٍ يقطع');if(f.warn==64&&!f.down)N.push('تنبيه 64: البطارية منخفضة');
+  if(!N.length){const src=c.grid?'كهرباء الدولة':'المولّد',g=c.grid?'ت':'ي';
+    N.push(line?(pl>.05?(f.grid-uc/EFF>.05?`الشمس و${src} ${g}غذّيان البيت`:'الشمس وحدها تغذّي البيت'):`${src} ${g}غذّي البيت`):d>.03?(pl>.05?'الشمس والبطارية تغذّيان البيت':'البطارية وحدها تغذّي البيت'):'الشمس تغذّي البيت');
+    if(f.exp>.05)N.push(`و${f.exp.toFixed(1)} kW تُضخّ إلى الشبكة${f.bat>.05?'، حتى من البطارية':''}`);
+    if(f.pc&&f.uc)N.push(`الشمس و${src} ${g}شحنان البطارية`);else if(f.pc)N.push('والشمس تشحن البطارية');else if(f.uc)N.push(`و${src} ${g}شحن البطارية`);else if(f.full&&line)N.push('البطارية ممتلئة');
+    if(line&&P[1]=='SUb'&&pv&&!f.sun)N.push(`الشمس فقط تشحن، حتى تصل البطارية إلى برنامج ${P[5]=='bLU'?21:20}`)}
   f.note=N.join('. ');return f}
 
 /* ---------- صفحات القراءة: [شمال، وحدة، كلمة، يمين، وحدة، كلمة، DC؟] ---------- */
@@ -115,35 +115,35 @@ function lcdSVG(o){
 ;
 // n:[مكان عالجهاز، العنوان، الشرح، حالة الشاشة؟]   q: سؤال  {k: اكبس وين | a: برمج | i: صفحة القراءة | c_: اكتب الكود | t: اعمل بالجهاز}
 const O=(n,...o)=>o.map(([v,t,s,P])=>['R',t||String(v),s,{p:n,v,P}]);
-const LESSONS=[{id:'face',g:0,name:'وجّ الجهاز',
- n:[['lcd','الشاشة','بتقرا منها، وبتبرمج منها. ما بتشتغل باللمس، كل الشغل بالكبسات.'],
- ['led0','لمبة AC / INV','خضرا ثابتة يعني البيت عالدولة. عم ترفّ يعني البيت عالبطارية أو الشمس.'],
- ['led1','لمبة CHG','صفرا وعم ترفّ: البطارية عم تشحن أو عم تفضى. يعني ما بتكفي لحالها، شوف الأسهم.'],
- ['led2','لمبة FAULT','حمرا ثابتة يعني عطل. عم ترفّ يعني تنبيه، والبيت بعدو شغّال.'],
- ['esc','MENU','كبسة بترجّعك أو بتلغي. و6 ثواني بتفتح الـ Reset.'],
- ['up','UP','يلّي قبل. وبالأرقام بيزيد.'],
- ['down','DOWN','يلّي بعد. وبالأرقام بينقّص.'],
- ['enter','ENTER','ثانيتين بيفوّتك عالبرمجة. وجوّا، كبسة بتفتح البرنامج وكبسة بتحفظ.'],
- ['sw','كبسة ON / OFF','بأسفل الجهاز. بعد عطل، طفّي وشغّل من هون.']],
- q:[{k:'led0',q:'الدولة مقطوعة والبيت شغّال. أي لمبة لازم تكون عم ترفّ بالأخضر؟'},{k:'led2',q:'البيت انقطع. أي لمبة بتقلّك إنو السبب عطل؟'},{k:'led1',q:'أي لمبة بترفّ إذا البطارية عم تشحن، وكمان إذا عم تفضى؟'},{k:'enter',q:'شو الكبسة يلّي بتفوّتك عالبرمجة؟'},{k:'esc',q:'فتحت برنامج بالغلط، وما بدّك تغيّر شي. شو بتكبس؟'},{k:'sw',q:'الجهاز وقف على عطل وحلّيت السبب. وين بتكبس ليرجع؟'},{k:'down',q:'انت ببرنامج 05 وبدّك 06. شو بتكبس؟'}]},
+const LESSONS=[{id:'face',g:0,name:'واجهة الجهاز',
+ n:[['lcd','الشاشة','منها تقرأ، ومنها تبرمج. لا تعمل باللمس، فكل العمل بالأزرار.'],
+ ['led0','لمبة AC / INV','خضراء ثابتة تعني أن البيت على كهرباء الدولة. وميضها يعني أن البيت على البطارية أو الشمس.'],
+ ['led1','لمبة CHG','صفراء وتومض: البطارية تُشحن أو تفرغ. أي أنها لا تكفي وحدها، فانظر إلى الأسهم.'],
+ ['led2','لمبة FAULT','حمراء ثابتة تعني عطلاً. وميضها يعني تنبيهاً، والبيت ما زال يعمل.'],
+ ['esc','MENU','ضغطة تعيدك أو تُلغي. و6 ثوانٍ تفتح الـ Reset.'],
+ ['up','UP','السابق. وفي الأرقام يزيد.'],
+ ['down','DOWN','التالي. وفي الأرقام ينقص.'],
+ ['enter','ENTER','ثانيتان تُدخلانك إلى البرمجة. وفي الداخل، ضغطة تفتح البرنامج وضغطة تحفظ.'],
+ ['sw','زرّ ON / OFF','أسفل الجهاز. بعد العطل، أطفئ وشغّل من هنا.']],
+ q:[{k:'led0',q:'كهرباء الدولة مقطوعة والبيت يعمل. أيّ لمبة يجب أن تومض بالأخضر؟'},{k:'led2',q:'انقطعت الكهرباء عن البيت. أيّ لمبة تخبرك أن السبب عطل؟'},{k:'led1',q:'أيّ لمبة تومض إذا كانت البطارية تُشحن، وكذلك إذا كانت تفرغ؟'},{k:'enter',q:'ما الزرّ الذي يُدخلك إلى البرمجة؟'},{k:'esc',q:'فتحت برنامجاً بالخطأ، ولا تريد تغيير شيء. ماذا تضغط؟'},{k:'sw',q:'توقّف الجهاز على عطل وعالجت السبب. أين تضغط ليعود؟'},{k:'down',q:'أنت في برنامج 05 وتريد 06. ماذا تضغط؟'}]},
 {id:'icons',g:0,name:'خريطة الطاقة',demo:1,
  n:[['sun','الشمس','الألواح فيها فولت.'],
- ['pv','الألواح','واصلة عالجهاز.'],
- ['dcdc','DC / DC','شاحن الشمس شغّال.'],
- ['dcac','DC / AC','الـ Inverter شغّال: عم يعمل كهربا، أو عم يشحن من الدولة، أو عم يضخّ عالشبكة.'],
+ ['pv','الألواح','موصولة بالجهاز.'],
+ ['dcdc','DC / DC','شاحن الشمس يعمل.'],
+ ['dcac','DC / AC','الـ Inverter يعمل: يُنتج كهرباء، أو يشحن من كهرباء الدولة، أو يضخّ إلى الشبكة.'],
  ['bat','البطارية','4 خطوط، كل خط ربع.'],
  ['sla','SLA','الجهاز مبرمج على بطارية أسيد.'],
  ['li','LI','الجهاز مبرمج على ليثيوم.'],
- ['home','البيت','في كهربا طالعة عالبيت.'],
- ['byp','BYPASS','الدولة رايحة دغري عالبيت.'],
- ['tow','الدولة','في كهربا عمدخل الـ AC، والجهاز قابلها.']],
- q:[{k:'dcdc',q:'الألواح واصلة، بس كيف بتعرف إنو شاحن الشمس عم يشتغل؟'},{k:'byp',q:'أي كلمة بتقلّك إنو البيت عم ياكل من الدولة دغري؟'},{k:'sla',q:'الزبون عندو ليثيوم، والشاشة عم تقول إنو الجهاز بعدو على أسيد. أي رمز فضحو؟'},{k:'tow',q:'وين بتعرف إذا الجهاز قابل الدولة؟'},{k:'dcac',q:'الدولة مقطوعة. أي مربّع لازم يكون ضاوي ليكون في كهربا؟'},{k:'bat',q:'وين بتشوف قديش باقي بالبطارية بنظرة وحدة؟'}]},
-{id:'enter',g:1,name:'كيف بتفوت وبتحفظ',
- n:[['enter','فوت عالبرمجة','من أي صفحة، ضلّ كابس ENTER ثانيتين.',{i:0}],['C','رقم البرنامج','بالنص بين القوسين. بيبلّش من 00.',{p:0}],['down','نقّل','DOWN للبرنامج يلّي بعدو، وUP للّي قبلو.',{p:3}],['enter','افتح البرنامج','كبسة ENTER. القيمة يمين بتصير ترفّ.',{p:1,v:'SUb',b:1}],['up','غيّر','UP أو DOWN لتختار. ضلّ كابس ليمشي أسرع.',{p:1,v:'SbU',b:1}],['enter','احفظ','ENTER مرّة تانية. إذا كبست MENU بدالها، ما بينحفظ شي.',{p:1,v:'SbU'}],['esc','اطلع','MENU بترجّعك لصفحات القراءة. وENTER عـ 00 كمان.',{p:0}]],
- q:[{m:'set',q:'فوت عالبرمجة.'},{pr:5,q:'وصّل على برنامج 05، بلا ما تفتحو.'},{a:{1:'SbU'},st:'i',q:'حط برنامج 01 على SbU واحفظ.'},{m:'info',s:{p:4},q:'انت جوّا البرمجة. ارجع لصفحات القراءة بلا ما تغيّر شي.'}]},
-{id:'p01',g:2,p:1,name:'01 Output source',n:[['C','01','مين بيغذّي البيت أول. أهم برنامج بالجهاز.',{p:1,v:'SUb'}],...O(1,['SUb','','الشمس أول، والدولة بتكمّل. البطارية بس لمّا تقطع الدولة. هيك بيجي من المعمل.'],['SbU','','الشمس والبطارية سوا، نهار وليل. الدولة بس لمّا البطارية تنزل لبرنامج 20، وبيرجع عالبطارية عند 21.'],['SOL','','متل SbU، بس لازم يكون في شمس. أول ما تغيب، بيرجع عالدولة.'],['UtI','','الدولة أول. الشمس والبطارية بس لمّا تقطع.'])],
- q:[{a:{1:'SbU'},q:'زبون عندو بطارية كبيرة، وبدّو يعيش عليها نهار وليل ويدفع أقل شي للدولة.'},{s:{1:'SbU'},a:{1:'SUb'},q:'زبون بدّو يستفيد من الشمس بالنهار، بس البطارية تضلّ مليانة للقطعة.'},{a:{1:'UtI'},q:'مختبر عندو دولة 24 ساعة ببلاش. الشمس بس تشحن البطارية، والبطارية بس للطوارئ.'},{s:{1:'SbU'},a:{1:'SOL'},q:'بدّو الشمس والبطارية يغذّوا بالنهار، بس أول ما تغيب الشمس يرجع عالدولة لحالو.'}]}];
-const GROUPS=['قراءة الجهاز','الدخول والـ Reset','مين بيغذّي ومين بيشحن','البطارية','التنقّل','الحماية','الشاشة والصوت','الضخّ عالشبكة','الأعطال'];
+ ['home','البيت','توجد كهرباء خارجة إلى البيت.'],
+ ['byp','BYPASS','كهرباء الدولة تذهب مباشرة إلى البيت.'],
+ ['tow','كهرباء الدولة','توجد كهرباء على مدخل الـ AC، والجهاز يقبلها.']],
+ q:[{k:'dcdc',q:'الألواح موصولة، لكن كيف تعرف أن شاحن الشمس يعمل؟'},{k:'byp',q:'أيّ كلمة تخبرك أن البيت يستهلك من كهرباء الدولة مباشرة؟'},{k:'sla',q:'لدى الزبون ليثيوم، والشاشة تقول إن الجهاز ما زال على أسيد. أيّ رمز كشفه؟'},{k:'tow',q:'أين تعرف إن كان الجهاز يقبل كهرباء الدولة؟'},{k:'dcac',q:'كهرباء الدولة مقطوعة. أيّ مربّع يجب أن يكون مضاءً لتوجد كهرباء؟'},{k:'bat',q:'أين ترى كم بقي في البطارية بنظرة واحدة؟'}]},
+{id:'enter',g:1,name:'كيف تدخل وتحفظ',
+ n:[['enter','ادخل إلى البرمجة','من أيّ صفحة، استمر بالضغط على ENTER لمدة ثانيتين.',{i:0}],['C','رقم البرنامج','في الوسط بين القوسين. يبدأ من 00.',{p:0}],['down','التنقّل','DOWN للبرنامج التالي، وUP للسابق.',{p:3}],['enter','افتح البرنامج','ضغطة ENTER. تبدأ القيمة على اليمين بالوميض.',{p:1,v:'SUb',b:1}],['up','التغيير','UP أو DOWN لتختار. استمر بالضغط ليتحرّك أسرع.',{p:1,v:'SbU',b:1}],['enter','الحفظ','ENTER مرّة ثانية. إذا ضغطت MENU بدلاً منها، فلا يُحفظ شيء.',{p:1,v:'SbU'}],['esc','الخروج','MENU تعيدك إلى صفحات القراءة. وكذلك ENTER على 00.',{p:0}]],
+ q:[{m:'set',q:'ادخل إلى البرمجة.'},{pr:5,q:'اذهب إلى برنامج 05، دون أن تفتحه.'},{a:{1:'SbU'},st:'i',q:'ضع برنامج 01 على SbU واحفظ.'},{m:'info',s:{p:4},q:'أنت داخل البرمجة. عُد إلى صفحات القراءة دون أن تغيّر شيئاً.'}]},
+{id:'p01',g:2,p:1,name:'01 Output source',n:[['C','01','من يغذّي البيت أولاً. أهم برنامج في الجهاز.',{p:1,v:'SUb'}],...O(1,['SUb','','الشمس أولاً، وكهرباء الدولة تكمّل. البطارية فقط عندما تنقطع كهرباء الدولة. هكذا يأتي من المصنع.'],['SbU','','الشمس والبطارية معاً، نهاراً وليلاً. كهرباء الدولة فقط عندما تنزل البطارية إلى برنامج 20، ويعود إلى البطارية عند 21.'],['SOL','','مثل SbU، لكن يجب أن توجد شمس. ما إن تغيب، يعود إلى كهرباء الدولة.'],['UtI','','كهرباء الدولة أولاً. الشمس والبطارية فقط عند انقطاعها.'])],
+ q:[{a:{1:'SbU'},q:'زبون لديه بطارية كبيرة، ويريد أن يعيش عليها ليلاً ونهاراً ويدفع أقل ما يمكن لكهرباء الدولة.'},{s:{1:'SbU'},a:{1:'SUb'},q:'زبون يريد الاستفادة من الشمس في النهار، لكن أن تبقى البطارية ممتلئة للانقطاع.'},{a:{1:'UtI'},q:'مختبر لديه كهرباء دولة 24 ساعة مجاناً. الشمس فقط تشحن البطارية، والبطارية للطوارئ فقط.'},{s:{1:'SbU'},a:{1:'SOL'},q:'يريد أن تغذّي الشمس والبطارية في النهار، لكن ما إن تغيب الشمس يعود إلى كهرباء الدولة تلقائياً.'}]}];
+const GROUPS=['قراءة الجهاز','الدخول والـ Reset','من يغذّي ومن يشحن','البطارية','التنقّل','الحماية','الشاشة والصوت','الضخّ إلى الشبكة','الأعطال'];
 const PROJECTS=[];
 
 ;
@@ -202,14 +202,14 @@ let AC;const beep=(ms=100,n=1)=>{if(!D.snd||V.P[24]!='bON')return;try{AC??=new(w
 
 /* ---------- الكبسات ---------- */
 function press(k,rep){
-  if(!V.f.live)return toast('الشاشة طافية. شغّل الجهاز، أو وصّل دولة أو شمس');
+  if(!V.f.live)return toast('الشاشة مطفأة. شغّل الجهاز، أو صِل كهرباء الدولة أو الشمس');
   V.idle=0;if(V.off){V.off=false;return draw()}
   if(!rep)beep();const P=V.P,d=k=='up'?1:-1;
-  if(V.mode=='info'){if(k=='up'||k=='down')V.i=(V.i-d+7)%7;else if(HOLD>1e3)toast(k=='enter'?'ضلّ كابس ENTER ثانيتين لتفوت عالبرمجة':'ضلّ كابس MENU 6 ثواني لتفوت عالـ Reset')}
-  else if(V.mode=='rs'){if(k=='up'||k=='down')V.v=V.v=='rSt'?'nrt':'rSt';else if(k=='esc'){V.v=null;V.mode='info'}else{const y=V.v=='rSt';if(y&&window.NOSAVE&&V.ro!==0){V.v=null;V.mode='info';draw();return noSave()}if(y){V.P=clone(FACT);V.f.rst=1;step(V.P,V.f);toast('رجع الجهاز لبرمجة المعمل')}V.v=null;V.mode='info';V.flow&&V.flow();y&&V.changed&&V.changed()}}
+  if(V.mode=='info'){if(k=='up'||k=='down')V.i=(V.i-d+7)%7;else if(HOLD>1e3)toast(k=='enter'?'استمر بالضغط على ENTER لمدة ثانيتين لتدخل إلى البرمجة':'استمر بالضغط على MENU لمدة 6 ثوانٍ لتدخل إلى الـ Reset')}
+  else if(V.mode=='rs'){if(k=='up'||k=='down')V.v=V.v=='rSt'?'nrt':'rSt';else if(k=='esc'){V.v=null;V.mode='info'}else{const y=V.v=='rSt';if(y&&window.NOSAVE&&V.ro!==0){V.v=null;V.mode='info';draw();return noSave()}if(y){V.P=clone(FACT);V.f.rst=1;step(V.P,V.f);toast('عاد الجهاز إلى برمجة المصنع')}V.v=null;V.mode='info';V.flow&&V.flow();y&&V.changed&&V.changed()}}
   else if(V.mode=='set'){if(k=='esc')V.mode='info';else if(k=='enter'){const L=locked(P,V.p);if(!V.p)V.mode='info';else if(L)toast(L);else{V.v=P[V.p];V.mode='edit'}}
     else V.p=PROG[(PROG.indexOf(V.p)-d+PROG.length)%PROG.length]}
-  else{if(k=='esc'){V.v=null;V.mode='set';toast('ما انحفظ شي')}else if(k=='enter'){if(window.NOSAVE&&V.ro!==0&&V.ro!==V.p){V.v=null;V.mode='set';draw();return noSave()}P[V.p]=V.v;V.v=null;V.mode='set';toast('انحفظ');step(P,V.f);V.flow&&V.flow();V.changed&&V.changed()}else V.v=shift(V.p,V.v,d)}
+  else{if(k=='esc'){V.v=null;V.mode='set';toast('لم يُحفظ شيء')}else if(k=='enter'){if(window.NOSAVE&&V.ro!==0&&V.ro!==V.p){V.v=null;V.mode='set';draw();return noSave()}P[V.p]=V.v;V.v=null;V.mode='set';toast('حُفظ');step(P,V.f);V.flow&&V.flow();V.changed&&V.changed()}else V.v=shift(V.p,V.v,d)}
   draw()}
 let hold=null;const stop=()=>{if(!hold)return;clearTimeout(hold.t);hold.b.classList.remove('hd','ent');const h=hold;hold=null;if(HK.includes(h.k)&&!h.done)press(h.k)};
 const down=(b)=>{const k=b.dataset.key;stop();if(V.block)return;b.classList.add('hd');hold={k,b};
@@ -223,14 +223,14 @@ app.addEventListener('click',e=>{const d=e.target.closest('.dev');if(!d)return;i
   if(e.target.closest('#pwr')&&!V.block){V.f.on=!V.f.on;V.mode='info';V.v=null;V.i=0;if(V.f.on)beep(400);step(V.P,V.f);V.flow&&V.flow();draw();V.changed&&V.changed()}});
 
 /* ---------- لوحة التحكّم ---------- */
-const KN={pv:['الشمس',0,5,'kW',.1],load:['سحب البيت',0,8,'kW',.1],vac:['فولت الدولة',80,290,'V',1]};
+const KN={pv:['الشمس',0,5,'kW',.1],load:['سحب البيت',0,8,'kW',.1],vac:['فولت كهرباء الدولة',80,290,'V',1]};
 const panel=()=>`<section class="pan" aria-label="لوحة التحكّم">${Object.entries(KN).map(([k,[t,a,b]])=>`<div class="kb"><div class="knob" data-kn="${k}" role="slider" tabindex="0" aria-label="${t}" aria-valuemin="${a}" aria-valuemax="${b}"><svg viewBox="0 0 100 100"><path class="tr" d="M21.700 78.300A40 40 0 1 1 78.300 78.300"/><path class="fl" d="M21.700 78.300A40 40 0 1 1 78.300 78.300" pathLength="100"/><g class="hd"><circle cx="50" cy="50" r="30"/><path d="M50 24v11"/></g></svg><b></b></div><span>${t}</span></div>`).join('')}
- <div class="tgs"><button class="tg" data-sw="grid"><span>الدولة</span><i></i></button><button class="tg" data-sw="gen"><span>الموتور</span><i></i></button><button class="tg" data-sw="snd"><span>الصوت</span><i></i></button></div><p id="nt_"></p></section>`;
+ <div class="tgs"><button class="tg" data-sw="grid"><span>الشبكة</span><i></i></button><button class="tg" data-sw="gen"><span>المولّد</span><i></i></button><button class="tg" data-sw="snd"><span>الصوت</span><i></i></button></div><p id="nt_"></p></section>`;
 function power(){
   const c=V.f.ctl;V.live=true;
   const ui=()=>{for(const k in KN){const e=$(`[data-kn=${k}]`);if(!e)return;const[,a,b,u]=KN[k],q=(c[k]-a)/(b-a);e.querySelector('.hd').setAttribute('transform',`rotate(${-135+270*q} 50 50)`);e.querySelector('.fl').style.strokeDasharray=`${q*100} 200`;e.querySelector('b').textContent=(u=='V'?Math.round(c[k]):c[k].toFixed(1))+' '+u;e.setAttribute('aria-valuenow',c[k].toFixed(1))}
     for(const k of['grid','gen','snd']){const e=$(`[data-sw=${k}]`),v=k=='snd'?D.snd:c[k];e.classList.toggle('on',v);e.setAttribute('aria-pressed',v)}};
-  V.flow=()=>{const f=V.f,am=f.vin?f.grid*1000/f.vin:0,lim=V.lim&&am>V.lim?`انتبه: السحب من الموتور ${am.toFixed(1)}A، والاشتراك ${V.lim}A. الديجنتير رح ينزل. `:'';
+  V.flow=()=>{const f=V.f,am=f.vin?f.grid*1000/f.vin:0,lim=V.lim&&am>V.lim?`انتبه: السحب من المولّد ${am.toFixed(1)}A، والاشتراك ${V.lim}A. سيفصل القاطع. `:'';
     const n=$('#nt_');if(n){const h=ar(lim+f.note+(f.on&&!f.fault?`. البطارية ${Math.round(f.soc)}%`:''));if(n._h!==h){n._h=h;n.innerHTML=h}n.classList.toggle('bad',!!(lim||f.fault||f.warn||!f.on))}ui()};
   const upd=()=>{step(V.P,V.f);V.flow();draw()};
   app.querySelectorAll('.knob').forEach(e=>{const k=e.dataset.kn,[,a,b,,s]=KN[k];let la=0;const an=ev=>{const r=e.getBoundingClientRect();return Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2)*180/Math.PI},set=v=>{c[k]=Math.max(a,Math.min(b,v));upd()};
@@ -257,30 +257,30 @@ const on=(s,f)=>app.querySelectorAll(s).forEach(b=>b.addEventListener('click',()
 const DM=window.DEMO, LOCK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const lockLi=n=>`<button class="li pay" data-pay="1"><i>${LOCK}</i><b>${ar(n)}</b></button>`;
 // العينة: بيتفرّج وبيغيّر، بس الحفظ بالنسخة الكاملة
-const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="ما انحفظ"><h2>ما انحفظ التعديل</h2><p>${ar(k?'فيك تتفرّج عكل شي بالجهاز. الحفظ بدّو مفتاح.':'فيك تتفرّج عكل شي بالجهاز. لتحفظ وتبرمج، لازم تكون مشترك بالنسخة الكاملة.')}</p><div class="row"><button class="btn go" data-c="buy">${k?'معي مفتاح':'بدي النسخة الكاملة'}</button><button class="btn" data-c="x">كمّل تفرّج</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
+const noSave=()=>{setTimeout(()=>{const p=$('#pop'),k=window.GATE?.inapp;p.innerHTML=`<div class="sheet"><div role="dialog" aria-label="لم يُحفظ"><h2>لم يُحفظ التعديل</h2><p>${ar(k?'يمكنك مشاهدة كل شيء في الجهاز. الحفظ يحتاج إلى مفتاح.':'يمكنك مشاهدة كل شيء في الجهاز. لتحفظ وتبرمج، يجب أن تكون مشتركاً في النسخة الكاملة.')}</p><div class="row"><button class="btn go" data-c="buy">${k?'لديّ مفتاح':'أريد النسخة الكاملة'}</button><button class="btn" data-c="x">تابع المشاهدة</button></div></div></div>`;p.onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c=='buy')return go(pay,'save');if(c=='x'||e.target.classList.contains('sheet'))p.innerHTML=''}},0)};
 function pay(why){home();GATE.lock(why||(nDone()==LESSONS.length?'end':'lesson'))}
 function home(){
   const d=nDone(),p=pDone(),nx=LESSONS.findIndex(l=>!D.done[l.id]);reset();
   app.innerHTML=`${window.GATE?'<a class="bk2" href="../../app/#tools">› التطبيق</a>':''}<h1 id="ttl">${ar(NAME)}</h1>${DM?'<p class="tag" style="margin:0 0 4px">'+GATE.tag+'</p>':''}${panel()}${device()}
-  ${!D.name?`<div id="who" hidden><label>اسمك<input class="tx" id="nm" autocomplete="name"></label><label>رقم الواتساب (إذا بدّك)<input class="tx" id="ph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div><div class="row"><button class="btn go" id="start">بلّش التعلّم</button></div>`:
-  `<div class="row"><button class="btn go" id="cont">${nx>=0?'كمّل: '+ar(LESSONS[nx].name):DM?'افتح النسخة الكاملة':p<5?'كمّل المشاريع':'شوف نتيجتك'}</button></div><div class="row"><button class="btn" id="rep">نتيجتي</button></div>`}
+  ${!D.name?`<div id="who" hidden><label>اسمك<input class="tx" id="nm" autocomplete="name"></label><label>رقم الواتساب (اختياري)<input class="tx" id="ph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div><div class="row"><button class="btn go" id="start">ابدأ التعلّم</button></div>`:
+  `<div class="row"><button class="btn go" id="cont">${nx>=0?'تابع: '+ar(LESSONS[nx].name):DM?'افتح النسخة الكاملة':p<5?'تابع المشاريع':'اعرض نتيجتك'}</button></div><div class="row"><button class="btn" id="rep">نتيجتي</button></div>`}
   <div class="bar" style="margin-top:20px"><i style="width:${(d+p)/((DM?DM.total:NL)+5)*100}%"></i></div>
   <details class="grp" id="pgs"><summary><b>الدروس</b><span>${d} / ${DM?DM.total:NL}</span></summary><div class="in">${GROUPS.map((t,g)=>{const a=LESSONS.map((l,i)=>[l,i]).filter(([l])=>l.g==g),mo=DM?DM.more.filter(m=>m[0]==g):[];return `<details class="grp" name="g"><summary><b>${ar(t)}</b><span>${a.filter(([l])=>D.done[l.id]).length} / ${a.length+mo.length}</span></summary>${a.map(([l,i])=>`<button class="li ${D.done[l.id]?'ok':i==nx?'now':''}" data-l="${i}" ${D.name&&isOpen(i)?'':'disabled'}><i>${D.done[l.id]?'✓':i+1}</i><b>${ar(l.name)}</b></button>`).join('')}${mo.map(m=>lockLi(m[1])).join('')}</details>`}).join('')}</div></details>
-  <details class="grp" id="prs"><summary><b>المشاريع</b><span>${p} / 5</span></summary>${PROJECTS.map((q,i)=>`<button class="li ${D.pr[q.id]?.ok?'ok':''}" data-pj="${i}" ${D.name&&pOpen(i)?'':'disabled'}><i>${D.pr[q.id]?.ok?'✓':i+1}</i><b>${ar(q.name)}</b></button>`).join('')}${DM?DM.pr.map(lockLi).join(''):'<p class="dim">بيفتحوا لمّا تخلّص كل الدروس.</p>'}</details>
-  <details class="grp"><summary><b>عن المحاكي</b><span></span></summary><p class="dim">${ar('محاكي للتدريب من MrElectroAI، مش من شركة MUST. البرامج والأرقام والرموز والأعطال من كتاب PH18-5248 PRO. النقط الزرق زيادة للتعليم. هول تقريبيين لأن الكتاب ما بيحددهم أو بيناقض حالو: حركة فولت البطارية، رينج برنامج 19، نقلات برنامج 03، قديش البطارية بتضخّ عالشبكة، ووقت ضو الشاشة. كلمات CV وFLV وCOV حطّيناهن عالشمال. المشاريع للتمرين. عند الزبون، خود الأرقام من كتاب الجهاز والبطارية.')}</p></details>${D.coach?'<p class="tag">وضع المدرّب مفتوح</p>':''}`;
+  <details class="grp" id="prs"><summary><b>المشاريع</b><span>${p} / 5</span></summary>${PROJECTS.map((q,i)=>`<button class="li ${D.pr[q.id]?.ok?'ok':''}" data-pj="${i}" ${D.name&&pOpen(i)?'':'disabled'}><i>${D.pr[q.id]?.ok?'✓':i+1}</i><b>${ar(q.name)}</b></button>`).join('')}${DM?DM.pr.map(lockLi).join(''):'<p class="dim">تُفتح عندما تُنهي كل الدروس.</p>'}</details>
+  <details class="grp"><summary><b>عن المحاكي</b><span></span></summary><p class="dim">${ar('محاكٍ للتدريب من MrElectroAI، وليس من شركة MUST. البرامج والأرقام والرموز والأعطال من دليل PH18-5248 PRO. النقاط الزرقاء إضافة للتعليم. وهذه تقريبية لأن الدليل لا يحدّدها أو يناقض نفسه: حركة فولت البطارية، ومدى برنامج 19، وتنقّلات برنامج 03، وكم تضخّ البطارية إلى الشبكة، ومدّة إضاءة الشاشة. وضعنا الكلمات CV وFLV وCOV على اليسار. المشاريع للتمرين. عند الزبون، خذ الأرقام من دليل الجهاز ودليل البطارية.')}</p></details>${D.coach?'<p class="tag">وضع المدرّب مفعّل</p>':''}`;
   power();draw(1);
-  $('#start')?.addEventListener('click',()=>{if($('#who').hidden){$('#who').hidden=false;return $('#nm').focus()}const n=$('#nm').value.trim();if(n.length<2){$('#nm').focus();return toast('اكتب اسمك أول')}D.name=n.slice(0,40);D.phone=$('#ph').value.trim().slice(0,20);save();go(learn,0)});
+  $('#start')?.addEventListener('click',()=>{if($('#who').hidden){$('#who').hidden=false;return $('#nm').focus()}const n=$('#nm').value.trim();if(n.length<2){$('#nm').focus();return toast('اكتب اسمك أولاً')}D.name=n.slice(0,40);D.phone=$('#ph').value.trim().slice(0,20);save();go(learn,0)});
   $('#cont')?.addEventListener('click',()=>nx>=0?go(learn,nx):DM?go(pay):p<5?go(project,PROJECTS.findIndex(q=>!D.pr[q.id]?.ok)):go(report));$('#rep')?.addEventListener('click',()=>go(report));
   on('[data-l]',b=>go(learn,+b.dataset.l));on('[data-pj]',b=>go(project,+b.dataset.pj));
-  on('[data-pay]',()=>go(pay));let c=0;$('#ttl').addEventListener('click',()=>{if(++c>=5&&!DM){c=0;D.coach=!D.coach;if(D.coach)D.coachUsed=true;if(!D.name)D.name='المدرّب';save();go(home);toast(D.coach?'وضع المدرّب: كل الدروس مفتوحة':'سكّر وضع المدرّب')}})}
+  on('[data-pay]',()=>go(pay));let c=0;$('#ttl').addEventListener('click',()=>{if(++c>=5&&!DM){c=0;D.coach=!D.coach;if(D.coach)D.coachUsed=true;if(!D.name)D.name='المدرّب';save();go(home);toast(D.coach?'وضع المدرّب: كل الدروس مفتوحة':'أغلق وضع المدرّب')}})}
 function setEx(x){V.P={...clone(FACT),...(x?.P||{})};V.ex=null;V.mode='info';V.v=null;V.i=0;if(!x)return;if('i'in x)V.i=x.i;if(x.rs){V.mode='rs';V.v=x.v||'nrt'}if('p'in x){V.p=x.p;V.mode=x.b?'edit':'set';V.v=x.v??null}if(x.w||x.e){V.ex=x}}
 function learn(i){
   const l=LESSONS[i],N=l.n.length;reset();V.block=true;V.demo=!!l.demo;V.nums=l;V.sel=0;
-  app.innerHTML=top_(l.name,`${i+1} / ${NL}`)+device()+`<div class="card" id="exp" aria-live="polite"></div><div class="row"><button class="btn" id="pv">يلّي قبل</button><button class="btn" id="nt">يلّي بعد</button></div><div class="row"><button class="btn go" id="quiz">هات الأسئلة</button><button class="btn" id="tryit">جرّبها بإيدك</button></div>`;back();
+  app.innerHTML=top_(l.name,`${i+1} / ${NL}`)+device()+`<div class="card" id="exp" aria-live="polite"></div><div class="row"><button class="btn" id="pv">السابق</button><button class="btn" id="nt">التالي</button></div><div class="row"><button class="btn go" id="quiz">اعرض الأسئلة</button><button class="btn" id="tryit">جرّبها بنفسك</button></div>`;back();
   V.pick=n=>{V.sel=n;const x=l.n[n];if(x[3]||!l.demo)setEx(x[3]);V.f.on=x[3]?.off?false:true;if(x[3]?.e)Object.assign(V.f,{out:0,line:false,bat:0,pv:0,uc:false});else step(V.P,V.f);draw(1);$('#exp').innerHTML=`<i>${n+1}</i><div><b>${ar(x[1])}</b><small>${n+1} من ${N}</small><p>${ar(x[2])}</p></div>`;$('#pv').disabled=!n;$('#nt').disabled=n==N-1};
   V.pick(0);$('#pv').onclick=()=>V.pick(V.sel-1);$('#nt').onclick=()=>V.pick(V.sel+1);
   $('#tryit').onclick=()=>go(free,i);$('#quiz').onclick=()=>go(quiz,i)}
-function free(i){const l=LESSONS[i];reset();V.ro=l.p||(l.id=='enter'?1:-1);app.innerHTML=top_(l.name,'جرّب')+panel()+device()+`<div class="row"><button class="btn go" id="quiz">هات الأسئلة</button><button class="btn" id="b2">ارجع للشرح</button></div>`;back();if(l.p){V.mode='set';V.p=l.p}power();draw(1);$('#quiz').onclick=()=>go(quiz,i);$('#b2').onclick=()=>go(learn,i)}
+function free(i){const l=LESSONS[i];reset();V.ro=l.p||(l.id=='enter'?1:-1);app.innerHTML=top_(l.name,'جرّب')+panel()+device()+`<div class="row"><button class="btn go" id="quiz">اعرض الأسئلة</button><button class="btn" id="b2">ارجع إلى الشرح</button></div>`;back();if(l.p){V.mode='set';V.p=l.p}power();draw(1);$('#quiz').onclick=()=>go(quiz,i);$('#b2').onclick=()=>go(learn,i)}
 const near_=(v,w)=>Array.isArray(w)?v>=w[0]&&v<=w[1]:same(v,w);
 function quiz(i){
   const l=LESSONS[i],old=LESSONS.slice(0,i).flatMap(o=>o.q.filter(q=>q.a||q.i).map(t=>({t,l:o,rev:1})));
@@ -288,49 +288,49 @@ function quiz(i){
   const next=()=>{if(k>=qs.length)return end();const it=qs[k],t=it.t,L=it.l;go(()=>{});V.ro=0;
     reset(t.s&&!t.s.p&&!('i'in t.s)?t.s:{},t.c,t.f);if(t.s?.p){V.mode='set';V.p=t.s.p}else V.p=0;if(t.rs){V.mode='rs';V.v='nrt'}if(t.s&&'i'in t.s)V.i=t.s.i;
     if((t.a&&!t.st&&!it.rev)||t.pr)V.mode='set';V.demo=!!(L.demo&&t.k);
-    app.innerHTML=top_(l.name,`سؤال ${k+1} / ${qs.length}`)+`<div class="bar"><i style="width:${k/qs.length*100}%"></i></div>${it.rev?'<span class="tag">مراجعة من درس قديم</span>':''}<p class="q">${ar(t.q)}</p>`+(t.t?panel():'')+device()+(t.c_?`<div class="row"><input class="tx" id="cd" inputmode="numeric" maxlength="2" placeholder="الكود" aria-label="الكود" dir="ltr"><button class="btn go" id="ck">افحص</button></div>`:t.k?'<p class="dim">اكبس عالمحل الصح بالجهاز.</p>':'<div class="row"><button class="btn go" id="ck">خلص، افحص</button></div>')+'<div id="fb" aria-live="polite"></div>';
+    app.innerHTML=top_(l.name,`سؤال ${k+1} / ${qs.length}`)+`<div class="bar"><i style="width:${k/qs.length*100}%"></i></div>${it.rev?'<span class="tag">مراجعة من درس قديم</span>':''}<p class="q">${ar(t.q)}</p>`+(t.t?panel():'')+device()+(t.c_?`<div class="row"><input class="tx" id="cd" inputmode="numeric" maxlength="2" placeholder="الكود" aria-label="الكود" dir="ltr"><button class="btn go" id="ck">افحص</button></div>`:t.k?'<p class="dim">اضغط على المكان الصحيح في الجهاز.</p>':'<div class="row"><button class="btn go" id="ck">انتهيت، افحص</button></div>')+'<div id="fb" aria-live="polite"></div>';
     back();if(t.t)power();if(t.c_)V.block=true;draw(1);
     const done=(ok,msg)=>{$('#toast').classList.remove('on');V.block=true;V.live=false;V.tap=V.tap?()=>{}:null;if(!ok){bad.push(t.q);const E=D.err[L.id]??={};E[t.q]=(E[t.q]||0)+1;save()}
-      $('#ck')&&($('#ck').disabled=true);$('#fb').innerHTML=`<div class="why"><b style="color:${ok?'var(--g)':'var(--bad)'}">${ok?'صح':'غلط'}</b><br>${ar(msg)}</div><div class="row"><button class="btn go" id="nx">${k+1<qs.length?'يلّي بعدو':'خلّصت'}</button></div>`;$('#nx').onclick=()=>{k++;next()};$('#nx').scrollIntoView({block:'nearest'})};
-    if(t.k)V.tap=e=>{const ks=L.n.map(x=>x[0]),[g,X,Y]=near(e,[...new Set(ks)]);if(!g)return toast('اكبس عمحل بالجهاز');const x=L.n.find(x=>x[0]==g),ok=g==t.k;$('.dev').insertAdjacentHTML('beforeend',bg(X,Y,ok?'✓':'✗',!ok));done(ok,ok?`${x[1]}: ${x[2]}`:`كبست على ${x[1]}. هيدي: ${x[2]}`)};
+      $('#ck')&&($('#ck').disabled=true);$('#fb').innerHTML=`<div class="why"><b style="color:${ok?'var(--g)':'var(--bad)'}">${ok?'صحيح':'خطأ'}</b><br>${ar(msg)}</div><div class="row"><button class="btn go" id="nx">${k+1<qs.length?'التالي':'انتهيت'}</button></div>`;$('#nx').onclick=()=>{k++;next()};$('#nx').scrollIntoView({block:'nearest'})};
+    if(t.k)V.tap=e=>{const ks=L.n.map(x=>x[0]),[g,X,Y]=near(e,[...new Set(ks)]);if(!g)return toast('اضغط على مكان في الجهاز');const x=L.n.find(x=>x[0]==g),ok=g==t.k;$('.dev').insertAdjacentHTML('beforeend',bg(X,Y,ok?'✓':'✗',!ok));done(ok,ok?`${x[1]}: ${x[2]}`:`ضغطت على ${x[1]}. هذه: ${x[2]}`)};
     else $('#ck').onclick=()=>{
-      if(t.c_){const v=$('#cd').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!v)return toast('اكتب الكود أول');const w=(L.n.find(x=>x[1].startsWith(t.c_))||L.n.find(x=>x[1].includes(t.c_)));return done(+v==+t.c_,+v==+t.c_?`${w[1]}. ${w[2]}`:'مش هيدا الكود. ارجع للشرح وشوف كل كود لشو')}
+      if(t.c_){const v=$('#cd').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!v)return toast('اكتب الكود أولاً');const w=(L.n.find(x=>x[1].startsWith(t.c_))||L.n.find(x=>x[1].includes(t.c_)));return done(+v==+t.c_,+v==+t.c_?`${w[1]}. ${w[2]}`:'ليس هذا هو الكود. عُد إلى الشرح وانظر لأيّ شيء كل كود')}
       if(t.t){const ok=!!t.t(V.f);return done(ok,ok?V.f.note:t.h)}
-      if(V.mode=='edit')return toast('القيمة بعدها عم ترفّ. احفظها بـ ENTER أول');
-      if(t.i){const ok=V.mode=='info'&&t.i.includes(V.i);return done(ok,ok?'وصلت عالصفحة الصح':'مش هيدي الصفحة. شوف الوحدة جنب كل رقم')}
-      if(t.m)return done(V.mode==t.m,V.mode==t.m?'تمام':t.m=='set'?'ضلّ كابس ENTER ثانيتين من صفحات القراءة':'MENU بترجّعك لصفحات القراءة');
-      if(t.pr)return done(V.mode!='info'&&V.p==t.pr,V.mode!='info'&&V.p==t.pr?'تمام':'مش هيدا البرنامج. الرقم بالنص بين القوسين');
+      if(V.mode=='edit')return toast('ما زالت القيمة تومض. احفظها بـ ENTER أولاً');
+      if(t.i){const ok=V.mode=='info'&&t.i.includes(V.i);return done(ok,ok?'وصلت إلى الصفحة الصحيحة':'ليست هذه الصفحة. انظر إلى الوحدة بجانب كل رقم')}
+      if(t.m)return done(V.mode==t.m,V.mode==t.m?'تمام':t.m=='set'?'استمر بالضغط على ENTER لمدة ثانيتين من صفحات القراءة':'MENU تعيدك إلى صفحات القراءة');
+      if(t.pr)return done(V.mode!='info'&&V.p==t.pr,V.mode!='info'&&V.p==t.pr?'تمام':'ليس هذا البرنامج. الرقم في الوسط بين القوسين');
       const w=Object.keys(t.a).filter(n=>!near_(V.P[n],t.a[n])),x={...FACT,...(t.s&&!t.s.p?t.s:{})},ex=Object.keys(FACT).filter(n=>!(n in t.a)&&!same(V.P[n],x[n]));
-      const nm=n=>String(n).padStart(2,'0');done(!w.length&&!ex.length,!w.length&&!ex.length?why(t.a):w.length?`برنامج ${w.map(n=>nm(PN(n))).join(' و ')} مش مظبوط. ${tip(PN(w[0]))}`:`غيّرت برنامج ${ex.map(n=>nm(PN(n))).join(' و ')} وما كان لازم`)}};
+      const nm=n=>String(n).padStart(2,'0');done(!w.length&&!ex.length,!w.length&&!ex.length?why(t.a):w.length?`برنامج ${w.map(n=>nm(PN(n))).join(' و ')} غير مضبوط. ${tip(PN(w[0]))}`:`غيّرت برنامج ${ex.map(n=>nm(PN(n))).join(' و ')} ولم يكن ذلك مطلوباً`)}};
   const tip=n=>{const o=LESSONS.find(o=>o.p==n);return o?o.n[0][2]:''},why=a=>Object.entries(a).map(([n,v])=>{const o=LESSONS.find(o=>o.p==PN(n)),x=o?.n.find(x=>x[3]&&same(x[3].v,v)&&x[0]=='R');return `برنامج ${p2(PN(n))} على ${show(+n,v).trim()}${x&&typeof v!='number'?': '+x[2]:''}`}).join(' ');
   const end=()=>{const ok=!bad.length;D.tries??={};D.tries[l.id]=(D.tries[l.id]||0)+(D.done[l.id]?0:1);if(ok)D.done[l.id]=true;save();
-    if(ok){const m=i+1<NL;if(!m&&DM)return go(pay);m?go(learn,i+1):go(project,Math.max(0,PROJECTS.findIndex(q=>!D.pr[q.id]?.ok)));return toast(m?'كلها صح. هيدا الدرس يلّي بعدو':'خلّصت كل الدروس. بلّشوا المشاريع')}
-    go(()=>{});app.innerHTML=top_(l.name)+`<h1 style="margin:24px 0 8px">في ${bad.length} غلط</h1><p>لازم كلها صح لتنتقل. راجع هالأسئلة:</p>${bad.map(b=>`<div class="miss">${ar(b)}</div>`).join('')}<div class="row"><button class="btn go" id="r">ارجع للشرح</button><button class="btn" id="g">عيد الأسئلة</button></div>`;
+    if(ok){const m=i+1<NL;if(!m&&DM)return go(pay);m?go(learn,i+1):go(project,Math.max(0,PROJECTS.findIndex(q=>!D.pr[q.id]?.ok)));return toast(m?'كلها صحيحة. هذا هو الدرس التالي':'أنهيت كل الدروس. ابدأ المشاريع')}
+    go(()=>{});app.innerHTML=top_(l.name)+`<h1 style="margin:24px 0 8px">الأخطاء: ${bad.length}</h1><p>يجب أن تكون كلها صحيحة لتنتقل. راجع هذه الأسئلة:</p>${bad.map(b=>`<div class="miss">${ar(b)}</div>`).join('')}<div class="row"><button class="btn go" id="r">ارجع إلى الشرح</button><button class="btn" id="g">أعِد الأسئلة</button></div>`;
     back();$('#r').onclick=()=>go(learn,i);$('#g').onclick=()=>go(quiz,i)};
   next()}
 function project(i){
   const q=PROJECTS[i],P=D.pr[q.id]??={tries:0,miss:{},ok:false},init=()=>reset(q.init,q.c,q.f);init();if(P.S&&!P.ok){V.P=clone(P.S);V.f=newF(P.c,{soc:P.soc,on:P.on})}
-  app.innerHTML=top_(q.name,`مشروع ${i+1} / 5`)+`<p>${ar(q.story)}</p><details class="grp" id="need"><summary><b>المطلوب</b><span></span></summary><table>${q.data.map(r=>`<tr><td>${ar(r[0])}</td><td>${ar(r[1])}</td></tr>`).join('')}</table></details>`+panel()+device()+`<div class="row"><button class="btn go" id="chk">افحص شغلي</button><button class="btn" id="re">من الأول</button></div><div id="res" aria-live="polite"></div>`;
+  app.innerHTML=top_(q.name,`مشروع ${i+1} / 5`)+`<p>${ar(q.story)}</p><details class="grp" id="need"><summary><b>المطلوب</b><span></span></summary><table>${q.data.map(r=>`<tr><td>${ar(r[0])}</td><td>${ar(r[1])}</td></tr>`).join('')}</table></details>`+panel()+device()+`<div class="row"><button class="btn go" id="chk">افحص عملي</button><button class="btn" id="re">من الأول</button></div><div id="res" aria-live="polite"></div>`;
   back();V.lim=q.lim||0;V.changed=()=>{P.S=clone(V.P);P.c=clone(V.f.ctl);P.soc=V.f.soc;P.on=V.f.on;save()};power();draw(1);
-  $('#re').onclick=()=>{init();P.S=null;save();power();draw(1);$('#res').innerHTML='';toast('رجع الجهاز متل ما استلمتو')};
-  $('#chk').onclick=()=>{$('#toast').classList.remove('on');if(V.mode=='edit')return toast('القيمة بعدها عم ترفّ. احفظها بـ ENTER أول');
+  $('#re').onclick=()=>{init();P.S=null;save();power();draw(1);$('#res').innerHTML='';toast('عاد الجهاز كما استلمته')};
+  $('#chk').onclick=()=>{$('#toast').classList.remove('on');if(V.mode=='edit')return toast('ما زالت القيمة تومض. احفظها بـ ENTER أولاً');
     const fail=q.ck.map((c,j)=>[c,j]).filter(([c])=>!near_(c[0]=='bms'?V.f.ctl.bms:c[0]=='on'?V.f.on:V.P[c[0]],c[1])),I={...FACT,...q.init},ex=Object.keys(FACT).filter(n=>!q.ck.some(c=>c[0]==n)&&!same(V.P[n],I[n]));if(!P.ok)P.tries++;
     if(!P.ok){for(const[,j]of fail)P.miss[j]=(P.miss[j]||0)+1;if(ex.length)P.extra=(P.extra||0)+1}
     const tot=q.ck.length+1,bad=fail.length+(ex.length?1:0);
-    if(!bad){P.ok=true;P.S=null;save();$('#res').innerHTML=`<h2 style="margin-top:20px;color:var(--g)">الجهاز مبرمج صح</h2><p>${ar(q.goal)}</p><div class="row"><button class="btn go" id="n2">${i<4?'المشروع يلّي بعدو':'شوف نتيجتك وابعتها'}</button></div>`;$('#n2').onclick=()=>i<4?go(project,i+1):go(report)}
-    else{save();const names=!q.blind||P.tries>2;$('#res').innerHTML=`<h2 style="margin-top:20px">صح ${tot-bad} من ${tot}</h2>${names?(ex.length?`<div class="miss"><b>${ar(`غيّرت برنامج ${ex.map(n=>p2(PN(n))).join(' و ')} وما كان مطلوب`)}</b></div>`:'')+fail.map(([c])=>`<details class="grp"><summary><b>${ar(c[2])}</b><span></span></summary><p class="dim">${ar(c[0]=='bms'?'شوف كبسة كيبل BMS من فوق':c[0]=='on'?'شوف كبسة ON / OFF':'راجع برنامج '+p2(PN(c[0])))}</p></details>`).join(''):'<p>بعد في أغلاط، والزبون رح يرجع يتصل. فتّش أكتر. بعد 3 محاولات بيطلعلك وين.</p>'}`}
+    if(!bad){P.ok=true;P.S=null;save();$('#res').innerHTML=`<h2 style="margin-top:20px;color:var(--g)">الجهاز مبرمج بشكل صحيح</h2><p>${ar(q.goal)}</p><div class="row"><button class="btn go" id="n2">${i<4?'المشروع التالي':'اعرض نتيجتك وأرسلها'}</button></div>`;$('#n2').onclick=()=>i<4?go(project,i+1):go(report)}
+    else{save();const names=!q.blind||P.tries>2;$('#res').innerHTML=`<h2 style="margin-top:20px">صحيح ${tot-bad} من ${tot}</h2>${names?(ex.length?`<div class="miss"><b>${ar(`غيّرت برنامج ${ex.map(n=>p2(PN(n))).join(' و ')} ولم يكن مطلوباً`)}</b></div>`:'')+fail.map(([c])=>`<details class="grp"><summary><b>${ar(c[2])}</b><span></span></summary><p class="dim">${ar(c[0]=='bms'?'انظر إلى زرّ كابل BMS في الأعلى':c[0]=='on'?'انظر إلى زرّ ON / OFF':'راجع برنامج '+p2(PN(c[0])))}</p></details>`).join(''):'<p>ما زالت هناك أخطاء، وسيعود الزبون للاتصال. ابحث أكثر. بعد 3 محاولات يظهر لك أين.</p>'}`}
     $('#res').scrollIntoView({block:'start'})}}
 function reportText(){
   const nm=id=>(LESSONS.find(l=>l.id==id)||{name:id}).name,E=Object.entries(D.err).map(([id,o])=>[id,Object.values(o).reduce((a,b)=>a+b,0),o]).sort((a,b)=>b[1]-a[1]);
   const L=['نتيجة '+NAME,'الاسم: '+D.name];if(D.phone)L.push('الرقم: '+D.phone);
-  L.push(`الدروس: ${nDone()} من ${NL}`,`المشاريع: ${pDone()} من 5`,`أغلاط الأسئلة: ${E.reduce((a,b)=>a+b[1],0)}`);if(D.coachUsed)L.push('ملاحظة: انفتح وضع المدرّب');
-  if(E.length){L.push('','أكتر دروس خربط فيها:');for(const[id,n,o]of E.slice(0,6)){L.push(`- ${nm(id)}: ${n}`);const w=Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0];L.push('  '+(w.length>70?w.slice(0,70)+'…':w))}}
-  const pr=PROJECTS.filter(p=>D.pr[p.id]?.tries);if(pr.length){L.push('','المشاريع:');for(const p of pr){const x=D.pr[p.id];L.push(`- ${p.name}: ${x.ok?'خلص':'بعدو'}، محاولات ${x.tries}`);const m=Object.entries(x.miss).sort((a,b)=>b[1]-a[1]);if(m.length)L.push('  غلط ببرنامج: '+m.map(([j])=>p.ck[j][0]=='bms'?'كيبل BMS':p.ck[j][0]=='on'?'ON / OFF':p2(PN(p.ck[j][0]))).join('، '));if(x.extra)L.push('  غيّر برامج مش مطلوبة')}}
+  L.push(`الدروس: ${nDone()} من ${NL}`,`المشاريع: ${pDone()} من 5`,`أغلاط الأسئلة: ${E.reduce((a,b)=>a+b[1],0)}`);if(D.coachUsed)L.push('ملاحظة: فُعّل وضع المدرّب');
+  if(E.length){L.push('','أكثر الدروس التي أخطأ فيها:');for(const[id,n,o]of E.slice(0,6)){L.push(`- ${nm(id)}: ${n}`);const w=Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0];L.push('  '+(w.length>70?w.slice(0,70)+'…':w))}}
+  const pr=PROJECTS.filter(p=>D.pr[p.id]?.tries);if(pr.length){L.push('','المشاريع:');for(const p of pr){const x=D.pr[p.id];L.push(`- ${p.name}: ${x.ok?'منجز':'ليس بعد'}، محاولات ${x.tries}`);const m=Object.entries(x.miss).sort((a,b)=>b[1]-a[1]);if(m.length)L.push('  أخطاء في برنامج: '+m.map(([j])=>p.ck[j][0]=='bms'?'كابل BMS':p.ck[j][0]=='on'?'ON / OFF':p2(PN(p.ck[j][0]))).join('، '));if(x.extra)L.push('  غيّر برامج غير مطلوبة')}}
   return L.join('\n')}
 function report(){
-  const t=reportText(),all=pDone()==5;app.innerHTML=top_('نتيجتي')+`<h1>${all?'خلّصت المشاريع الـ5':'بعدك بالطريق'}</h1><p>${all?'ابعت النتيجة لأنور ليشوف وين كنت تغلط.':'فيك تبعت لأنور لوين وصلت.'}</p><details class="grp"><summary><b>شوف التفاصيل</b><span></span></summary><pre id="rt"></pre></details><div class="row"></div><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}">ابعتها عالواتساب</a><div class="row"><button class="btn" id="cp">انسخها</button><button class="btn" id="rs">ابدأ من جديد</button></div>`;
-  $('#rt').innerHTML=ar(t);back();$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);toast('انتسخت')}catch{toast('ما زبط النسخ. علّم النص وانسخو')}};
-  let c=0;$('#rs').onclick=e=>{if(!c++){e.target.textContent='أكيد؟ بيمحي كل شي';return}D=D0();save();go(home)}}
+  const t=reportText(),all=pDone()==5;app.innerHTML=top_('نتيجتي')+`<h1>${all?'أنهيت المشاريع الـ5':'ما زلت في الطريق'}</h1><p>${all?'أرسل النتيجة إلى أنور ليرى أين كنت تخطئ.':'يمكنك أن ترسل إلى أنور ما وصلت إليه.'}</p><details class="grp"><summary><b>اعرض التفاصيل</b><span></span></summary><pre id="rt"></pre></details><div class="row"></div><a class="btn go" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}">أرسلها عبر واتساب</a><div class="row"><button class="btn" id="cp">انسخها</button><button class="btn" id="rs">ابدأ من جديد</button></div>`;
+  $('#rt').innerHTML=ar(t);back();$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);toast('نُسخت')}catch{toast('تعذّر النسخ. حدّد النص وانسخه')}};
+  let c=0;$('#rs').onclick=e=>{if(!c++){e.target.textContent='متأكّد؟ سيُمحى كل شيء';return}D=D0();save();go(home)}}
 addEventListener('resize',badges);if(window.GATE?.name&&!D.name){D.name=GATE.name.slice(0,40);save()}
 window.SIMSTAT=()=>({lessons:nDone(),total:NL,projects:pDone(),mistakes:Object.values(D.err).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0),data:{text:reportText()}});
 window.V_=V;
@@ -359,7 +359,7 @@ relay:s('i-re','<rect x="8" y="6" width="48" height="32" rx="3"/><path d="M8 28h
 comm:s('i-co','<rect x="2" y="12" width="16" height="20" rx="3"/><rect x="46" y="12" width="16" height="20" rx="3"/><path class="g c1" d="M18 22h9"/><path class="g c2" d="M46 22h-9"/><path class="x" d="M27 15l10 14M37 15 27 29"/>'),
 stop:s('i-st','<circle cx="32" cy="22" r="17"/><circle class="rf" cx="32" cy="22" r="10"/>')}})();
 /* ---------- قسم الأعطال: كل كبسة بتعمل عطل، وكبسة تانية بتصلّح السبب ---------- */
-const FX=(()=>{const L=[["short","شورت: شريطين ببعض","short"],["over","Overload","over"],["surge","Over current","surge"],["uv","Under voltage","low"],["ov","Over voltage","high"],["uf","Frequency واطية","freq"],["of","Frequency عالية","freq"],["fan","المروحة وقفت","fan"],["heat","الجهاز حامي","heat"],["bus","بورد الـ DC: فولت عالي","bus"],["buslo","بورد الـ DC: فولت واطي","bus"],["busst","بورد الـ DC ما أقلع","bus"],["mppt","بورد الشمس خربان","bus"],["blow","البطارية فضيت","blow"],["bhigh","البطارية فولتها عالي","bhigh"],["bcut","البطارية مفصولة","bcut"],["pvhi","الألواح فولتها عالي","pv"],["outhi","خرج البيت عالي","high"],["outlo","خرج البيت واطي","low"],["dcout","DC عخرج البيت","bus"],["relay","الـ Relay خربان","relay"],["sens","حسّاس الأمبير خربان","sens"],["soft","بورد الـ AC ما أقلع","bus"],["comm","البوردات ما عم تحكي","comm"],["derate","الجهاز خفّف قدرتو","heat"]],h0=home;home=(...a)=>{h0(...a);$('.pan').insertAdjacentHTML('afterend','<section class="flt" aria-label="الأعطال"><div class="flh"><h2>الأعطال <small>بالنسخة الكاملة</small></h2></div><div class="fls">'+L.map(x=>'<button class="fch" data-fx="'+x[0]+'" style="opacity:.6">'+FXI[x[2]]+'<span>'+ar(x[1])+'</span></button>').join('')+'</div></section>');app.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>GATE.lock('fault')));$('.fls').scrollLeft=0};return{}})();
+const FX=(()=>{const L=[["short","قصر: سلكان متلامسان","short"],["over","Overload","over"],["surge","Over current","surge"],["uv","Under voltage","low"],["ov","Over voltage","high"],["uf","Frequency منخفضة","freq"],["of","Frequency مرتفعة","freq"],["fan","توقّفت المروحة","fan"],["heat","الجهاز ساخن","heat"],["bus","بورد الـ DC: فولت مرتفع","bus"],["buslo","بورد الـ DC: فولت منخفض","bus"],["busst","بورد الـ DC لم يقلع","bus"],["mppt","بورد الشمس معطّل","bus"],["blow","فرغت البطارية","blow"],["bhigh","فولت البطارية مرتفع","bhigh"],["bcut","البطارية مفصولة","bcut"],["pvhi","فولت الألواح مرتفع","pv"],["outhi","خرج البيت مرتفع","high"],["outlo","خرج البيت منخفض","low"],["dcout","DC على خرج البيت","bus"],["relay","الـ Relay معطّل","relay"],["sens","حسّاس الأمبير معطّل","sens"],["soft","بورد الـ AC لم يقلع","bus"],["comm","البوردات لا تتواصل","comm"],["derate","خفّض الجهاز قدرته","heat"]],h0=home;home=(...a)=>{h0(...a);$('.pan').insertAdjacentHTML('afterend','<section class="flt" aria-label="الأعطال"><div class="flh"><h2>الأعطال <small>في النسخة الكاملة</small></h2></div><div class="fls">'+L.map(x=>'<button class="fch" data-fx="'+x[0]+'" style="opacity:.6">'+FXI[x[2]]+'<span>'+ar(x[1])+'</span></button>').join('')+'</div></section>');app.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>GATE.lock('fault')));$('.fls').scrollLeft=0};return{}})();
 const SHD={};
 /* ---------- ورقة البطارية وورقة الزبون ---------- */
 const SHT={};
