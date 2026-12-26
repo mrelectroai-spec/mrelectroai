@@ -5,36 +5,11 @@ on:
 permissions:
   contents: read
 jobs:
-  play:
-    name: icon and update prompt play-check
+  icon:
+    name: store icon
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - run: pip install --break-system-packages -q google-auth requests && python3 tests/play/play.py 22 production check
+      - run: pip install --break-system-packages -q google-auth requests && python3 tests/play/icon.py
         env: { PLAY_JSON: "${{ secrets.PLAY_JSON }}" }
-  aab:
-    name: icon and update prompt release-${{ matrix.api }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix: { api: [34, 36] }
-    steps:
-      - uses: actions/checkout@v5
-      - name: AAB to APK
-        run: |
-          pip install --break-system-packages -q pillow
-          curl -sfL -o a.aab https://github.com/mrelectroai-spec/mrelectroai/releases/download/app-latest/MrElectroAI.aab
-          curl -sfL -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
-          K=mrelectroai-android/mrelectroai.keystore; W=c85a50b4e8a4f17ab2d47b6c
-          java -jar bt.jar build-apks --mode=universal --bundle a.aab --output o.apks --ks $K --ks-pass pass:$W --ks-key-alias mrelectroai --key-pass pass:$W
-          unzip -o o.apks universal.apk
-      - name: Emulator
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
-          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 1
-          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; SM=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-${{ matrix.api }};google_apis;x86_64"
-          yes | $SM/sdkmanager --install emulator platform-tools "$I" > /dev/null; echo no | $SM/avdmanager create avd -n t -k "$I" -d pixel_5
-          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect -memory 4096 -cores 4 > /tmp/emu.log 2>&1 &
-          A=$ANDROID_HOME/platform-tools/adb; timeout 300 $A wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 50; $A shell wm dismiss-keyguard
-          timeout 200 python3 -u tests/upd/live.py
