@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 14
     strategy:
       fail-fast: false
-      matrix: { api: [34, 36], n: [new, ctrl] }
+      matrix: { api: [34, 36], n: [new, ctrl, soft] }
     env:
       PKG_DIR: app/src/main/java/com/mrelectroai/app
       KS_PASS: 'c85a50b4e8a4f17ab2d47b6c'
@@ -31,7 +31,7 @@ jobs:
           pip install --break-system-packages -q pyyaml pillow; python3 tests/emu/mkbuild.py; bash -e /tmp/s4.sh; bash -e /tmp/s5.sh
           cd cap/android; chmod +x gradlew; BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           b(){ ./gradlew assembleRelease --no-daemon --console=plain | tail -n 5; $BT/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk /tmp/al.apk; $BT/apksigner sign --ks $GITHUB_WORKSPACE/mrelectroai-android/mrelectroai.keystore --ks-key-alias mrelectroai --ks-pass env:KS_PASS --key-pass env:KS_PASS --out $GITHUB_WORKSPACE/$1.apk /tmp/al.apk; }
-          b real; cp $GITHUB_WORKSPACE/tests/upd/FakeHook.java $PKG_DIR/; sed -i 's/AppUpdateManagerFactory.create(a)/FakeHook.create(a)/' $PKG_DIR/Updater.java; grep -c FakeHook.create $PKG_DIR/Updater.java; if [ ${{ matrix.n }} = ctrl ]; then cp $GITHUB_WORKSPACE/tests/upd/UpdaterOff.java $PKG_DIR/Updater.java; fi; b fake
+          b real; cp $GITHUB_WORKSPACE/tests/upd/FakeHook.java $PKG_DIR/; sed -i 's/AppUpdateManagerFactory.create(a)/FakeHook.create(a)/' $PKG_DIR/Updater.java; grep -c FakeHook.create $PKG_DIR/Updater.java; if [ ${{ matrix.n }} = ctrl ]; then cp $GITHUB_WORKSPACE/tests/upd/UpdaterOff.java $PKG_DIR/Updater.java; fi; if [ ${{ matrix.n }} = soft ]; then sed -i 's#<application#<application android:hardwareAccelerated="false"#' app/src/main/AndroidManifest.xml; fi; b fake
       - name: Boot
         run: |
           until [ -f /tmp/sdk.ok ]; do sleep 2; done

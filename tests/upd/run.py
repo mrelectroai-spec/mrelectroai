@@ -37,7 +37,10 @@ def anrs():
 if os.environ.get('V')=='ctrl':
     # نفس التطبيق ونفس الحركات بلا رسالة التحديث: للمقارنة
     sh('install','-g','fake.apk')
-    for k in range(4): start('yes'); time.sleep(8); [ui() for _ in range(8)]
+    for k in range(4):
+        start('yes'); time.sleep(8); [ui() for _ in range(4)]
+        for xy in ((540,1240),(800,1250),(540,1240)): sh('shell','input','tap',str(xy[0]),str(xy[1])); time.sleep(1)
+        sh('shell','input','keyevent','HOME'); time.sleep(2); sh('shell','am','start','-n',PK+'/.MainActivity'); time.sleep(4); ui(); sh('shell','input','tap','540','1240'); time.sleep(6)
     print('RESULT CTRL ANR =',anrs()); sys.exit(0)
 # 1) النسخة الحقيقية: جهاز بلا حساب Google، لازم يكمّل عادي
 sh('install','-g','real.apk'); sh('logcat','-c'); sh('shell','am','start','-n',PK+'/.MainActivity'); time.sleep(.8); shot('0_splash'); time.sleep(20); shot('1_real')
