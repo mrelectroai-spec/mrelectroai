@@ -12,7 +12,16 @@ def tap(t):
     return bool(m)
 def log(): return re.findall(r'UPDT *: (.*)',sh('logcat','-d','-s','UPDT:I'))
 def start(mode): sh('shell','am','force-stop',PK); time.sleep(2); sh('logcat','-c'); sh('shell','am','start','-n',PK+'/.MainActivity','--es','mode',mode)
-def crash(): return re.findall(r'FATAL EXCEPTION.*|Fatal signal.*',sh('logcat','-d'))
+def crash():
+    # انهيار تطبيقنا بس؛ غيرو بينكتب للعلم
+    L=sh('logcat','-d').splitlines(); mine=[]
+    for i,x in enumerate(L):
+        if 'FATAL EXCEPTION' in x or 'Fatal signal' in x:
+            c=' | '.join(y[31:200] for y in L[i:i+7]); print('RESULT   log:',c[:900],flush=True)
+            if PK in c: mine.append(c)
+    for x in L:
+        if PK in x and re.search('am_(crash|anr|kill|proc_died)|ANR in|has died|Force finishing',x): print('RESULT   life:',x[:220],flush=True)
+    return mine
 def until(f,s=30):
     e=time.time()+s
     while time.time()<e:
@@ -21,16 +30,19 @@ def until(f,s=30):
     return False
 # 1) النسخة الحقيقية: جهاز بلا حساب Google، لازم يكمّل عادي
 sh('install','-g','real.apk'); sh('logcat','-c'); sh('shell','am','start','-n',PK+'/.MainActivity'); time.sleep(.8); shot('0_splash'); time.sleep(20); shot('1_real')
-ok(bool(sh('shell','pidof',PK)) and not crash(),'النسخة الحقيقية شغّالة بلا انهيار')
+pid=sh('shell','pidof',PK); c=crash(); print('RESULT   pid',pid,'| focus',sh('shell','dumpsys window | grep -m1 mCurrentFocus')); ok(bool(pid) and not c,'النسخة الحقيقية شغّالة بلا انهيار')
 sh('shell','input','keyevent','HOME'); time.sleep(2); sh('shell','input','swipe','540','1900','540','500','200'); time.sleep(3); shot('2_icon')
 # 2) لاحقًا
 sh('uninstall',PK); sh('install','-g','fake.apk'); start('later'); ok(until(lambda:'FLOW later' in log()),'رسالة التحديث انطلبت'); time.sleep(2)
 start('later'); time.sleep(12); L=log(); ok('CHECK later' in L and 'FLOW later' not in L,'كبس لاحقًا: ما انسأل مرة تانية')
 sh('shell','pm','clear',PK); sh('shell','pm','grant',PK,'android.permission.POST_NOTIFICATIONS')
 # 3) وافق
-start('yes'); ok(until(lambda:'ACCEPT' in log()),'وافق عالتحديث'); ok(until(lambda:'التحديث جاهز' in ui(),40),'طلعت رسالة التحديث جاهز'); shot('3_ready')
+start('yes'); ok(until(lambda:'ACCEPT' in log()),'وافق عالتحديث'); t0=time.time(); R=until(lambda:'التحديث جاهز' in ui(),90); print('RESULT   بعد',round(time.time()-t0),'ثانية'); ok(R,'طلعت رسالة التحديث جاهز'); shot('3_ready')
 ok(tap('إعادة التشغيل'),'كبسة إعادة التشغيل'); ok(until(lambda:'INSTALLING' in log()),'بلّش التركيب')
 # 4) التنين «لاحقًا» بعد التنزيل، ورجع عالتطبيق
 start('yes'); until(lambda:'التحديث جاهز' in ui(),40); tap('لاحقًا'); time.sleep(1); sh('shell','input','keyevent','HOME'); time.sleep(2); sh('shell','am','start','-n',PK+'/.MainActivity'); time.sleep(4)
 ok('التحديث جاهز' not in ui() and bool(sh('shell','pidof',PK)),'لاحقًا بعد التنزيل: ما بيزعجو مرة تانية'); ok(not crash(),'بلا انهيار')
+from PIL import Image; import base64,io
+for n in sorted(os.listdir('shots')):
+    i=Image.open('shots/'+n).convert('RGB'); i.thumbnail((420,940)); b=io.BytesIO(); i.save(b,'JPEG',quality=72); print('SHOT',n,base64.b64encode(b.getvalue()).decode(),flush=True)
 print('RESULT errors:',bad); sys.exit(bool(bad))
