@@ -18,6 +18,8 @@ try:
     show('testers', call('GET', e + '/testers/alpha'))
     for t in ('alpha', 'production'):
         a = call('GET', f'{e}/countryAvailability/{t}'); show('countries ' + t, a.get('ERR') or (len(a.get('countries', [])), 'rest', a.get('restOfWorld')))
-    call('PUT', e + '/tracks/alpha', json={'track': 'alpha', 'releases': [{'versionCodes': ['4'], 'status': 'completed'}]})
+    call('PUT', e + '/tracks/alpha', json={'track': 'alpha', 'releases': [{'versionCodes': ['5'], 'status': 'completed'}]})
     show('validate alpha', call('POST', e + ':validate').get('ERR', 'ok'))
 finally: call('DELETE', e)
+for t in ('alpha', 'internal'):
+    r = requests.get(B.replace('/edits', f'/tracks/{t}/releases'), headers=H, timeout=60); show('review ' + t, [r.status_code, r.json() if 'json' in r.headers.get('content-type', '') else 'n/a'])
