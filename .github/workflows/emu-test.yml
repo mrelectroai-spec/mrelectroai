@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: pip install --break-system-packages -q google-auth requests
-      - run: python3 tests/play/check.py
+      - run: gh release download app-latest -p MrElectroAI.aab
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 tests/play/upload.py MrElectroAI.aab internal
         env:
           PLAY_JSON: ${{ secrets.PLAY_JSON }}
