@@ -1,0 +1,31 @@
+name: Google Play release
+
+# بينقل نسخة مرفوعة بالاختبار الداخلي للناس كلها. ما بيشتغل إلا باليد.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'versionCode (مثلاً 21)'
+        required: true
+      mode:
+        description: 'check = فحص بس، publish = نشر للناس'
+        type: choice
+        options: [check, publish]
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          PLAY_JSON: ${{ secrets.PLAY_JSON }}
+          V: ${{ inputs.version }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          pip install --break-system-packages -q google-auth requests
+          if [ "$MODE" = publish ]; then python3 mrelectroai-android/play.py "$V" production; else python3 mrelectroai-android/play.py "$V" production check; fi

@@ -117,6 +117,14 @@ jobs:
           gh release delete app-latest -y --cleanup-tag || true
           gh release create app-latest MrElectroAI.aab --title "MrElectroAI (AAB لـ Google Play)" --notes "نسخة 1.${{ github.run_number }}. للرفع على Google Play بس." --latest=false
 
+      # بيرفع لحالو على الاختبار الداخلي بس. النشر للناس: Actions ← Google Play release
+      - name: 8. Upload to Google Play (internal testing)
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_JSON }}
+        run: |
+          pip install --break-system-packages -q google-auth requests
+          python3 mrelectroai-android/play.py MrElectroAI.aab internal
+
       - name: 9. Upload artifact
         uses: actions/upload-artifact@v4
         with:
