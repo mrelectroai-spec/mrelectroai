@@ -5,7 +5,16 @@ from google.auth.transport.requests import Request
 raw=os.environ.get('PLAY_JSON','')
 if not raw: print('RESULT secret PLAY_JSON missing'); sys.exit(1)
 try: j=json.loads(raw)
-except Exception: print('RESULT secret is not valid JSON, length',len(raw)); sys.exit(1)
+except Exception as e:
+    import re
+    print('RESULT not valid JSON, length',len(raw),'|',getattr(e,'msg',''),'line',getattr(e,'lineno',''),'col',getattr(e,'colno',''),'pos',getattr(e,'pos',''))
+    print('RESULT starts {:',raw.strip()[:1]=='{','ends }:',raw.strip()[-1:]=='}','lines',raw.count(chr(10))+1,'quotes',raw.count('"'),'commas',raw.count(','),'non-ascii',sorted({hex(ord(c)) for c in raw if ord(c)>126}),'control',sorted({hex(ord(c)) for c in raw if ord(c)<32}))
+    print('RESULT BEGIN',raw.count('-----BEGIN PRIVATE KEY-----'),'END',raw.count('-----END PRIVATE KEY-----'),'backslash-n',raw.count(chr(92)+'n'))
+    names=['type','project_id','private_key_id','private_key','client_email','client_id','auth_uri','token_uri','auth_provider_x509_cert_url','client_x509_cert_url','universe_domain']
+    print('RESULT names quoted:',[n for n in names if '"'+n+'"' in raw],'| unquoted only:',[n for n in names if '"'+n+'"' not in raw and re.search(r'(?<![a-z_0-9])'+n+r'(?![a-z_0-9])',raw)])
+    try: json.loads(raw,strict=False); print('RESULT lenient parse ok')
+    except Exception: print('RESULT lenient parse fails')
+    sys.exit(1)
 print('RESULT json ok; right account:',j.get('client_email')=='play-upload@mrelectroai-494b8.iam.gserviceaccount.com')
 try:
     c=service_account.Credentials.from_service_account_info(j,scopes=['https://www.googleapis.com/auth/androidpublisher']); c.refresh(Request())
