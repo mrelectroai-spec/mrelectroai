@@ -6,7 +6,7 @@
 <title>دولاب خصومات MrElectroAI</title>
 <meta name="claude:search" content="Arabic end-of-year prize wheel (spin the wheel, lucky wheel) for the MrElectroAI electrical PDF books, open until 31 December 2026. The visitor enters a WhatsApp number, spins once, wins one of three book discounts, and opens a ready WhatsApp message to claim it. Dark page with a large copper-rimmed three-slice wheel with small bulbs, above books and a glowing lamp.">
 <meta property="og:title" content="عرض نهاية السنة: لفّ الدولاب واربح خصم">
-<meta property="og:description" content="خصم حتى 50% على كتب الكهرباء PDF من MrElectroAI، لليلة 31 كانون الأول.">
+<meta property="og:description" content="خصم حتى 50% على كتب الكهرباء PDF، وعرض عالمحاكيات، من MrElectroAI، لليلة 31 كانون الأول.">
 <meta property="og:image" content="https://mrelectroai-spec.github.io/mrelectroai/wheel/og.jpg">
 <link rel="icon" href="../app/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ main{position:relative;isolation:isolate;padding-top:clamp(84px,22vw,124px)}
 #left b{display:block;font-size:27px;line-height:1.15;font-variant-numeric:tabular-nums}
 #left span{font-size:13px;color:#E9B493}
 .ends{margin-top:12px;font-weight:600;color:#E9B493}
-.box{position:relative;width:min(100%,460px);aspect-ratio:1;margin:18px auto 0}
+.box{position:relative;overflow:clip;width:min(100%,460px);aspect-ratio:1;margin:18px auto 0}
 #rot{position:absolute;inset:0;transition:transform 4.8s cubic-bezier(.12,.72,.08,1);will-change:transform}
 #rot img,#rot svg,.pin{position:absolute;inset:0;width:100%;height:100%}
 #rot text{font-family:"Readex Pro","Noto Sans Arabic",sans-serif;text-anchor:middle;direction:rtl}
@@ -43,17 +43,19 @@ main{position:relative;isolation:isolate;padding-top:clamp(84px,22vw,124px)}
 #win{margin-top:20px;padding:20px 16px;border-radius:18px;background:var(--ink);color:#07251d}
 #win h2{margin:0 0 4px;font-size:25px;line-height:1.35}
 #win a{display:block;margin-top:16px;padding:14px;border-radius:12px;background:#0B6B52;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+#win h3{margin:16px 0 8px;font-size:17px}
+#win video{display:block;width:min(100%,300px);height:auto;aspect-ratio:9/16;margin:auto;border-radius:16px;background:#050d0b}
 #win small{display:block;margin-top:10px;font-size:14px}
 .scene{display:block;height:auto;width:calc(100% + 32px);margin:-40px -16px 0;position:relative;z-index:-1;-webkit-mask:linear-gradient(#0000,#000 45% 88%,#0000);mask:linear-gradient(#0000,#000 45% 88%,#0000)}
 @media(min-width:560px){main::before,.scene{-webkit-mask-image:linear-gradient(#0000,#000 45% 88%,#0000),linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask-image:linear-gradient(#0000,#000 45% 88%,#0000),linear-gradient(90deg,#0000,#000 12% 88%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}}
 </style>
 <p class="brand" dir="ltr">MrElectroAI</p>
 <h1>عرض نهاية السنة<br>لفّ الدولاب واربح</h1>
-<p class="sub">خصم على كتب الكهرباء <bdi>PDF</bdi>، ولفّة وحدة لكل شخص</p>
+<p class="sub">خصم على كتب الكهرباء <bdi>PDF</bdi> أو عالمحاكيات، ولفّة وحدة لكل شخص</p>
 <p class="ends" id="ends">بينتهي العرض بعد</p>
 <div id="left" role="timer"></div>
 <div class="box">
-<div id="rot"><img src="wheel.webp" alt="" width="1000" height="1000"><svg id="txt" viewBox="0 0 400 400" role="img" aria-label="دولاب فيه ثلاثة خصومات"></svg></div>
+<div id="rot"><img src="wheel4.webp" alt="" width="1000" height="1000"><svg id="txt" viewBox="0 0 400 400" role="img" aria-label="دولاب فيه أربع جوائز"></svg></div>
 <svg class="pin" viewBox="0 0 400 400" aria-hidden="true"><path d="M180 1h40l-20 46z" fill="#EFFAF6" stroke="#0b1214" stroke-width="3" stroke-linejoin="round"/></svg>
 <button id="spin" type="button">لفّ</button>
 </div>
@@ -76,6 +78,8 @@ main{position:relative;isolation:isolate;padding-top:clamp(84px,22vw,124px)}
 <p>مبروك! ربحت:</p>
 <h2 id="name"></h2>
 <p id="info"></p>
+<h3>شوف الفيديو قبل ما تطلب 👇</h3>
+<video id="vid" controls playsinline preload="none" width="720" height="1280" aria-label="فيديو قصير عن جائزتك"></video>
 <a id="wa" target="_blank" rel="noopener">اطلب خصمك على واتساب</a>
 <small>أو ابعت صورة عن الشاشة على <bdi dir="ltr">+961 79 434 479</bdi></small>
 </section>
@@ -84,6 +88,7 @@ main{position:relative;isolation:isolate;padding-top:clamp(84px,22vw,124px)}
 <style>
 .books{margin-top:10px;text-align:start}
 .books h2{font-size:20px;margin:0 0 6px}
+.books .h2b{margin-top:22px}
 .books ol{list-style:none;margin:0;padding:0}
 .books li{padding:11px 0;border-bottom:1px solid #1d3a32;font-weight:600}
 .rules{margin:22px 0 0;padding-inline-start:20px;text-align:start;color:var(--soft);font-size:14px}
@@ -96,8 +101,14 @@ main{position:relative;isolation:isolate;padding-top:clamp(84px,22vw,124px)}
 <li>الطاقة الشمسية</li>
 <li>هوم أوتوميشن <bdi>KNX</bdi></li>
 </ol>
+<h2 class="h2b">المحاكيات</h2>
+<ol>
+<li>Deye · Growatt · Voltronic · Felicity · MUST · Sumry</li>
+<li>الزراعي، والبطاريات، وربط الـ <bdi>Parallel</bdi></li>
+</ol>
 <ul class="rules">
-<li>العرض على نسخ <bdi>PDF</bdi> حصراً، مش على المطبوع.</li>
+<li>خصم الكتب على نسخ <bdi>PDF</bdi> حصراً، مش على المطبوع.</li>
+<li>مفتاح المحاكيات بيشتغل على تلفون واحد، والمحاكيات للتدريب وليست من الشركات المصنّعة.</li>
 <li>ينتهي العرض ليلة 31 كانون الأول 2026، الساعة 12 بتوقيت لبنان.</li>
 <li>لكل رقم واتساب خصم واحد، وبينطلب من نفس الرقم.</li>
 <li>ما فيك تجمع الخصم مع عرض تاني.</li>
@@ -106,12 +117,15 @@ main{position:relative;isolation:isolate;padding-top:clamp(84px,22vw,124px)}
 </main>
 <script>
 {
+// المحاكيات: السعر بينكتب هون وبس
+const SIM={a:'المحاكيات',b:'بسعر خاص',n:'كل المحاكيات بسعر خاص',i:'بتاخد المحاكيات كلها سوا.',c:'#2a1608',v:'sim'};
 const P=[
- {a:'خصم \u206650%\u2069',b:'على الكتب الأربعة',n:'خصم \u206650%\u2069 على الكتب الأربعة',i:'بتاخد الأربعة سوا بنص السعر.',c:'#06231b'},
- {a:'خصم \u206630%\u2069',b:'على أي كتابين',n:'خصم \u206630%\u2069 على أي كتابين',i:'اختار الكتابين اللي بدك ياهن.',c:'#fff'},
- {a:'خصم \u206620%\u2069',b:'على أي كتاب',n:'خصم \u206620%\u2069 على أي كتاب',i:'اختار الكتاب اللي بدك ياه.',c:'#06231b'}];
+ {a:'خصم \u206650%\u2069',b:'على الكتب الأربعة',n:'خصم \u206650%\u2069 على الكتب الأربعة',i:'بتاخد الأربعة سوا بنص السعر.',v:'all',c:'#06231b'},
+ {a:'خصم \u206630%\u2069',b:'على أي كتابين',n:'خصم \u206630%\u2069 على أي كتابين',i:'اختار الكتابين اللي بدك ياهن.',v:'two',c:'#fff'},
+ {a:'خصم \u206620%\u2069',b:'على أي كتاب',n:'خصم \u206620%\u2069 على أي كتاب',i:'اختار الكتاب اللي بدك ياه.',v:'one',c:'#06231b'},
+ SIM];
 const $=i=>document.getElementById(i),K='mrelectro-wheel-end26',test=location.hash==='#test';
-$('txt').innerHTML=P.map((p,i)=>`<g transform="rotate(${i*120} 200 200)" fill="${p.c}"><text x="200" y="88" font-size="30" font-weight="700">${p.a}</text><text x="200" y="121" font-size="19" font-weight="600">${p.b}</text></g>`).join('');
+$('txt').innerHTML=P.map((p,i)=>`<g transform="rotate(${i*90} 200 200)" fill="${p.c}"><text x="200" y="88" font-size="28" font-weight="700">${p.a}</text><text x="200" y="118" font-size="17" font-weight="600">${p.b}</text></g>`).join('');
 let turn=0,busy=false,won=false;
 const rnd=n=>Math.floor(Math.random()*n);
 const END=Date.parse('2027-01-01T00:00:00+02:00'),over=()=>Date.now()>=END;
@@ -121,7 +135,7 @@ const nums=document.querySelectorAll('#left b');
 const tick=()=>{
  const t=Math.max(0,Math.floor((END-Date.now())/1000));
  [Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].forEach((v,i)=>nums[i].textContent=String(v).padStart(2,'0'));
- if(over()){$('ends').textContent='خلص العرض';$('left').hidden=true;$('left').style.display='none';$('ask').hidden=true;$('win').hidden=true;$('spin').disabled=true}
+ if(over()){$('vid').pause();$('ends').textContent='خلص العرض';$('left').hidden=true;$('left').style.display='none';$('ask').hidden=true;$('win').hidden=true;$('spin').disabled=true}
 };
 // النتيجة بتنحسب من الرقم نفسه: نفس الرقم = نفس الخصم على أي تلفون أو متصفح
 const digits=v=>v.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'');
@@ -129,11 +143,13 @@ const pick=d=>{
  let h=2166136261;
  for(const c of 'mrelectro-2026:'+d.slice(-7))h=Math.imul(h^c.charCodeAt(0),16777619);
  h=Math.imul(h^h>>>16,0x85ebca6b);h=Math.imul(h^h>>>13,0xc2b2ae35);
- return ((h^h>>>16)>>>0)%3;
+ h=(h^h>>>16)>>>0;
+ return (h>>>9)%4===3?3:h%3;   // ربع اللفّات محاكيات، والباقي نتيجتو متل قبل
 };
 const show=(i,tel,d)=>{
  const p=P[i];won=true;$('name').textContent=p.n;$('info').textContent=p.i;
- const m=`مرحباً، لفّيت دولاب نهاية السنة من MrElectroAI وربحت: ${p.n} (نسخة PDF)\nرقمي: ${tel}\nتاريخ اللفّة: ${d}\nبدي استفيد من الخصم.`.replace(/[\u2066\u2069]/g,'');
+ const v=$('vid');v.poster=`v/${p.v}.jpg`;v.src=`v/${p.v}.mp4`;
+ const m=`مرحباً، لفّيت دولاب نهاية السنة من MrElectroAI وربحت: ${p.n}${i<3?' (نسخة PDF)':''}\nرقمي: ${tel}\nتاريخ اللفّة: ${d}\nبدي استفيد من الخصم.`.replace(/[\u2066\u2069]/g,'');
  $('wa').href='https://wa.me/96179434479?text='+encodeURIComponent(m);
  $('win').hidden=false;$('ask').hidden=!test;$('spin').disabled=!test;
 };
@@ -147,7 +163,7 @@ const go=()=>{
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  $('spin').disabled=true;$('win').hidden=true;
  document.querySelector('.box').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
- turn=(Math.floor(turn/360)+7)*360-i*120+rnd(81)-40;
+ turn=(Math.floor(turn/360)+7)*360-i*90+rnd(65)-32;
  $('rot').style.transform=`rotate(${turn}deg)`;
  if(!test)try{localStorage.setItem(K,JSON.stringify({i,tel,d}))}catch(e){}
  setTimeout(()=>{busy=false;if(over())return tick();show(i,tel,d);$('win').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})},calm?50:4950);
@@ -155,7 +171,7 @@ const go=()=>{
 $('spin').addEventListener('click',go);
 $('ask').addEventListener('submit',e=>{e.preventDefault();go()});
 let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!test&&s&&P[s.i]&&s.tel){$('rot').style.transition='none';$('rot').style.transform=`rotate(${-s.i*120}deg)`;show(s.i,s.tel,s.d)}
+if(!test&&s&&P[s.i]&&s.tel){$('rot').style.transition='none';$('rot').style.transform=`rotate(${-s.i*90}deg)`;show(s.i,s.tel,s.d)}
 tick();setInterval(tick,1000);
 }
 </script>
