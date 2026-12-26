@@ -2,7 +2,7 @@
 import os,json,sys,requests
 from google.oauth2 import service_account
 from google.auth.transport.requests import Request
-raw=os.environ.get('PLAY_JSON','')
+raw=os.environ.get('PLAY_JSON','').replace(chr(13),'').replace(chr(10),'')  # النسخ من التلفون بيزيد أسطر بنص المفتاح
 if not raw: print('RESULT secret PLAY_JSON missing'); sys.exit(1)
 try: j=json.loads(raw)
 except Exception as e:
