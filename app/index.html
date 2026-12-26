@@ -377,7 +377,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 .sgl{filter:drop-shadow(0 0 5px rgba(34,199,155,.9))}.sgf{stroke-dasharray:4 16;animation:sgf 1.1s linear infinite}@keyframes sgf{to{stroke-dashoffset:-40}}
 .mpb{position:relative;height:30px;border-radius:99px;background:var(--g-chip);border:1px solid var(--g-edge2);margin:4px 0 10px;overflow:hidden}.mpb i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#22C79B,#7CF0C8);border-radius:99px;transition:width .8s}.mpb b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;direction:ltr;color:var(--text)}
 @media (prefers-reduced-motion:reduce){.orb,.sgf{animation:none}}
-#intro{position:fixed;inset:0;z-index:9999;background:#06110E;display:flex;align-items:center;justify-content:center}#intro video{width:100%;height:100%;object-fit:contain}
+#intro{position:fixed;inset:0;z-index:9999;background:#06110E;display:flex;align-items:center;justify-content:center}#intro video{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s}#intro.on video{opacity:1}#intro .iw{position:absolute}#intro .iw img{width:96px;height:96px;border-radius:24px;animation:bP 1.4s ease-in-out infinite}#intro.on .iw{display:none}
 #intro button{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 14px 'Readex Pro',sans-serif}
 </style>
 <link rel="stylesheet" href="../glass.css">
@@ -1858,9 +1858,9 @@ function cjHash(){var h=location.hash.slice(1);if(!/^(call|calls|cvs|cv|jobs)$/.
 window.addEventListener('hashchange',cjHash);setTimeout(cjHash,900);
 
 /* 🎬 فيديو التعريف: أول مرة بس بينفتح فيها التطبيق (Mr = أنور، Electro = الكهربا، AI = بذكاء) */
-(function(){if(ls('meaIntro'))return;var d=document.createElement('div');d.id='intro';d.innerHTML='<video src="intro.mp4" muted autoplay playsinline preload="auto"></video><button type="button">تخطّي ›</button>';document.body.appendChild(d);
+(function(){if(ls('meaIntro'))return;var d=document.createElement('div');d.id='intro';d.innerHTML='<div class="iw"><img src="icon-192.png" alt=""></div><video src="intro.mp4" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" muted autoplay playsinline preload="auto"></video><button type="button">تخطّي ›</button>';document.body.appendChild(d);
  var end=function(){if(!d.parentNode)return;ls('meaIntro','1');d.style.transition='opacity .35s';d.style.opacity='0';setTimeout(function(){d.remove();if(!ls('meaOnb'))setTimeout(onb,200);},350);};
- var v=d.querySelector('video');v.onended=end;v.onerror=end;d.querySelector('button').onclick=end;setTimeout(end,14000);var p=v.play();if(p&&p.catch)p.catch(function(){});})();
+ var v=d.querySelector('video');v.onended=end;v.onerror=end;d.querySelector('button').onclick=end;var t0=setTimeout(end,7000);v.addEventListener('playing',function(){if(d.className)return;d.className='on';clearTimeout(t0);setTimeout(end,14000);});var p=v.play();if(p&&p.catch)p.catch(function(){});})();
 if(!ls('meaOnb')&&ls('meaIntro'))setTimeout(onb,450);
 })();
 </script>
