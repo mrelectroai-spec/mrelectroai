@@ -40,10 +40,20 @@ def release(status):
     return f
 if not any(CODE in (v or []) and s == 'completed' for s, v in o.get('internal', [])):
     edit('internal completed', release('completed')) or edit('internal draft', release('draft'))
-def listing(e):
-    call('PUT', e + '/listings/ar', json={'language': 'ar', **json.load(open('sammili/listing.json'))})
-    for kind, fs in {'icon': ['icon-512'], 'featureGraphic': ['feature-1024x500'], 'phoneScreenshots': ['2-recite', '3-result', '4-mushaf', '1-home']}.items():
-        call('DELETE', f'{e}/listings/ar/{kind}')
-        for f in fs: call('POST', f'{e}/listings/ar/{kind}?uploadType=media', True, data=open(f'sammili/{f}.png', 'rb').read(), headers={'Content-Type': 'image/png'})
-edit('listing', listing)
+GROUP = 'sammili-testers@googlegroups.com'
+def testers(track):
+    def f(e):
+        old = call('GET', f'{e}/testers/{track}').get('googleGroups', []); print('RESULT testers', track, 'before', old)
+        call('PUT', f'{e}/testers/{track}', json={'googleGroups': sorted({*old, GROUP})})
+    return f
+def closed(status):
+    return lambda e: call('PUT', e + '/tracks/alpha', json={'track': 'alpha', 'releases': [{'name': NAME, 'versionCodes': [CODE], 'status': status, 'releaseNotes': [{'language': 'ar', 'text': NOTES}]}]})
+edit('group internal', testers('internal'))
+edit('group alpha', testers('alpha'))
+if not o.get('alpha'): edit('alpha completed', closed('completed')) or edit('alpha draft', closed('draft'))
+e = call('POST', '', json={})['id']
+for t in ('internal', 'alpha'):
+    try: print('RESULT testers', t, 'now', call('GET', f'/{e}/testers/{t}'))
+    except Fail as x: print('RESULT testers', t, 'FAILED', x)
+call('DELETE', '/' + e)
 print('RESULT after', *tracks())
