@@ -1,0 +1,36 @@
+import subprocess,time,re,os,sys
+ADB=os.environ['ANDROID_HOME']+'/platform-tools/adb'; PK='com.mrelectroai.app'; os.makedirs('shots',exist_ok=True); bad=[]
+def sh(*a): return subprocess.run([ADB,*a],capture_output=True,text=True,timeout=200).stdout.strip()
+def ok(c,m):
+    print('RESULT','✓' if c else '✗',m,flush=True)
+    if not c: bad.append(m)
+def shot(n): open(f'shots/{n}.png','wb').write(subprocess.run([ADB,'exec-out','screencap','-p'],capture_output=True).stdout)
+def ui(): sh('shell','uiautomator','dump','/sdcard/u.xml'); return sh('shell','cat','/sdcard/u.xml')
+def tap(t):
+    m=re.search(r'text="'+t+r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',ui()); 
+    if m: x=list(map(int,m.groups())); sh('shell','input','tap',str((x[0]+x[2])//2),str((x[1]+x[3])//2))
+    return bool(m)
+def log(): return re.findall(r'UPDT *: (.*)',sh('logcat','-d','-s','UPDT:I'))
+def start(mode): sh('shell','am','force-stop',PK); time.sleep(2); sh('logcat','-c'); sh('shell','am','start','-n',PK+'/.MainActivity','--es','mode',mode)
+def crash(): return re.findall(r'FATAL EXCEPTION.*|Fatal signal.*',sh('logcat','-d'))
+def until(f,s=30):
+    e=time.time()+s
+    while time.time()<e:
+        if f(): return True
+        time.sleep(1)
+    return False
+# 1) النسخة الحقيقية: جهاز بلا حساب Google، لازم يكمّل عادي
+sh('install','-g','real.apk'); sh('logcat','-c'); sh('shell','am','start','-n',PK+'/.MainActivity'); time.sleep(.8); shot('0_splash'); time.sleep(20); shot('1_real')
+ok(bool(sh('shell','pidof',PK)) and not crash(),'النسخة الحقيقية شغّالة بلا انهيار')
+sh('shell','input','keyevent','HOME'); time.sleep(2); sh('shell','input','swipe','540','1900','540','500','200'); time.sleep(3); shot('2_icon')
+# 2) لاحقًا
+sh('uninstall',PK); sh('install','-g','fake.apk'); start('later'); ok(until(lambda:'FLOW later' in log()),'رسالة التحديث انطلبت'); time.sleep(2)
+start('later'); time.sleep(12); L=log(); ok('CHECK later' in L and 'FLOW later' not in L,'كبس لاحقًا: ما انسأل مرة تانية')
+sh('shell','pm','clear',PK); sh('shell','pm','grant',PK,'android.permission.POST_NOTIFICATIONS')
+# 3) وافق
+start('yes'); ok(until(lambda:'ACCEPT' in log()),'وافق عالتحديث'); ok(until(lambda:'التحديث جاهز' in ui(),40),'طلعت رسالة التحديث جاهز'); shot('3_ready')
+ok(tap('إعادة التشغيل'),'كبسة إعادة التشغيل'); ok(until(lambda:'INSTALLING' in log()),'بلّش التركيب')
+# 4) التنين «لاحقًا» بعد التنزيل، ورجع عالتطبيق
+start('yes'); until(lambda:'التحديث جاهز' in ui(),40); tap('لاحقًا'); time.sleep(1); sh('shell','input','keyevent','HOME'); time.sleep(2); sh('shell','am','start','-n',PK+'/.MainActivity'); time.sleep(4)
+ok('التحديث جاهز' not in ui() and bool(sh('shell','pidof',PK)),'لاحقًا بعد التنزيل: ما بيزعجو مرة تانية'); ok(not crash(),'بلا انهيار')
+print('RESULT errors:',bad); sys.exit(bool(bad))

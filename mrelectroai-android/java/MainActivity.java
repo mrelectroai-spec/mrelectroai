@@ -59,6 +59,7 @@ public class MainActivity extends BridgeActivity {
         handle(getIntent());
     }
 
+    private Updater upd;
     private long pausedAt = 0;
 
     @Override
@@ -77,6 +78,15 @@ public class MainActivity extends BridgeActivity {
         pausedAt = 0;
         // كل ما يرجع عالتطبيق منشيّك عالإشعارات الجديدة دغري
         try { NewsWorker.schedule(this); } catch (Exception ignored) { }
+        // نسخة جديدة على Google Play؟
+        if (upd == null) upd = new Updater(this);
+        upd.check();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (upd != null) upd.stop();
+        super.onDestroy();
     }
 
     @Override
