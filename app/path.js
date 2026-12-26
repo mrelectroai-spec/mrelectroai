@@ -47,10 +47,15 @@ async function unlock(id,code){code=clean(code);if(code.length<8)return{ok:false
  if(r&&r.ok){keep(id,code,r);acc(code);return{ok:true,name:r.name,expires:r.expires,pdf:!!r.pdf};}return{ok:false,msg:(r&&r.msg)||'المفتاح غير صحيح.'};}
 // مفتاح واحد بيفتح كل الكتب يلي فيه: بيرجّع {ok,books:[ids],name,msg}
 const SIMS={sim_deye:{t:'محاكي Deye 125 kW',u:'train/deye/'},sim_deye5:{t:'محاكي Deye 5 kW',u:'train/deye5/'},sim_deye110:{t:'محاكي Deye On-Grid 110 kW',u:'train/deye110/'},sim_fel:{t:'محاكي Felicity',u:'train/felicity/'},sim_gro:{t:'محاكي Growatt',u:'train/growatt/'},sim_vol:{t:'محاكي Voltronic',u:'train/voltronic/'},sim_must:{t:'محاكي MUST',u:'train/must/'},sim_sum:{t:'محاكي Sumry SP-3200',u:'train/sumry/'},sim_par:{t:'محاكي ربط Parallel',u:'train/parallel/'},sim_bat:{t:'محاكي البطاريات',u:'train/battery/'},sim_agri:{t:'محاكي الإنفرترات الزراعية',u:'train/agri/'}};
+// الموديلات يلّي بينطبق عليها كل محاكي: [السلسلة، الموديلات، 1 = بينباع كمان بأسماء تانية]. نفس دليل الشركة، وراجعها أنور
+const MODELS={sim_deye:['Deye SG02HP3',['SUN-100K GM8','SUN-100K GM10','SUN-125K GM10']],sim_deye5:['Deye SG05LP1',['SUN-3.6K','SUN-5K','SUN-6K','SUN-7K','SUN-7.6K','SUN-8K','SUN-10K']],sim_deye110:['Deye G03',['SUN-70K','SUN-75K','SUN-80K','SUN-90K','SUN-100K','SUN-110K']],
+ sim_fel:['Felicity IVEM',['IVEM3024','IVEM5048']],sim_gro:['Growatt SPF ES',['SPF 3500 ES','SPF 5000 ES']],sim_vol:['Voltronic Axpert VM III',['1500-24','3000-24','5000-48'],1],sim_must:['MUST PH1800 PRO',['PH18-3024 PRO','PH18-5248 PRO']],sim_sum:['Sumry SP',['SP-2200','SP-3200','SP-4200','SP-7000']]};
 const POST=(u,b)=>fetch(SB+u,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 async function simGet(id,code,head){return POST('/functions/v1/mea-sim',{v:2,code,device:await fp(),sim:id,head:!!head});}
 // التجربة صارت بحساب: MEAACC.trial بـ app/acc.js
 const acc=c=>{try{window.MEAACC&&window.MEAACC.addKey(c);}catch(e){}};
+// طلب مفتاح محاكي: إشعار لأنور ومحفوظ بالسلة عندو
+async function askKey(id,name,phone,inapp){return POST('/rest/v1/rpc/buy_request',{p_name:name,p_phone:phone,p_vid:get('mea_vid')||'',p_book:id+(inapp?':ask':':key')});}
 async function simReport(id,code,d){return POST('/rest/v1/rpc/sim_report',{p_code:code,p_device:await fp(),p_sim:id,p_lessons:d.lessons,p_total:d.total,p_projects:d.projects,p_mistakes:d.mistakes,p_data:d.data});}
 // المفتاح ممكن يكون لكتب أو لمحاكيات الإنفرترات أو للتنين
 async function activateAll(code){const r=await activateBooks(code);code=clean(code);const sims=[];
@@ -98,5 +103,5 @@ function srvUnl(){const v=get('mea_vid')||'';let ph='';try{ph=(JSON.parse(get('m
  Object.keys(C).forEach(id=>{if(!CC[id])return;const s=status(id);if(s.unlocked||!s.owned)return;
   fetch(SB+'/rest/v1/rpc/course_passed',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v,p_course:CC[id],p_phone:ph})}).then(r=>r.json()).then(ok=>{if(ok===true){set('meaUnl_'+id,'1');try{window.dispatchEvent(new Event('mea-unl'));}catch(e){}}}).catch(()=>{});});}
 setTimeout(srvUnl,800);
-window.MEAPATH={C,SIMS,simGet,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
+window.MEAPATH={C,SIMS,MODELS,askKey,simGet,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
 })();
