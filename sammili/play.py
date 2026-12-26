@@ -2,7 +2,7 @@
 import os, json, hashlib, requests
 from google.oauth2 import service_account
 from google.auth.transport.requests import Request
-SHA = 'b12a74cfda158a26fd1272823a0d4ff9cf55cd93271492530eca24bb28e08ec5'; CODE = '4'; NAME = '2.2'; NOTES = 'أول نسخة: تسميع مع الوقوف عند الخطأ، ومصحف ملوّن بأحكام التجويد.'
+SHA = '39bca8a792474ecc92a7426dde0be7e50490920fb45aabc096f6f3b036be6d2d'; CODE = '5'; NAME = '2.3'; NOTES = 'أيقونة جديدة، وألوان جديدة بالأزرق والذهبي.'
 j = json.loads(os.environ['PLAY_JSON'].replace('\r', '').replace('\n', ''))
 c = service_account.Credentials.from_service_account_info(j, scopes=['https://www.googleapis.com/auth/androidpublisher']); c.refresh(Request())
 P = '/androidpublisher/v3/applications/com.sammili.app/edits'; A = 'https://androidpublisher.googleapis.com'
@@ -29,31 +29,25 @@ def tracks():
     b = [x['versionCode'] for x in call('GET', f'/{e}/bundles').get('bundles', [])]; call('DELETE', '/' + e); return o, b
 try: o, have = tracks(); print('RESULT before', o, 'bundles', have)
 except Fail as x: print('RESULT access FAILED', x); raise SystemExit(0)
-def release(status):
-    def f(e):
-        if int(CODE) not in have:
-            S = 'https://lulu-rasha.github.io/sammili/'; g = lambda u: requests.get(S + u, timeout=280).content
-            m = b''.join(g(f'download/v2-part{i}') for i in range(3))[8367524:128559908]; d = g('play/aab-a') + m + g('play/aab-b')
-            assert hashlib.sha256(d).hexdigest() == SHA; b = call('POST', e + '/bundles?uploadType=media', True, data=d, headers={'Content-Type': 'application/octet-stream'})
-            assert str(b['versionCode']) == CODE and b['sha256'] == SHA; print('RESULT uploaded intact', b['versionCode'])
-        call('PUT', e + '/tracks/internal', json={'track': 'internal', 'releases': [{'name': NAME, 'versionCodes': [CODE], 'status': status, 'releaseNotes': [{'language': 'ar', 'text': NOTES}]}]})
-    return f
-if not any(CODE in (v or []) and s == 'completed' for s, v in o.get('internal', [])):
-    edit('internal completed', release('completed')) or edit('internal draft', release('draft'))
 GROUP = 'sammili-testers@googlegroups.com'
-def testers(track):
-    def f(e):
-        old = call('GET', f'{e}/testers/{track}').get('googleGroups', []); print('RESULT testers', track, 'before', old)
-        call('PUT', f'{e}/testers/{track}', json={'googleGroups': sorted({*old, GROUP})})
-    return f
-def closed(status):
-    return lambda e: call('PUT', e + '/tracks/alpha', json={'track': 'alpha', 'releases': [{'name': NAME, 'versionCodes': [CODE], 'status': status, 'releaseNotes': [{'language': 'ar', 'text': NOTES}]}]})
-edit('group internal', testers('internal'))
-edit('group alpha', testers('alpha'))
-if not o.get('alpha'): edit('alpha completed', closed('completed')) or edit('alpha draft', closed('draft'))
-e = call('POST', '', json={})['id']
-for t in ('internal', 'alpha'):
-    try: print('RESULT testers', t, 'now', call('GET', f'/{e}/testers/{t}'))
-    except Fail as x: print('RESULT testers', t, 'FAILED', x)
-call('DELETE', '/' + e)
+def upload(e):
+    if int(CODE) in have: return
+    S = 'https://lulu-rasha.github.io/sammili/'
+    def g(u):
+        r = requests.get(S + u, timeout=280); r.raise_for_status(); return r.content
+    m = b''.join(g(f'download/v2-part{i}') for i in range(3))[8367524:128559908]; d = g('play/aab-a') + m + g('play/aab-b')
+    assert hashlib.sha256(d).hexdigest() == SHA; b = call('POST', e + '/bundles?uploadType=media', True, data=d, headers={'Content-Type': 'application/octet-stream'})
+    assert str(b['versionCode']) == CODE and b['sha256'] == SHA; print('RESULT uploaded intact', b['versionCode'])
+def release(e):
+    upload(e)
+    for t in ('internal', 'alpha'):
+        call('PUT', f'{e}/tracks/{t}', json={'track': t, 'releases': [{'name': NAME, 'versionCodes': [CODE], 'status': 'completed', 'releaseNotes': [{'language': 'ar', 'text': NOTES}]}]})
+def listing(e):
+    call('PUT', e + '/listings/ar', json={'language': 'ar', **json.load(open('sammili/listing.json'))})
+    for kind, fs in {'icon': ['icon-512'], 'featureGraphic': ['feature-1024x500'], 'phoneScreenshots': ['2-recite', '3-result', '4-mushaf', '1-home']}.items():
+        call('DELETE', f'{e}/listings/ar/{kind}')
+        for f in fs: call('POST', f'{e}/listings/ar/{kind}?uploadType=media', True, data=open(f'sammili/{f}.png', 'rb').read(), headers={'Content-Type': 'image/png'})
+edit('release', release)
+edit('listing', listing)
+e = call('POST', '', json={})['id']; print('RESULT group linked', GROUP in call('GET', f'/{e}/testers/alpha').get('googleGroups', [])); call('DELETE', '/' + e)
 print('RESULT after', *tracks())

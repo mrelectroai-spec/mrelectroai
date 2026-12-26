@@ -1,5 +1,5 @@
-name: Sammili Play check
-# فحص سمّعلي على Google Play للقراءة فقط
+name: Sammili Play testing
+# يرفع سمّعلي إلى الاختبار الداخلي والمغلق، وصور المتجر. لا يلمس الإنتاج
 on:
   push:
     branches: [sammili-play]
@@ -15,4 +15,4 @@ jobs:
           PLAY_JSON: ${{ secrets.PLAY_JSON }}
         run: |
           pip install --break-system-packages -q google-auth requests
-          python3 sammili/check.py
+          python3 sammili/play.py
