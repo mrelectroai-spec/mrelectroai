@@ -2,7 +2,7 @@
    - مع الإنترنت: دايماً بيجيب آخر نسخة من الموقع (وبيحفظها).
    - بلا إنترنت: بيفتح آخر نسخة محفوظة.
    - ما منحفظ ملفات APK ولا فيديوهات ولا طلبات قاعدة البيانات. */
-const V = 'mea-offline-v10';
+const V = 'mea-offline-v11';
 const BASE = '/mrelectroai/';
 const PRE = [
   'app/', 'app/path.js', 'app/acc.js', 'app/jsQR.js', 'app/icon-192.png', 'app/apple-touch-icon.png', 'app/manifest.webmanifest', 'app/rules.json',
