@@ -3,13 +3,13 @@
 | المجلد | الاسم بالمفتاح | ضمن الباكيج `sim_all` |
 |---|---|---|
 | `deye/` `deye5/` `deye110/` | `sim_deye` `sim_deye5` `sim_deye110` | نعم |
-| `felicity/` `growatt/` `growattog/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_vol` `sim_must` `sim_sum` | نعم |
+| `felicity/` `growatt/` `growattog/` `sofar/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_sof` `sim_vol` `sim_must` `sim_sum` | نعم |
 | `parallel/` `battery/` | `sim_par` `sim_bat` | نعم |
 | `agri/` | `sim_agri` | **لا**، بينباع لحالو |
 | `dongle/` | `sim_dgl` | **لا** هلّق (27 كانون الأول 2026)، إلو مفتاح لحالو لحتى يقرّر أنور. لتزيدو عالباكيج: `sim_token` بـ SQL و`has` بـ `app/path.js` |
 
 ## المستويات
-- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ11 جهاز.
+- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ12 جهاز.
 - بلا مفتاح: صفحة تعريف بس. **ما في عيّنة مفتوحة.**
 - تجربة 24 ساعة (`tt.bin`): الواجهة والقراءة بس (`tr` بـ `build.js`)، بلا حفظ برمجة ولا أعطال ولا مشاريع. محاكي واحد، مرة وحدة لكل حساب ورقم وتلفون (`sim_trial2`).
 - الحسابات: `app/acc.js` + دوال `acc_*` بـ Supabase. كود التلفون (`phoneId` بـ `AppPrefs.java`) بجدول `app_phones` لحالو، وممنوع ينربط باسم أو رقم أو حساب (سياسة User Data بـ Google Play). ما تجمعهن بطلب واحد.
@@ -34,10 +34,14 @@
 - مصدر كل محاكي (الـ12) هو الـArtifact تبعو بعد هالتاريخ. النسخ الأقدم ما فيها البطاقات.
 
 ## محاكي الـ Wi-Fi Dongle
-- المصدر: Artifact واحد فيه الـ15 تطبيق (`281042ae-ee48-4eb3-8544-1eeafa908b10`). بـ `build.js`: `dongle()`.
+- المصدر: Artifact واحد فيه الـ16 تطبيق (`281042ae-ee48-4eb3-8544-1eeafa908b10`). بـ `build.js`: `dongle()`.
 - الدرجة `TIER` بالمصدر 2، والبناء بيبدّلها وبيمحي المحتوى يلّي برّاها. التجربة: درس البريد ودرس التركيب بس.
 - صور الـDongles (`d-*.webp`) والبطاقات (`c-*.webp`) ملفات جنب الصفحة، وبـ `PRE` بـ `sw.js`.
 - FusionSolar مش عـ Google Play: جوّا التطبيق ما في زرّ يفتح موقعو (قوانين Google Play)، بس النص.
+
+## محاكي Sofar
+- سلسلة HYD-40/49.9/50/60K-T1 بمحاكي واحد (اختيار الموديل فوق). المصدر: Artifact `704301aa-19e3-4dfd-a07e-f71a8b9f1702`. الدروس والأكواد من دليل Sofar V1.1 (آذار 2026).
+- رموز البلدان (Grid Code) مش بالدليل، فمش موجودة.
 
 ## محاكي جديد
 زيدو بـ `S` بـ `build.js`، وبـ `sim_known` (SQL)، و`DIR` بـ `mea-sim`، و`SIMS` بـ `app/path.js`، و`SMN` و`KT` وبطاقتو بـ `app/index.html`، وبـ `sw.js`.

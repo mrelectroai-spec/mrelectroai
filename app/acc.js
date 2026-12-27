@@ -20,7 +20,7 @@ function phone(){return pid().then(function(h){return h?rpc('acc_phone',{p_h:h})
 var mkT=0;function mark(n){var m=ls('meaMk');if(!m)return;n=n||0;pid().then(function(h){if(!h||ls('meaMk')!==m)return;rpc('acc_mark',{p_h:h,p_tk:m}).then(function(){if(ls('meaMk')===m)ls('meaMk',null);}).catch(function(){if(n<5){clearTimeout(mkT);mkT=setTimeout(function(){mark(n+1);},3000*(n+1));}});});}
 
 /* ---------- يلّي بيرجع مع الحساب ---------- */
-var KEEP=/^((electro|classic|solar|knx)-course-v1|deye125-v1|deye5lp-v1|deye110og-v1|ivem5048-v1|spf5000es-v1|growattog-v1|axvm3-v1|ph18-5248-v1|sum3k-v1|par-v1|bat-v1|agri-v1|dgl-v1|meaFirst|meaProfile|meaOnb|meaAppr|simLang|solarCur|mea(Read|Unl)_.+|knxDone_.+|knxLab_.+|solarDone_.+|panelDone_.+|pjUnl_.+)$/;
+var KEEP=/^((electro|classic|solar|knx)-course-v1|deye125-v1|deye5lp-v1|deye110og-v1|ivem5048-v1|spf5000es-v1|growattog-v1|sofarhyd-v1|axvm3-v1|ph18-5248-v1|sum3k-v1|par-v1|bat-v1|agri-v1|dgl-v1|meaFirst|meaProfile|meaOnb|meaAppr|simLang|solarCur|mea(Read|Unl)_.+|knxDone_.+|knxLab_.+|solarDone_.+|panelDone_.+|pjUnl_.+)$/;
 function snap(){var o={},n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!KEEP.test(k))continue;var v=localStorage.getItem(k);if(v&&v.length<120000&&n+v.length<380000){o[k]=v;n+=v.length;}}}catch(e){}return o;}
 function sig(o){var s=JSON.stringify(Object.keys(o).sort().map(function(k){return[k,o[k]];})),h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h+':'+s.length;}
 var busy=0;function sync(){if(!tok()||busy||!navigator.onLine)return Promise.resolve();var o=snap(),g=sig(o);if(g===ls('meaSyncSig'))return Promise.resolve();busy=1;
