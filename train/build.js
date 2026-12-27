@@ -68,7 +68,8 @@ function multi(js,c,tier,k){
  // دروس وإعدادات: المشاريع (والأعطال بالزراعي) مقفولة
  js=must(js,/function project\((b,i|i)\)\{/,m=>m+"if(1){"+(k=='agri'?'home()':'brand(b)')+";return GATE.lock('project')}");
  js=must(js,/pOpen=(\(b,i\)|i)=>/,m=>m+'true||');
- if(k=='agri'){js=must(js,'LS=lessonsOf(B)','LS=lessonsOf(B).filter(l=>l.g!=5)');js=must(js,"on('[data-fx]',b=>tog(F.find(x=>x[0]==b.dataset.fx)))","on('[data-fx]',()=>GATE.lock('fault'))")}
+ if(k=='agri'){js=must(js,'LS=lessonsOf(B)','LS=lessonsOf(B).filter(l=>!l.lk&&l.g!=5),LKD=lessonsOf(B).filter(l=>l.lk||l.g==5)');js=must(js,'mo=[]/*LKD*/','mo=LKD.filter(l=>l.g==g)');js=must(js,'LKN=0/*LKN*/','LKN=LKD.length');
+  js=must(js,"on('[data-l]',b=>go(learn,+b.dataset.l))",`on('[data-lk]',()=>GATE.lock('${tier==1?'fault':'lesson'}'));on('[data-l]',b=>go(learn,+b.dataset.l))`);js=must(js,"on('[data-fx]',b=>tog(F.find(x=>x[0]==b.dataset.fx)))","on('[data-fx]',()=>GATE.lock('fault'))")}
  if(tier==3)js=trialMulti(js,c,k);
  return js}
 // التجربة بالمحاكيات المتعدّدة: دروس الواجهة بس. الباقي بيبقى منو الاسم (مقفول)، ونصوصو ما بتطلع بالملف
@@ -78,12 +79,9 @@ function trialMulti(js,c,k){
    if(P.id&&P.name&&P.n&&P.q&&P.id.value.type=='Literal'){if(!c.tr.includes(P.id.value.value))E.push([n.start,n.end,`{id:${js.slice(P.id.value.start,P.id.value.end)},name:${js.slice(P.name.value.start,P.name.value.end)}${P.g?',g:'+js.slice(P.g.value.start,P.g.value.end):''},lk:1,n:[],q:[]}`]);return}}
   for(const x in n){if(x=='type'||x=='start'||x=='end')continue;const v=n[x];if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v.type=='string')walk(v)}};
  walk(A.parse(js,{ecmaVersion:'latest'}));if(E.length<6)throw Error(k+': ما لقيت الدروس');js=edit(js,E);
- if(k=='agri'){js=must(js,'LS=lessonsOf(B).filter(l=>l.g!=5)','LS=lessonsOf(B).filter(l=>!l.lk),LKD=lessonsOf(B).filter(l=>l.lk)');
-  js=must(js,"on('[data-l]',b=>go(learn,+b.dataset.l))","on('[data-lk]',()=>GATE.lock('lesson'));on('[data-l]',b=>go(learn,+b.dataset.l))");
-  js=must(js,'GROUPS.map((t,g)=>{const a=LS.map((l,i)=>[l,i]).filter(([l])=>l.g==g);return `','GROUPS.map((t,g)=>{const a=LS.map((l,i)=>[l,i]).filter(([l])=>l.g==g);if(!a.length)return `<details class="grp" name="g"><summary><b>${ar(t)}</b><span>🔒</span></summary>${LKD.filter(l=>l.g==g).map(l=>`<button class="li" data-lk="1"><i>🔒</i><b>${ar(l.name)}</b></button>`).join(\'\')}</details>`;return `');
-  js=must(js,'<details class="grp" id="pgs">','<details class="grp" id="pgs" open>');js=must(js,'function saveVal(){',"function saveVal(){if(1){V.L=2;V.v=null;draw();return GATE.lock('save')}");}
+ if(k=='agri'){js=must(js,'function saveVal(){',"function saveVal(){if(1){V.L=2;V.v=null;draw();return GATE.lock('save')}");}
  else{js=must(js,'les=b=>LL[b]??=LS(b)','lkd=b=>LS(b).filter(l=>l.lk),les=b=>LL[b]??=LS(b).filter(l=>!l.lk)');
-  js=must(js,/\n  <h2 style="margin:22px 0 4px;font-size:19px">\$\{_t\(\d+\)\}<\/h2>\$\{ps\.map/,m=>"${lkd(b).map(l=>`<button class=\"li\" data-lk=\"1\"><i>🔒</i><b>${ar(l.name)}</b></button>`).join('')}"+m);
+  js=must(js,'const lk=[]/*LKD*/','const lk=lkd(b)');
   js=must(js,/\$\('#fr'\)\.onclick=\(\)=>go\(play,b[^)]*\)/,"on('[data-lk]',()=>GATE.lock('lesson'));$('#fr').onclick=()=>GATE.lock('lesson')");}
  return js}
 // الفصحى: train/fusha.bin مشفّر: [قديم,جديد] = السلسلة كلها، [قديم,جديد,'s'] = جزء جوّا سلسلة.
@@ -112,6 +110,7 @@ for(const[k,c]of Object.entries(S)){if(ONLY&&ONLY!=k)continue;
  fs.rmSync(path.join(o,'t0.js'),{force:true});
  let hd=h.match(/<head>([\s\S]*?)<\/head>/)?.[1]||h.slice(0,h.indexOf('<body>')).replace(/^[\s\S]*?<head>/,'');
  hd=hd.replace(/<title>[\s\S]*?<\/title>/,`<title>محاكي ${c.n} | MrElectroAI</title><link rel="icon" href="icon.webp">`);
+ const IMG=path.join(__dirname,'img');fs.mkdirSync(IMG,{recursive:true});hd=hd.replace(/\.im-([a-z0-9_]+)\{background-image:url\(data:image\/webp;base64,([^)]+)\)/g,(m,n,b)=>{if(n.startsWith('i_'))return `.im-${n}{background-image:url(../${S[n.slice(2)].dir}/icon.webp)`;fs.writeFileSync(path.join(IMG,n+'.webp'),Buffer.from(b,'base64'));return `.im-${n}{background-image:url(../img/${n}.webp)`});
  if(!/viewport/.test(hd))throw Error(k+' viewport');
  const W={id:c.id,dir:c.dir,name:['محاكي '+c.n,c.en||c.n+' simulator',c.fr||'Simulateur '+c.n],get:c.get,v:V};
  fs.writeFileSync(path.join(o,'index.html'),`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head>${hd}</head><body><main id="app"></main><div id="toast" role="status"></div><div id="pop"></div><script>window.SIMC=${J(W)}</script><script src="../../app/path.js?v=${V}"></script><script src="../../app/acc.js?v=${V}"></script><script src="../gate.js?v=${V}"></script></body></html>\n`);
