@@ -3,12 +3,12 @@
 | المجلد | الاسم بالمفتاح | ضمن الباكيج `sim_all` |
 |---|---|---|
 | `deye/` `deye5/` `deye110/` | `sim_deye` `sim_deye5` `sim_deye110` | نعم |
-| `felicity/` `growatt/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_vol` `sim_must` `sim_sum` | نعم |
+| `felicity/` `growatt/` `growattog/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_vol` `sim_must` `sim_sum` | نعم |
 | `parallel/` `battery/` | `sim_par` `sim_bat` | نعم |
 | `agri/` | `sim_agri` | **لا**، بينباع لحالو |
 
 ## المستويات
-- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الأجهزة العشرة.
+- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ11 جهاز.
 - بلا مفتاح: صفحة تعريف بس. **ما في عيّنة مفتوحة.**
 - تجربة 24 ساعة (`tt.bin`): الواجهة والقراءة بس (`tr` بـ `build.js`)، بلا حفظ برمجة ولا أعطال ولا مشاريع. محاكي واحد، مرة وحدة لكل حساب ورقم وتلفون (`sim_trial2`).
 - الحسابات: `app/acc.js` + دوال `acc_*` بـ Supabase. كود التلفون (`phoneId` بـ `AppPrefs.java`) بجدول `app_phones` لحالو، وممنوع ينربط باسم أو رقم أو حساب (سياسة User Data بـ Google Play). ما تجمعهن بطلب واحد.

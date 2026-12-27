@@ -20,6 +20,7 @@ const S={
  deye125:{id:'sim_deye',dir:'deye',n:'Deye 125 kW',tr:['main','batread','grid','setting'],flt:['fault']},
  deye5:{id:'sim_deye5',dir:'deye5',n:'Deye 5 kW',tr:['main','solar','gridr','batt','setup'],flt:['info','codes1','codes2']},
  deye110:{id:'sim_deye110',dir:'deye110',n:'Deye On-Grid 110 kW',tr:['face','home','input','gridr','menu'],flt:['codes1','codes2','codes3']},
+ growattog:{id:'sim_grog',dir:'growattog',n:'Growatt On-Grid MID',tr:['face','leds','ports','info'],flt:['w1','w2','w3','e1','e2','e3']},
  felicity:{id:'sim_fel',dir:'felicity',n:'Felicity 5 kW',tr:['face','icons','rac','rbat','rload'],flt:['warn','flt1','flt2']},
  growatt:{id:'sim_gro',dir:'growatt',n:'Growatt 5 kW',tr:['face','icons','icons2','rv','rother'],flt:['warn','flt1','flt2']},
  voltronic:{id:'sim_vol',dir:'voltronic',n:'Voltronic 5 kW',tr:['face','leds','icons','icons2','rin','rbat','rmore'],flt:['warn','flt1','flt2']},
