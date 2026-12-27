@@ -14,6 +14,8 @@ const RES=['تصل نتيجتك إلى أنور ليرى أين تخطئ','Your 
 const PAR=[['التوصيل والبرمجة وترتيب التشغيل لـ3 ماركات','Wiring, programming and power-up order for 3 brands','Câblage, programmation et ordre de mise en marche pour 3 marques'],['15 مشروعاً: Single-phase وThree-phase وحالات معقّدة','15 projects: single phase, three phase and messy jobs to fix','15 projets : monophasé, triphasé et installations à corriger'],RES],
  BAT=[['High Voltage وLow Voltage: التوصيل والـBMS والبرمجة','High Voltage and Low Voltage: wiring, BMS and programming','High Voltage et Low Voltage : câblage, BMS et programmation'],['15 مشروع بطاريات من البداية حتى النهاية','15 battery projects from start to finish','15 projets de batteries, du début à la fin'],RES],
  AGR=[['3 أجهزة للمضخّات، لكلٍّ منها أزراره وبرامجه','3 pump inverters, each with its own keys and parameters','3 variateurs de pompage, chacun avec ses touches et ses paramètres'],['جميع الأعطال: ضغطة تُحدث العطل، وضغطة تُصلحه','Every fault: one tap breaks it, one tap fixes it','Tous les défauts : un appui pour la panne, un appui pour réparer'],['15 مشروعاً لدى المزارعين','15 farm projects','15 projets agricoles'],['بالعربية والفرنسية والإنجليزية','Arabic, French and English','Arabe, français et anglais']];
+const DGL=[['15 تطبيق مراقبة: SOLARMAN وDeye Cloud وShinePhone وFsolar وSmartESS وFusionSolar وغيرها','15 monitoring apps: SOLARMAN, Deye Cloud, ShinePhone, Fsolar, SmartESS, FusionSolar and more','15 applis de suivi : SOLARMAN, Deye Cloud, ShinePhone, Fsolar, SmartESS, FusionSolar et d’autres'],['من بريد الزبون حتى تصير المحطة Online، خطوة خطوة','From the customer’s email to a plant that is Online, step by step','De l’e-mail du client à la centrale Online, étape par étape'],['لمبات كل Dongle: ماذا تعني، وأين العطل','Every dongle’s LEDs: what they mean and where the fault is','Les voyants de chaque dongle : ce qu’ils disent et où est la panne'],['5 مشاريع زبائن لكل تطبيق','5 customer projects for each app','5 projets clients pour chaque appli'],RES],
+ DGT=[['تنشئ بريد الزبون، وتركّب الـDongle على الإنفرتر. وصل الـWi-Fi واللمبات والأعطال والمشاريع في النسخة الكاملة. لمحاكٍ واحد فقط، ولمرة واحدة.','You create the customer’s email and fit the dongle to the inverter. Wi-Fi setup, LEDs, faults and projects are in the full version. One simulator, one time only.','Tu crées l’e-mail du client et tu montes le dongle sur l’onduleur. Le Wi-Fi, les voyants, les pannes et les projets sont dans la version complète. Un seul simulateur, une seule fois.'],['التجربة تفتح درس البريد ودرس التركيب. وتتضمّن النسخة الكاملة:','The trial opens the email lesson and the fitting lesson. The full version has:','L’essai ouvre la leçon e-mail et la leçon montage. La version complète contient :']];
 // tr = دروس التجربة (الواجهة والقراءة بس، بلا برمجة) | flt = دروس الأعطال (بالنسخة الكاملة بس)
 // الدرجات: 2 كامل (t2.bin) | 1 دروس وإعدادات (t1.bin) | 3 تجربة 24 ساعة (tt.bin). بلا حساب ما بيفتح شي
 const S={
@@ -28,7 +30,8 @@ const S={
  sumry:{id:'sim_sum',dir:'sumry',n:'Sumry 3 kW',tr:['face','leds','icons','icons2','rin','rbat'],flt:['warn','flt1','flt2']},
  parallel:{id:'sim_par',dir:'parallel',n:'ربط Parallel',en:'Parallel connection simulator',fr:'Simulateur de mise en parallèle',multi:1,tr:['pre','bat'],get:PAR},
  battery:{id:'sim_bat',dir:'battery',n:'البطاريات',en:'Battery simulator',fr:'Simulateur de batteries',multi:1,tr:['what','box','front'],get:BAT},
- agri:{id:'sim_agri',dir:'agri',n:'الإنفرترات الزراعية',en:'Solar pump inverter simulator',fr:'Simulateur de variateurs de pompage solaire',multi:1,tr:['face','leds','mon'],get:AGR}};
+ agri:{id:'sim_agri',dir:'agri',n:'الإنفرترات الزراعية',en:'Solar pump inverter simulator',fr:'Simulateur de variateurs de pompage solaire',multi:1,tr:['face','leds','mon'],get:AGR},
+ dongle:{id:'sim_dgl',dir:'dongle',n:'الـWi-Fi Dongle',en:'Wi-Fi dongle simulator',fr:'Simulateur de dongle Wi-Fi',dgl:1,get:DGL,tryT:DGT}};
 const parse=js=>{const T={},go=b=>{for(const n of b){if(n.type=='VariableDeclaration')for(const d of n.declarations)if(d.id.name)T[d.id.name]??=[n,d];if(n.type=='FunctionDeclaration')T[n.id.name]??=[n,n];if(n.type=='BlockStatement')go(n.body)}};go(A.parse(js,{ecmaVersion:'latest'}).body);return T};
 const edit=(js,E)=>{for(const[a,b,t]of E.sort((x,y)=>y[0]-x[0]))js=js.slice(0,a)+t+js.slice(b);return js};
 const must=(js,a,b,min=1)=>{const n=typeof a=='string'?js.split(a).length-1:(js.match(a)||[]).length;if(n<min)throw Error('ما لقيت: '+a);return typeof a=='string'?js.split(a).join(b):js.replace(a,b)};
@@ -84,6 +87,35 @@ function trialMulti(js,c,k){
   js=must(js,'const lk=[]/*LKD*/','const lk=lkd(b)');
   js=must(js,/\$\('#fr'\)\.onclick=\(\)=>go\(play,b[^)]*\)/,"on('[data-lk]',()=>GATE.lock('lesson'));$('#fr').onclick=()=>GATE.lock('lesson')");}
  return js}
+// محاكي الـDongle: كل الكود جوّا (()=>{…})(). منحطّ الدرجة بـ TIER، ومنمحي المحتوى يلّي برّا الدرجة (مش بس منقفلو)
+function dongle(js,c,tier){
+ const all=A.parse(js,{ecmaVersion:'latest'}).body.filter(n=>n.expression?.callee?.body?.type=='BlockStatement').map(n=>n.expression.callee.body).sort((a,b)=>(b.end-b.start)-(a.end-a.start)),body=()=>A.parse(js,{ecmaVersion:'latest'}).body.filter(n=>n.expression?.callee?.body?.type=='BlockStatement').map(n=>n.expression.callee.body).sort((a,b)=>(b.end-b.start)-(a.end-a.start))[0].body;
+ if(!all.length)throw Error('dongle: IIFE');
+ js=must(js,'window.T_={',"if(window.GATE?.name&&!D.name){D.name=GATE.name.slice(0,40);save()}window.SIMSTAT=()=>{const r={lessons:0,total:0,projects:0,mistakes:0,data:{text:''}},l0=LG;for(const b of KS){const e=Object.values(B(b).err||{}).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);r.total+=les(b).length;r.lessons+=nD(b);r.projects+=pD(b);r.mistakes+=e;if(nD(b)>1||pD(b)||e){LG=0;try{r.data.text+=repText(b)+'\\n\\n'}finally{LG=l0}}}r.data.text=r.data.text.slice(0,6000);return r};window.T_={");
+ if(tier==2)return js;
+ js=must(js,'const TIER=2/*TIER*/;',`const TIER=${tier};`);
+ const decl=()=>{const T={};for(const n of body())if(n.type=='VariableDeclaration')for(const d of n.declarations)T[d.id.name]=[n,d];return T},pn=p=>p.key.name??p.key.value,E=[];let T=decl();
+ const blank=(n,t)=>{if(!T[n])throw Error('dongle: '+n);E.push([T[n][1].init.start,T[n][1].init.end,t])},props=(o,keep)=>{const k=o.properties.filter(p=>p.type=='SpreadElement'||keep(pn(p)));E.push([o.start,o.end,'{'+k.map(p=>js.slice(p.start,p.end)).join(',\n')+'}'])};
+ const pj=T.PJ[1].init.body;E.push([pj.start,pj.end,'['+pj.elements.map(e=>'{'+e.properties.filter(p=>['id','name'].includes(pn(p))).map(p=>js.slice(p.start,p.end)).join(',')+'}').join(',')+']']);
+ blank('GOAL','[]');blank('FLT_','()=>[]');
+ const M=T.Q[1].init.body.body.flatMap(n=>n.declarations||[]).find(d=>d.id.name=='M').init;
+ if(tier==1){props(M,k=>k!='flt');for(const p of T.QX[1].init.properties)if(p.value.properties.some(q=>pn(q)=='flt'))props(p.value,k=>k!='flt')}
+ else{props(M,k=>k=='mail'||k=='dev');for(const n of['LEDS_','LSY'])blank(n,'()=>[]');for(const n of['LX','QX','FL','SMN','WEB','RS2'])blank(n,'{}');for(const n of['vol','NET'])blank(n,'()=>({})');props(T.FLD[1].init,k=>k[0]=='g'&&k!='gcd');props(T.HW[1].init,k=>k!='rst');
+  for(const n of body()){const x=n.expression,l=x?.type=='AssignmentExpression'&&x.left.type=='MemberExpression'&&x.left.object.name;if(l&&['A','FL','TK'].includes(l))E.push([n.start,n.end,''])}}
+ js=edit(js,E);
+ // يلّي ما بقى إلو استعمال بيطلع من الملف
+ for(let go=1;go;){go=0;const X=[],cnt=new Map();for(const m of js.matchAll(/[A-Za-z_$][\w$]*/g))cnt.set(m[0],(cnt.get(m[0])||0)+1);
+  for(const n of body()){if(n.type=='FunctionDeclaration'&&cnt.get(n.id.name)==1)X.push([n.start,n.end,'']);
+   if(n.type=='VariableDeclaration'&&n.kind=='const'){const k=n.declarations.filter(d=>!d.id.name||cnt.get(d.id.name)>1);if(k.length<n.declarations.length)X.push([n.start,n.end,k.length?'const '+k.map(d=>js.slice(d.start,d.end)).join(',')+';':''])}}
+  if(X.length){js=edit(js,X);go=1}}
+ T=decl();const d=T.DIC[1].init,O=JSON.parse(js.slice(d.start,d.end)),rest=js.slice(0,d.start)+js.slice(d.end);
+ js=js.slice(0,d.start)+J(Object.fromEntries(Object.entries(O).filter(([k])=>rest.includes(k))))+js.slice(d.end);
+ return js}
+// صور الـDongles والبطاقات مش محتوى مدفوع: ملفات webp جنب الصفحة
+function dongleHead(h,hd,o){const w=(n,b)=>{fs.writeFileSync(path.join(o,n),Buffer.from(b,'base64'));return n};
+ hd=hd.replace(/(\.im-([a-z]+)|\.hero::before)\{background-image:url\(data:image\/webp;base64,([^)]+)\)/g,(m,s,n,b)=>`${s}{background-image:url(${w('c-'+(n||'hero')+'.webp',b)})`);
+ const body=h.slice(h.indexOf('<body>')+6,h.indexOf('<main')).replace(/id="g-([a-z0-9]+)"([^>]*?)href="data:image\/webp;base64,([^"]+)"/g,(m,n,x,b)=>`id="g-${n}"${x}href="${w('d-'+n+'.webp',b)}"`);
+ if(/data:image/.test(hd+body))throw Error('dongle: صورة ما طلعت لملف');return[hd,body]}
 // الفصحى: train/fusha.bin مشفّر: [قديم,جديد] = السلسلة كلها، [قديم,جديد,'s'] = جزء جوّا سلسلة.
 // بيبدّل بس النص جوّا السلاسل والـ template والـ regex (مش التعليقات ولا الكود)، ومفاتيح الترجمة (اللاتيني والأرقام = #) كمان.
 const TK=/[A-Za-z0-9]+(?:[.,:\/_-][A-Za-z0-9]+)*%?/g,nrm=x=>x.trim().replace(TK,'#');
@@ -104,14 +136,15 @@ function fusha(src,k){const P=[...(FU['*']||[]),...(FU[k]||[])];if(!P.length)ret
 // المصدر يلّي فيه <meta name="mea" content="fusha"> صار بالفصحى وبالتلات لغات: ما منلمسو
 for(const[k,c]of Object.entries(S)){if(ONLY&&ONLY!=k)continue;
  const h=fs.readFileSync(path.join(SRC,k+'.html'),'utf8'),j0=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n;\n'),js=/name="mea" content="fusha"/.test(h)?j0:fusha(j0,k),o=path.join(__dirname,c.dir);
- fs.mkdirSync(o,{recursive:true});const mk=t=>prune(c.multi?multi(js,c,t,k):device(js,c,t)),t2=mk(2),t1=mk(1),tt=mk(3);
+ fs.mkdirSync(o,{recursive:true});const mk=t=>prune(c.dgl?dongle(js,c,t):c.multi?multi(js,c,t,k):device(js,c,t)),t2=mk(2),t1=mk(1),tt=mk(3);
  for(const x of[t1,t2,tt])A.parse(x,{ecmaVersion:'latest'});
  fs.writeFileSync(path.join(o,'t2.bin'),seal(t2));fs.writeFileSync(path.join(o,'t1.bin'),seal(t1));fs.writeFileSync(path.join(o,'tt.bin'),seal(tt));
  fs.rmSync(path.join(o,'t0.js'),{force:true});
  let hd=h.match(/<head>([\s\S]*?)<\/head>/)?.[1]||h.slice(0,h.indexOf('<body>')).replace(/^[\s\S]*?<head>/,'');
  hd=hd.replace(/<title>[\s\S]*?<\/title>/,`<title>محاكي ${c.n} | MrElectroAI</title><link rel="icon" href="icon.webp">`);
+ let bd='';if(c.dgl)[hd,bd]=dongleHead(h,hd,o);
  const IMG=path.join(__dirname,'img');fs.mkdirSync(IMG,{recursive:true});hd=hd.replace(/\.im-([a-z0-9_]+)\{background-image:url\(data:image\/webp;base64,([^)]+)\)/g,(m,n,b)=>{if(n.startsWith('i_'))return `.im-${n}{background-image:url(../${S[n.slice(2)].dir}/icon.webp)`;fs.writeFileSync(path.join(IMG,n+'.webp'),Buffer.from(b,'base64'));return `.im-${n}{background-image:url(../img/${n}.webp)`});
  if(!/viewport/.test(hd))throw Error(k+' viewport');
- const W={id:c.id,dir:c.dir,name:['محاكي '+c.n,c.en||c.n+' simulator',c.fr||'Simulateur '+c.n],get:c.get,v:V};
- fs.writeFileSync(path.join(o,'index.html'),`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head>${hd}</head><body><main id="app"></main><div id="toast" role="status"></div><div id="pop"></div><script>window.SIMC=${J(W)}</script><script src="../../app/path.js?v=${V}"></script><script src="../../app/acc.js?v=${V}"></script><script src="../gate.js?v=${V}"></script></body></html>\n`);
+ const W={id:c.id,dir:c.dir,name:['محاكي '+c.n,c.en||c.n+' simulator',c.fr||'Simulateur '+c.n],get:c.get,...(c.tryT?{tryT:c.tryT}:{}),v:V};
+ fs.writeFileSync(path.join(o,'index.html'),`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head>${hd}</head><body>${bd}<main id="app"></main><div id="toast" role="status"></div><div id="pop"></div><script>window.SIMC=${J(W)}</script><script src="../../app/path.js?v=${V}"></script><script src="../../app/acc.js?v=${V}"></script><script src="../gate.js?v=${V}"></script></body></html>\n`);
  console.log(k,'tt',tt.length,'t1',t1.length,'t2',t2.length,c.info||'')}
