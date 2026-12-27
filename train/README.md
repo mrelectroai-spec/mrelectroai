@@ -3,13 +3,13 @@
 | المجلد | الاسم بالمفتاح | ضمن الباكيج `sim_all` |
 |---|---|---|
 | `deye/` `deye5/` `deye110/` | `sim_deye` `sim_deye5` `sim_deye110` | نعم |
-| `felicity/` `growatt/` `growattog/` `sofar/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_sof` `sim_vol` `sim_must` `sim_sum` | نعم |
+| `felicity/` `growatt/` `growattog/` `sofar/` `solis/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_sof` `sim_sls` `sim_vol` `sim_must` `sim_sum` | نعم |
 | `parallel/` `battery/` | `sim_par` `sim_bat` | نعم |
 | `agri/` | `sim_agri` | **لا**، بينباع لحالو |
 | `dongle/` | `sim_dgl` | **لا** هلّق (27 كانون الأول 2026)، إلو مفتاح لحالو لحتى يقرّر أنور. لتزيدو عالباكيج: `sim_token` بـ SQL و`has` بـ `app/path.js` |
 
 ## المستويات
-- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ12 جهاز.
+- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ13 جهاز.
 - بلا مفتاح: صفحة تعريف بس. **ما في عيّنة مفتوحة.**
 - تجربة 24 ساعة (`tt.bin`): الواجهة والقراءة بس (`tr` بـ `build.js`)، بلا حفظ برمجة ولا أعطال ولا مشاريع. محاكي واحد، مرة وحدة لكل حساب ورقم وتلفون (`sim_trial2`).
 - الحسابات: `app/acc.js` + دوال `acc_*` بـ Supabase. كود التلفون (`phoneId` بـ `AppPrefs.java`) بجدول `app_phones` لحالو، وممنوع ينربط باسم أو رقم أو حساب (سياسة User Data بـ Google Play). ما تجمعهن بطلب واحد.
@@ -42,6 +42,10 @@
 ## محاكي Sofar
 - سلسلة HYD-40/49.9/50/60K-T1 بمحاكي واحد (اختيار الموديل فوق). المصدر: Artifact `704301aa-19e3-4dfd-a07e-f71a8b9f1702`. الدروس والأكواد من دليل Sofar V1.1 (آذار 2026).
 - رموز البلدان (Grid Code) مش بالدليل، فمش موجودة.
+
+## محاكي Solis
+- S6-EH1P بمحاكي واحد: 6K/8K-L-PLUS و9.9K/12K/14K/16K03 (الشاشة نفسها، اختيار الموديل فوق). المصدر: Artifact خاص. الدروس والأكواد من دليلي Solis (شباط 2025 ونيسان 2026).
+- صورة الجهاز مرسومة (مش Gemini)، بتتبدّل بـ `icon.webp`.
 
 ## محاكي جديد
 زيدو بـ `S` بـ `build.js`، وبـ `sim_known` (SQL)، و`DIR` بـ `mea-sim`، و`SIMS` بـ `app/path.js`، و`SMN` و`KT` وبطاقتو بـ `app/index.html`، وبـ `sw.js`.
