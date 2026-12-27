@@ -66,7 +66,9 @@ function wire(o){var q=function(k){return o.querySelector('[data-g='+k+']');},on
  on('t',async function(){if(AC.me())return start();var b=q('t');b.disabled=true;var x=await AC.restore();b.disabled=false;if(x&&x.ok)return x.trial?location.reload():start();ask();});}
 function lock(why){var o=document.getElementById('gt');if(o)o.remove();o=document.createElement('div');o.id='gt';o.setAttribute('role','dialog');o.innerHTML='<div>'+panel(why)+'</div>';document.body.appendChild(o);document.body.style.overflow='hidden';wire(o);}
 function left(){var m=Math.max(0,Math.ceil((Date.parse(R.ends)-Date.now())/6e4));return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');}
-function run(js){var s=document.createElement('script');s.textContent=js;document.body.appendChild(s);}
+// Deye On-Grid: متغيّر LG جوّا المحاكي كان يغطّي على رقم اللغة (عنوان الأعطال طلع undefined). هون بيتصلّح كمان للنسخ المحفوظة عالتلفونات
+function fix(js){return ID==='sim_deye110'?js.replace("const LG={'-':","const LGN={'-':").replace("toast(LG['-'])","toast(LGN['-'])"):js;}
+function run(js){var s=document.createElement('script');s.textContent=fix(js);document.body.appendChild(s);}
 (async function(){
  var code=ls('meaKey_'+ID)||'';R=await load();var old=R;
  if(!alive(R)){var was=R;R=null;
