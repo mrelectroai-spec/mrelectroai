@@ -25,6 +25,7 @@ const S={
  growattog:{id:'sim_grog',dir:'growattog',n:'Growatt On-Grid MID',tr:['face','leds','ports','info'],flt:['w1','w2','w3','e1','e2','e3']},
  sofar:{id:'sim_sof',dir:'sofar',n:'Sofar HYD-T1',tr:['face','home','main','real','evt'],flt:['e1','e2','e3','e4']},
  solis:{id:'sim_sls',dir:'solis',n:'Solis S6',tr:['face', 'home', 'menu', 'plant', 'alarm'],flt:['e1', 'e2', 'e3', 'e4']},
+ huawei:{id:'sim_hua',dir:'huawei',n:'Huawei SUN2000',tr:['face', 'conn', 'hmp', 'devm', 'alarm'],flt:['ledx', 'e1', 'e2', 'e3']},
  felicity:{id:'sim_fel',dir:'felicity',n:'Felicity 5 kW',tr:['face','icons','rac','rbat','rload'],flt:['warn','flt1','flt2']},
  growatt:{id:'sim_gro',dir:'growatt',n:'Growatt 5 kW',tr:['face','icons','icons2','rv','rother'],flt:['warn','flt1','flt2']},
  voltronic:{id:'sim_vol',dir:'voltronic',n:'Voltronic 5 kW',tr:['face','leds','icons','icons2','rin','rbat','rmore'],flt:['warn','flt1','flt2']},
