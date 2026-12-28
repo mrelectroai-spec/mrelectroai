@@ -30,6 +30,7 @@ const S={
  huawei:{id:'sim_hua',dir:'huawei',n:'Huawei SUN2000',tr:['face', 'conn', 'hmp', 'devm', 'alarm'],flt:['ledx', 'e1', 'e2', 'e3']},
  sungrow:{id:'sim_sgw',dir:'sungrow',n:'Sungrow SH-RT',tr:['face', 'conn', 'hmp', 'run', 'alarm'],flt:['ledx', 'e1', 'e2', 'e3']},
  goodwe:{id:'sim_gdw',dir:'goodwe',n:'GoodWe ES G2',tr:['face', 'conn', 'hmp', 'data', 'alarm'],flt:['ledx', 'e1', 'e2', 'e3']},
+ sofarh:{id:'sim_sofh',dir:'sofarh',n:'Sofar المنزلي',tr:['face', 'home', 'main', 'real', 'evt'],flt:['e1', 'e2', 'e3', 'e4']},
  felicity:{id:'sim_fel',dir:'felicity',n:'Felicity 5 kW',tr:['face','icons','rac','rbat','rload'],flt:['warn','flt1','flt2']},
  growatt:{id:'sim_gro',dir:'growatt',n:'Growatt 5 kW',tr:['face','icons','icons2','rv','rother'],flt:['warn','flt1','flt2']},
  voltronic:{id:'sim_vol',dir:'voltronic',n:'Voltronic 5 kW',tr:['face','leds','icons','icons2','rin','rbat','rmore'],flt:['warn','flt1','flt2']},
