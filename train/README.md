@@ -3,13 +3,13 @@
 | المجلد | الاسم بالمفتاح | ضمن الباكيج `sim_all` |
 |---|---|---|
 | `deye/` `deye5/` `deye110/` | `sim_deye` `sim_deye5` `sim_deye110` | نعم |
-| `felicity/` `growatt/` `growattog/` `sofar/` `sungrow/` `huawei/` `solis/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_sof` `sim_sgw` `sim_hua` `sim_sls` `sim_vol` `sim_must` `sim_sum` | نعم |
+| `felicity/` `growatt/` `growattog/` `sofar/` `goodwe/` `sungrow/` `huawei/` `solis/` `voltronic/` `must/` `sumry/` | `sim_fel` `sim_gro` `sim_grog` `sim_sof` `sim_gdw` `sim_sgw` `sim_hua` `sim_sls` `sim_vol` `sim_must` `sim_sum` | نعم |
 | `parallel/` `battery/` | `sim_par` `sim_bat` | نعم |
 | `agri/` | `sim_agri` | **لا**، بينباع لحالو |
 | `dongle/` | `sim_dgl` | **لا** هلّق (27 كانون الأول 2026)، إلو مفتاح لحالو لحتى يقرّر أنور. لتزيدو عالباكيج: `sim_token` بـ SQL و`has` بـ `app/path.js` |
 
 ## المستويات
-- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ15 جهاز.
+- `sim_x` كامل. `sim_x_l` دروس وإعدادات بس (بلا أعطال ومشاريع). `sim_all` باكيج الـ16 جهاز.
 - بلا مفتاح: صفحة تعريف بس. **ما في عيّنة مفتوحة.**
 - تجربة 24 ساعة (`tt.bin`): الواجهة والقراءة بس (`tr` بـ `build.js`)، بلا حفظ برمجة ولا أعطال ولا مشاريع. محاكي واحد، مرة وحدة لكل حساب ورقم وتلفون (`sim_trial2`).
 - الحسابات: `app/acc.js` + دوال `acc_*` بـ Supabase. كود التلفون (`phoneId` بـ `AppPrefs.java`) بجدول `app_phones` لحالو، وممنوع ينربط باسم أو رقم أو حساب (سياسة User Data بـ Google Play). ما تجمعهن بطلب واحد.
@@ -52,6 +52,9 @@
 
 ## محاكي Sungrow SH-RT
 `sungrow/` = `sim_sgw`: الجهاز بلا شاشة، لمبة وحدة، والإعداد من iSolarCloud (Local Access) على تلفون مرسوم.
+
+## محاكي GoodWe ES G2
+`goodwe/` = `sim_gdw`: الجهاز بلا شاشة، لمبات وخطوط بطارية، والإعداد من SolarGo على تلفون مرسوم.
 
 ## محاكي جديد
 زيدو بـ `S` بـ `build.js`، وبـ `sim_known` (SQL)، و`DIR` بـ `mea-sim`، و`SIMS` بـ `app/path.js`، و`SMN` و`KT` وبطاقتو بـ `app/index.html`، وبـ `sw.js`.

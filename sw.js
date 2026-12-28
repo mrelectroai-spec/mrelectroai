@@ -2,7 +2,7 @@
    - مع الإنترنت: دايماً بيجيب آخر نسخة من الموقع (وبيحفظها).
    - بلا إنترنت: بيفتح آخر نسخة محفوظة.
    - ما منحفظ ملفات APK ولا فيديوهات ولا طلبات قاعدة البيانات. */
-const V = 'mea-offline-v19';
+const V = 'mea-offline-v20';
 const BASE = '/mrelectroai/';
 const PRE = [
   'app/', 'app/path.js', 'app/acc.js', 'app/jsQR.js', 'app/icon-192.png', 'app/apple-touch-icon.png', 'app/manifest.webmanifest', 'app/rules.json',
@@ -13,7 +13,7 @@ const PRE = [
   'classic/', 'classic/style.css', 'classic/app.js', 'classic/figs.js', 'classic/questions.js',
   'solar/', 'solar/style.css', 'solar/app.js', 'solar/figs.js', 'solar/questions.js',
   'knx/', 'knx/style.css', 'knx/app.js', 'knx/questions.js', 'knx/lab/',
-  'train/gate.js', ...['deye','deye5','deye110','felicity','growatt','growattog','sofar','solis','huawei','sungrow','voltronic','must','sumry','parallel','battery','agri','dongle'].flatMap(d => ['train/'+d+'/', 'train/'+d+'/icon.webp']), ...['bat','data','flt','gen','grid','led','menu','prj','prot','pump','read','scr','time','wire','work','xfer'].map(i => 'train/img/'+i+'.webp'), 'train/agri/d-ve.webp', 'train/agri/d-vk.webp', 'train/agri/d-us.webp', ...['c-acc','c-add','c-dev','c-flt','c-hero','c-led','c-mail','c-net','d-dl1','d-dl1z','d-fel','d-felz','d-gdw','d-gdwz','d-hua','d-huaz','d-lsw','d-lswz','d-plg','d-plgz','d-shw','d-shwz','d-sfr','d-sfrz','d-sls','d-slsz','d-slx','d-slxz','d-ssk','d-vol','d-volz','d-wns','d-wnsz'].map(i => 'train/dongle/'+i+'.webp'),
+  'train/gate.js', ...['deye','deye5','deye110','felicity','growatt','growattog','sofar','solis','huawei','sungrow','goodwe','voltronic','must','sumry','parallel','battery','agri','dongle'].flatMap(d => ['train/'+d+'/', 'train/'+d+'/icon.webp']), ...['bat','data','flt','gen','grid','led','menu','prj','prot','pump','read','scr','time','wire','work','xfer'].map(i => 'train/img/'+i+'.webp'), 'train/agri/d-ve.webp', 'train/agri/d-vk.webp', 'train/agri/d-us.webp', ...['c-acc','c-add','c-dev','c-flt','c-hero','c-led','c-mail','c-net','d-dl1','d-dl1z','d-fel','d-felz','d-gdw','d-gdwz','d-hua','d-huaz','d-lsw','d-lswz','d-plg','d-plgz','d-shw','d-shwz','d-sfr','d-sfrz','d-sls','d-slsz','d-slx','d-slxz','d-ssk','d-vol','d-volz','d-wns','d-wnsz'].map(i => 'train/dongle/'+i+'.webp'),
   'app/img/sims.webp',
   'offer/', 'offer/sample.html', 'offer/switch.jpg', 'offer/gateway.jpg', 'knx/cover.jpg',
   'app/img/cover-course.webp', 'app/img/lab-panel.webp', 'app/img/lab-solar.webp', 'app/img/lab-knx.webp', 'app/img/lab-parts.webp', 'app/img/tl-jobs-w.webp', 'app/img/cover-classic.webp', 'app/img/cover-solar.webp', 'app/img/cover-knx.webp'
