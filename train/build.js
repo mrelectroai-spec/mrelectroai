@@ -21,6 +21,8 @@ const DGL=[['16 تطبيق مراقبة: SOLARMAN وDeye Cloud وShinePhone وFs
 const S={
  deye125:{id:'sim_deye',dir:'deye',n:'Deye 125 kW',tr:['main','batread','grid','setting'],flt:['fault']},
  deye5:{id:'sim_deye5',dir:'deye5',n:'Deye 5 kW',tr:['main','solar','gridr','batt','setup'],flt:['info','codes1','codes2']},
+ deye16:{id:'sim_deye16',dir:'deye16',n:'Deye 12-18 kW',tr:['main', 'solar', 'gridr', 'batt', 'setup'],flt:['info', 'codes1', 'codes2']},
+ deye3p:{id:'sim_deye3p',dir:'deye3p',n:'Deye 3 فاز',en:'Deye 3-phase simulator',fr:'Simulateur Deye triphasé',tr:['main', 'solar', 'invr', 'gridr', 'batt', 'setup'],flt:['ver', 'flog', 'codes1', 'codes2', 'codes3']},
  deye110:{id:'sim_deye110',dir:'deye110',n:'Deye On-Grid 110 kW',tr:['face','home','input','gridr','menu'],flt:['codes1','codes2','codes3']},
  growattog:{id:'sim_grog',dir:'growattog',n:'Growatt On-Grid MID',tr:['face','leds','ports','info'],flt:['w1','w2','w3','e1','e2','e3']},
  sofar:{id:'sim_sof',dir:'sofar',n:'Sofar HYD-T1',tr:['face','home','main','real','evt'],flt:['e1','e2','e3','e4']},
