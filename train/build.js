@@ -64,7 +64,7 @@ function device(js,c,tier){
  const put=(n,t)=>E.push([T[n][1].init.start,T[n][1].init.end,t]);
  put('LESSONS','['+keep.map(e=>js.slice(e.start,e.end)).join(',\n')+']');put('PROJECTS','[]');
  put('FXL','{}');put('FXD','{}');E.push([T.FX[0].start,T.FX[0].end,LFX(FXD.list.map(([i])=>[i,FXL[i][0],FXL[i][1]]))]);
- if(tier==3){put('SHD','{}');put('SHT','{}')}
+ if(tier==3){put('SHD','{}');put('SHT','{}');if(T.BLIB)put('BLIB','null')}
  const K=JSON.parse(js.slice(T._L[1].init.start,T._L[1].init.end))[0],tg=K.indexOf('عينة مجانية');if(tg<0)throw Error('عينة مجانية');
  js=edit(js,E);js=must(js,`_t(${tg})`,'GATE.tag');
  const D={total:all.length,pr:pj.map(nm),more:seg?rest.map(e=>[g(e),nm(e)]):Object.fromEntries(rest.map(e=>[id(e),nm(e)])),pitch:'',get:[]};
