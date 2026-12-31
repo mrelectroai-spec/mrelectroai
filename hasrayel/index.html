@@ -37,8 +37,9 @@ h1{margin:0;font-size:32px;line-height:1.1;font-weight:700}
 <style>
 main{max-width:760px;margin:auto;padding:8px 16px 48px}
 nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:2}
-nav a{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line)}
-nav a b{color:var(--acc);margin-inline-start:6px}
+nav a{flex:none;display:grid;justify-items:center;line-height:1.25;min-width:64px;padding:6px 12px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line)}
+nav a b{color:var(--acc);font-size:13px}
+nav a b.z{color:var(--ok)}
 section{padding-top:14px}
 h2{font-size:24px;margin:10px 0 8px;display:flex;align-items:baseline;gap:10px}
 h2 span{font-size:15px;color:var(--mute);font-weight:400}
@@ -116,7 +117,7 @@ function render(){
   const by={};FLOORS.forEach(([k])=>by[k]=[]);
   tasks.forEach(t=>{(by[t.floor]||(by[t.floor]=[])).push(t)});
   Object.values(by).forEach(a=>a.sort((x,y)=>(x.order||0)-(y.order||0)));
-  $("nav").innerHTML=FLOORS.map(([k,n])=>`<a href="#${k}">${n}<b>${by[k].length}</b></a>`).join("");
+  $("nav").innerHTML=FLOORS.map(([k,n])=>`<a href="#${k}"><span dir="ltr">${n}</span><b class="${by[k].length?"":"z"}">${by[k].length?"باقي "+by[k].length:"✓ خالص"}</b></a>`).join("");
   $("list").innerHTML=FLOORS.map(([k,n])=>`<section id="${k}"><h2>${n}<span>باقي ${by[k].length}</span></h2>`+
     (by[k].length?`<ul>${by[k].map(t=>`<li><p>${esc(t.text)}${t.add?`<small class="ad">زادها: ${esc(t.add)}</small>`:""}</p><button class="del" data-id="${esc(t.id)}">خلصت</button></li>`).join("")}</ul>`:`<div class="empty">✓ الطابق خالص</div>`)+`<button class="add" data-floor="${k}">+ زيد شغلة على ${n}</button></section>`).join("");
   const FN=Object.fromEntries(FLOORS);
