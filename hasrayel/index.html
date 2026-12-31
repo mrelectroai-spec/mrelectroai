@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شغل ورشة حصرايل الباقي</title>
+<meta name="robots" content="noindex">
+<meta name="x" content="لائحة مهام مشتركة لورشة كهربا، مقسومة حسب الطوابق. كل واحد من الفريق بيمحي الشغلة لما تخلص بعد ما يأكد إنو خلصت، وعدّاد بيبيّن قديش باقي. شكلها لائحة شغل بسيطة على الموبايل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#17191c;--mute:#5d646c;--line:#e3e6e9;--card:#f5f6f7;--acc:#f26b1d;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--acc);color:#fff;padding:22px 16px 18px}
+header .in{max-width:760px;margin:auto}
+h1{margin:0;font-size:32px;line-height:1.1;font-weight:700}
+.sub{margin:6px 0 14px;opacity:.92}
+.bar{height:12px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.count{margin-top:8px;font-weight:600}
+</style>
+<header><div class="in">
+<h1>ورشة حصرايل: الشغل الباقي</h1>
+<p class="sub">لما تخلّص شغلة، اكبس «خلصت» وأكّد. بتنمحى عند كل الفريق.</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="count" id="count">عم يحمّل…</div>
+</div></header>
+
+<style>
+main{max-width:760px;margin:auto;padding:8px 16px 48px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav a{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line)}
+nav a b{color:var(--acc);margin-inline-start:6px}
+section{padding-top:14px}
+h2{font-size:24px;margin:10px 0 8px;display:flex;align-items:baseline;gap:10px}
+h2 span{font-size:15px;color:var(--mute);font-weight:400}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+li p{margin:0;flex:1}
+li .del{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-weight:700}
+li .del:hover{background:var(--acc);color:#fff}
+.empty{color:var(--ok);font-weight:600;padding:10px 0}
+.note{color:var(--mute);font-size:14px;padding:16px 0}
+.msg{padding:16px;border-radius:10px;background:var(--card);margin-top:16px}
+</style>
+<main>
+<nav id="nav"></nav>
+<div id="list"></div>
+<div id="msg" class="msg" hidden></div>
+</main>
+
+<style>
+dialog{border:0;border-radius:14px;padding:22px;max-width:340px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin:0 0 6px;font-size:21px}
+dialog p{margin:0 0 18px;color:var(--mute)}
+.btns{display:flex;gap:10px}
+.btns button{flex:1;min-height:48px;border-radius:10px;font-weight:700;border:0}
+#yes{background:var(--ok);color:#fff}
+#no{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style>
+<dialog id="dlg">
+<h3>خلصت هالشغلة؟</h3>
+<p id="dtxt"></p>
+<div class="btns"><button id="yes">إيه خلصت، امحيها</button><button id="no">لأ، بعد</button></div>
+</dialog>
+
+<script>
+{
+const FLOORS=[["roof","Roof"],["ff","FF"],["gf","GF"],["b1","B1"],["b2","B2"],["b3","B3"]];
+const $=id=>document.getElementById(id);
+let tasks=[],total=38,db=null,pending=null;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render(){
+  const by={};FLOORS.forEach(([k])=>by[k]=[]);
+  tasks.forEach(t=>{(by[t.floor]||(by[t.floor]=[])).push(t)});
+  Object.values(by).forEach(a=>a.sort((x,y)=>(x.order||0)-(y.order||0)));
+  $("nav").innerHTML=FLOORS.map(([k,n])=>`<a href="#${k}">${n}<b>${by[k].length}</b></a>`).join("");
+  $("list").innerHTML=FLOORS.map(([k,n])=>`<section id="${k}"><h2>${n}<span>باقي ${by[k].length}</span></h2>`+
+    (by[k].length?`<ul>${by[k].map(t=>`<li><p>${esc(t.text)}</p><button class="del" data-id="${esc(t.id)}">خلصت</button></li>`).join("")}</ul>`:`<div class="empty">✓ الطابق خالص</div>`)+`</section>`).join("");
+  const left=tasks.length;
+  if(left>total)total=left;
+  const done=total-left;
+  $("count").textContent=left?`باقي ${left} شغلة`:"كل الشغل خالص ✓";
+  $("fill").style.width=(total?Math.round(done/total*100):0)+"%";
+}
+
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest(".del");if(!b)return;
+  const t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;
+  pending=t;$("dtxt").textContent=t.text;$("dlg").showModal();
+});
+$("no").addEventListener("click",()=>{pending=null;$("dlg").close()});
+$("yes").addEventListener("click",async()=>{
+  const t=pending;pending=null;$("dlg").close();
+  if(!t||!db)return;
+  try{await db.del(t.id);tasks=tasks.filter(x=>x.id!==t.id);render();load()}
+  catch(err){showMsg("ما قدرت إمحيها. جرّب كمان مرة.")}
+});
+
+function showMsg(s){const m=$("msg");m.textContent=s;m.hidden=false}
+
+const U="https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/hasrayel_tasks",K="sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK",H={apikey:K,Authorization:"Bearer "+K};
+db={async del(id){const r=await fetch(U+"?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:H});if(!r.ok)throw 0;}};
+async function load(){
+  try{const r=await fetch(U+"?select=id,floor,ord,txt",{headers:H,cache:"no-store"});if(!r.ok)throw 0;
+    tasks=(await r.json()).map(t=>({id:t.id,floor:t.floor,order:t.ord,text:t.txt}));$("msg").hidden=true;render();}
+  catch(e){showMsg("ما قدرت حمّل اللائحة. تأكد من الإنترنت.")}
+}
+load();setInterval(load,15000);addEventListener("focus",load);
+}
+</script>
+</body>
+</html>
