@@ -62,6 +62,7 @@ li .ad{display:block;color:var(--mute);font-size:13px}
 <div id="list"></div>
 <div id="msg" class="msg" hidden></div>
 <details id="doneBox"><summary>شو انعمل ومين عمله (<span id="dn">0</span>)</summary><ul id="done"></ul></details>
+<div id="admBar" class="admBar"><button id="admBtn">🔒 تعديل (لأنور)</button></div>
 </main>
 
 <style>
@@ -73,7 +74,7 @@ dialog p{margin:0 0 18px;color:var(--mute)}
 .btns button{flex:1;min-height:48px;border-radius:10px;font-weight:700;border:0}
 #yes{background:var(--ok);color:#fff}
 label{display:block;font-weight:700;margin-bottom:6px}
-#who,#tel,#aTxt,#aWho,#aFloor{width:100%;min-height:48px;font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;color:var(--ink)}
+#who,#tel,#aTxt,#aWho,#aFloor,#admCode,#edTxt,#edFloor{width:100%;min-height:48px;font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;color:var(--ink)}
 #who:focus,#tel:focus{outline:none;border-color:var(--acc)}
 .err{color:#c0392b;font-weight:600;margin-bottom:8px}
 .btns{margin-top:12px}
@@ -81,6 +82,13 @@ label{display:block;font-weight:700;margin-bottom:6px}
 #aNo{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .add{margin-top:8px;width:100%;min-height:44px;border:2px dashed var(--line);border-radius:10px;background:transparent;color:var(--mute);font-weight:700}
 .add:hover{border-color:var(--acc);color:var(--acc)}
+#admYes,#edYes{background:var(--acc);color:#fff}
+#admNo,#edNo{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.dangerBtn{margin-top:10px;width:100%;min-height:44px;border:2px solid #c0392b;color:#c0392b;background:transparent;border-radius:10px;font-weight:700}
+.admBar{margin-top:30px;text-align:center}
+.admBar button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:600}
+.admBar.on button{background:var(--ink);color:#fff}
+li .ed,li .rs{flex:none;min-height:44px;min-width:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700}
 #no{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 </style>
 <dialog id="dlg">
@@ -105,11 +113,28 @@ label{display:block;font-weight:700;margin-bottom:6px}
 <div id="aErr" class="err" hidden></div>
 <div class="btns"><button id="aYes">زيدها</button><button id="aNo">إلغاء</button></div>
 </dialog>
+<dialog id="admDlg">
+<h3>دخول التعديل</h3>
+<label for="admCode">الكود</label>
+<input id="admCode" type="password" inputmode="numeric" autocomplete="off" maxlength="20">
+<div id="admErr" class="err" hidden>الكود غلط</div>
+<div class="btns"><button id="admYes">دخول</button><button id="admNo">إلغاء</button></div>
+</dialog>
+<dialog id="edDlg">
+<h3>تعديل الشغلة</h3>
+<label for="edFloor">الطابق</label>
+<select id="edFloor"><option value="b3">B3</option><option value="b2">B2</option><option value="b1">B1</option><option value="gf">GF</option><option value="ff">FF</option><option value="roof">Roof</option></select>
+<label for="edTxt">الشغلة</label>
+<input id="edTxt" autocomplete="off" maxlength="200">
+<div id="edErr" class="err" hidden></div>
+<div class="btns"><button id="edYes">حفظ</button><button id="edNo">إلغاء</button></div>
+<button id="edDel" class="dangerBtn">امحيها نهائياً</button>
+</dialog>
 <script>
 {
 const FLOORS=[["b3","B3"],["b2","B2"],["b1","B1"],["gf","GF"],["ff","FF"],["roof","Roof"]];
 const $=id=>document.getElementById(id);
-let doneList=[],tasks=[],total=38,db=null,pending=null;
+let ADM="",PH={},doneList=[],tasks=[],total=38,db=null,pending=null;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -119,10 +144,11 @@ function render(){
   Object.values(by).forEach(a=>a.sort((x,y)=>(x.order||0)-(y.order||0)));
   $("nav").innerHTML=FLOORS.map(([k,n])=>`<a href="#${k}"><span dir="ltr">${n}</span><b class="${by[k].length?"":"z"}">${by[k].length?"باقي "+by[k].length:"✓ خالص"}</b></a>`).join("");
   $("list").innerHTML=FLOORS.map(([k,n])=>`<section id="${k}"><h2>${n}<span>باقي ${by[k].length}</span></h2>`+
-    (by[k].length?`<ul>${by[k].map(t=>`<li><p>${esc(t.text)}${t.add?`<small class="ad">زادها: ${esc(t.add)}</small>`:""}</p><button class="del" data-id="${esc(t.id)}">خلصت</button></li>`).join("")}</ul>`:`<div class="empty">✓ الطابق خالص</div>`)+`<button class="add" data-floor="${k}">+ زيد شغلة على ${n}</button></section>`).join("");
+    (by[k].length?`<ul>${by[k].map(t=>`<li><p>${esc(t.text)}${t.add?`<small class="ad">زادها: ${esc(t.add)}</small>`:""}</p>${ADM?`<button class="ed" data-id="${esc(t.id)}" aria-label="تعديل">✏️</button>`:""}<button class="del" data-id="${esc(t.id)}">خلصت</button></li>`).join("")}</ul>`:`<div class="empty">✓ الطابق خالص</div>`)+`<button class="add" data-floor="${k}">+ زيد شغلة على ${n}</button></section>`).join("");
   const FN=Object.fromEntries(FLOORS);
   $("dn").textContent=doneList.length;
-  $("done").innerHTML=doneList.map(t=>{const d=new Date(t.at);return `<li><p>${esc(FN[t.floor]||"")} · ${esc(t.text)}<small>✓ ${esc(t.by)} · تلفون ${esc(t.dev||"")} · ${d.toLocaleDateString("ar-LB",{day:"numeric",month:"numeric"})} ${d.toLocaleTimeString("ar-LB",{hour:"numeric",minute:"2-digit"})}</small></p></li>`}).join("");
+  $("done").innerHTML=doneList.map(t=>{const d=new Date(t.at);return `<li><p>${esc(FN[t.floor]||"")} · ${esc(t.text)}<small>✓ ${esc(t.by)} · تلفون ${esc(t.dev||"")}${ADM&&PH[t.id]?" · "+esc(PH[t.id]):""} · ${d.toLocaleDateString("ar-LB",{day:"numeric",month:"numeric"})} ${d.toLocaleTimeString("ar-LB",{hour:"numeric",minute:"2-digit"})}</small></p></li>`}).join("").replace(/<\/p><\/li>/g,"</p></li>");
+  if(ADM)$("done").querySelectorAll("li").forEach((li,i)=>{const b=document.createElement("button");b.className="rs";b.textContent="↩ رجّعها";b.dataset.id=doneList[i].id;li.appendChild(b)});
   const left=tasks.length;
   total=left+doneList.length;
   const done=total-left;
@@ -163,6 +189,49 @@ $("aYes").addEventListener("click",async()=>{
     $("addDlg").close();load();
   }catch(x){E.textContent="ما قدرت زيدها، جرّب كمان مرة";E.hidden=false}
 });
+async function adm(action,id,txt,floor,code){
+  const r=await fetch(U.replace("/hasrayel_tasks","/rpc/hasrayel_admin_do"),{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({p_code:code||ADM,p_action:action,p_id:id||null,p_txt:txt||null,p_floor:floor||null})});
+  if(!r.ok)throw 0;
+}
+async function loadPhones(){
+  if(!ADM)return;
+  try{const r=await fetch(U.replace("/hasrayel_tasks","/rpc/hasrayel_admin_phones"),{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({p_code:ADM})});
+    if(r.ok){PH={};(await r.json()).forEach(x=>PH[x.id]=x.done_phone);render()}}catch(e){}
+}
+function setAdm(code){ADM=code;$("admBar").classList.toggle("on",!!ADM);$("admBtn").textContent=ADM?"🔓 طلاع من التعديل":"🔒 تعديل (لأنور)";render();loadPhones()}
+$("admBtn").addEventListener("click",()=>{
+  if(ADM){try{localStorage.removeItem("hz-adm")}catch(e){}setAdm("");return}
+  $("admCode").value="";$("admErr").hidden=true;$("admDlg").showModal();
+});
+$("admNo").addEventListener("click",()=>$("admDlg").close());
+$("admYes").addEventListener("click",async()=>{
+  const c=$("admCode").value.trim();
+  try{await adm("check",null,null,null,c);try{localStorage.setItem("hz-adm",c)}catch(e){}$("admDlg").close();setAdm(c)}
+  catch(e){$("admErr").hidden=false}
+});
+let edId=null;
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest(".ed");if(!b)return;
+  const t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;
+  edId=t.id;$("edDel").dataset.sure="";$("edDel").textContent="امحيها نهائياً";$("edTxt").value=t.text;$("edFloor").value=t.floor;$("edErr").hidden=true;$("edDlg").showModal();
+});
+$("edNo").addEventListener("click",()=>$("edDlg").close());
+$("edYes").addEventListener("click",async()=>{
+  const txt=$("edTxt").value.trim();
+  if(txt.length<2){$("edErr").textContent="اكتب الشغلة";$("edErr").hidden=false;return}
+  try{await adm("edit",edId,txt,$("edFloor").value);$("edDlg").close();load()}
+  catch(e){$("edErr").textContent="ما قدرت إحفظ، جرّب كمان مرة";$("edErr").hidden=false}
+});
+$("edDel").addEventListener("click",async()=>{
+  if($("edDel").dataset.sure!=="1"){$("edDel").dataset.sure="1";$("edDel").textContent="متأكد؟ اكبس كمان مرة";return}
+  $("edDel").dataset.sure="";$("edDel").textContent="امحيها نهائياً";
+  try{await adm("delete",edId);$("edDlg").close();load()}
+  catch(e){$("edErr").textContent="ما قدرت إمحيها";$("edErr").hidden=false}
+});
+$("done").addEventListener("click",async e=>{
+  const b=e.target.closest(".rs");if(!b||!ADM)return;
+  try{await adm("restore",b.dataset.id);load()}catch(x){showMsg("ما قدرت رجّعها")}
+});
 function showMsg(s){const m=$("msg");m.textContent=s;m.hidden=false}
 
 let DEV="";try{DEV=localStorage.getItem("hz-dev")||"";if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,"").slice(0,8).toUpperCase();localStorage.setItem("hz-dev",DEV)}}catch(e){DEV="X"+Math.random().toString(36).slice(2,8).toUpperCase()}
@@ -173,7 +242,7 @@ async function load(){
     const all=(await r.json()).map(t=>({id:t.id,floor:t.floor,order:t.ord,text:t.txt,add:t.added_by,by:t.done_by,dev:t.done_device,at:t.done_at}));tasks=all.filter(t=>!t.at);doneList=all.filter(t=>t.at).sort((a,b)=>b.at.localeCompare(a.at));$("msg").hidden=true;render();}
   catch(e){showMsg("ما قدرت حمّل اللائحة. تأكد من الإنترنت.")}
 }
-load();setInterval(load,15000);addEventListener("focus",load);
+load();setInterval(()=>{load();loadPhones()},15000);try{const c=localStorage.getItem("hz-adm");if(c)adm("check",null,null,null,c).then(()=>setAdm(c)).catch(()=>{try{localStorage.removeItem("hz-adm")}catch(e){}})}catch(e){}addEventListener("focus",load);
 }
 </script>
 </body>
