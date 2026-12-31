@@ -387,6 +387,16 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <script src="../lang.js" defer></script>
 <script src="path.js?v=1229a"></script>
 <script src="acc.js?v=1229a"></script>
+<style>
+.srAskB{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:18px;border:1px dashed var(--g-edge);background:var(--g-chip);color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.srAskB i{font-style:normal;font-size:28px}.srAskB b{display:block;font-size:15.5px}.srAskB small{color:var(--muted);font-size:12.5px}
+.srRing{position:relative;width:110px;height:110px;margin:0 auto}.srRing svg{width:100%;height:100%;transform:rotate(-90deg)}
+.srRing circle{fill:none;stroke-width:8}.srBg{stroke:var(--g-edge)}.srFg{stroke:#22C79B;stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.srRing b{position:absolute;inset:0;display:grid;place-items:center;font:700 30px 'Readex Pro',sans-serif}
+.srL{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.srL a{display:flex;align-items:center;gap:8px;padding:8px;border-radius:14px;border:1px solid var(--g-edge);background:var(--g-chip);color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600}
+.srL img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:none}
+.srHit{margin-top:10px;padding:12px;border-radius:14px;background:rgba(34,199,155,.14);border:1px solid #22C79B;text-align:center}.srHit b{display:block;font-size:16px;margin-bottom:6px}
+</style>
 </head>
 <body>
 <input type="file" id="qrIn" accept="image/*" capture="environment" hidden><input type="file" id="qrPick" accept="image/*" hidden>
@@ -428,6 +438,26 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <div class="mdl2">ماذا تريد؟</div><div class="chp" id="byB"><button type="button" data-v="course">📘 الكهرباء</button><button type="button" data-v="classic">📗 Classic Control</button><button type="button" data-v="solar">📙 الشمسية</button><button type="button" data-v="knx">🏠 KNX</button><button type="button" data-v="all">🎁 الثلاثة</button></div>
 <div id="byE" class="mde"></div><div class="row"><button type="button" class="btn" id="byGo">📩 أرسل الطلب إلى أنور</button><button type="button" class="btn alt" data-close>إلغاء</button></div></div>
 <div id="byOk" hidden style="text-align:center;padding:6px 0"><div style="font-size:46px">✅</div><b style="font-size:18px">وصل طلبك إلى أنور!</b><p class="mds" style="margin:6px 0 12px">سيتواصل معك عبر واتساب في أقرب وقت 🙏</p><a class="btn alt" id="byWa" style="display:block">💬 أو راسله مباشرة</a><button type="button" class="btn" data-close style="width:100%;margin-top:8px">حسناً</button></div></div></div>
+<div id="srM" hidden class="mdl" style="z-index:64"><div class="set mdb"><div class="mdt">📸 ابحث عن إنفرترك</div>
+<div id="srS1"><p class="mds">صوّر لصيقة الإنفرتر أو الصفحة الأولى من الـDatasheet، ونقرأ الموديل منها. يكون الموديل مثلاً <b dir="ltr">SUN-5K-SG05LP1</b>.</p>
+<div class="row"><button type="button" class="btn" id="srCam">📷 صوّر</button><button type="button" class="btn alt" id="srGal">🖼️ من الصور</button></div>
+<input type="file" id="srCamI" accept="image/*" capture="environment" hidden><input type="file" id="srGalI" accept="image/*" hidden></div>
+<div id="srW" hidden style="text-align:center;padding:8px 0"><img id="srImg" alt="" style="max-width:100%;max-height:150px;border-radius:12px;display:block;margin:0 auto 10px">
+<div class="srRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="srBg"/><circle cx="50" cy="50" r="44" class="srFg" id="srArc"/></svg><b id="srSec">30</b></div>
+<p class="mds" id="srWt" style="margin-top:8px">⏳ انتظر قليلاً، نقرأ الموديل من الصورة…</p></div>
+<div id="srS2" hidden><div class="mdl2">الموديل</div><input id="srQ" class="pin" dir="ltr" maxlength="80" placeholder="SUN-5K-SG05LP1" autocomplete="off" style="margin-top:0">
+<p class="mds" style="margin-top:4px">إذا قُرئ خطأ، صحّحه بيدك.</p><div id="srHit"></div><div id="srL" class="srL"></div>
+<div id="srAsk" hidden><div class="mdl2">لم تجده؟ اطلبه 🙏</div><p class="mds">نجهّز المحاكي خلال 2 إلى 3 أيام، ويصلك إشعار عندما يصبح جاهزاً.</p>
+<input id="srN" class="pin" maxlength="60" placeholder="اسمك" autocomplete="name"><div class="row" style="margin-top:0"><select id="srC" class="pin" style="appearance:auto;flex:0 0 42%"></select><input id="srP" class="pin" type="tel" dir="ltr" placeholder="رقم الهاتف" autocomplete="tel"></div>
+<div id="srE" class="mde"></div><button type="button" class="btn" id="srGo" style="width:100%">📩 اطلب هذا المحاكي</button></div>
+<button type="button" class="btn alt" id="srAgain" style="width:100%;margin-top:8px">📷 صورة أخرى</button></div>
+<div id="srOk" hidden style="text-align:center;padding:6px 0"><div style="font-size:46px">✅</div><b style="font-size:18px">وصل طلبك!</b><p class="mds" id="srOkT" style="margin:6px 0 12px"></p></div>
+<button type="button" class="btn alt" data-close style="width:100%;margin-top:8px">إغلاق</button></div></div>
+<div id="stM" hidden class="mdl" style="z-index:66"><div class="set mdb"><div class="mdt" id="stT">📸 طلب محاكي</div><div class="mds" id="stS"></div>
+<img id="stImg" alt="" style="width:100%;border-radius:12px;display:block;margin:6px 0"><div class="mds" id="stO" dir="ltr" style="white-space:pre-wrap;max-height:90px;overflow:auto"></div>
+<div class="mdl2">عندما يجهز المحاكي، اختره وأرسل للطالب إشعاراً</div><select id="stSim" class="pin" style="appearance:auto;margin-top:0"></select>
+<div id="stE" class="mde"></div><button type="button" class="btn" id="stGo" style="width:100%">✅ جاهز: أرسل إشعاراً للطالب</button>
+<button type="button" class="btn alt" data-close style="width:100%;margin-top:8px">إغلاق</button></div></div>
 <div id="btM" hidden class="mdl" style="z-index:66"><div class="set mdb"><div class="mdt" id="btT">🛒 طلب كتاب</div><div class="mds" id="btS"></div><div class="row" style="margin-top:8px;align-items:center"><input id="btP" class="pin" type="tel" dir="ltr" style="flex:1;margin:0" placeholder="+961…"><a class="btn alt" id="btCall" style="flex:0 0 auto;padding:0 14px;display:grid;place-items:center">📞</a><button type="button" class="btn alt" id="btPS" style="flex:0 0 auto;padding:0 14px">💾</button></div><div class="mds" id="btPN" style="font-size:12.5px"></div>
 <div class="mdl2" style="display:flex;justify-content:space-between;align-items:center">الرسالة<span style="display:flex;gap:6px"><button type="button" class="btn alt" id="btRe" style="margin:0;width:auto;padding:4px 10px;font-size:12.5px;white-space:nowrap">↺ استعادة</button><button type="button" class="btn alt" id="btClr" style="margin:0;width:auto;padding:4px 10px;font-size:12.5px;white-space:nowrap">🗑️ امسح</button></span></div><textarea id="btX" class="pin" rows="11" style="height:auto;min-height:220px;padding:10px;line-height:1.6;font-size:14px"></textarea><div id="btW" class="mde"></div>
 <a class="btn" id="btGo" style="display:block;margin-top:10px;background:#25D366;color:#fff;font-size:17px;padding:15px;text-align:center">📲 أرسل له عبر واتساب</a>
@@ -548,6 +578,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
   </div>
   <div class="smB" id="smB"><img src="img/sims.webp" alt="" loading="lazy" decoding="async"><div><b>محاكيات الـInverter</b><span>اضغط، برمِج، وأصلح الأعطال. جرّب محاكياً كاملاً 24 ساعة مجاناً</span></div></div>
   <div id="smG"><a class="smt" href="../train/deye/"><img src="../train/deye/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye 125 kW</b></a><a class="smt" href="../train/deye5/"><img src="../train/deye5/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye 5 kW</b></a><a class="smt" href="../train/deye16/"><img src="../train/deye16/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye 12-18 kW</b></a><a class="smt" href="../train/deye3p/"><img src="../train/deye3p/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye 3 فاز</b></a><a class="smt" href="../train/deye110/"><img src="../train/deye110/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Deye On-Grid</b></a><a class="smt" href="../train/felicity/"><img src="../train/felicity/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Felicity</b></a><a class="smt" href="../train/growatt/"><img src="../train/growatt/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Growatt</b></a><a class="smt" href="../train/growattog/"><img src="../train/growattog/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Growatt On-Grid</b></a><a class="smt" href="../train/sofar/"><img src="../train/sofar/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Sofar</b></a><a class="smt" href="../train/sofarh/"><img src="../train/sofarh/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Sofar المنزلي</b></a><a class="smt" href="../train/goodwe/"><img src="../train/goodwe/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>GoodWe</b></a><a class="smt" href="../train/sungrow/"><img src="../train/sungrow/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Sungrow</b></a><a class="smt" href="../train/huawei/"><img src="../train/huawei/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Huawei</b></a><a class="smt" href="../train/solis/"><img src="../train/solis/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Solis</b></a><a class="smt" href="../train/voltronic/"><img src="../train/voltronic/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Voltronic</b></a><a class="smt" href="../train/must/"><img src="../train/must/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>MUST</b></a><a class="smt" href="../train/sumry/"><img src="../train/sumry/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Sumry</b><small class="notranslate" translate="no" dir="ltr">EASUN · PowMr · Anern</small></a><a class="smt" href="../train/parallel/"><img src="../train/parallel/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>ربط Parallel</b></a><a class="smt" href="../train/battery/"><img src="../train/battery/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>البطاريات</b></a><a class="smt" href="../train/dongle/"><img src="../train/dongle/icon.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>Wi-Fi Dongle</b><small class="notranslate" translate="no" dir="ltr">SOLARMAN · FusionSolar</small></a></div><a class="smB" id="smAg" href="../train/agri/"><img src="img/agri.webp" alt="" loading="lazy" decoding="async" width="1080" height="608"><div><b>الإنفرترات الزراعية</b><span>3 أجهزة لمضخّات الآبار: برمجة، وأعطال، ومشاريع</span></div></a>
+  <button type="button" class="srAskB" id="srB"><i>📸</i><span><b>لم تجد الإنفرتر الخاص بك؟</b><small>صوّر الـDatasheet ونبحث عنه، أو نجهّزه لك</small></span></button>
   <div class="sec2" id="frH">🎁 مجانية للجميع</div><div id="frG"><a class="smt" href="../tools/part/"><img src="img/tl-part.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>كاميرا القطع</b></a><a class="smt" href="../tools/cables/#size"><img src="img/tl-size.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>مقاطع الكابلات</b></a><a class="smt" href="../tools/cables/#colors"><img src="img/tl-colors.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>ألوان الكابلات</b></a><a class="smt" href="../tools/jarde/"><img src="img/tl-jarde.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>الجرد</b></a><a class="smt" href="#news" data-nw="1"><img src="img/tl-news.webp" alt="" loading="lazy" decoding="async" width="320" height="320"><b>الأخبار</b></a></div>
   <div id="bookTools"></div>
   <div class="card tcon"><b>تواصل مع أنور</b><a href="https://wa.me/96179434479">💬 واتساب</a></div>
@@ -612,7 +643,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.31c";
+var APPV="2026.12.31d";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -1933,6 +1964,108 @@ window.addEventListener('hashchange',cjHash);setTimeout(cjHash,900);
 if(!ls('meaOnb')&&ls('meaIntro'))setTimeout(onb,450);
 if(ls('meaOnb')){if(window.MEAACC.me())setTimeout(function(){window.MEAACC.refresh().then(accPaint);},1500);else setTimeout(pinAsk,2500);}
 window.addEventListener('mea-acc',function(){try{accPaint();}catch(e){}});
+/* طلب محاكي جديد: صورة الداتا شيت ← قراءة الموديل على التلفون (Tesseract، ببلاش) ← إذا موجود بينقله عليه، وإلا بيطلبه */
+(function(){
+var SR=[
+ ['sim_deye','deye','Deye 125 kW','DEYE',/125K/],
+ ['sim_deye5','deye5','Deye 5 kW','DEYE',/SG0[345]LP1/],
+ ['sim_deye16','deye16','Deye 12-18 kW','DEYE',/SG01LP1/],
+ ['sim_deye3p','deye3p','Deye 3 فاز','DEYE',/SG0[45]LP3/],
+ ['sim_deye110','deye110','Deye On-Grid 110 kW','DEYE',/110KG0|SUN110K/],
+ ['sim_fel','felicity','Felicity','FELICITY',/1VEM\d/],
+ ['sim_gro','growatt','Growatt','GROWATT',/SPF5000/],
+ ['sim_grog','growattog','Growatt On-Grid','GROWATT',/M1D\d+KTL3/],
+ ['sim_sof','sofar','Sofar HYD-T1','SOFAR',/HYD\d+KT1/],
+ ['sim_sofh','sofarh','Sofar المنزلي','SOFAR',/HYD\d+KLS1/],
+ ['sim_gdw','goodwe','GoodWe ES G2','GOODWE',/GW\d{4}ES/],
+ ['sim_sgw','sungrow','Sungrow SH-RT','SUNGROW',/SH\d{1,2}RT/],
+ ['sim_hua','huawei','Huawei SUN2000','HUAWEI',/SUN2000\d+KTLL1/],
+ ['sim_sls','solis','Solis S6','SOLIS',/S6EH1P/],
+ ['sim_vol','voltronic','Voltronic','VOLTRONIC|AXPERT',/AXPERTVM|VM111/],
+ ['sim_must','must','MUST','',/PH18\d{3}/],
+ ['sim_sum','sumry','Sumry','SUMRY',/SP3200/],
+ ['sim_bat','battery','البطاريات','',/SEG5\d|BOSG/],
+ ['sim_agri','agri','الإنفرترات الزراعية','',/^$/],
+ ['sim_par','parallel','ربط Parallel','',/^$/],
+ ['sim_dgl','dongle','Wi-Fi Dongle','',/^$/]];
+window.SIMREQ=SR;
+function N(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function N0(s){return N(s).replace(/O/g,'0').replace(/[IL|]/g,function(c){return c==='L'?'L':'1';});}
+function match(txt){var a=N(txt),b=N0(txt),strong=[],brand=[];
+ SR.forEach(function(s){if(s[4].source!=='^$'&&s[4].test(b))strong.push(s);else if(s[3]&&new RegExp(s[3]).test(a))brand.push(s);
+  else if(a.length>=3&&N(s[2]).indexOf(a)>=0)brand.push(s);});
+ return {strong:strong,brand:brand};}
+function guess(txt){var m=String(txt||'').toUpperCase().match(/[A-Z0-9]{2,}(?:[-\/.][A-Z0-9.]+)+|[A-Z]+\d+[A-Z0-9]*/g)||[];
+ m=m.filter(function(t){return /\d/.test(t)&&/[A-Z]/.test(t)&&t.length>=5&&t.length<=32;});
+ var best=m.filter(function(t){var r=match(t);return r.strong.length;})[0];return best||m.sort(function(x,y){return y.length-x.length;})[0]||'';}
+function href(s){return '../train/'+s[1]+'/';}
+function tile(s){return '<a href="'+href(s)+'" data-srgo><img src="../train/'+s[1]+'/icon.webp" alt="" loading="lazy">'+esc(s[2])+'</a>';}
+var IMG='',OCR='',goT=0,busy=0;
+function show(id){['srS1','srW','srS2','srOk'].forEach(function(k){$(k).hidden=k!==id;});}
+function render(auto){var q=$('srQ').value,r=match(q+' '+(auto?OCR:''));clearTimeout(goT);
+ var H=$('srHit');H.innerHTML='';
+ if(r.strong.length){var s=r.strong[0];H.innerHTML='<div class="srHit"><b>✅ هذا الإنفرتر موجود: '+esc(s[2])+'</b>'+(auto?'<small class="mds">ننقلك إليه الآن…</small>':'')+'<a class="btn" href="'+href(s)+'" data-srgo style="display:block;margin-top:6px">افتح المحاكي</a></div>';
+  if(auto)goT=setTimeout(function(){location.href=href(s);},2200);}
+ var L=r.strong.slice(1).concat(r.brand.filter(function(x){return r.strong.indexOf(x)<0;}));
+ $('srL').innerHTML=L.length?L.map(tile).join(''):'';
+ $('srAsk').hidden=!!r.strong.length||!IMG;}
+function lead(){var l=null;try{l=JSON.parse(ls('mea_lead')||'null');}catch(e){}
+ if(!$('srC').options.length)$('srC').innerHTML=$('byC').innerHTML;
+ $('srN').value=(l&&l.name)||'';var lp=String((l&&l.phone)||'').trim(),cc=ls('meaCC')||'';
+ if(/^(\+|00)/.test(lp)){var d=lp.replace(/\D/g,'').replace(/^00/,'');cc='';[].forEach.call($('srC').options,function(o){if(o.value&&o.value!=='x'&&d.indexOf(o.value)===0&&o.value.length>cc.length)cc=o.value;});if(cc)lp=d.slice(cc.length);else cc='x';}
+ $('srC').value=cc;$('srP').value=lp;}
+function shrink(img,max,q){var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+ var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return {c:c,u:q?c.toDataURL('image/jpeg',q):''};}
+function lib(){return new Promise(function(ok,no){if(window.Tesseract)return ok();var sc=document.createElement('script');sc.src='ocr/tesseract.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
+function ocr(canvas){var base=new URL('ocr/',location.href).href;return lib().then(function(){
+ return Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base,gzip:true});}).then(function(w){
+ return w.recognize(canvas).then(function(r){w.terminate();return (r&&r.data&&r.data.text)||'';},function(e){w.terminate();throw e;});});}
+function file(f){if(!f||busy)return;busy=1;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
+  var up=shrink(im,1280,.72);if(up.u.length>650000)up=shrink(im,1000,.6);IMG=up.u;$('srImg').src=IMG;OCR='';
+  show('srW');var T=30,arc=$('srArc');$('srSec').textContent=T;$('srWt').textContent='⏳ انتظر قليلاً، نقرأ الموديل من الصورة…';arc.style.transition='none';arc.style.strokeDashoffset='0';
+  void arc.getBoundingClientRect();arc.style.transition='';
+  var t0=Date.now(),iv=setInterval(function(){var s=Math.max(0,T-Math.floor((Date.now()-t0)/1000));$('srSec').textContent=s;arc.style.strokeDashoffset=String(276.5*(1-s/T));if(!s)$('srWt').textContent='⏳ لحظات قليلة…';},250);
+  var done=function(txt){clearInterval(iv);busy=0;if($('srM').hidden||$('srW').hidden)return;OCR=txt||'';$('srQ').value=guess(OCR);show('srS2');lead();render(true);};
+  var to=setTimeout(function(){done('');},70000);
+  ocr(shrink(im,1800).c).then(function(t){clearTimeout(to);done(t);},function(){clearTimeout(to);done('');});};
+  im.onerror=function(){busy=0;toast('تعذّر فتح الصورة');};im.src=rd.result;};rd.readAsDataURL(f);}
+window.srOpen=function(){IMG='';OCR='';$('srQ').value='';$('srE').textContent='';show('srS1');$('srM').hidden=false;};
+$('srB').onclick=function(){srOpen();};$('srCam').onclick=function(){$('srCamI').value='';$('srCamI').click();};$('srGal').onclick=function(){$('srGalI').value='';$('srGalI').click();};
+$('srCamI').onchange=function(){file(this.files[0]);};$('srGalI').onchange=function(){file(this.files[0]);};
+$('srAgain').onclick=function(){clearTimeout(goT);show('srS1');};
+$('srQ').oninput=function(){render(false);};
+$('srM').addEventListener('click',function(e){if(e.target.closest('[data-srgo]'))clearTimeout(goT);if(e.target.closest('[data-close]'))clearTimeout(goT);});
+$('srGo').onclick=function(){var n=$('srN').value.trim().replace(/\s+/g,' '),p=$('srP').value.trim(),cc=$('srC').value,E=$('srE');
+ if(!IMG){E.textContent='صوّر الإنفرتر أولاً.';return;}if(n.length<2){E.textContent='اكتب اسمك.';return;}if(!cc){E.textContent='اختر دولتك 🌍';return;}
+ var dg=p.replace(/\D/g,'');
+ if(cc==='x'){if(!/^(\+|00)/.test(p)||dg.replace(/^00/,'').length<8){E.textContent='اكتب الرقم مع مفتاح الدولة، مثلاً +49…';return;}p='+'+dg.replace(/^00/,'');}
+ else{if(dg.indexOf('00'+cc)===0)dg=dg.slice(2+cc.length);else if(/^\+/.test(p)&&dg.indexOf(cc)===0)dg=dg.slice(cc.length);dg=dg.replace(/^0+/,'');if(dg.length<6){E.textContent='اكتب رقمك كاملاً.';return;}p='+'+cc+dg;}
+ ls('meaCC',cc);if(!ls('mea_lead')){ls('mea_lead',JSON.stringify({name:n,phone:p}));try{window.meaLead&&window.meaLead({name:n,phone:p});}catch(x){}}
+ $('srGo').disabled=true;E.textContent='';
+ fetch(SBU+'/rest/v1/rpc/sim_request',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:ls('mea_vid')||'',p_name:n,p_phone:p,p_model:$('srQ').value.trim(),p_ocr:OCR.slice(0,2000),p_img:IMG})})
+ .then(function(r){return r.json();}).then(function(j){$('srGo').disabled=false;if(!j||!j.ok){E.textContent=(j&&j.msg)||'تعذّر ذلك، حاول مرة أخرى.';return;}
+  $('srOkT').textContent='رقم طلبك '+j.no+'. نجهّز المحاكي خلال 2 إلى 3 أيام، ويصلك إشعار عندما يصبح جاهزاً 🙏';show('srOk');})
+ .catch(function(){$('srGo').disabled=false;E.textContent='تحقق من اتصال الإنترنت.';});};
+/* الأستاذ: #sreq=رقم */
+var ST=null;
+function adm(fn,body){return admin().then(function(a){return fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify(body)});}).then(function(r){return r.json();});}
+function stOpen(id){if(ls('meaTeacher')!=='1')return;$('stM').hidden=false;$('stS').textContent='⏳';$('stImg').removeAttribute('src');$('stO').textContent='';$('stE').textContent='';
+ $('stSim').innerHTML='<option value="">اختر المحاكي…</option>'+SR.map(function(s){return '<option value="'+s[0]+'">'+esc(s[2])+'</option>';}).join('');
+ adm('sim_req_get',{p_id:+id}).then(function(r){ST=r;if(!r){$('stS').textContent='لم يُعثر على الطلب.';return;}
+  $('stT').textContent='📸 طلب رقم '+(r.no||'')+': '+(r.name||'');
+  $('stS').innerHTML='<span dir="ltr">'+esc(r.phone||'')+'</span> · '+esc(r.model||'لم يُقرأ الموديل')+' · '+ppAgo(r.created_at)+(r.ready_at?' · ✅ أُبلغ بالجاهزية':'');
+  if(r.img)$('stImg').src=r.img;$('stO').textContent=r.ocr||'';if(r.ready_sim)$('stSim').value=r.ready_sim;})
+ .catch(function(){$('stS').textContent='تعذّر ذلك. تحقق من اتصال الإنترنت.';});}
+$('stGo').onclick=function(){var k=$('stSim').value,s=SR.filter(function(x){return x[0]===k;})[0];if(!ST)return;if(!s){$('stE').textContent='اختر المحاكي.';return;}
+ $('stGo').disabled=true;adm('sim_req_ready',{p_id:ST.id,p_sim:k}).then(function(j){if(!j||!j.ok)throw 0;
+  if(!ST.vid)return {ok:false,novid:1};
+  return uid16(ST.vid).then(function(u){return admin().then(function(a){return fetch(SBU+'/functions/v1/mea-push',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},
+   body:JSON.stringify({topic:'u_'+u,id:'sreq-ok-'+ST.id,title:'🎉 محاكي '+s[2]+' أصبح جاهزاً',body:'طلبك رقم '+(ST.no||'')+' جاهز. اضغط لتجربته.',url:'https://mrelectroai-spec.github.io/mrelectroai/train/'+s[1]+'/'})});}).then(function(r){return r.json();});});})
+ .then(function(j){$('stGo').disabled=false;toast(j&&j.ok?'✅ وصل الإشعار للطالب':j&&j.novid?'✔ تم. الطالب بلا حساب في التطبيق، راسله على واتساب':'✔ تم، لكن تعذّر إرسال الإشعار');})
+ .catch(function(){$('stGo').disabled=false;$('stE').textContent='تعذّر ذلك. تحقق من اتصال الإنترنت.';});};
+function stHash(){var m=location.hash.match(/sreq=(\d+)/);if(!m)return;try{history.replaceState(null,'',location.pathname);}catch(e){}stOpen(m[1]);}
+window.addEventListener('hashchange',stHash);setTimeout(stHash,650);
+})();
 })();
 </script>
 </body>
