@@ -52,6 +52,7 @@ li .del:hover{background:var(--acc);color:#fff}
 details{margin-top:28px;border-top:2px solid var(--line);padding-top:14px}
 summary{font-weight:700;font-size:19px;cursor:pointer;min-height:44px}
 #done li{background:#fff}
+li .ad{display:block;color:var(--mute);font-size:13px}
 #done small{display:block;color:var(--ok);font-weight:600}
 .msg{padding:16px;border-radius:10px;background:var(--card);margin-top:16px}
 </style>
@@ -71,10 +72,14 @@ dialog p{margin:0 0 18px;color:var(--mute)}
 .btns button{flex:1;min-height:48px;border-radius:10px;font-weight:700;border:0}
 #yes{background:var(--ok);color:#fff}
 label{display:block;font-weight:700;margin-bottom:6px}
-#who,#tel{width:100%;min-height:48px;font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;color:var(--ink)}
+#who,#tel,#aTxt,#aWho,#aFloor{width:100%;min-height:48px;font:inherit;font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;color:var(--ink)}
 #who:focus,#tel:focus{outline:none;border-color:var(--acc)}
 .err{color:#c0392b;font-weight:600;margin-bottom:8px}
 .btns{margin-top:12px}
+#aYes{background:var(--acc);color:#fff}
+#aNo{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.add{margin-top:8px;width:100%;min-height:44px;border:2px dashed var(--line);border-radius:10px;background:transparent;color:var(--mute);font-weight:700}
+.add:hover{border-color:var(--acc);color:var(--acc)}
 #no{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 </style>
 <dialog id="dlg">
@@ -88,6 +93,17 @@ label{display:block;font-weight:700;margin-bottom:6px}
 <div class="btns"><button id="yes">إيه خلصت، امحيها</button><button id="no">لأ، بعد</button></div>
 </dialog>
 
+<dialog id="addDlg">
+<h3>زيد شغلة جديدة</h3>
+<label for="aFloor">الطابق</label>
+<select id="aFloor"><option value="b3">B3</option><option value="b2">B2</option><option value="b1">B1</option><option value="gf">GF</option><option value="ff">FF</option><option value="roof">Roof</option></select>
+<label for="aTxt">شو الشغلة؟</label>
+<input id="aTxt" autocomplete="off" maxlength="200" placeholder="مثلاً: تركيب بريز بالممر">
+<label for="aWho">شو اسمك؟</label>
+<input id="aWho" autocomplete="off" maxlength="40">
+<div id="aErr" class="err" hidden></div>
+<div class="btns"><button id="aYes">زيدها</button><button id="aNo">إلغاء</button></div>
+</dialog>
 <script>
 {
 const FLOORS=[["b3","B3"],["b2","B2"],["b1","B1"],["gf","GF"],["ff","FF"],["roof","Roof"]];
@@ -102,18 +118,20 @@ function render(){
   Object.values(by).forEach(a=>a.sort((x,y)=>(x.order||0)-(y.order||0)));
   $("nav").innerHTML=FLOORS.map(([k,n])=>`<a href="#${k}">${n}<b>${by[k].length}</b></a>`).join("");
   $("list").innerHTML=FLOORS.map(([k,n])=>`<section id="${k}"><h2>${n}<span>باقي ${by[k].length}</span></h2>`+
-    (by[k].length?`<ul>${by[k].map(t=>`<li><p>${esc(t.text)}</p><button class="del" data-id="${esc(t.id)}">خلصت</button></li>`).join("")}</ul>`:`<div class="empty">✓ الطابق خالص</div>`)+`</section>`).join("");
+    (by[k].length?`<ul>${by[k].map(t=>`<li><p>${esc(t.text)}${t.add?`<small class="ad">زادها: ${esc(t.add)}</small>`:""}</p><button class="del" data-id="${esc(t.id)}">خلصت</button></li>`).join("")}</ul>`:`<div class="empty">✓ الطابق خالص</div>`)+`<button class="add" data-floor="${k}">+ زيد شغلة على ${n}</button></section>`).join("");
   const FN=Object.fromEntries(FLOORS);
   $("dn").textContent=doneList.length;
   $("done").innerHTML=doneList.map(t=>{const d=new Date(t.at);return `<li><p>${esc(FN[t.floor]||"")} · ${esc(t.text)}<small>✓ ${esc(t.by)} · تلفون ${esc(t.dev||"")} · ${d.toLocaleDateString("ar-LB",{day:"numeric",month:"numeric"})} ${d.toLocaleTimeString("ar-LB",{hour:"numeric",minute:"2-digit"})}</small></p></li>`}).join("");
   const left=tasks.length;
-  if(left>total)total=left;
+  total=left+doneList.length;
   const done=total-left;
   $("count").textContent=left?`باقي ${left} شغلة`:"كل الشغل خالص ✓";
   $("fill").style.width=(total?Math.round(done/total*100):0)+"%";
 }
 
 $("list").addEventListener("click",e=>{
+  const a=e.target.closest(".add");
+  if(a){$("aFloor").value=a.dataset.floor;$("aTxt").value="";$("aErr").hidden=true;try{$("aWho").value=localStorage.getItem("hz-name")||""}catch(x){}$("addDlg").showModal();return}
   const b=e.target.closest(".del");if(!b)return;
   const t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;
   pending=t;$("dtxt").textContent=t.text;$("err").hidden=true;try{$("who").value=localStorage.getItem("hz-name")||"";$("tel").value=localStorage.getItem("hz-tel")||""}catch(e){}$("dlg").showModal();
@@ -131,14 +149,27 @@ $("yes").addEventListener("click",async()=>{
   catch(err){showMsg("ما قدرت إمحيها. جرّب كمان مرة.")}
 });
 
+$("aNo").addEventListener("click",()=>$("addDlg").close());
+$("aYes").addEventListener("click",async()=>{
+  const floor=$("aFloor").value,txt=$("aTxt").value.trim(),who=$("aWho").value.trim(),E=$("aErr");
+  if(txt.length<2){E.textContent="اكتب شو الشغلة";E.hidden=false;return}
+  if(who.length<2){E.textContent="اكتب اسمك";E.hidden=false;return}
+  try{localStorage.setItem("hz-name",who)}catch(x){}
+  const id=floor+"-n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  try{
+    const r=await fetch(U,{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({id,floor,ord:1000+Math.floor(Date.now()/1000)%100000,txt,added_by:who})});
+    if(!r.ok)throw 0;
+    $("addDlg").close();load();
+  }catch(x){E.textContent="ما قدرت زيدها، جرّب كمان مرة";E.hidden=false}
+});
 function showMsg(s){const m=$("msg");m.textContent=s;m.hidden=false}
 
 let DEV="";try{DEV=localStorage.getItem("hz-dev")||"";if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,"").slice(0,8).toUpperCase();localStorage.setItem("hz-dev",DEV)}}catch(e){DEV="X"+Math.random().toString(36).slice(2,8).toUpperCase()}
 const U="https://utjpvjnhffapbwpbkkuc.supabase.co/rest/v1/hasrayel_tasks",K="sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK",H={apikey:K,Authorization:"Bearer "+K};
 db={async del(id,who,tel){const r=await fetch(U+"?select=id&id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{...H,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({done_by:who,done_phone:tel,done_device:DEV,done_at:new Date().toISOString()})});if(!r.ok)throw 0;const j=await r.json();if(!j.length)throw 1;}};
 async function load(){
-  try{const r=await fetch(U+"?select=id,floor,ord,txt,done_by,done_at,done_device",{headers:H,cache:"no-store"});if(!r.ok)throw 0;
-    const all=(await r.json()).map(t=>({id:t.id,floor:t.floor,order:t.ord,text:t.txt,by:t.done_by,dev:t.done_device,at:t.done_at}));tasks=all.filter(t=>!t.at);doneList=all.filter(t=>t.at).sort((a,b)=>b.at.localeCompare(a.at));$("msg").hidden=true;render();}
+  try{const r=await fetch(U+"?select=id,floor,ord,txt,added_by,done_by,done_at,done_device",{headers:H,cache:"no-store"});if(!r.ok)throw 0;
+    const all=(await r.json()).map(t=>({id:t.id,floor:t.floor,order:t.ord,text:t.txt,add:t.added_by,by:t.done_by,dev:t.done_device,at:t.done_at}));tasks=all.filter(t=>!t.at);doneList=all.filter(t=>t.at).sort((a,b)=>b.at.localeCompare(a.at));$("msg").hidden=true;render();}
   catch(e){showMsg("ما قدرت حمّل اللائحة. تأكد من الإنترنت.")}
 }
 load();setInterval(load,15000);addEventListener("focus",load);
