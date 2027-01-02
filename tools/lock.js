@@ -260,12 +260,12 @@
   /* مجانية دايماً (أنور): الكابلات والجرد وكاميرا القطع. وأدوات الكتب بتنفتح بمفتاح الكتاب من التطبيق */
   const FREE = ['cables','jarde','part','inverters'];
   const BOOK_OF = { wirephase:'course', transformer:'classic', load:'solar', quote:'solar', roof:'solar' };
-  function openByBook(){ try{ return localStorage.getItem('meaTeacher')==='1' || (BOOK_OF[TOOL] && (function(v){ return v==='1' || (!!v && v.slice(0,6)==='until:' && v.slice(6)>=new Date().toISOString().slice(0,10)); })(localStorage.getItem('meaBook_'+BOOK_OF[TOOL]))); }catch(e){ return false; } }
+  function openByBook(){ try{ return localStorage.getItem('meaTeacher')==='1' || valid(localStorage.getItem('meaBook_tools')) || (BOOK_OF[TOOL] && (function(v){ return v==='1' || (!!v && v.slice(0,6)==='until:' && v.slice(6)>=new Date().toISOString().slice(0,10)); })(localStorage.getItem('meaBook_'+BOOK_OF[TOOL]))); }catch(e){ return false; } }
   /* 🎁 أول 3 أيام من أول ما فتح التطبيق: كل الأدوات ببلاش. بعدها: أدوات الكتب مع كتابها، والباقي مع أي كتاب */
   function first(){ try{ let v=localStorage.getItem('meaFirst'); if(!v){ v=new Date().toISOString(); localStorage.setItem('meaFirst',v); } return Date.parse(v)||Date.now(); }catch(e){ return Date.now(); } }
   const FREE_LEFT = Math.ceil(3 - (Date.now()-first())/864e5);
   function valid(v){ return v==='1' || (!!v && v.slice(0,6)==='until:' && v.slice(6)>=new Date().toISOString().slice(0,10)); }
-  function anyBook(){ try{ return ['course','classic','solar'].some(function(b){ return valid(localStorage.getItem('meaBook_'+b)); }); }catch(e){ return false; } }
+  function anyBook(){ try{ return ['tools','course','classic','solar'].some(function(b){ return valid(localStorage.getItem('meaBook_'+b)); }); }catch(e){ return false; } }
   function freeBanner(d){ const b=document.createElement('div');
     b.style.cssText='position:fixed;bottom:0;inset-inline:0;z-index:9998;background:#22C79B;color:#04140F;font-family:Readex Pro,sans-serif;font-size:12.5px;font-weight:700;padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;direction:rtl';
     b.textContent='🎁 كل الأدوات مجانية لك · متبقٍّ '+d+' '+(d===1?'يوم':'أيام'); document.body.appendChild(b); lift(b); }

@@ -266,7 +266,7 @@
     const code = (document.getElementById('ky').value || '').trim().toUpperCase().replace(/\s+/g, '');
     if (code.length < 8) { err.textContent = 'اكتب مفتاح الدورة كاملًا.'; return; }
     const label = btn.textContent; btn.disabled = true; btn.textContent = 'جارٍ التحقق من المفتاح…';
-    const r = await verifyKey(code);
+    const r = iosWeb() ? { ok: false, msg: 'المفتاح يعمل من الأيقونة على الشاشة الرئيسية، لا من المتصفّح. أضف التطبيق إلى الشاشة الرئيسية، وافتحه منها، ثم أدخل المفتاح.' } : await verifyKey(code);
     btn.disabled = false; btn.textContent = label;
     if (!r.ok) { err.textContent = r.msg; return; }
     try { localStorage.setItem(OWN_KEY, r.expires ? 'until:' + r.expires : '1'); localStorage.setItem('meaKey_solar', code); localStorage.setItem('meaPdf_solar', r.pdf ? '1' : '0'); localStorage.setItem('meaChk_solar', String(Date.now())); } catch (e) {}
@@ -278,6 +278,10 @@
     if (!res.ok) throw new Error(await res.text());
     return res.status === 204 ? null : res.json();
   }
+  // نفس فحص app/path.js: اللابتوب إلو خانة لحالو بالمفتاح
+  function isPc() { const u = navigator.userAgent; return /Windows NT|CrOS|Macintosh|X11/.test(u) && !/Android|iPhone|iPad|Mobile/.test(u) && !(/Macintosh/.test(u) && navigator.maxTouchPoints>1) && !(/X11/.test(u) && !/CrOS/.test(u) && matchMedia('(pointer:coarse)').matches); }
+  // آيفون بالمتصفّح: التفعيل بس من الأيقونة يلّي عالشاشة الرئيسية (متل app/path.js)
+  function iosWeb() { const u = navigator.userAgent; return (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches); }
   async function fingerprint() {
     // بصمة التلفون + رقم عشوائي خاص بهالتثبيت: المفتاح ما بيشتغل إلا عتلفون واحد
     const s = [navigator.language, screen.width + 'x' + screen.height,
@@ -285,7 +289,7 @@
     const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
     let d = null; try { d = localStorage.getItem('meaDevId'); } catch (e) {}
     if (!d) { d = [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, '0')).join(''); try { localStorage.setItem('meaDevId', d); } catch (e) {} }
-    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 24) + ':' + d;
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 24) + ':' + d + (isPc() ? ':pc' : '');
   }
   async function verifyKey(code) {
     const fp = await fingerprint();

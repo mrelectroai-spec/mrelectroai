@@ -34,14 +34,19 @@ function owned(id){if(okVal(get('meaBook_'+id))||get('meaTeacher')==='1')return 
 const SB='https://utjpvjnhffapbwpbkkuc.supabase.co',SK='sb_publishable_wSY0Oa0SmW_Ipgaerw-zCA_CM_PZQvK';
 // بصمة الجهاز = بصمة التلفون + رقم عشوائي خاص بهالتثبيت (المفتاح ما بيشتغل إلا عتلفون واحد)
 function devId(){let d=get('meaDevId');if(!d){d=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');set('meaDevId',d);}return d;}
+// اللابتوب إلو خانتو لحالو بالمفتاح (إذا أنور سمح): منعلّم كودو بـ :pc
+const PC=(()=>{const u=navigator.userAgent;return /Windows NT|CrOS|Macintosh|X11/.test(u)&&!/Android|iPhone|iPad|Mobile/.test(u)&&!(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)&&!(/X11/.test(u)&&!/CrOS/.test(u)&&matchMedia('(pointer:coarse)').matches);})();
+// آيفون بالمتصفّح: المفتاح والتجربة بيشتغلو بس من الأيقونة يلّي عالشاشة الرئيسية، لأن سفاري والأيقونة كل واحد إلو حفظ لحالو. يلّي مفعّل من قبل بيضل شغّال
+const IOSWEB=(()=>{const u=navigator.userAgent;return(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!/MrElectroAIApp/.test(u);})();
+const IOSMSG='المفتاح يعمل من الأيقونة على الشاشة الرئيسية، لا من المتصفّح. أضف التطبيق إلى الشاشة الرئيسية، وافتحه منها، ثم أدخل المفتاح.';
 async function fp(){const s=[navigator.language,screen.width+'x'+screen.height,new Date().getTimezoneOffset(),navigator.hardwareConcurrency||0].join('|');
- const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)+':'+devId();}
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)+':'+devId()+(PC?':pc':'');}
 async function verify(code,tool){const res=await fetch(SB+'/rest/v1/rpc/verify_license',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,p_device:await fp(),p_tool:tool})});return res.json();}
 function keep(id,code,r){set('meaBook_'+id,r.expires?'until:'+r.expires:'1');set('meaKey_'+id,code);set('meaPdf_'+id,r.pdf?'1':'0');set('meaChk_'+id,String(Date.now()));}
 function drop(id){['meaBook_','meaKey_','meaPdf_','meaChk_'].forEach(k=>{try{localStorage.removeItem(k+id);}catch(e){}});}
 const clean=c=>String(c||'').trim().toUpperCase().replace(/\s+/g,'');
 // تفعيل مفتاح كتاب: بيرجّع {ok,msg}
-async function unlock(id,code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
+async function unlock(id,code){if(IOSWEB)return{ok:false,ios:true,msg:IOSMSG};code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
  let r;try{r=await verify(code,C[id].tool);}
  catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
  if(r&&r.ok){keep(id,code,r);acc(code);return{ok:true,name:r.name,expires:r.expires,pdf:!!r.pdf};}return{ok:false,msg:(r&&r.msg)||'المفتاح غير صحيح.'};}
@@ -58,15 +63,17 @@ const acc=c=>{try{window.MEAACC&&window.MEAACC.addKey(c);}catch(e){}};
 async function askKey(id,name,phone,inapp){return POST('/rest/v1/rpc/buy_request',{p_name:name,p_phone:phone,p_vid:get('mea_vid')||'',p_book:id+(inapp?':ask':':key')});}
 async function simReport(id,code,d){return POST('/rest/v1/rpc/sim_report',{p_code:code,p_device:await fp(),p_sim:id,p_lessons:d.lessons,p_total:d.total,p_projects:d.projects,p_mistakes:d.mistakes,p_data:d.data});}
 // المفتاح ممكن يكون لكتب أو لمحاكيات الإنفرترات أو للتنين
-async function activateAll(code){const r=await activateBooks(code);code=clean(code);const sims=[];
+async function activateAll(code){if(IOSWEB)return{ok:false,ios:true,msg:IOSMSG};const r=await activateBooks(code);code=clean(code);const sims=[];let tools=false;
+ // مفتاح «كل الأدوات» (tools/lock.js بيقرا meaBook_tools)
+ if(r.ok?r.tools.split(',').includes('all'):/لا يشمل/.test(r.msg||'')){try{const x=await verify(code,'all');if(x&&x.ok){keep('tools',code,x);tools=true;r.name=r.name||x.name;}else if(x&&x.other_device)r.msg=x.msg;}catch(e){}}
  if(r.ok?/sim_/.test(r.tools):/لا يشمل/.test(r.msg||'')){
   // sim_x كامل، sim_x_l دروس وإعدادات، sim_all باكيج الأجهزة (بلا الزراعي)
   const has=id=>!r.ok||r.tools.split(',').some(t=>t===id||t===id+'_l'||(t==='sim_all'&&id!=='sim_agri'&&id!=='sim_dgl'));
-  const got=await Promise.all(Object.keys(SIMS).filter(has).map(async id=>{try{const x=await simGet(id,code,true);if(x&&x.ok){set('meaKey_'+id,x.code);r.name=r.name||x.name;return id;}}catch(e){}}));
+  const got=await Promise.all(Object.keys(SIMS).filter(has).map(async id=>{try{const x=await simGet(id,code,true);if(x&&x.ok){set('meaKey_'+id,x.code);r.name=r.name||x.name;return id;}if(x&&x.other_device)r.msg=x.msg;}catch(e){}}));
   sims.push(...got.filter(Boolean));}
- if(!r.ok&&!sims.length)return r;acc(code);
- const names=(r.books||[]).map(id=>C[id].book).concat(sims.length>=9?['باكيج المحاكيات ('+sims.length+')']:sims.map(id=>SIMS[id].t));
- return{ok:true,books:r.books||[],sims,names,name:r.name};}
+ if(!r.ok&&!sims.length&&!tools)return r;acc(code);
+ const names=(r.books||[]).map(id=>C[id].book).concat(sims.length>=9?['باكيج المحاكيات ('+sims.length+')']:sims.map(id=>SIMS[id].t)).concat(tools?['كل الأدوات']:[]);
+ return{ok:true,books:r.books||[],sims,tools,names,name:r.name};}
 async function activateBooks(code){code=clean(code);if(code.length<8)return{ok:false,msg:'اكتب المفتاح كاملاً.'};
  const ids=Object.keys(C);let first;try{first=await verify(code,C[ids[0]].tool);}catch(e){return{ok:false,msg:'تعذّر التحقق. تأكد من اتصال الإنترنت وحاول مرة أخرى.'};}
  const got=[];let r0=first;
@@ -77,9 +84,9 @@ async function activateBooks(code){code=clean(code);if(code.length<8)return{ok:f
  if(!got.length)return{ok:false,msg:(r0&&r0.msg)||(first&&first.msg)||'المفتاح غير صحيح.'};
  return{ok:true,books:got,tools:String((r0&&r0.tools)||(first&&first.tools)||'').replace(/\s/g,''),name:(r0&&r0.name)||(first&&first.name)};}
 // كل يوم منتأكد إنو المفتاح بعدو شغّال عهالتلفون. إذا أنور وقّفو أو انفتح عتلفون تاني، بيتسكّر الكتاب.
-async function recheck(force){const out=[];for(const id of Object.keys(C)){const code=get('meaKey_'+id);if(!code)continue;
+async function recheck(force){const out=[];for(const id of Object.keys(C).concat('tools')){const code=get('meaKey_'+id);if(!code)continue;
   const last=+get('meaChk_'+id)||0;if(!force&&Date.now()-last<20*3600e3)continue;
-  try{const r=await verify(code,C[id].tool);if(r&&r.ok)keep(id,code,r);else if(r&&r.revoked){drop(id);out.push({id,msg:r.msg});}}catch(e){}}
+  try{const r=await verify(code,C[id]?C[id].tool:'all');if(r&&r.ok)keep(id,code,r);else if(r&&r.revoked){drop(id);out.push({id,msg:r.msg});}}catch(e){}}
  return out;}
 function hasPdf(id){return okVal(get('meaBook_'+id))&&!!get('meaKey_'+id)&&get('meaPdf_'+id)==='1';}
 // رابط تنزيل الـPDF (مؤقت، عليه اسم ورقم الشاري)
@@ -103,5 +110,5 @@ function srvUnl(){const v=get('mea_vid')||'';let ph='';try{ph=(JSON.parse(get('m
  Object.keys(C).forEach(id=>{if(!CC[id])return;const s=status(id);if(s.unlocked||!s.owned)return;
   fetch(SB+'/rest/v1/rpc/course_passed',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_vid:v,p_course:CC[id],p_phone:ph})}).then(r=>r.json()).then(ok=>{if(ok===true){set('meaUnl_'+id,'1');try{window.dispatchEvent(new Event('mea-unl'));}catch(e){}}}).catch(()=>{});});}
 setTimeout(srvUnl,800);
-window.MEAPATH={C,SIMS,MODELS,askKey,simGet,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
+window.MEAPATH={IOSWEB,IOSMSG,PC,C,SIMS,MODELS,askKey,simGet,simReport,owned,unlock,activateAll,recheck,hasPdf,pdf,fp,status,markRead,rules,questions,lockHTML,MAX_MISTAKES,CERT_MAX};
 })();

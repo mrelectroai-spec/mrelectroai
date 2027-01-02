@@ -168,6 +168,8 @@ body.tmode #tchBar,body.tmode #nb,body.tmode #nbl{display:none!important}body.tm
 #tchBar{margin:-6px 0 14px;padding:10px;border-radius:20px;background:rgba(34,199,155,.14);border:1px solid rgba(34,199,155,.45)}#tchBar .tbh{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}#tchBar .tbh b{font-size:14.5px}#tchBar .tbx{padding:5px 10px;border-radius:10px;background:var(--g-chip);border:1px solid var(--g-edge2);font-size:12px;font-weight:700;color:var(--muted)}#tchBar .tbg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#tchBar .tbg button[hidden]{display:none}#tchBar .tbg button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border-radius:14px;background:var(--g-chip);border:1px solid var(--g-edge2);font-weight:700;font-size:11.5px;line-height:1.2;color:var(--text);min-width:0}#tchBar .tbg i{font-style:normal;font-size:21px;line-height:1}#tchBar .tbg .pri{background:rgba(34,199,155,.3);border-color:rgba(34,199,155,.6)}
 .pli{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--g-chip);border:1px solid var(--g-edge2);margin-top:6px}.pli div{flex:1;min-width:0}.pli b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pli small{color:var(--muted);font-size:12px}.pli button{width:38px;height:38px;border-radius:10px;background:rgba(255,90,82,.18);border:1px solid rgba(255,90,82,.45);font-size:17px;flex:0 0 38px}
 .kli{display:block;width:100%;text-align:start;padding:10px 12px;border-radius:14px;background:var(--g-chip);border:1px solid var(--g-edge2);margin-top:6px;color:var(--text)}.kli b{font-size:14.5px}.kli code{direction:ltr;display:inline-block;font-size:12.5px;color:var(--volt);margin-inline-start:10px}.kli small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.kli.off{opacity:.55}
+#iosA{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg,#070f0d);color:var(--text)}#iosA>div{max-width:460px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+#iosA img{border-radius:20px}#iosA h1{font:700 24px/1.4 'Readex Pro',sans-serif;margin:14px 0 6px;text-wrap:balance}#iosA p{color:var(--muted);font-size:15px;line-height:1.7}#iosA ol{list-style:none;padding:0;margin:20px 0;text-align:start}#iosA li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}#iosA li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--volt);color:#04120d;font:700 16px/30px Roboto,sans-serif;text-align:center}#iosA li b{display:block;font-size:16.5px;line-height:1.7}#iosA li small{display:block;color:var(--muted);font-size:14px;line-height:1.6}#iosA .iosS{display:inline-block;color:#3b9cff}#iosA .btn{width:100%;margin-top:10px}#iosA .kc{justify-content:space-between}#iosA .kc b{font-size:18px}#iosA .kc button{background:none;border:0;color:var(--volt);font:inherit;font-weight:700;min-height:44px}
 #inst{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:35;border-radius:22px;padding:14px 14px 12px;display:flex;gap:12px;align-items:flex-start;animation:up .4s cubic-bezier(.2,.9,.2,1)}
 #inst img{width:48px;height:48px;border-radius:12px;flex:0 0 48px}#inst b{display:block;font-size:15px}#inst p{font-size:13px;color:var(--muted);line-height:1.7;margin:2px 0 8px}
 #inst .row{gap:8px}#inst .btn{padding:9px 14px;font-size:14px}#inst .x{position:absolute;top:6px;left:10px;font-size:18px;color:var(--muted);background:none;border:0}
@@ -385,8 +387,8 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <script src="../glass.js"></script>
 <script src="../t.js" data-page="app" defer></script>
 <script src="../lang.js" defer></script>
-<script src="path.js?v=1229a"></script>
-<script src="acc.js?v=1229a"></script>
+<script src="path.js?v=0102a"></script>
+<script src="acc.js?v=0102a"></script>
 <style>
 .srAskB{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:14px 16px;border-radius:18px;border:1px dashed var(--g-edge);background:var(--g-chip);color:var(--text);font:inherit;text-align:start;cursor:pointer}
 .srAskB i{font-style:normal;font-size:28px}.srAskB b{display:block;font-size:15.5px}.srAskB small{color:var(--muted);font-size:12.5px}
@@ -429,6 +431,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <div class="mdl2">💵 كم دفع؟ <small style="font-weight:500;opacity:.75">(أدِر العجلة)</small></div><div class="whl"><div class="whl-in" id="kWh"></div><div class="whl-c"></div></div><input type="hidden" id="kPr" value="">
 <div class="mdl2">أي كتب؟ <small style="font-weight:500;opacity:.75" id="kQn"></small></div><div class="chp" id="kT"><button type="button" data-v="book" class="on">📘 كتاب 1</button><button type="button" data-v="book2">📗 كتاب 2</button><button type="button" data-v="book3">📙 كتاب 3</button><button type="button" data-v="book4">🏠 كتاب 4</button><button type="button" data-v="all">🧰 كل الأدوات</button><span class="simH">🎛️ المحاكيات: ضغطة = كامل، ضغطتان = دروس وإعدادات فقط</span><button type="button" data-v="sim_all">📦 الباكيج (19 جهازاً)</button></div>
 <div class="mdl2">PDF أم ورقي؟</div><div class="chp" id="kF"><button type="button" data-v="1" class="on">📄 مع PDF</button><button type="button" data-v="0">📕 نسخة ورقية فقط</button></div>
+<div class="mdl2">💻 على كم جهاز؟</div><div class="chp" id="kL"><button type="button" data-v="0" class="on">📱 هاتف فقط</button><button type="button" data-v="1">📱 هاتف + 💻 لابتوب</button></div>
 <div class="mdl2">المدة؟</div><div class="chp" id="kD"><button type="button" data-v="3">🧪 تجربة 3 أيام</button><button type="button" data-v="30">📅 شهري</button><button type="button" data-v="365">🗓️ سنوي</button><button type="button" data-v="0" class="on">💎 مدى الحياة</button></div>
 <div id="kErr" class="mde"></div><div class="row"><button type="button" class="btn" id="kMake">إنشاء المفتاح</button><button type="button" class="btn alt" data-close>إلغاء</button></div></div>
 <div id="kOut" hidden></div></div></div>
@@ -472,6 +475,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 <div class="mdl2">💵 المبلغ المدفوع ($)</div><input id="kePr" type="number" inputmode="decimal" min="0" step="0.5" placeholder="فارغ = غير مسجّل" style="width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 12px;font:inherit;font-size:16px">
 <div class="mdl2">نسخة PDF</div><div class="chp" id="keP"><button type="button" data-v="1">📄 مع PDF</button><button type="button" data-v="0">📕 بدون PDF</button></div>
 <div class="mdl2">الحالة</div><div class="chp" id="keA"><button type="button" data-v="1">✅ فعّال</button><button type="button" data-v="0">⛔ موقوف</button></div>
+<div class="mdl2">💻 اللابتوب</div><div class="chp" id="keL"><button type="button" data-v="0">هاتف فقط</button><button type="button" data-v="1">هاتف + لابتوب</button></div><div class="mds" id="keV2" style="margin-top:6px"></div><button type="button" class="btn alt" id="keR2" style="width:100%;margin-top:6px"></button>
 <div class="mds" id="keV" style="margin-top:10px"></div><button type="button" class="btn alt" id="keR" style="width:100%;margin-top:6px">📱 فكّ ربطه بالهاتف (إذا غيّر هاتفه)</button>
 <div id="keE" class="mde"></div><div class="row"><button type="button" class="btn" id="keS">حفظ</button><button type="button" class="btn alt" data-close>إلغاء</button></div><a class="btn alt" id="keW" style="display:block;text-align:center;margin-top:8px">📲 أرسل له المفتاح عبر واتساب</a></div></div>
 <div id="waM" hidden class="mdl"><div class="set mdb"><div class="mdt">📲 الطلبات على واتساب</div><p class="mds">تصلك على واتساب رسائل قصيرة فيها الاسم والرقم: كل طلب كتاب أو مفتاح محاكي، ومن انتهت تجربته ولم يشترِ، ومن تعثّر في مشروع أو محاكٍ، وملخّص كل صباح الساعة 8، وملخّص المبيعات يوم 6 من كل شهر. الخدمة مجانية من CallMeBot.</p><div id="waSt" class="pli" style="display:block;font-weight:700">⏳</div><div class="mdl2">١. افتح صفحة البوت وخذ رقمه</div><a class="btn alt" style="width:100%;text-decoration:none" href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">🌐 صفحة CallMeBot</a><div class="mdl2">٢. احفظ رقم البوت وأرسل له هذه الرسالة كما هي</div><div class="row"><input id="waAl" class="acI" dir="ltr" readonly value="I allow callmebot to send me messages" aria-label="رسالة التفعيل"><button type="button" class="btn alt" id="waCp" style="flex:none;min-width:84px">نسخ</button></div><div class="mdl2">٣. سيصلك مفتاح (APIKEY). اكتب رقمك والصق المفتاح هنا</div><input id="waPh" class="acI" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="رقم واتساب مع رمز الدولة +961…" aria-label="رقم واتساب"><input id="waK" class="acI" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="المفتاح APIKEY" aria-label="المفتاح" style="margin-top:8px"><div id="waE" class="mde" role="status"></div><div class="row"><button type="button" class="btn" id="waSv">حفظ</button><button type="button" class="btn alt" id="waTs">رسالة تجربة</button></div><div class="row" style="margin-top:8px"><button type="button" class="btn alt" id="waOf" hidden>إيقاف</button><button type="button" class="btn alt" data-close>إغلاق</button></div></div></div>
@@ -608,7 +612,8 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
   <h2>الإعدادات</h2>
   <div class="set" id="accBox">
     <div class="si"><i>👤</i><div class="t"><span id="accName">حسابي</span><small id="accSub"></small></div><button type="button" class="btn alt" id="accEdit" style="margin:0;padding:7px 12px;width:auto;flex:0 0 auto;font-size:13px">✏️ تعديل</button></div>
-    <div class="si"><i>📚</i><div class="t">كتبي<small id="accBooks"></small></div><button type="button" class="btn" id="accKey" style="margin:0;padding:7px 12px;width:auto;flex:0 0 auto;font-size:13px">🔑 إدخال مفتاح</button></div>
+    <form class="blk" id="accKF"><div class="lb"><i>🔑</i><label for="accK">مفتاحك</label></div><div class="row" style="gap:8px"><input id="accK" class="acI notranslate" dir="ltr" placeholder="MEA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0;text-transform:uppercase"><button type="submit" class="btn" id="accKey" style="margin:0;width:auto;flex:0 0 auto;padding:0 18px">فعّل</button></div><p class="mds" id="accKM" role="status" style="margin:8px 0 0">أدخله مرة واحدة هنا، فيُفتح كل ما يشمله: الكتب والمحاكيات والأدوات.</p></form>
+    <div class="si"><i>📚</i><div class="t">المفعّل لديك<small id="accBooks"></small></div></div>
   </div>
   <div class="set">
     <div class="si"><i>🔔</i><div class="t">الإشعارات<small id="nfTxt">أخبار، ودورات وأدوات جديدة.</small></div><button type="button" class="sw" id="nfSw" role="switch" aria-checked="true" aria-label="الإشعارات"></button></div>
@@ -643,7 +648,7 @@ body.tb-r .tab.on{animation-name:tabInR}body.tb-l .tab.on{animation-name:tabInL}
 </nav>
 <script>
 /* تحديث تلقائي: كل ما يرجع المستخدم عالتطبيق منشيك version.json بدون كاش، وإذا في نسخة جديدة منعمل reload لصفحة جديدة */
-var APPV="2026.12.31d";
+var APPV="2027.01.02a";
 /* الكيبورد: لما ينفتح منخبّي الشريط تحت ومنخلّي خانة الكتابة وآخر رسالة باينين */
 (function(){var H=innerHeight,vv=window.visualViewport;function f(){var h=vv?vv.height:innerHeight;if(h>H)H=h;var on=H-h>140;document.body.classList.toggle('kb',on);
  if(on){var a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName))setTimeout(function(){a.scrollIntoView({block:'end'});},60);}}
@@ -780,7 +785,9 @@ function accPaint(){var l=null;try{l=JSON.parse(ls('mea_lead')||'null');}catch(e
  if(ls('meaTeacher')==='1')sub+=' · 🎓 أستاذ';var t=admTok();if(t&&t.a){try{var em=JSON.parse(atob(t.a.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email;if(em)sub+=' · 🔐 '+em;}catch(e){}}
  $('accSub').textContent=sub;
  var M=window.MEAPATH,ids=['course','classic','solar','knx'],own=[];if(M)ids.forEach(function(id){if(ls('meaKey_'+id)||(M.owned(id)&&ls('meaTeacher')!=='1'))own.push(id);});
- $('accBooks').textContent=own.length?own.map(function(id){return 'كتاب '+({course:1,classic:2,solar:3,knx:4}[id]||id)+(ls('meaPdf_'+id)==='1'?' 📄':'');}).join(' · ')+(own.length&&ls('meaKey_'+own[0])?' · مفتاح '+String(ls('meaKey_'+own[0])).slice(0,8)+'…':''):(ls('meaTeacher')==='1'?'وضع الأستاذ يفتح لك كل شيء (بدون PDF)':'لا يوجد كتاب مفعّل حتى الآن');}
+ var sm=M?Object.keys(M.SIMS).filter(function(x){return ls('meaKey_'+x);}):[],xt=(sm.length?[sm.length===1?M.SIMS[sm[0]].t:'المحاكيات ('+sm.length+')']:[]).concat(ls('meaBook_tools')?['كل الأدوات']:[]);
+ if(!own.length&&xt.length){$('accBooks').textContent=xt.join(' · ');return;}
+ $('accBooks').textContent=own.length?own.map(function(id){return 'كتاب '+({course:1,classic:2,solar:3,knx:4}[id]||id)+(ls('meaPdf_'+id)==='1'?' 📄':'');}).concat(xt).join(' · ')+(own.length&&ls('meaKey_'+own[0])?' · مفتاح '+String(ls('meaKey_'+own[0])).slice(0,8)+'…':''):(ls('meaTeacher')==='1'?'وضع الأستاذ يفتح لك كل شيء (بدون PDF)':'لا يوجد شيء مفعّل حتى الآن');}
 $('accEdit').onclick=function(){var l=window.MEAACC.me();if(!l)return onb('acc');$('accN').value=l.name||'';$('accI').textContent='رقمك: '+l.phone+' · لتغيير الرقم تواصل مع أنور.';$('accO').value=$('accW').value='';$('accE').textContent='';$('accM').hidden=false;};
 function acSay(r){return r&&r.code==='pin'?'الرقم السرّي الحالي غير صحيح.':r&&r.code==='weak'?'اختر رقماً سرّياً أصعب، من 4 أرقام.':r&&r.code==='locked'?'محاولات كثيرة. حاول لاحقاً، أو تواصل مع أنور.':r&&r.code==='out'?'سجّل دخولك من جديد.':(r&&r.msg)||'تعذّر ذلك، حاول مرة أخرى.';}
 $('accSave').onclick=function(){var n=$('accN').value.trim();if(n.length<2){$('accE').textContent='اكتب اسمك.';return;}window.MEAACC.setName(n).then(function(r){if(!r||!r.ok){$('accE').textContent=acSay(r);return;}accPaint();$('accM').hidden=true;toast('✅ تم الحفظ');}).catch(function(){$('accE').textContent='لا يوجد اتصال بالإنترنت.';});};
@@ -788,8 +795,21 @@ $('accPn').onclick=function(){var a=$('accO').value,b=$('accW').value;if(!/^\d{4
 $('accOut').onclick=function(){if(!confirm('هل تريد تسجيل الخروج؟ تعود إلى حسابك برقمك ورقمك السرّي.'))return;window.MEAACC.logout().then(function(){$('accM').hidden=true;accPaint();toast('👋 تم تسجيل الخروج');});};
 $('accDel').onclick=function(){$('delP').value='';$('delE').textContent='';$('delM').hidden=false;};
 $('delGo').onclick=function(){var p=$('delP').value,b=$('delGo');if(!/^\d{4}$/.test(p)){$('delE').textContent='الرقم السرّي 4 أرقام.';return;}b.disabled=true;window.MEAACC.del(p).then(function(r){b.disabled=false;if(!r||!r.ok){$('delE').textContent=r&&r.code==='pin'?'الرقم السرّي غير صحيح.':acSay(r);return;}$('delM').hidden=true;toast('🗑️ حُذف حسابك');accPaint();renderBooks();paths();}).catch(function(){b.disabled=false;$('delE').textContent='لا يوجد اتصال بالإنترنت.';});};
-$('accKey').onclick=function(){var c=prompt('🔑 أدخل مفتاحك (مثل MEA-XXXX-XXXX):');if(!c||!window.MEAPATH)return;toast('⏳ جارٍ التفعيل…');
- window.MEAPATH.activateAll(c).then(function(r){if(r.ok){renderBooks();paths();accPaint();toast('✅ تم الفتح: '+r.names.join(' و'));if(!r.books.length)simGo(r);}else alert('🔑 '+r.msg);});};
+/* خانة وحدة بتفتح كل شي بالمفتاح: كتب ومحاكيات وأدوات */
+$('accKF').onsubmit=function(e){e.preventDefault();var c=$('accK').value.trim(),b=$('accKey'),m=$('accKM');if(!window.MEAPATH)return;if(!c){$('accK').focus();return;}b.disabled=true;b.textContent='⏳';m.textContent='جارٍ التحقق من المفتاح…';m.style.color='';
+ window.MEAPATH.activateAll(c).then(function(r){b.disabled=false;b.textContent='فعّل';if(r.ok){$('accK').value='';$('accK').blur();renderBooks();paths();accPaint();m.style.color='var(--volt)';m.textContent='✅ تم الفتح: '+r.names.join(' و');}else{m.style.color='#ff8a80';m.textContent=r.msg;if(r.ios)iosAdd();}},function(){b.disabled=false;b.textContent='فعّل';m.textContent='تعذّر ذلك، حاول مرة أخرى.';});};
+/* آيفون بالمتصفّح: صفحة «أضفه إلى الشاشة الرئيسية» من أول فتحة. التصفّح مسموح، والتفعيل والتجربة بس من الأيقونة */
+function iosAdd(key){var o=$('iosA');if(o)o.remove();var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|DuckDuckGo|FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Line\//.test(ua),U=SITE+'app/';
+ key=key||'';var S=saf?[['اضغط زر المشاركة <span class="iosS"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>','تجده في شريط Safari، أو داخل زر ⋯ في الإصدارات الجديدة.'],['انزل في القائمة واختر «إضافة إلى الشاشة الرئيسية»','ولا تغيّر أي خيار يظهر لك.'],['اضغط «إضافة»','ستظهر أيقونة MrElectroAI بين تطبيقاتك.'],['أغلق Safari وافتح الأيقونة','ومنها أدخل مفتاحك أو ابدأ تجربتك.']]
+  :[['انسخ رابط التطبيق من الزر أدناه','هذا المتصفّح لا يكفي.'],['افتح Safari والصق الرابط فيه',''],['ستظهر لك هناك بقية الخطوات','']];
+ o=document.createElement('div');o.id='iosA';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','iosH');
+ o.innerHTML='<div><img src="icon-192.png" alt="" width="76" height="76"><h1 id="iosH">ضع التطبيق على شاشة هاتفك</h1><p>المفتاح والتجربة المجانية يعملان من الأيقونة فقط، لا من المتصفّح.</p>'+(key?'<div class="kc"><b dir="ltr" class="notranslate">'+esc(key)+'</b><button type="button" id="iosK" style="white-space:nowrap">نسخ</button></div>':'')+'<ol>'+S.map(function(s,i){return '<li><i>'+(i+1)+'</i><div><b>'+s[0]+'</b>'+(s[1]?'<small>'+s[1]+'</small>':'')+'</div></li>';}).join('')+'</ol>'+(saf?'':'<button type="button" class="btn" id="iosU">نسخ الرابط</button>')+'<button type="button" class="btn alt" id="iosX">تصفّح الآن بدون تفعيل</button></div>';
+ document.body.appendChild(o);document.body.style.overflow='hidden';
+ function cp(b,t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='✅ تم النسخ';}).catch(function(){prompt('انسخ:',t);});}
+ if(key)$('iosK').onclick=function(){cp(this,key);};if(!saf)$('iosU').onclick=function(){cp(this,U);};
+ $('iosX').onclick=function(){try{sessionStorage.setItem('meaIosA','1');}catch(e){}o.remove();document.body.style.overflow='';};}
+function iosOwn(){for(var i=0;i<localStorage.length;i++)if(/^(meaKey_|meaBook_)/.test(localStorage.key(i)))return true;return ls('meaTeacher')==='1';}
+setTimeout(function(){if(!window.MEAPATH||!window.MEAPATH.IOSWEB)return;var s='';try{s=sessionStorage.getItem('meaIosA');}catch(e){}if(/[?&#]add\b/.test(location.search+location.hash)||(!s&&!$('iosA')&&!iosOwn()))iosAdd();},0);
 /* مفتاح محاكي بس: منفتح المحاكي دغري */
 function acRpc(b){return admin().then(function(a){return fetch(SBU+'/rest/v1/rpc/acc_admin',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json'},body:JSON.stringify(b)});}).then(function(r){return r.json();});}
 var acT=0;function acLoad(){$('acE').textContent='⏳';acRpc({p_op:'list',p_name:$('acQ').value.trim()}).then(function(r){if(!r||!r.ok){$('acE').textContent=(r&&r.msg)||'تعذّر ذلك.';return;}$('acN').textContent=r.n;$('acE').textContent=r.list.length?'':'لا يوجد أحد.';
@@ -837,6 +857,7 @@ $('tbHelp').onclick=function(){alert('🔑 مفتاح جديد: لمن يحصل 
  var ios=/iPhone|iPad|iPod/.test(ua),standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(standalone)return;
  var and=/Android/.test(ua);if(!ios&&!and)return;
  var first=+ls('meaFirstSeen')||0;if(!first){ls('meaFirstSeen',String(Date.now()));return;}
+ if(ios&&!iosOwn())return; // إلو صفحة كاملة (iosAdd)
  if(Date.now()-first<2*3600e3)return;
  if(Date.now()-(+ls('meaInstLater')||0)<24*3600e3)return;
  var box=$('inst');
@@ -919,33 +940,33 @@ function kNames(tools){return String(tools||'').split(',').filter(function(x){re
 var SITE='https://mrelectroai-spec.github.io/mrelectroai/',AND_GRP='https://groups.google.com/g/mrelectroai-testers',AND_DL='https://play.google.com/store/apps/details?id=com.mrelectroai.app',AND_LIVE=true;
 function kMsg(L){var nm=kNames(L.tools);var m=(nm.length>1?'*'+nm.join('\n')+'*':'*'+nm[0]+'*')+'\n━━━━━━━━━━━━━━━\nأهلا '+L.name+' 👋\n\n🔑 *مفتاحك:* '+L.code+'\n⏳ المدة: '+(KD[L.d]||'')+(L.exp?' (حتى '+L.exp+')':'')+(L.pdf?'\n📄 لديك نسخة PDF من الكتاب داخل التطبيق':'')+'\n\n';
  var kl=SITE+'app/k.html?c='+encodeURIComponent(L.code);
- m+='📲 *حمّل التطبيق:*\n🤖 *Android:*\n'+(AND_LIVE?'👉 '+AND_DL+'\n':'1️⃣ انضمّ إلى المجموعة: '+AND_GRP+'\n2️⃣ حمّله من Google Play: '+AND_DL+'\n')+'🍎 *iPhone:* افتح رابط التفعيل أدناه في *Safari*، وأضفه إلى الشاشة الرئيسية (زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»)\n\n';
- m+=L.tools==='all'?'*طريقة التفعيل:* افتح أي أداة وأدخل المفتاح.\n':'✅ *بعد تثبيته:* اضغط هذا الرابط، '+(hasBk(L.tools)?'فيفتح التطبيق ويفعّل الكتاب تلقائياً:\n👉 '+kl+'\n(أو من التطبيق: الكتب ← اضغط على الكتاب ← «لدي مفتاح» وأدخل المفتاح)\n':'فيفتح التطبيق ويفعّل المحاكي تلقائياً:\n👉 '+kl+'\n(أو من التطبيق: الأدوات ← «تعلّم برمجة الـInverter» ← اضغط على أي درس مقفل وأدخل المفتاح)\n');
- return m+'\n⚠️ *المفتاح يعمل على هاتف واحد فقط*: يرتبط بأول هاتف يفعّله، ولا يعمل على أي هاتف آخر.\n\nأنور الحسن الجاسم · MrElectroAI\n+961 79 434 479';}
+ m+='📲 *حمّل التطبيق:*\n🤖 *Android:*\n'+(AND_LIVE?'👉 '+AND_DL+'\n':'1️⃣ انضمّ إلى المجموعة: '+AND_GRP+'\n2️⃣ حمّله من Google Play: '+AND_DL+'\n')+'🍎 *iPhone:* افتح هذا الرابط في *Safari*، وأضفه إلى الشاشة الرئيسية، ثم افتحه من الأيقونة (الخطوات تظهر لك):\n👉 '+SITE+'app/\n'+(L.lap?'💻 *اللابتوب:* افتح الرابط نفسه في Chrome أو Edge.\n':'')+'\n';
+ var ky='⚙️ الإعدادات ← «مفتاحك» ← أدخل المفتاح';m+=L.tools==='all'?'*طريقة التفعيل:* '+ky+'.\n':'✅ *بعد تثبيته:* اضغط هذا الرابط، '+(hasBk(L.tools)?'فيفتح التطبيق ويفعّل الكتاب تلقائياً:\n👉 '+kl+'\n(على iPhone أو من داخل التطبيق: '+ky+')\n':'فيفتح التطبيق ويفعّل المحاكي تلقائياً:\n👉 '+kl+'\n(على iPhone أو من داخل التطبيق: '+ky+')\n');
+ return m+(L.lap?'\n⚠️ *المفتاح يعمل على هاتف واحد ولابتوب واحد*: يرتبط بأول هاتف وأول لابتوب يفعّلانه، ولا يعمل على أي جهاز آخر.':'\n⚠️ *المفتاح يعمل على هاتف واحد فقط*: يرتبط بأول هاتف يفعّله، ولا يعمل على أي هاتف آخر.')+'\n\nأنور الحسن الجاسم · MrElectroAI\n+961 79 434 479';}
 $('kMake').onclick=function(){var n=$('kN').value.trim(),ph=$('kP').value.trim(),tl=vals('kT').join(','),d=val('kD');if(!n){$('kErr').textContent='اكتب اسم الشخص';return;}if(!tl){$('kErr').textContent='اختر كتاباً واحداً على الأقل';return;}
  var exp=+d?new Date(Date.now()+(+d)*864e5).toISOString().slice(0,10):null,code=code8();$('kMake').disabled=true;$('kErr').textContent='';
  admin().then(function(a){return fetch(SBU+'/rest/v1/licenses',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=minimal'},
-  body:JSON.stringify([{code:code,name:n,phone:ph,tools:tl,expires:exp,active:true,pdf:val('kF')==='1'&&hasBk(tl),price:($('kPr').value===''?null:+$('kPr').value),note:'من التطبيق · '+KD[d]+(!hasBk(tl)?' · محاكي':val('kF')==='1'?' · PDF':' · ورقي')+($('kI').value.trim()?' · '+$('kI').value.trim():'')}])});})
+  body:JSON.stringify([{code:code,name:n,phone:ph,tools:tl,expires:exp,active:true,laptop_ok:val('kL')==='1',pdf:val('kF')==='1'&&hasBk(tl),price:($('kPr').value===''?null:+$('kPr').value),note:'من التطبيق · '+KD[d]+(!hasBk(tl)?' · محاكي':val('kF')==='1'?' · PDF':' · ورقي')+($('kI').value.trim()?' · '+$('kI').value.trim():'')}])});})
  .then(function(r){$('kMake').disabled=false;if(r.status===401){ls('meaAdm','');$('kErr').textContent='انتهت جلسة الدخول، حاول مرة أخرى.';return;}if(!r.ok){$('kErr').textContent='لم يُنشأ المفتاح، حاول مرة أخرى.';return;}
-  var msg=kMsg({code:code,name:n,tools:tl,d:d,exp:exp,pdf:val('kF')==='1'&&hasBk(tl)}),p=ph.replace(/\D/g,'').replace(/^0/,''),wa='https://api.whatsapp.com/send?'+(p?'phone='+(p.length<=8?'961'+p:p)+'&':'')+'text='+encodeURIComponent(msg);
+  var msg=kMsg({code:code,name:n,tools:tl,d:d,exp:exp,pdf:val('kF')==='1'&&hasBk(tl),lap:val('kL')==='1'}),p=ph.replace(/\D/g,'').replace(/^0/,''),wa='https://api.whatsapp.com/send?'+(p?'phone='+(p.length<=8?'961'+p:p)+'&':'')+'text='+encodeURIComponent(msg);
   $('kForm').hidden=true;$('kOut').hidden=false;
   $('kOut').innerHTML='<div style="font-weight:700;color:var(--volt)">✅ المفتاح جاهز لـ '+n.replace(/</g,'')+'</div><div class="kc"><b id="kCode">'+code+'</b><button type="button" id="kCp" aria-label="نسخ">📋</button></div><div class="mds">'+kNames(tl).join(' + ')+' · '+(val('kF')==='1'&&hasBk(tl)?'📄 مع PDF · ':'')+KD[d]+(exp?' · حتى '+exp:'')+'</div>'
    +'<a class="btn" href="'+wa+'" style="display:block;margin-top:12px;background:#25D366;color:#fff;font-size:17px;padding:15px;text-align:center">📲 إرسال '+(p?'لـ '+esc(n.split(' ')[0])+' مباشرة':'عبر واتساب')+'</a><div class="mds" style="margin-top:6px">الرسالة جاهزة: المفتاح + رابط التطبيق لـAndroid وiPhone + رابط التفعيل.</div><div class="row" style="margin-top:8px"><button type="button" class="btn alt" id="kNew">مفتاح آخر</button></div>';
-  $('kN').value='';$('kP').value='';$('kPr').value='';$('kI').value='';
+  setOn('kL',['0']);$('kN').value='';$('kP').value='';$('kPr').value='';$('kI').value='';
   $('kCp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){toast('📋 نسخ المفتاح');}).catch(function(){var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('📋 نسخ المفتاح');}catch(e){}t.remove();});};
   $('kNew').onclick=function(){$('kForm').hidden=false;$('kOut').hidden=true;};})
  .catch(function(){$('kMake').disabled=false;$('kErr').textContent='لا يوجد اتصال بالإنترنت.';});};
 
 /* ===== إدارة المفاتيح: تشوف، تدوّر، تزيد كتاب، تمدّد، توقف، تفكّ الجهاز ===== */
-var KL=[],KE=null,KRJ={};
+var KL=[],KE=null,KRJ={},KEL='💻 فكّ ربطه باللابتوب (إذا غيّر اللابتوب)';
 function kExp(L){if(!L.expires)return '💎 مدى الحياة';var t=new Date().toISOString().slice(0,10);return (L.expires<t?'⛔ خلص ':'⏳ حتى ')+L.expires;}
 function klRender(){var q=$('klQ').value.trim().toLowerCase();var L=KL.filter(function(x){return !q||[x.name,x.phone,x.code].join(' ').toLowerCase().indexOf(q)>=0;});
  $('klS').textContent=L.length+' مفتاح'+(q?' (من '+KL.length+')':'');
  $('klL').innerHTML=L.slice(0,150).map(function(x,i){return '<button type="button" class="kli'+(x.active?'':' off')+'" data-k="'+KL.indexOf(x)+'"><b></b><code>'+x.code+'</code><small></small></button>';}).join('');
  [].forEach.call($('klL').querySelectorAll('.kli'),function(el){var x=KL[+el.dataset.k];el.querySelector('b').textContent=x.name||'بدون اسم';
-  el.querySelector('small').textContent=(kNames(x.tools).map(function(n){return n.split(' ')[0];}).join(' ')||'—')+' · '+kExp(x)+(x.phone?' · '+x.phone:'')+(x.active?'':' · موقوف')+(x.pdf?' · 📄':'')+(x.device?' · 📱 مربوط':'')+(KRJ[x.code]?' · ⚠️ رُفض على هاتف آخر '+KRJ[x.code]+' مرة':'');});}
+  el.querySelector('small').textContent=(kNames(x.tools).map(function(n){return n.split(' ')[0];}).join(' ')||'—')+' · '+kExp(x)+(x.phone?' · '+x.phone:'')+(x.active?'':' · موقوف')+(x.pdf?' · 📄':'')+(x.device?' · 📱 مربوط':'')+(x.laptop_ok?' · 💻 '+(x.device2?'مربوط':'مسموح'):'')+(KRJ[x.code]?' · ⚠️ رُفض على جهاز آخر '+KRJ[x.code]+' مرة':'');});}
 function klLoad(){$('klS').textContent='جارٍ تحميل المفاتيح…';$('klL').innerHTML='';
- return admin().then(function(a){return fetch(SBU+'/rest/v1/licenses?select=code,name,phone,tools,expires,active,pdf,price,device,uses,last_seen,created_at,note&order=created_at.desc&limit=500',{headers:{apikey:SBK,Authorization:'Bearer '+a}});})
+ return admin().then(function(a){return fetch(SBU+'/rest/v1/licenses?select=code,name,phone,tools,expires,active,pdf,price,device,device2,laptop_ok,uses,last_seen,created_at,note&order=created_at.desc&limit=500',{headers:{apikey:SBK,Authorization:'Bearer '+a}});})
  .then(function(r){if(r.status===401){ls('meaAdm','');throw new Error('انتهت جلسة الدخول، أغلق التطبيق وافتحه مجدداً');}return r.json();}).then(function(j){KL=Array.isArray(j)?j:[];klRender();return admin().then(function(a){return fetch(SBU+'/rest/v1/license_rejects?select=code&at=gte.'+new Date(Date.now()-14*864e5).toISOString(),{headers:{apikey:SBK,Authorization:'Bearer '+a}});}).then(function(r){return r.json();}).then(function(R2){KRJ={};(Array.isArray(R2)?R2:[]).forEach(function(x){KRJ[x.code]=(KRJ[x.code]||0)+1;});klRender();}).catch(function(){});})
  .catch(function(e){$('klS').textContent='تعذّر ذلك: '+(e.message||'لا يوجد اتصال بالإنترنت');});}
 $('klBtn').onclick=function(){$('klM').hidden=false;klLoad();};
@@ -1298,18 +1319,20 @@ $('pdfL').onchange=function(e){var inp=e.target.closest('[data-up]');if(!inp||!i
  .then(function(){toast('✅ تم رفع الكتاب');pdfLoad();}).catch(function(e){$('ps_'+bk).textContent='❌ '+(e.message||'لا يوجد اتصال بالإنترنت');});};
 $('klQ').oninput=klRender;
 $('klL').onclick=function(e){var b=e.target.closest('[data-k]');if(b)keOpen(KL[+b.dataset.k]);};
-chpMulti('keB');chp('keD');chp('keA');chp('keP');
+chpMulti('keB');chp('kL');chp('keL');chp('keD');chp('keA');chp('keP');
 function setOn(id,vs){[].forEach.call($(id).children,function(x){if(x.dataset.s)return smSet(x,vs.indexOf(x.dataset.s)>=0?2:vs.indexOf(x.dataset.s+'_l')>=0?1:0);x.classList.toggle('on',vs.indexOf(x.dataset.v)>=0);});}
-function keOpen(x){KE={code:x.code,unbind:false,x:x};$('keT').textContent='✏️ '+(x.name||'')+(x.phone?' · '+x.phone:'');$('keC').textContent=x.code;
+function keOpen(x){KE={code:x.code,unbind:false,unlap:false,x:x};setOn('keL',[x.laptop_ok?'1':'0']);$('keV2').textContent=x.laptop_ok?(x.device2?'💻 مرتبط بلابتوب':'💻 لم يرتبط بأي لابتوب بعد'):'💻 اللابتوب غير مسموح';$('keR2').hidden=!x.device2;$('keR2').textContent=KEL;$('keT').textContent='✏️ '+(x.name||'')+(x.phone?' · '+x.phone:'');$('keC').textContent=x.code;
  setOn('keB',String(x.tools||'').split(','));setOn('keD',['keep']);setOn('keA',[x.active?'1':'0']);setOn('keP',[x.pdf?'1':'0']);$('kePr').value=(x.price==null?'':x.price);$('keX').textContent='الآن: '+kExp(x);
  $('keV').textContent=x.device?'📱 مرتبط بهاتف · استُخدم '+(x.uses||0)+' مرة':'📱 لم يرتبط بأي هاتف بعد';$('keR').hidden=!x.device;$('keR').textContent='📱 فكّ ربطه بالهاتف (إذا غيّر هاتفه)';$('keE').textContent='';keWa();$('keM').hidden=false;}
-function keWa(){var x=KE.x,p=String(x.phone||'').replace(/\D/g,'').replace(/^0/,'');$('keW').href='https://api.whatsapp.com/send?'+(p?'phone='+(p.length<=8?'961'+p:p)+'&':'')+'text='+encodeURIComponent(kMsg({code:x.code,name:x.name||'',tools:x.tools,d:'',exp:x.expires,pdf:x.pdf}));}
+function keWa(){var x=KE.x,p=String(x.phone||'').replace(/\D/g,'').replace(/^0/,'');$('keW').href='https://api.whatsapp.com/send?'+(p?'phone='+(p.length<=8?'961'+p:p)+'&':'')+'text='+encodeURIComponent(kMsg({code:x.code,name:x.name||'',tools:x.tools,d:'',exp:x.expires,pdf:x.pdf,lap:x.laptop_ok}));}
 $('keCp').onclick=function(){var c=KE.code;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){toast('📋 نسخ المفتاح');}).catch(function(){});};
 $('keR').onclick=function(){KE.unbind=!KE.unbind;$('keR').textContent=KE.unbind?'✅ سيُفكّ الربط عند الحفظ':'📱 فكّ ربطه بالهاتف (إذا غيّر هاتفه)';};
+$('keR2').onclick=function(){KE.unlap=!KE.unlap;$('keR2').textContent=KE.unlap?'✅ سيُفكّ اللابتوب عند الحفظ':KEL;};
 $('keS').onclick=function(){var tl=vals('keB').join(',');if(!tl){$('keE').textContent='اختر كتاباً واحداً على الأقل';return;}
  var d=val('keD'),x=KE.x,ch={tools:tl,active:val('keA')==='1',pdf:val('keP')==='1',price:($('kePr').value===''?null:+$('kePr').value)};
  if(d==='0')ch.expires=null;else if(d!=='keep'){var base=x.expires&&x.expires>new Date().toISOString().slice(0,10)?new Date(x.expires):new Date();ch.expires=new Date(base.getTime()+(+d)*864e5).toISOString().slice(0,10);}
  if(KE.unbind)ch.device=null;
+ ch.laptop_ok=val('keL')==='1';if(KE.unlap||!ch.laptop_ok)ch.device2=null;
  $('keS').disabled=true;$('keE').textContent='';
  admin().then(function(a){return fetch(SBU+'/rest/v1/licenses?code=eq.'+encodeURIComponent(x.code),{method:'PATCH',headers:{apikey:SBK,Authorization:'Bearer '+a,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(ch)});})
  .then(function(r){if(!r.ok)throw new Error('لم يُحفظ ('+r.status+')');return r.json();}).then(function(j){$('keS').disabled=false;if(j&&j[0]){var i=KL.indexOf(x);KL[i]=j[0];KE.x=j[0];KE.unbind=false;keOpen(j[0]);klRender();}toast('✅ تم الحفظ');})
@@ -1517,7 +1540,8 @@ renderBooks();
 (function(){var m=(location.search+'&'+location.hash).match(/[?&#]key=([A-Za-z0-9-]+)/);if(!m||!window.MEAPATH)return;var code=decodeURIComponent(m[1]);
  try{history.replaceState(null,'',location.pathname+'#books');}catch(e){}
  show('books');toast('🔑 جارٍ تفعيل مفتاحك…');var ob=document.getElementById('onb');if(ob){ob.style.display='none';window.__onbBack=ob;}
- window.MEAPATH.activateAll(code).then(function(r){renderBooks();paths();
+ if(window.MEAPATH.IOSWEB){if(ob)ob.style.display='';return iosAdd(code);}
+ window.MEAPATH.activateAll(code).then(function(r){renderBooks();paths();try{accPaint();}catch(e){}
   if(r.ok){toast('✅ تم الفتح: '+r.names.join(' و'));if(r.books.length)openBook(r.books[0]);else simGo(r);}
   else{alert('🔑 '+r.msg);}});})();
 /* كل يوم: منتأكد إنو المفاتيح بعدها شغّالة عهالتلفون */
@@ -1963,7 +1987,7 @@ window.addEventListener('hashchange',cjHash);setTimeout(cjHash,900);
  var v=d.querySelector('video');v.onended=end;v.onerror=end;d.querySelector('button').onclick=end;var t0=setTimeout(end,7000);v.addEventListener('playing',function(){if(d.className)return;d.className='on';clearTimeout(t0);setTimeout(end,14000);});var p=v.play();if(p&&p.catch)p.catch(function(){});})();
 if(!ls('meaOnb')&&ls('meaIntro'))setTimeout(onb,450);
 if(ls('meaOnb')){if(window.MEAACC.me())setTimeout(function(){window.MEAACC.refresh().then(accPaint);},1500);else setTimeout(pinAsk,2500);}
-window.addEventListener('mea-acc',function(){try{accPaint();}catch(e){}});
+window.addEventListener('mea-acc',function(){try{accPaint();renderBooks();paths();}catch(e){}});
 /* طلب محاكي جديد: صورة الداتا شيت ← قراءة الموديل على التلفون (Tesseract، ببلاش) ← إذا موجود بينقله عليه، وإلا بيطلبه */
 (function(){
 var SR=[

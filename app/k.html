@@ -40,22 +40,28 @@ ol{padding-inline-start:22px;margin-top:6px}li{font-size:15px;margin:6px 0}
     <ol id="plS"><li>نزّل التطبيق من غوغل بلاي:</li></ol>
     <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=com.mrelectroai.app" target="_blank" rel="noopener">📲 نزّل من غوغل بلاي</a>
     <ol start="2"><li>رجاع عهالصفحة واكبس الزر الأخضر فوق 👆</li></ol>
-    <p class="n">إذا ما زبط الزر: افتح التطبيق ← الكتب ← اكبس عالكتاب ← «عندي مفتاح» وحط المفتاح.</p>
+    <p class="n">إذا ما زبط الزر: افتح التطبيق ← ⚙️ الإعدادات ← «مفتاحك» وحط المفتاح.</p>
+  </div>
+
+  <div class="box mea-glass" id="pc" hidden>
+    <b>💻 لابتوب</b>
+    <ol><li>اكبس 📋 فوق لتنسخ المفتاح.</li><li>افتح التطبيق ← ⚙️ الإعدادات ← «مفتاحك» وحط المفتاح.</li></ol>
+    <a class="btn" href="./">افتح التطبيق</a>
+    <p class="n">بيشتغل عاللابتوب بس إذا أنور سمحلك فيه مع التلفون.</p>
   </div>
 
   <div class="box mea-glass" id="ios" hidden>
     <b>🍎 آيفون</b>
     <ol>
       <li>اكبس 📋 فوق لتنسخ المفتاح.</li>
-      <li>افتح هالصفحة بـ <b>Safari</b>.</li>
+      <li>افتح رابط التطبيق بـ <b>Safari</b>: <a href="./?add" style="color:#22C79B">من هون</a>.</li>
       <li>اكبس زر المشاركة ⬆️ تحت، واختار «إضافة إلى الشاشة الرئيسية». هيك بيصير التطبيق عندك.</li>
-      <li>افتح التطبيق من الشاشة الرئيسية ← الكتب ← اكبس عالكتاب ← «عندي مفتاح» وحط المفتاح.</li>
+      <li>افتح التطبيق من الشاشة الرئيسية ← ⚙️ الإعدادات ← «مفتاحك» وحط المفتاح.</li>
     </ol>
-    <a class="btn alt" href="./#books">أو فعّل هون بالمتصفّح</a>
-    <p class="n">مهم: فعّل جوّا التطبيق يلي على الشاشة الرئيسية، لأنو المفتاح بينربط بمحل ما بتفعّلو أوّل مرة.</p>
+    <p class="n">مهم: المفتاح بيشتغل من الأيقونة يلي على الشاشة الرئيسية، مش من المتصفّح.</p>
   </div>
 
-  <p class="warn">⚠️ المفتاح بيشتغل <b>عتلفون واحد بس</b>. أوّل تلفون بيفعّلو بينربط فيه، وما بيفتح عند حدا تاني. إذا غيّرت تلفونك احكي أنور: <a href="https://wa.me/96179434479" style="color:#22C79B">+961 79 434 479</a></p>
+  <p class="warn">⚠️ المفتاح بينربط <b>بأوّل تلفون بيفعّلو</b>، وما بيفتح عند حدا تاني. إذا غيّرت تلفونك احكي أنور: <a href="https://wa.me/96179434479" style="color:#22C79B">+961 79 434 479</a></p>
 </div>
 <script>
 (function(){
@@ -63,7 +69,7 @@ var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(
 document.getElementById('code').textContent=c||'—';
 document.getElementById('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){alert('📋 انسخ المفتاح');}).catch(function(){prompt('انسخ المفتاح:',c);});};
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),and=/Android/.test(ua);
-document.getElementById(ios?'ios':'and').hidden=false;if(!ios&&!and)document.getElementById('ios').hidden=false;
+document.getElementById(ios?'ios':and?'and':'pc').hidden=false;
 var fb=document.getElementById('play').href;
 document.getElementById('open').href='intent://open?key='+encodeURIComponent(c)+'#Intent;scheme=mrelectroai;package=com.mrelectroai.app;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
 })();

@@ -23,16 +23,44 @@ var mkT=0;function mark(n){var m=ls('meaMk');if(!m)return;n=n||0;pid().then(func
 var KEEP=/^((electro|classic|solar|knx)-course-v1|deye125-v1|deye5lp-v1|deye110og-v1|ivem5048-v1|spf5000es-v1|growattog-v1|sofarhyd-v1|sofarls1-v1|deye3p-v1|deye16lp-v1|goodwees-v1|sungrowrt-v1|sun2000-v1|solis6-v1|axvm3-v1|ph18-5248-v1|sum3k-v1|par-v1|bat-v1|agri-v1|dgl-v1|meaFirst|meaProfile|meaOnb|meaAppr|simLang|solarCur|mea(Read|Unl)_.+|knxDone_.+|knxLab_.+|solarDone_.+|panelDone_.+|pjUnl_.+)$/;
 function snap(){var o={},n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!KEEP.test(k))continue;var v=localStorage.getItem(k);if(v&&v.length<120000&&n+v.length<380000){o[k]=v;n+=v.length;}}}catch(e){}return o;}
 function sig(o){var s=JSON.stringify(Object.keys(o).sort().map(function(k){return[k,o[k]];})),h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h+':'+s.length;}
-var busy=0;function sync(){if(!tok()||busy||!navigator.onLine)return Promise.resolve();var o=snap(),g=sig(o);if(g===ls('meaSyncSig'))return Promise.resolve();busy=1;
- return rpc('acc_save',{p_token:tok(),p_data:o}).then(function(r){busy=0;if(r&&r.ok)ls('meaSyncSig',g);else if(r&&r.code==='out')out();}).catch(function(){busy=0;});}
-function out(){['meaTok','meaSyncSig','meaMk'].forEach(function(k){ls(k,null);});nat('keep',{v:''}).catch(function(){});}
+/* جهازين عنفس الحساب (تلفون ولابتوب): التقدّم بينجمع، وما حدا بيمحي شغل التاني.
+   meaSyncK = شو كان محفوظ آخر مرة عهالجهاز: {المفتاح: startedAt أو 1}. منو منعرف إذا الزبون محى شي أو عاد الدورة من الأول عن قصد. */
+function P(s){try{return JSON.parse(s);}catch(e){return undefined;}}
+function obj(x){return x&&typeof x==='object'&&!Array.isArray(x);}
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+function rule(a,b){if(!a||!b)return a||b;if(!!a.passed!==!!b.passed)return a.passed?a:b;if(a.passed)return(a.end||0)<=(b.end||0)?a:b;return(b.answers||0)>(a.answers||0)?b:a;}
+function mix(a,b,d,k){if(a===undefined||a===null)return b===undefined?a:b;if(b===undefined||b===null)return a;
+ if(obj(a)&&obj(b)){var o={};Object.keys(a).concat(Object.keys(b)).forEach(function(x){if(!has(o,x))o[x]=k==='rules'?rule(a[x],b[x]):mix(has(a,x)?a[x]:undefined,has(b,x)?b[x]:undefined,d+1,x);});return o;}
+ if(Array.isArray(a)&&Array.isArray(b)){if(a.concat(b).every(function(x){return typeof x!=='object';}))return a.concat(b.filter(function(x){return a.indexOf(x)<0;}));return b.length>a.length?b:a;}
+ if(typeof a==='number'&&typeof b==='number')return k==='startedAt'?Math.min(a,b):(k==='t0'||k==='t1')?a||b:Math.max(a,b);
+ if(typeof a==='boolean'&&typeof b==='boolean')return d>1?a||b:a;
+ return a===''?b:a;}
+// ترتيب الحقول ما بيفرق: لحتى ما ينحفظ كل مرة بلا سبب
+function canon(x){return JSON.stringify(x,function(k,v){return obj(v)?Object.keys(v).sort().reduce(function(r,i){r[i]=v[i];return r;},{}):Array.isArray(v)&&v.every(function(i){return typeof i!=='object';})?v.slice().sort():v;});}
+function st(v){var j=P(v);return obj(j)&&j.startedAt?j.startedAt:1;}
+// L = يلّي عهالجهاز، R = يلّي عالسيرفر، K = آخر مرة انحفظ
+function join(L,R,K){var o={};Object.keys(L).concat(Object.keys(R)).forEach(function(k){if(has(o,k)||!KEEP.test(k))return;var a=L[k],b=R[k];
+  if(a===undefined){if(!has(K,k))o[k]=b;return;}              // انمحى هون عن قصد: ما منرجّعو
+  if(b===undefined||a===b){o[k]=a;return;}
+  if(k==='meaFirst'){o[k]=Date.parse(b)<Date.parse(a)?b:a;return;}
+  var x=P(a),y=P(b);if(!obj(x)||!obj(y)){o[k]=a;return;}
+  var sa=x.startedAt||0,sb=y.startedAt||0;
+  if(sa!==sb&&K[k]>1){if(K[k]===sb){o[k]=a;return;}if(K[k]===sa){o[k]=b;return;}} // عاد الدورة من الأول على جهاز منن
+  var z=mix(x,y,0,k);o[k]=canon(z)===canon(y)?b:JSON.stringify(z);});return o;}
+function seen(o){var K={};Object.keys(o).forEach(function(k){K[k]=st(o[k]);});ls('meaSyncK',JSON.stringify(K));}
+function pull(R){var L=snap(),M=join(L,R||{},J('meaSyncK')||{}),ch=0;Object.keys(M).forEach(function(k){if(M[k]!==L[k]&&ls(k)===(L[k]===undefined?null:L[k])){ls(k,M[k]);ch++;}});return{m:M,ch:ch};}
+var busy=0;function sync(R){if(!tok()||busy||!navigator.onLine)return Promise.resolve(0);var o=snap(),g=sig(o);if(!R&&g===ls('meaSyncSig'))return Promise.resolve(0);busy=1;
+ return(R?Promise.resolve({ok:true,data:R}):rpc('acc_session',{p_token:tok()})).then(function(s){if(s&&s.code==='out'){out();return 0;}if(!s||!s.ok)return 0;
+  var w=pull(s.data),m=w.m;if(sig(m)===sig(s.data||{})){ls('meaSyncSig',sig(snap()));seen(m);return w.ch;}
+  return rpc('acc_save',{p_token:tok(),p_data:m}).then(function(r){if(r&&r.ok){ls('meaSyncSig',sig(snap()));seen(m);}else if(r&&r.code==='out')out();return w.ch;});}).then(function(n){busy=0;return n;},function(){busy=0;return 0;});}
+function out(){['meaTok','meaSyncSig','meaSyncK','meaMk'].forEach(function(k){ls(k,null);});nat('keep',{v:''}).catch(function(){});}
 
 // رقم لبنان بينحفظ محلي (03…) متل قبل، لأن باقي التطبيق ووضع الأستاذ بيطابقو الأشخاص على آخر 8 أرقام
 function local(p){p=String(p||'');return p.indexOf('961')===0?(p.length===10?'0':'')+p.slice(3):'+'+p;}
 function put(r,old){
  ls('meaTok',r.token);if(r.mk)ls('meaMk',r.mk);if(r.vid)ls('mea_vid',r.vid);
  var l={name:r.name,phone:local(r.phone)};ls('mea_lead',JSON.stringify(l));try{window.MEA_VID=r.vid;window.meaLead&&window.meaLead(l);}catch(e){}
- var D=r.data||{};Object.keys(D).forEach(function(k){if(!KEEP.test(k))return;var c=ls(k);if(k==='meaFirst'){if(!c||Date.parse(D[k])<Date.parse(c))ls(k,D[k]);}else if(!c)ls(k,D[k]);});
+ ls('meaSyncK',null);pull(r.data);
  if(r.trial){ls('meaSimTr',r.trial.sim);ls('meaSimTrE',r.trial.ends);}
  nat('keep',{v:r.token}).catch(function(){});mark();
  var K=(r.keys||[]).filter(Boolean),P=window.MEAPATH,bad=[];if(!old||!P||!K.length)return Promise.resolve({keys:0,bad:bad});var n=0;
@@ -42,7 +70,7 @@ var signup=function(d){return go('acc_signup',{p_name:d.name,p_cc:d.cc,p_num:d.n
 // بعد حذف التطبيق: كود الدخول بيرجع من Google Block Store إذا الـ Backup شغّال
 function restore(){if(tok())return Promise.resolve(null);return wait(nat('kept'),4000).then(function(r){var v=r&&r.v;if(!/^[0-9a-f]{64}$/.test(v||''))return null;return go('acc_session',{p_token:v},1).then(function(x){if(x&&x.ok)return x;nat('keep',{v:''}).catch(function(){});return null;});}).catch(function(){return null;});}
 // كل فتحة: الحساب بعدو شغّال؟
-function refresh(){if(!tok()||!navigator.onLine)return Promise.resolve(null);return rpc('acc_session',{p_token:tok()}).then(function(r){if(r&&r.code==='out'){out();try{window.dispatchEvent(new Event('mea-acc'));}catch(e){}return r;}if(r&&r.ok){if(r.trial){ls('meaSimTr',r.trial.sim);ls('meaSimTrE',r.trial.ends);}nat('keep',{v:tok()}).catch(function(){});mark();sync();}return r;}).catch(function(){return null;});}
+function refresh(){if(!tok()||!navigator.onLine)return Promise.resolve(null);return rpc('acc_session',{p_token:tok()}).then(function(r){if(r&&r.code==='out'){out();try{window.dispatchEvent(new Event('mea-acc'));}catch(e){}return r;}if(r&&r.ok){if(r.trial){ls('meaSimTr',r.trial.sim);ls('meaSimTrE',r.trial.ends);}nat('keep',{v:tok()}).catch(function(){});mark();return sync(r.data||{}).then(function(n){if(n)try{window.dispatchEvent(new Event('mea-acc'));}catch(e){}return r;});}return r;}).catch(function(){return null;});}
 var logout=function(){var t=tok();return sync().then(function(){out();return rpc('acc_logout',{p_token:t}).catch(function(){});});};
 function del(pin){return rpc('acc_delete',{p_token:tok(),p_pin:pin}).then(function(r){if(r&&r.ok){out();try{Object.keys(localStorage).forEach(function(k){if(KEEP.test(k)&&k!=='meaFirst'&&k!=='simLang'||/^(mea_lead|mea_lead_sent|mea_vid)$/.test(k))localStorage.removeItem(k);});}catch(e){}}return r;});}
 var setPin=function(a,b){return rpc('acc_pin',{p_token:tok(),p_old:a,p_new:b});},setName=function(n){return rpc('acc_name',{p_token:tok(),p_name:n}).then(function(r){if(r&&r.ok){var l=J('mea_lead')||{};l.name=r.name;ls('mea_lead',JSON.stringify(l));}return r;});},addKey=function(c){if(tok()&&c)rpc('acc_key',{p_token:tok(),p_code:c}).catch(function(){});};
@@ -86,6 +114,6 @@ function form(el,o){css();o=o||{};var FI=o.fc||'fi',L=o.lg||0,t=function(){retur
  function regd(){o.reg=true;if(mode==='new'){mode='in';note=t('هذا الهاتف مسجّل من قبل. سجّل دخولك.','This phone is already registered. Log in.','Ce téléphone est déjà enregistré. Connecte-toi.');o.tab&&o.tab('in');}draw();}
  draw();return{set:function(m){keep();mode=m;note='';draw();},say:function(m){note=m;draw();},reg:regd};}
 
-document.addEventListener('visibilitychange',function(){if(document.hidden)sync();});setInterval(sync,60000);
-window.MEAACC={me:me,app:CAP,signup:signup,login:login,restore:restore,refresh:refresh,logout:logout,del:del,setPin:setPin,setName:setName,addKey:addKey,phone:phone,phoneId:phoneId,trial:trial,sync:sync,form:form,CC:CC,rpc:rpc};
+document.addEventListener('visibilitychange',function(){if(document.hidden)sync();});setInterval(function(){sync();},60000);
+window.MEAACC={join:join,me:me,app:CAP,signup:signup,login:login,restore:restore,refresh:refresh,logout:logout,del:del,setPin:setPin,setName:setName,addKey:addKey,phone:phone,phoneId:phoneId,trial:trial,sync:sync,form:form,CC:CC,rpc:rpc};
 })();

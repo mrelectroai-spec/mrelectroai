@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
     }
     if (!BOOKS[book]) return json({ ok: false, msg: "كتاب غلط" }, 400);
     const c = String(code || "").trim().toUpperCase();
-    const q = await fetch(url + "/rest/v1/licenses?select=code,phone,tools,expires,active,device,pdf&code=eq." + encodeURIComponent(c), { headers: H });
+    const q = await fetch(url + "/rest/v1/licenses?select=code,phone,tools,expires,active,device,device2,laptop_ok,pdf&code=eq." + encodeURIComponent(c), { headers: H });
     const L = (await q.json())[0];
     if (!L) return json({ ok: false, msg: "المفتاح غلط" }, 403);
     if (!L.active) return json({ ok: false, msg: "المفتاح موقوف" }, 403);
@@ -78,7 +78,10 @@ Deno.serve(async (req) => {
     const tools = String(L.tools || "").split(",").map((x: string) => x.trim());
     if (!tools.includes(book)) return json({ ok: false, msg: "المفتاح ما بيشمل هالكتاب" }, 403);
     if (!L.pdf) return json({ ok: false, msg: "هالمفتاح بلا PDF. احكي أنور" }, 403);
-    if (!L.device || L.device !== device) return json({ ok: false, msg: "المفتاح مفعّل على تلفون تاني" }, 403);
+    // خانة التلفون أو خانة اللابتوب، ونفس رقم التثبيت
+    const id = (x: unknown) => String(x || "").split(":")[1] || "";
+    const mine = (s: unknown) => !!s && (s === device || (id(s) !== "" && id(s) === id(device)));
+    if (!mine(L.device) && !(L.laptop_ok && mine(L.device2))) return json({ ok: false, msg: "المفتاح مفعّل على تلفون تاني" }, 403);
 
     const stampedPath = `stamped/${c}-${fb}.pdf`;
     const exists = await fetch(url + "/storage/v1/object/info/books/" + stampedPath, { headers: H });
